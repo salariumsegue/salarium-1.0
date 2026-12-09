@@ -29,10 +29,12 @@ from src.research.ai_buildout import sic_bucket_map
 DEFAULT_USER_AGENT = "Salarium-1.0 research project ngillen@iu.edu"
 QUALIFYING_FORMS = {"10-K", "10-Q", "20-F", "40-F", "6-K", "10-K/A", "10-Q/A", "20-F/A"}
 SIC_PATTERN = re.compile(r"STANDARD INDUSTRIAL CLASSIFICATION:\s*[^\[\n]*\[(\d{4})\]")
+SGML_SIC_PATTERN = re.compile(r"<ASSIGNED-SIC>\s*(\d{4})")
 
 
 class SecClient:
-    def __init__(self, cache: Path, user_agent: str, pause: float = 0.12) -> None:
+    def __init__(self, cache: Path, user_agent: str, pause: float = 0.12, strict: bool = False) -> None:
+        self.strict = strict
         self.cache = cache
         self.cache.mkdir(parents=True, exist_ok=True)
         self.session = requests.Session()
@@ -54,13 +56,16 @@ class SecClient:
             if response.status_code == 404:
                 path.write_text("__missing__")
                 return None
-            if response.status_code in (429, 503):
+            if response.status_code == 429 or response.status_code >= 500:
                 time.sleep(5 * (attempt + 1))
                 continue
             response.raise_for_status()
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(response.text)
             return response.text
+        if not self.strict:
+            print(f"  giving up on {url}", flush=True)
+            return None
         raise RuntimeError(f"SEC request kept failing: {url}")
 
 
@@ -89,11 +94,13 @@ def sample_half_years(filings: pd.DataFrame) -> pd.DataFrame:
 
 def header_sic(client: SecClient, cik: int, accession: str) -> int | None:
     compact = accession.replace("-", "")
-    url = f"https://www.sec.gov/Archives/edgar/data/{cik}/{compact}/{accession}-index-headers.html"
-    text = client.get(url, f"headers/{cik}/{accession}.html")
-    if not text:
-        return None
-    match = SIC_PATTERN.search(text)
+    base = f"https://www.sec.gov/Archives/edgar/data/{cik}/{compact}"
+    text = client.get(f"{base}/{accession}.hdr.sgml", f"headers/{cik}/{accession}.hdr.sgml")
+    match = SGML_SIC_PATTERN.search(text) if text else None
+    if match:
+        return int(match.group(1))
+    text = client.get(f"{base}/{accession}-index-headers.html", f"headers/{cik}/{accession}.html")
+    match = SIC_PATTERN.search(text) if text else None
     return int(match.group(1)) if match else None
 
 

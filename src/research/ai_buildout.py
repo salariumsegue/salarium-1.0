@@ -51,7 +51,9 @@ def membership_on(
     bucket_by_sic: Mapping[int, str],
 ) -> dict[str, str]:
     """Bucket for each ticker using the latest filing strictly before ``date``."""
-    frame = sic_history.loc[pd.to_datetime(sic_history["filing_date"]) < pd.Timestamp(date)]
+    frame = sic_history.loc[
+        (pd.to_datetime(sic_history["filing_date"]) < pd.Timestamp(date)) & sic_history["sic"].notna()
+    ]
     if frame.empty:
         return {}
     latest = (
