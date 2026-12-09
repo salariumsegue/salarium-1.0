@@ -3690,3 +3690,17 @@ details > summary, .site-main details > summary { font-family: var(--sans); font
 .record-banner { text-transform: none !important; letter-spacing: 0 !important; }
 .crisis-research, .crisis-panel, [class*="crisis-"] { background-image: none !important; }
 .crisis-research, .research-experiment, .site-main section[class*="crisis"] { border-left: 0 !important; border-right: 0 !important; border-bottom: 0 !important; }
+
+/* AI build-out research page */
+.aib-chart { width: 100%; height: auto; margin-top: 1rem; }
+.aib-grid { stroke: var(--rule); stroke-width: 1; }
+.aib-axis { fill: var(--ink-3); font-size: 12px; font-variant-numeric: tabular-nums; }
+.aib-label { font-size: 12px; font-variant-numeric: tabular-nums; }
+.aib-line-strategy { stroke: var(--gain); stroke-width: 2.5; }
+.aib-line-strategy-text { fill: var(--gain); font-weight: 600; }
+.aib-line-smh { stroke: var(--ink); stroke-width: 1.5; }
+.aib-line-smh-text { fill: var(--ink); }
+.aib-line-equal { stroke: var(--ink-3); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.aib-line-equal-text { fill: var(--ink-3); }
+.aib-line-spy { stroke: var(--ink-3); stroke-width: 1; }
+.aib-line-spy-text { fill: var(--ink-3); }

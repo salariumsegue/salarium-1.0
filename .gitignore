@@ -112,3 +112,6 @@ web/node_modules/
 web/.next/
 .vercel/
 .env.local
+
+# AI build-out SEC response cache
+data/ai_buildout/cache/

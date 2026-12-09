@@ -15,6 +15,8 @@ ALLOWED_RELEASE_PATHS = frozenset(
         "web/public/data/decision_archive.json",
         "web/public/data/paper_portfolios.json",
         "reports/shadow/paper_portfolios_state.json",
+        "reports/shadow/paper_ai_state.json",
+        "web/public/data/paper_portfolio_ai.json",
     }
 )
 REQUIRED_PUBLICATION_PATH = "web/public/data/forward_paper_snapshot.json"

@@ -11,23 +11,23 @@ const DATA = path.join(ROOT, "public", "data");
 const ROUTES = new Map([
   ["/dashboard", "src/app/dashboard/page.tsx"],
   ["/replay", "src/app/replay/page.tsx"],
-  ["/dependencies", "src/app/dependencies/page.tsx"],
   ["/research/courtroom", "src/app/research/courtroom/page.tsx"],
+  ["/research/ai-buildout", "src/app/research/ai-buildout/page.tsx"],
   ["/", "src/app/page.tsx"],
   ["/methodology", "src/app/methodology/page.tsx"],
-  ["/candidates", "src/app/candidates/page.tsx"],
-  ["/architecture", "src/app/architecture/page.tsx"],
   ["/research", "src/app/research/page.tsx"],
   ["/research/performance", "src/app/research/performance/page.tsx"],
   ["/research/experiments", "src/app/research/experiments/page.tsx"],
   ["/about", "src/app/about/page.tsx"],
   ["/disclosures", "src/app/disclosures/page.tsx"],
 ]);
-const PRIMARY_NAV_ROUTES = ["/dashboard", "/research", "/methodology", "/architecture"];
+const PRIMARY_NAV_ROUTES = ["/dashboard", "/research", "/methodology"];
 
 const ALLOWED_INTERNAL = new Set([
   ...ROUTES.keys(),
   "/data/paper_portfolios.json",
+  "/data/paper_portfolio_ai.json",
+  "/data/ai_buildout_research.json",
   "/api/evidence-bundle",
   "/data/decision_archive.json",
   "/data/release_snapshot.json",
@@ -141,8 +141,8 @@ if (!read("src/app/portfolio/page.tsx").includes('redirect("/dashboard")')) {
 if (!read("src/app/simulation/page.tsx").includes('redirect("/dashboard")')) {
   errors.push("Retired /simulation URL must redirect to the four-account dashboard");
 }
-if (!read("src/app/rankings/page.tsx").includes('redirect("/candidates")')) {
-  errors.push("Retired /rankings URL must redirect to research candidates");
+if (!read("src/app/rankings/page.tsx").includes('redirect("/research")')) {
+  errors.push("Retired /rankings URL must redirect to research");
 }
 
 for (const artifact of REQUIRED_ARTIFACTS) {

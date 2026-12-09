@@ -1,0 +1,177 @@
+{
+  "schema_version": "1.0",
+  "experiment": {
+    "key": "ai_compute_buildout",
+    "title": "AI Compute Build-out",
+    "status": "research_candidate",
+    "protocol_frozen_before_evaluation": true,
+    "frozen_at_utc": "2026-12-09T02:10:00Z",
+    "hypothesis": "A rules-based, long-only top-10 portfolio drawn from a point-in-time AI-infrastructure universe (semiconductors, equipment, memory and storage, networking, servers, power and compute hosting) beats SMH on a risk-adjusted basis after costs, with a tolerable drawdown, and selection inside the theme adds value over holding the whole theme.",
+    "thesis_source": "Situational Awareness LP letter 5 (Q3 2026, dated 2026-11-24) and its Q3 2026 13F. The thesis is a forecast; this protocol tests only whether a rule written today would have worked on point-in-time data.",
+    "signal_note": "The primary signal is the existing Salarium broad point-in-time walk-forward score (results/broad_walkforward, annual expanding-window model, 2,000-name annual universe chosen with prior-year information). Those scores are not tracked in git; the AI subset used here is exported to data/ai_buildout/model_scores.csv.gz. Plain 12-1 momentum runs as a model-free check."
+  },
+  "window": {
+    "evaluation_start": "2021-01-04",
+    "price_history_start": "2019-06-01",
+    "development_years": [
+      2021,
+      2022,
+      2023
+    ],
+    "holdout_years": [
+      2024,
+      2025,
+      2026
+    ],
+    "evaluation_end": "2026-06-12"
+  },
+  "universe": {
+    "classification": "SEC Standard Industrial Classification code printed in the header of the latest 10-K, 10-Q, 20-F, 40-F or 6-K filed strictly before the rebalance date",
+    "candidate_source": "configs/us_equity_candidates.csv",
+    "history_sampling": "Header SIC from one qualifying filing per calendar half-year from price_history_start, for candidates whose current SEC SIC code is in a bucket",
+    "buckets": {
+      "semiconductors": [
+        3674
+      ],
+      "semiconductor_equipment": [
+        3559,
+        3825,
+        3827
+      ],
+      "memory_storage": [
+        3572
+      ],
+      "servers_hardware": [
+        3571,
+        3577
+      ],
+      "networking_optical": [
+        3576,
+        3661,
+        3663,
+        3669,
+        3357,
+        3679
+      ],
+      "power_electrical": [
+        3612,
+        3613,
+        3620,
+        3621,
+        3690,
+        3585,
+        4911,
+        4931,
+        4991
+      ],
+      "compute_hosting": [
+        7374
+      ]
+    },
+    "minimum_price": 5.0,
+    "minimum_median_dollar_volume": 25000000.0,
+    "dollar_volume_lookback_sessions": 63,
+    "minimum_history_sessions": 273,
+    "requires_model_universe_membership": true
+  },
+  "signal": {
+    "kind": "salarium_broad_pit_score",
+    "score_source": "data/ai_buildout/model_scores.csv.gz",
+    "information_lag_sessions": 1,
+    "momentum_check": {
+      "lookback_sessions": 252,
+      "skip_sessions": 21
+    }
+  },
+  "portfolio": {
+    "top_n": 10,
+    "buffer_rank": 15,
+    "rebalance_sessions": 10,
+    "risk_anchor": "shrinkage_max_diversification",
+    "covariance_lookback_sessions": 60,
+    "minimum_covariance_coverage": 0.8,
+    "signal_blend": 0.25,
+    "score_clip": 3.0,
+    "signal_temperature": 1.0,
+    "maximum_stock_weight": 0.15,
+    "maximum_bucket_weight": 0.4,
+    "baseline_equity_exposure": 0.75,
+    "drawdown_controller": {
+      "enabled": true,
+      "floor_fraction_of_peak": 0.78,
+      "cushion_multiplier": 3.0
+    },
+    "cash_proxy": "BIL",
+    "transaction_cost_bps": 10.0,
+    "cost_stress_bps": [
+      25.0,
+      50.0
+    ],
+    "leverage": false,
+    "options": false,
+    "long_only": true
+  },
+  "comparators": {
+    "benchmarks": [
+      "SMH",
+      "QQQ",
+      "SPY"
+    ],
+    "primary_benchmark": "SMH",
+    "core_source": "results/signal_aware_covariance/signal_aware_covariance_results.csv",
+    "core_base_policy": "signal_shrinkage_max_diversification_blend_0.25",
+    "core_exposure_policy": "legacy_risk_scaled",
+    "variants": [
+      {
+        "key": "ai_buildout",
+        "label": "AI Compute Build-out",
+        "selection": "top_n",
+        "signal": "model",
+        "exposure": "governed"
+      },
+      {
+        "key": "ai_buildout_momentum",
+        "label": "AI Compute Build-out, momentum signal",
+        "selection": "top_n",
+        "signal": "momentum",
+        "exposure": "governed"
+      },
+      {
+        "key": "ai_buildout_full",
+        "label": "AI Compute Build-out, fully invested",
+        "selection": "top_n",
+        "signal": "model",
+        "exposure": "full"
+      },
+      {
+        "key": "ai_universe_equal",
+        "label": "Whole AI universe, equal weight",
+        "selection": "all_equal",
+        "signal": "model",
+        "exposure": "governed"
+      }
+    ]
+  },
+  "robustness": {
+    "bootstrap_samples": 5000,
+    "bootstrap_block_rebalances": 6,
+    "bootstrap_seed": 20261209
+  },
+  "acceptance_gates": {
+    "beats_primary_benchmark_sharpe_full_period": true,
+    "beats_primary_benchmark_sharpe_holdout": true,
+    "minimum_sharpe_delta_vs_equal_weight_universe": 0.15,
+    "maximum_drawdown_floor": -0.45,
+    "drawdown_no_worse_than_primary_benchmark": true,
+    "minimum_years_beating_primary_benchmark": 3,
+    "beats_primary_benchmark_sharpe_at_stress_bps": 25.0,
+    "maximum_correlation_with_core": 0.8,
+    "or_half_mix_improves_core_sharpe": true
+  },
+  "governance": {
+    "paper_only": true,
+    "live_trading": false,
+    "promotion_requires_all_gates": true,
+    "core_model_unchanged": true
+  }
+}

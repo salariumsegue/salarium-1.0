@@ -43,9 +43,8 @@ export const NAV_GROUPS = [
     href: "/research/performance",
     items: [
       { href: "/research/performance", label: "Did it work? Full results" },
-      { href: "/dashboard", label: "4 paper portfolios" },
+      { href: "/dashboard", label: "Paper portfolios" },
       { href: "/replay", label: "Past rebalances" },
-      { href: "/dependencies", label: "Where holdings overlap" },
     ],
   },
   {
@@ -55,7 +54,7 @@ export const NAV_GROUPS = [
       { href: "/research", label: "Research overview" },
       { href: "/research/experiments", label: "Experiments, including failures" },
       { href: "/research/courtroom", label: "The oil hedge decision" },
-      { href: "/candidates", label: "Research candidates" },
+      { href: "/research/ai-buildout", label: "The AI build-out test" },
     ],
   },
   {
@@ -63,7 +62,6 @@ export const NAV_GROUPS = [
     href: "/methodology",
     items: [
       { href: "/methodology", label: "Model settings" },
-      { href: "/architecture", label: "How the pipeline fits together" },
       { href: "/about", label: "About and contact" },
       { href: "/disclosures", label: "Disclosures" },
     ],
@@ -76,12 +74,13 @@ export const PRIMARY_LINKS = [
   { href: "/dashboard", label: "Paper portfolios" },
   { href: "/research", label: "Research" },
   { href: "/methodology", label: "Method" },
-  { href: "/architecture", label: "Pipeline" },
   { href: "/about", label: "About" },
 ] as const;
 
 export const DATA_LINKS = [
   { href: "/data/paper_portfolios.json", label: "4 paper accounts" },
+  { href: "/data/paper_portfolio_ai.json", label: "AI build-out paper account" },
+  { href: "/data/ai_buildout_research.json", label: "AI build-out backtest" },
   { href: "/data/forward_paper_snapshot.json", label: "Forward paper snapshot" },
   { href: "/data/release_snapshot.json", label: "Release snapshot" },
   { href: "/data/release_rankings_snapshot.json", label: "20D release rankings" },

@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "launch_after_signal_date": "2026-12-08",
+  "starting_capital": 100000,
+  "transaction_cost_bps": 10,
+  "rebalance_sessions": 10,
+  "cash_proxy": "BIL",
+  "benchmark": "SMH",
+  "paper_only": true,
+  "research_protocol": "configs/ai_buildout_research.json",
+  "portfolio": {
+    "key": "ai_buildout",
+    "name": "AI Compute Build-out",
+    "signal": "momentum",
+    "controller": true,
+    "oil_budget": 0,
+    "experimental": true,
+    "description": "Top 10 of a point-in-time AI infrastructure universe (SEC industry codes for semis, equipment, memory, networking, servers, power and compute hosting), ranked by 12-1 momentum, maximum-diversification weights with a 25% signal blend, 15% stock and 40% bucket caps, 75% baseline equity and the 78% high-water-mark controller. Experimental; a test of a public thesis, not part of Core."
+  }
+}

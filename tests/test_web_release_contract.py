@@ -16,12 +16,10 @@ APP = SRC / "app"
 ROUTES = {
     "/dashboard": APP / "dashboard" / "page.tsx",
     "/replay": APP / "replay" / "page.tsx",
-    "/dependencies": APP / "dependencies" / "page.tsx",
     "/research/courtroom": APP / "research" / "courtroom" / "page.tsx",
+    "/research/ai-buildout": APP / "research" / "ai-buildout" / "page.tsx",
     "/": APP / "page.tsx",
     "/methodology": APP / "methodology" / "page.tsx",
-    "/candidates": APP / "candidates" / "page.tsx",
-    "/architecture": APP / "architecture" / "page.tsx",
     "/research": APP / "research" / "page.tsx",
     "/research/performance": APP / "research" / "performance" / "page.tsx",
     "/research/experiments": APP / "research" / "experiments" / "page.tsx",
@@ -31,6 +29,8 @@ ROUTES = {
 
 ALLOWED_INTERNAL = set(ROUTES) | {
     "/data/paper_portfolios.json",
+    "/data/paper_portfolio_ai.json",
+    "/data/ai_buildout_research.json",
     "/api/evidence-bundle",
     "/data/decision_archive.json",
     "/data/release_snapshot.json",
@@ -73,13 +73,13 @@ def test_all_public_routes_exist_and_identify_main_content() -> None:
 
 def test_navigation_and_footer_reach_every_public_route() -> None:
     config = (SRC / "lib" / "site-config.ts").read_text(encoding="utf-8")
-    for route in ["/dashboard", "/methodology", "/candidates", "/architecture", "/research", "/research/performance", "/research/experiments", "/about"]:
+    for route in ["/dashboard", "/methodology", "/research/ai-buildout", "/research", "/research/performance", "/research/experiments", "/about"]:
         assert f'href: "{route}"' in config
     assert 'href: "/portfolio"' not in config
     assert 'href: "/simulation"' not in config
     assert 'redirect("/dashboard")' in (APP / "portfolio" / "page.tsx").read_text(encoding="utf-8")
     assert 'redirect("/dashboard")' in (APP / "simulation" / "page.tsx").read_text(encoding="utf-8")
-    assert 'redirect("/candidates")' in (APP / "rankings" / "page.tsx").read_text(encoding="utf-8")
+    assert 'redirect("/research")' in (APP / "rankings" / "page.tsx").read_text(encoding="utf-8")
     assert 'href: "/rankings"' not in config
     footer = (SRC / "components" / "site-footer.tsx").read_text(encoding="utf-8")
     assert 'href="/disclosures"' in footer

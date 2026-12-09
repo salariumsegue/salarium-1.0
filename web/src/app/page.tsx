@@ -137,8 +137,7 @@ export default function HomePage() {
         <h2 id="more-title">Look closer</h2>
         <ul className="hp-links">
           <li><Link href="/replay">Past rebalances</Link><span>The rankings, holdings and limits the model had on each rebalance date.</span></li>
-          <li><Link href="/dependencies">Where holdings overlap</Link><span>Holdings that rely on the same customers, suppliers or trends.</span></li>
-          <li><Link href="/architecture">How the pipeline fits together</Link><span>From raw prices to a published portfolio, with the source file for each step.</span></li>
+          <li><Link href="/research/ai-buildout">The AI build-out test</Link><span>A rules-based test of the AI-infrastructure thesis, with the gates it had to pass.</span></li>
           <li><a href="/api/evidence-bundle" download>Download the research bundle</a><span>Model card, saved rebalances and the data behind each number on this page.</span></li>
         </ul>
       </section>
