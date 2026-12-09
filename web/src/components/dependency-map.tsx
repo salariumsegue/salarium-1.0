@@ -39,7 +39,7 @@ export default function DependencyMap({
       </div>
       <div className="dependency-network" aria-live="polite">
         <div className="dependency-hub">
-          <p className="eyebrow">INFERRED THEME / CURRENT HOLDINGS</p>
+          <p className="eyebrow">Inferred theme, current holdings</p>
           <h2>{group.label}</h2>
           <strong>{percent(taggedWeight)}</strong>
           <p>Tagged allocation as a share of paper NAV</p>
@@ -70,7 +70,7 @@ export default function DependencyMap({
       </p>
       <div className="research-grid">
         <article className="research-panel">
-          <p className="eyebrow">MEASURED / PORTFOLIO DIAGNOSTIC</p>
+          <p className="eyebrow">Measured from prices</p>
           <h2>
             {snapshot.forward_portfolio.portfolio_diagnostics.average_pairwise_correlation?.toFixed(
               3,
@@ -82,7 +82,7 @@ export default function DependencyMap({
           </p>
         </article>
         <article className="research-panel">
-          <p className="eyebrow">COVERAGE / STILL UNCLASSIFIED</p>
+          <p className="eyebrow">Not yet classified</p>
           <h2>{unreviewed.length} holdings</h2>
           <p>
             {unreviewed.map((h) => h.ticker).join(", ") ||

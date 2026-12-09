@@ -45,16 +45,6 @@ export default function HistoricalAccountChart({ snapshot }: { snapshot: Hypothe
         onPointerMove={inspect}
         onPointerLeave={() => setActiveIndex(snapshot.points.length - 1)}
       >
-        <defs>
-          <linearGradient id="account-fill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#42d98b" stopOpacity=".24" />
-            <stop offset="100%" stopColor="#42d98b" stopOpacity="0" />
-          </linearGradient>
-          <filter id="account-glow" x="-30%" y="-30%" width="160%" height="160%">
-            <feGaussianBlur stdDeviation="4" result="blur" />
-            <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-          </filter>
-        </defs>
 
         {chart.gridValues.map((value) => (
           <g key={value}>
@@ -71,21 +61,19 @@ export default function HistoricalAccountChart({ snapshot }: { snapshot: Hypothe
         ))}
 
         <line x1="0" y1={chart.y(snapshot.starting_balance)} x2={WIDTH} y2={chart.y(snapshot.starting_balance)} className="account-start-line" />
-        <path d={chart.areaPath} fill="url(#account-fill)" />
         <path d={chart.benchmarkPath} className="account-benchmark-line" />
-        <path d={chart.linePath} className="account-line-glow" filter="url(#account-glow)" />
         <path d={chart.linePath} className="account-line" />
 
         <line x1={activeX} y1={TOP} x2={activeX} y2={HEIGHT - BOTTOM} className="account-cursor" />
         <circle cx={activeX} cy={activeY} r="6" className="account-point" />
         <circle cx={activeX} cy={activeBenchmarkY} r="5" className="account-benchmark-point" />
         <g transform={`translate(${alignRight ? activeX - 18 : activeX + 18} ${tooltipY})`} textAnchor={alignRight ? "end" : "start"}>
-          <text className="account-tooltip-value">SALARIUM {currency.format(active.value)}</text>
+          <text className="account-tooltip-value">Salarium {currency.format(active.value)}</text>
           <text y="21" className="account-tooltip-benchmark">SPY {currency.format(active.benchmark_value)}</text>
           <text y="42" className="account-tooltip-date">{formatDate(active.date)}</text>
         </g>
       </svg>
-      <p className="account-chart-hint">MOVE ACROSS THE CURVE TO INSPECT</p>
+      <p className="account-chart-hint">Log scale: equal heights are equal percentage moves, so the 2021–2022 losses are drawn at their true size.</p>
     </div>
   );
 }
@@ -94,25 +82,24 @@ function buildChart(snapshot: HypotheticalAccountSnapshot) {
   const values = snapshot.points.flatMap((point) => [point.value, point.benchmark_value]);
   const minimum = Math.min(...values);
   const maximum = Math.max(...values);
-  const padding = (maximum - minimum) * 0.08;
-  const floor = Math.max(0, minimum - padding);
-  const ceiling = maximum + padding;
+  // Log scale, so a 50% fall looks the same size in 2022 as in 2025.
+  const floor = Math.log(minimum * 0.92);
+  const ceiling = Math.log(maximum * 1.06);
   const x = (index: number) => (index / (snapshot.points.length - 1)) * WIDTH;
-  const y = (value: number) => TOP + ((ceiling - value) / (ceiling - floor)) * (HEIGHT - TOP - BOTTOM);
+  const y = (value: number) => TOP + ((ceiling - Math.log(value)) / (ceiling - floor)) * (HEIGHT - TOP - BOTTOM);
   const pathFor = (value: (point: HypotheticalAccountSnapshot["points"][number]) => number) => snapshot.points
     .map((point, index) => `${index ? "L" : "M"}${x(index).toFixed(2)} ${y(value(point)).toFixed(2)}`)
     .join(" ");
   const linePath = pathFor((point) => point.value);
   const benchmarkPath = pathFor((point) => point.benchmark_value);
-  const areaPath = `${linePath} L${WIDTH} ${HEIGHT - BOTTOM} L0 ${HEIGHT - BOTTOM} Z`;
   const years = new Map<string, number>();
   snapshot.points.forEach((point, index) => {
     const year = point.date.slice(0, 4);
     if (!years.has(year)) years.set(year, index);
   });
   const yearMarkers = [...years].map(([year, index]) => ({ year, x: x(index) }));
-  const gridValues = [100000, 300000, 500000, 700000, 900000].filter((value) => value >= floor && value <= ceiling);
-  return { x, y, linePath, benchmarkPath, areaPath, yearMarkers, gridValues };
+  const gridValues = [50000, 100000, 200000, 400000, 800000].filter((value) => Math.log(value) >= floor && Math.log(value) <= ceiling);
+  return { x, y, linePath, benchmarkPath, yearMarkers, gridValues };
 }
 
 function compactCurrency(value: number) {

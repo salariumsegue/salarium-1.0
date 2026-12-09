@@ -17,7 +17,7 @@ export default function ReplayPage() {
   return (
     <main id="main-content" className="site-main research-page">
       <section className="site-container">
-        <p className="eyebrow">PAST PORTFOLIO DECISIONS</p>
+        <p className="eyebrow">Past portfolio decisions</p>
         <h1>What the model knew then.</h1>
         <p className="research-lead">
           {archive.entries.length} recorded rebalances. Review that day&apos;s

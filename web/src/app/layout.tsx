@@ -3,10 +3,11 @@ import type { ReactNode } from "react";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
-import "@fontsource/barlow/latin-400.css";
-import "@fontsource/barlow/latin-500.css";
-import "@fontsource/barlow/latin-600.css";
-import "@fontsource/barlow/latin-700.css";
+import "@fontsource/ibm-plex-sans/latin-400.css";
+import "@fontsource/ibm-plex-sans/latin-500.css";
+import "@fontsource/ibm-plex-sans/latin-600.css";
+import "@fontsource/source-serif-4/latin-400.css";
+import "@fontsource/source-serif-4/latin-600.css";
 import "./globals.css";
 
 import SiteFooter from "@/components/site-footer";
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
     template: "%s | Salarium",
   },
   description:
-    "Open Quantitative Research on stock selection: an out-of-sample model with four paper portfolios, published results, and source code.",
+    "Open Quantitative Research on stock selection: an out-of-sample model with 4 paper portfolios, published results, and source code.",
   applicationName: "Salarium",
   authors: [{ name: "Niall Gillen" }],
   creator: "Niall Gillen",
@@ -68,8 +69,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  colorScheme: "dark",
-  themeColor: "#000000",
+  colorScheme: "light",
+  themeColor: "#f7f4ec",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
@@ -92,10 +93,10 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
   };
 
   return (
-    <html lang="en" className="h-full bg-black">
-      <body className="min-h-full bg-black antialiased">
+    <html lang="en">
+      <body>
         <a href="#main-content" className="skip-link">Skip to content</a>
-        <div className="relative z-10 flex min-h-screen flex-col">
+        <div className="flex min-h-screen flex-col">
           <SiteHeader version={release.release.version} status={release.release.status} />
           <div className="flex-1">{children}</div>
           <SiteFooter commit={release.provenance.git_commit} generatedAt={release.generated_at_utc} />

@@ -6,8 +6,8 @@ export default function DataStatusStrip({ snapshot }: { snapshot: ReleaseSnapsho
   const candidate = snapshot.data_status.candidate_snapshot;
 
   return (
-    <section className="border-y border-white/8 bg-black/70" aria-label="Research data status">
-      <div className="site-container grid gap-px bg-white/8 sm:grid-cols-2 lg:grid-cols-4">
+    <section className="border-y border-rule bg-paper" aria-label="Research data status">
+      <div className="site-container grid gap-px bg-rule sm:grid-cols-2 lg:grid-cols-4">
         <StatusItem
           label="Release data made"
           value={formatDateTime(snapshot.generated_at_utc)}
@@ -46,12 +46,12 @@ function StatusItem({
   note: string;
   tone?: "neutral" | "positive" | "risk";
 }) {
-  const valueClass = tone === "positive" ? "text-emerald-300" : tone === "risk" ? "text-red-300" : "text-white/75";
+  const valueClass = tone === "positive" ? "text-gain" : tone === "risk" ? "text-loss" : "text-ink";
   return (
-    <div className="bg-black/90 px-5 py-5 sm:px-6">
-      <p className="text-[9px] font-medium uppercase tracking-[0.18em] text-white/25">{label}</p>
-      <p className={`mt-2 font-mono text-sm ${valueClass}`}>{value}</p>
-      <p className="mt-2 text-[11px] leading-5 text-white/28">{note}</p>
+    <div className="bg-paper px-5 py-5 sm:px-6">
+      <p className="text-xs font-medium normal-case tracking-normal text-ink-3">{label}</p>
+      <p className={`mt-2 tabular-nums text-sm ${valueClass}`}>{value}</p>
+      <p className="mt-2 text-[11px] leading-5 text-ink-3">{note}</p>
     </div>
   );
 }

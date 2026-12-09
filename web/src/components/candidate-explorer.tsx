@@ -36,15 +36,15 @@ export default function CandidateExplorer({ candidates }: { candidates: Candidat
 
   return (
     <div className="card overflow-hidden">
-      <div className="grid gap-4 border-b border-white/10 p-5 lg:grid-cols-[1fr_auto_auto] lg:items-center">
+      <div className="grid gap-4 border-b border-rule p-5 lg:grid-cols-[1fr_auto_auto] lg:items-center">
         <label className="search-field">
-          <SearchIcon className="h-4 w-4 text-white/30" />
+          <SearchIcon className="h-4 w-4 text-ink-3" />
           <span className="sr-only">Search candidate</span>
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search ticker or company"
-            className="min-w-0 flex-1 bg-transparent text-sm text-white outline-none placeholder:text-white/25"
+            className="min-w-0 flex-1 bg-transparent text-sm text-ink outline-none placeholder:text-ink-3"
           />
         </label>
         <div className="flex flex-wrap gap-2" aria-label="Evidence filters">
@@ -70,53 +70,53 @@ export default function CandidateExplorer({ candidates }: { candidates: Candidat
         </label>
       </div>
 
-      <div className="flex items-center justify-between border-b border-white/8 px-5 py-3 font-mono text-[10px] tracking-[0.12em] text-white/25" aria-live="polite">
-        <span>{visible.length} OF {candidates.length} CANDIDATES</span>
-        <span>OPEN A STOCK TO READ ITS RESEARCH NOTES</span>
+      <div className="flex items-center justify-between border-b border-rule px-5 py-3 tabular-nums text-xs tracking-normal text-ink-3" aria-live="polite">
+        <span>{visible.length} of {candidates.length} candidates</span>
+        <span>Open a stock to read its research notes</span>
       </div>
 
-      <div className="divide-y divide-white/6">
+      <div className="divide-y divide-rule">
         {visible.map((candidate) => (
           <details key={candidate.ticker} className="group candidate-row">
             <summary className="list-none cursor-pointer px-5 py-5">
               <div className="grid gap-5 md:grid-cols-[60px_1.25fr_160px_120px_120px] md:items-center">
-                <span className="font-mono text-sm text-white/25">{String(candidate.rank).padStart(2, "0")}</span>
+                <span className="tabular-nums text-sm text-ink-3">{String(candidate.rank).padStart(2, "0")}</span>
                 <div>
                   <div className="flex flex-wrap items-center gap-3">
-                    <span className="text-base font-semibold tracking-[0.14em]">{candidate.ticker}</span>
+                    <span className="text-base font-semibold tracking-normal">{candidate.ticker}</span>
                     <span className={candidate.primary_evidence_supported ? "status-pill status-pill-positive" : "status-pill"}>
                       {candidate.primary_evidence_supported ? "Primary supported" : "Internal only"}
                     </span>
                     {candidate.red_flag_count > 0 && <span className="status-pill status-pill-risk">{candidate.red_flag_count} flag</span>}
                   </div>
-                  <p className="mt-2 truncate text-xs text-white/32">{candidate.company_name ?? "Research candidate"}</p>
+                  <p className="mt-2 truncate text-xs text-ink-3">{candidate.company_name ?? "Research candidate"}</p>
                 </div>
                 <Metric label="AGENTIC" value={number(candidate.scores.agentic ?? 0)} positive />
                 <Metric label="CONFIDENCE" value={percent(candidate.scores.confidence ?? 0)} />
                 <div className="flex items-center justify-between gap-4 md:justify-end">
                   <Metric label="EVIDENCE" value={String(candidate.evidence_count)} />
-                  <span className="text-lg text-white/25 transition group-open:rotate-45 group-open:text-emerald-300">+</span>
+                  <span className="text-lg text-ink-3 transition group-open:rotate-45 group-open:text-gain">+</span>
                 </div>
               </div>
             </summary>
 
-            <div className="border-t border-white/8 bg-white/[0.015] p-5 sm:p-7">
+            <div className="border-t border-rule bg-ink/[0.03] p-5 sm:p-7">
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                <Fact label="LAST PRICE" value={money(candidate.last_price)} />
-                <Fact label="MEDIAN DOLLAR VOLUME" value={money(candidate.median_dollar_volume)} />
-                <Fact label="DRAWDOWN RESILIENCE" value={percent(candidate.drawdown_resilience ?? 0)} />
-                <Fact label="MODEL UNCERTAINTY" value={candidate.model_uncertainty?.toFixed(5) ?? "—"} />
+                <Fact label="Last price" value={money(candidate.last_price)} />
+                <Fact label="Median dollar volume" value={money(candidate.median_dollar_volume)} />
+                <Fact label="Drawdown resilience" value={percent(candidate.drawdown_resilience ?? 0)} />
+                <Fact label="Model uncertainty" value={candidate.model_uncertainty?.toFixed(5) ?? "—"} />
               </div>
 
               <div className="mt-6 grid gap-5 lg:grid-cols-3">
                 <ResearchBlock label="THESIS" text={candidate.thesis ?? "No thesis text was available in the committed packet."} />
-                <ResearchBlock label="RISK REVIEW" text={candidate.risk_summary ?? "No risk summary was available in the committed packet."} risk />
-                <ResearchBlock label="CATALYST REVIEW" text={candidate.catalyst_summary ?? "No catalyst summary was available in the committed packet."} />
+                <ResearchBlock label="Risk review" text={candidate.risk_summary ?? "No risk summary was available in the committed packet."} risk />
+                <ResearchBlock label="Catalyst review" text={candidate.catalyst_summary ?? "No catalyst summary was available in the committed packet."} />
               </div>
 
               <div className="mt-6 grid gap-5 lg:grid-cols-[1.1fr_1fr]">
                 <div>
-                  <p className="detail-label">SCORE STACK</p>
+                  <p className="detail-label">Score stack</p>
                   <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
                     <Score label="Quant" value={candidate.scores.quantitative} />
                     <Score label="Model" value={candidate.scores.model} decimals={5} />
@@ -129,11 +129,11 @@ export default function CandidateExplorer({ candidates }: { candidates: Candidat
                   </div>
                 </div>
                 <div>
-                  <p className="detail-label">SOURCE TYPES</p>
+                  <p className="detail-label">Source types</p>
                   <div className="mt-3 flex flex-wrap gap-2">
-                    {candidate.source_types.length > 0 ? candidate.source_types.map((source) => <span key={source} className="source-chip">{humanize(source)}</span>) : <span className="text-xs text-white/28">No governed source type recorded.</span>}
+                    {candidate.source_types.length > 0 ? candidate.source_types.map((source) => <span key={source} className="source-chip">{humanize(source)}</span>) : <span className="text-xs text-ink-3">No governed source type recorded.</span>}
                   </div>
-                  <p className="mt-4 text-xs leading-5 text-white/28">This rank helps order stocks for further research. It is not a portfolio weight or trading recommendation.</p>
+                  <p className="mt-4 text-xs leading-5 text-ink-3">This rank helps order stocks for further research. It is not a portfolio weight or trading recommendation.</p>
                 </div>
               </div>
             </div>
@@ -142,7 +142,7 @@ export default function CandidateExplorer({ candidates }: { candidates: Candidat
 
         {visible.length === 0 && (
           <div className="px-6 py-16 text-center">
-            <p className="text-sm text-white/50">No candidates match the current filters.</p>
+            <p className="text-sm text-ink-2">No candidates match the current filters.</p>
             <button type="button" className="button-secondary mt-5" onClick={() => { setQuery(""); setFilter("all"); setSortMode("rank"); }}>Reset filters</button>
           </div>
         )}
@@ -152,17 +152,17 @@ export default function CandidateExplorer({ candidates }: { candidates: Candidat
 }
 
 function Metric({ label, value, positive = false }: { label: string; value: string; positive?: boolean }) {
-  return <div><p className={`font-mono text-sm ${positive ? "text-emerald-300" : "text-white/70"}`}>{value}</p><p className="mt-1 text-[9px] tracking-[0.16em] text-white/25">{label}</p></div>;
+  return <div><p className={`tabular-nums text-sm ${positive ? "text-gain" : "text-ink"}`}>{value}</p><p className="mt-1 text-xs tracking-normal text-ink-3">{label}</p></div>;
 }
 
 function Fact({ label, value }: { label: string; value: string }) {
-  return <div className="border border-white/8 bg-black/30 p-4"><p className="detail-label">{label}</p><p className="mt-3 font-mono text-sm text-white/70">{value}</p></div>;
+  return <div className="border border-rule bg-paper p-4"><p className="detail-label">{label}</p><p className="mt-3 tabular-nums text-sm text-ink">{value}</p></div>;
 }
 
 function ResearchBlock({ label, text, risk = false }: { label: string; text: string; risk?: boolean }) {
-  return <div className={`border p-5 ${risk ? "border-red-400/15 bg-red-400/[0.02]" : "border-white/8 bg-black/25"}`}><p className={`detail-label ${risk ? "text-red-300" : ""}`}>{label}</p><p className="mt-3 text-sm leading-6 text-white/45">{text}</p></div>;
+  return <div className={`border p-5 ${risk ? "border-loss/15 bg-loss/[0.02]" : "border-rule bg-paper"}`}><p className={`detail-label ${risk ? "text-loss" : ""}`}>{label}</p><p className="mt-3 text-sm leading-6 text-ink-2">{text}</p></div>;
 }
 
 function Score({ label, value, decimals = 3 }: { label: string; value: number | null; decimals?: number }) {
-  return <div className="border border-white/8 px-3 py-3"><p className="font-mono text-sm text-white/65">{typeof value === "number" ? value.toFixed(decimals) : "—"}</p><p className="mt-1 text-[8px] tracking-[0.12em] text-white/25">{label.toUpperCase()}</p></div>;
+  return <div className="border border-rule px-3 py-3"><p className="tabular-nums text-sm text-ink-2">{typeof value === "number" ? value.toFixed(decimals) : "—"}</p><p className="mt-1 text-xs tracking-normal text-ink-3">{label}</p></div>;
 }

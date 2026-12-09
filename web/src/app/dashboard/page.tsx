@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import PortfolioDashboard from "@/components/portfolio-dashboard";
 import type { PaperPortfolios } from "@/lib/paper-portfolios";
 export const metadata: Metadata = {
-  title: "Four paper portfolios",
+  title: "4 paper portfolios",
   alternates: { canonical: "/dashboard" },
 };
 export default function DashboardPage() {
@@ -17,15 +17,11 @@ export default function DashboardPage() {
   return (
     <main id="main-content" className="site-main research-page">
       <section className="site-container">
-        <p className="eyebrow">FOUR PAPER ACCOUNTS / SAME START DATE</p>
-        <h1>
-          One market.
-          <br />
-          Four portfolio policies.
-        </h1>
+        <h1>The 4 paper portfolios</h1>
         <p className="research-lead">
-          Core, Defensive, Drawdown Control, and experimental Oil Diversifier.
-          Compare their holdings, costs, and results from the same market closes.
+          Core, Defensive, Drawdown Control and the experimental Oil Diversifier
+          each started with $100,000 on the same day and follow their own published
+          rules against the same market closes. No broker, no real money.
         </p>
         <PortfolioDashboard data={data} />
       </section>

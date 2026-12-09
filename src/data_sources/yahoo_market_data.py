@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import sys
 import time
 from collections.abc import Callable
 from pathlib import Path
@@ -177,7 +178,48 @@ def reshape_yahoo_download(
         ]
     )
 
+    combined = drop_unusable_yahoo_rows(combined)
+
     return normalize_market_data(combined)
+
+
+def drop_unusable_yahoo_rows(frame: pd.DataFrame) -> pd.DataFrame:
+    """Remove individual Yahoo bars that can never be valid prices.
+
+    Yahoo occasionally publishes a bar with a zero open, a negative volume,
+    or a high below the low for one security on one day. Before this filter a
+    single bad bar in a 500-name request failed the entire download, which
+    stopped the scheduled paper close for weeks. Only the affected
+    security-dates are removed; the forward snapshot's universe-coverage gate
+    still decides whether enough names remain to score the close.
+    """
+    price_columns = [
+        column
+        for column in ("open", "high", "low", "close")
+        if column in frame.columns
+    ]
+    if not price_columns or frame.empty:
+        return frame
+
+    numeric = frame[price_columns].apply(pd.to_numeric, errors="coerce")
+    unusable = (numeric <= 0).any(axis=1)
+    if {"high", "low"} <= set(price_columns):
+        unusable |= numeric["high"] < numeric["low"]
+    if "volume" in frame.columns:
+        unusable |= pd.to_numeric(frame["volume"], errors="coerce") < 0
+
+    if unusable.any():
+        dropped = frame.loc[unusable]
+        sample = ", ".join(
+            f"{row.ticker}@{pd.Timestamp(row.date).date()}"
+            for row in dropped.head(10).itertuples(index=False)
+        )
+        print(
+            f"Yahoo: dropped {int(unusable.sum())} unusable bar(s): {sample}",
+            file=sys.stderr,
+        )
+
+    return frame.loc[~unusable].copy()
 
 
 class YahooMarketDataProvider(MarketDataProvider):

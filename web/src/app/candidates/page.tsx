@@ -21,37 +21,37 @@ export default function CandidatesPage() {
     <main id="main-content" className="site-main">
       <section className="site-container site-section">
         <PageIntro
-          eyebrow="RESEARCH WATCHLIST"
+          eyebrow="Research watchlist"
           title="Stocks selected for a closer look"
           muted="Kept separate from the paper portfolio."
           description="The screen starts with a broad list and narrows it using model scores, company filings, news, and risk checks. A name on this list is not a portfolio holding or a buy recommendation."
-          aside={<div className="card min-w-64 p-5"><p className="eyebrow">CANDIDATE DATE</p><p className="mt-3 font-mono text-xl text-emerald-300">{formatDate(snapshot.as_of_date)}</p><div className="mt-4"><StatusBadge>RESEARCH SNAPSHOT</StatusBadge></div></div>}
+          aside={<div className="card min-w-64 p-5"><p className="eyebrow">Candidate date</p><p className="mt-3 tabular-nums text-xl text-gain">{formatDate(snapshot.as_of_date)}</p><div className="mt-4"><StatusBadge>Research snapshot</StatusBadge></div></div>}
         />
 
         <section className="mt-10">
           <SectionHeading
-            eyebrow="SCREENING PROCESS"
+            eyebrow="Screening process"
             title="How the list gets smaller"
             description="Fast number checks narrow the list first. Filing, news, and manual review cover fewer stocks."
           />
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
             {snapshot.architecture.stages.map((stage, index) => (
-              <div key={stage.key} className="card relative min-h-52 p-5">
-                <div className="flex items-center justify-between"><span className="font-mono text-[10px] text-emerald-300">STAGE {String(index + 1).padStart(2, "0")}</span><span className="h-1.5 w-1.5 rounded-full bg-white/20" /></div>
-                <p className="mt-8 font-mono text-3xl">{stage.count.toLocaleString()}</p>
-                <p className="mt-3 text-[9px] uppercase tracking-[0.15em] text-white/50">{stage.label}</p>
-                <p className="mt-3 text-xs leading-5 text-white/28">{stage.description}</p>
-                {index < snapshot.architecture.stages.length - 1 && <span className="absolute -right-2 top-1/2 z-10 hidden text-white/20 lg:block">→</span>}
+              <div key={stage.key} className="card relative p-5">
+                <span className="text-sm text-ink-3">Step {index + 1}</span>
+                <p className="mt-2 tabular-nums text-3xl">{stage.count.toLocaleString()}</p>
+                <p className="mt-3 text-xs normal-case tracking-normal text-ink-2">{stage.label}</p>
+                <p className="mt-3 text-xs leading-5 text-ink-3">{stage.description}</p>
+                {index < snapshot.architecture.stages.length - 1 && <span className="absolute -right-2 top-1/2 z-10 hidden text-ink-3 lg:block">→</span>}
               </div>
             ))}
           </div>
         </section>
 
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <MetricCard label="WATCHLIST SIZE" value={String(snapshot.evidence_summary.candidate_count)} detail="stocks for further review" />
-          <MetricCard label="FILING SUPPORT" value={String(snapshot.evidence_summary.primary_evidence_supported)} detail={`${percent(primaryShare, 0)} of this list`} tone="positive" />
-          <MetricCard label="NO FLAGGED ISSUES" value={String(snapshot.evidence_summary.red_flag_free_candidates)} detail="under current checks" />
-          <MetricCard label="VERIFIED NEWS CATALYSTS" value={String(snapshot.evidence_summary.external_catalyst_evidence)} detail="sources currently accepted" tone={snapshot.evidence_summary.external_catalyst_evidence === 0 ? "negative" : "default"} />
+          <MetricCard label="Watchlist size" value={String(snapshot.evidence_summary.candidate_count)} detail="stocks for further review" />
+          <MetricCard label="Filing support" value={String(snapshot.evidence_summary.primary_evidence_supported)} detail={`${percent(primaryShare, 0)} of this list`} tone="positive" />
+          <MetricCard label="No flagged issues" value={String(snapshot.evidence_summary.red_flag_free_candidates)} detail="under current checks" />
+          <MetricCard label="Verified news catalysts" value={String(snapshot.evidence_summary.external_catalyst_evidence)} detail="sources currently accepted" tone={snapshot.evidence_summary.external_catalyst_evidence === 0 ? "negative" : "default"} />
         </div>
 
         <div className="mt-6">
@@ -62,7 +62,7 @@ export default function CandidatesPage() {
 
         <section className="mt-10">
           <SectionHeading
-            eyebrow="COMPANY NOTES"
+            eyebrow="Company notes"
             title="What we know about each stock"
             description="Search the list and open a stock to read its case, risk notes, model scores, liquidity, and source links."
           />
@@ -84,6 +84,6 @@ export default function CandidatesPage() {
 }
 
 function EvidenceCard({ title, body, tone = "neutral" }: { title: string; body: string; tone?: "positive" | "negative" | "neutral" }) {
-  const color = tone === "positive" ? "text-emerald-300" : tone === "negative" ? "text-red-300" : "text-white/55";
-  return <div className="card p-6"><p className={`text-base font-medium ${color}`}>{title}</p><p className="mt-3 text-sm leading-6 text-white/42">{body}</p></div>;
+  const color = tone === "positive" ? "text-gain" : tone === "negative" ? "text-loss" : "text-ink-2";
+  return <div className="card p-6"><p className={`text-base font-medium ${color}`}>{title}</p><p className="mt-3 text-sm leading-6 text-ink-2">{body}</p></div>;
 }
