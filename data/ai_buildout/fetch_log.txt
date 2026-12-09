@@ -1,0 +1,17 @@
+Candidates: 5216; without a current SEC CIK: 198
+Traceback (most recent call last):
+  File "/home/runner/work/salarium-1.0/salarium-1.0/scripts/fetch_ai_buildout_data.py", line 198, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/home/runner/work/salarium-1.0/salarium-1.0/scripts/fetch_ai_buildout_data.py", line 183, in main
+    history = build_sic_history(config, client)
+  File "/home/runner/work/salarium-1.0/salarium-1.0/scripts/fetch_ai_buildout_data.py", line 131, in build_sic_history
+    sic = header_sic(client, cik, str(filing["accessionNumber"]))
+  File "/home/runner/work/salarium-1.0/salarium-1.0/scripts/fetch_ai_buildout_data.py", line 93, in header_sic
+    text = client.get(url, f"headers/{cik}/{accession}.html")
+  File "/home/runner/work/salarium-1.0/salarium-1.0/scripts/fetch_ai_buildout_data.py", line 60, in get
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 502 Server Error: Bad Gateway for url: https://www.sec.gov/Archives/edgar/data/33533/000117494721000861/0001174947-21-000861-index-headers.html
