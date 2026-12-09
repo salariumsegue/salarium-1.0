@@ -1,0 +1,66 @@
+name: AI Build-out Research Data
+
+on:
+  push:
+    branches:
+      - "research/ai-buildout"
+    paths:
+      - "configs/ai_buildout_research.json"
+      - "scripts/fetch_ai_buildout_data.py"
+      - ".github/workflows/ai-buildout-data.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ai-buildout-data-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  fetch:
+    name: Fetch point-in-time SIC history and prices
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Check out the research branch
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Restore SEC response cache
+        uses: actions/cache@v4
+        with:
+          path: data/ai_buildout/cache
+          key: ai-buildout-sec-${{ hashFiles('configs/ai_buildout_research.json') }}
+          restore-keys: ai-buildout-sec-
+
+      - name: Fetch SEC SIC history and Yahoo prices
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: |
+          set -o pipefail
+          mkdir -p data/ai_buildout
+          python scripts/fetch_ai_buildout_data.py 2>&1 | tee data/ai_buildout/fetch_log.txt
+
+      - name: Commit the fetched research inputs
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/ai_buildout/fetch_log.txt
+          [ -f data/ai_buildout/sic_history.csv ] && git add -f data/ai_buildout/sic_history.csv
+          [ -f data/ai_buildout/prices.csv.gz ] && git add -f data/ai_buildout/prices.csv.gz
+          git diff --cached --quiet || git commit -m "Fetch AI build-out research inputs [skip ci]"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
