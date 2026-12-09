@@ -1,0 +1,472 @@
+{
+  "schema_version": "1.0",
+  "experiment": "ai_compute_buildout",
+  "title": "AI Compute Build-out",
+  "generated_at": "2026-12-09T03:27:44.613209+00:00",
+  "config_sha256": "ab1e43259df44816b36eedc421d938e8066cc74f94d2b0322dd5f76fe6a2dd6c",
+  "verdict": "failed_gates",
+  "promotion": "experimental_only",
+  "metrics": {
+    "ai_buildout": {
+      "start": "2021-01-04",
+      "end": "2026-06-12",
+      "annualized_return": 0.14144529936765116,
+      "annualized_volatility": 0.1636448047310218,
+      "sharpe": 0.8897854101262268,
+      "sortino": 1.3829124384518385,
+      "max_drawdown": -0.21908510893050004,
+      "worst_month": -0.08566802970726206,
+      "maximum_underwater_days": 1682,
+      "total_return": 1.049609565759916
+    },
+    "ai_buildout_momentum": {
+      "start": "2021-01-04",
+      "end": "2026-06-12",
+      "annualized_return": 0.13070689021471904,
+      "annualized_volatility": 0.2033200372414027,
+      "sharpe": 0.7064221445649035,
+      "sortino": 1.0025939181653023,
+      "max_drawdown": -0.21154071244643446,
+      "worst_month": -0.09429021134514926,
+      "maximum_underwater_days": 1196,
+      "total_return": 0.9471651543923145
+    },
+    "ai_buildout_full": {
+      "start": "2021-01-04",
+      "end": "2026-06-12",
+      "annualized_return": 0.22597101210915493,
+      "annualized_volatility": 0.5002058387057948,
+      "sharpe": 0.6564425284151643,
+      "sortino": 0.9726422309972447,
+      "max_drawdown": -0.6881327649012048,
+      "worst_month": -0.2182567223351961,
+      "maximum_underwater_days": 1694,
+      "total_return": 2.01974299042534
+    },
+    "ai_universe_equal": {
+      "start": "2021-01-04",
+      "end": "2026-06-12",
+      "annualized_return": 0.09606827227794512,
+      "annualized_volatility": 0.12294957541972136,
+      "sharpe": 0.8077370674537477,
+      "sortino": 1.144043703423668,
+      "max_drawdown": -0.1700380098122216,
+      "worst_month": -0.06482100055684814,
+      "maximum_underwater_days": 966,
+      "total_return": 0.6447625412242013
+    },
+    "SMH": {
+      "start": "2021-01-04",
+      "end": "2026-06-12",
+      "annualized_return": 0.3844285331718622,
+      "annualized_volatility": 0.3553105760746037,
+      "sharpe": 1.0932352174435356,
+      "sortino": 1.6211730756913554,
+      "max_drawdown": -0.45302631169327834,
+      "worst_month": -0.16702103165365,
+      "maximum_underwater_days": 562,
+      "total_return": 4.838975166783175
+    },
+    "QQQ": {
+      "start": "2021-01-04",
+      "end": "2026-06-12",
+      "annualized_return": 0.17569958859134127,
+      "annualized_volatility": 0.22452481215656794,
+      "sharpe": 0.8331766460910052,
+      "sortino": 1.202578216418839,
+      "max_drawdown": -0.3511871757744284,
+      "worst_month": -0.13595741255287375,
+      "maximum_underwater_days": 715,
+      "total_return": 1.4061898550573804
+    },
+    "SPY": {
+      "start": "2021-01-04",
+      "end": "2026-06-12",
+      "annualized_return": 0.15258900004010134,
+      "annualized_volatility": 0.1686351907885856,
+      "sharpe": 0.9264472661440308,
+      "sortino": 1.3469531288186667,
+      "max_drawdown": -0.24496364963219475,
+      "worst_month": -0.0924459138453464,
+      "maximum_underwater_days": 708,
+      "total_return": 1.160526156152772
+    }
+  },
+  "development_holdout": {
+    "ai_buildout": {
+      "development": {
+        "start": "2021-01-04",
+        "end": "2023-12-29",
+        "annualized_return": -0.027705483676793707,
+        "annualized_volatility": 0.08246636070075841,
+        "sharpe": -0.2990127051163031,
+        "sortino": -0.36401104933557604,
+        "max_drawdown": -0.21908510893050004,
+        "worst_month": -0.06205112357448539,
+        "maximum_underwater_days": 1053,
+        "total_return": -0.08052744016819247
+      },
+      "holdout": {
+        "start": "2024-01-02",
+        "end": "2026-06-12",
+        "annualized_return": 0.38957402652130035,
+        "annualized_volatility": 0.22587141534818672,
+        "sharpe": 1.569131054111974,
+        "sortino": 2.5675587752239735,
+        "max_drawdown": -0.1366395165111587,
+        "worst_month": -0.08566802970726206,
+        "maximum_underwater_days": 291,
+        "total_return": 1.2291144459328254
+      }
+    },
+    "ai_buildout_momentum": {
+      "development": {
+        "start": "2021-01-04",
+        "end": "2023-12-29",
+        "annualized_return": -0.022701658690694515,
+        "annualized_volatility": 0.1087885589020843,
+        "sharpe": -0.15663016224265977,
+        "sortino": -0.21194990666553803,
+        "max_drawdown": -0.21154071244643446,
+        "worst_month": -0.04187695053322682,
+        "maximum_underwater_days": 1050,
+        "total_return": -0.0663153707717502
+      },
+      "holdout": {
+        "start": "2024-01-02",
+        "end": "2026-06-12",
+        "annualized_return": 0.3520981697044989,
+        "annualized_volatility": 0.27806575781079895,
+        "sharpe": 1.225149596699262,
+        "sortino": 1.7530298159411581,
+        "max_drawdown": -0.20720159410588823,
+        "worst_month": -0.09429021134514926,
+        "maximum_underwater_days": 240,
+        "total_return": 1.0854634353376604
+      }
+    },
+    "ai_buildout_full": {
+      "development": {
+        "start": "2021-01-04",
+        "end": "2023-12-29",
+        "annualized_return": -0.15883537936232828,
+        "annualized_volatility": 0.4555526126367134,
+        "sharpe": -0.15176754740507034,
+        "sortino": -0.21314344395700566,
+        "max_drawdown": -0.6881327649012048,
+        "worst_month": -0.2182567223351961,
+        "maximum_underwater_days": 1053,
+        "total_return": -0.4036005039819458
+      },
+      "holdout": {
+        "start": "2024-01-02",
+        "end": "2026-06-12",
+        "annualized_return": 0.9458784424984621,
+        "annualized_volatility": 0.5488664117012158,
+        "sharpe": 1.4864043300029508,
+        "sortino": 2.31031421802794,
+        "max_drawdown": -0.4217854558072811,
+        "worst_month": -0.14135722632007264,
+        "maximum_underwater_days": 438,
+        "total_return": 4.063288970877892
+      }
+    },
+    "ai_universe_equal": {
+      "development": {
+        "start": "2021-01-04",
+        "end": "2023-12-29",
+        "annualized_return": -0.0037769199766882755,
+        "annualized_volatility": 0.10187806525200403,
+        "sharpe": 0.013776902371765123,
+        "sortino": 0.01902823692805612,
+        "max_drawdown": -0.1700380098122216,
+        "worst_month": -0.06482100055684814,
+        "maximum_underwater_days": 773,
+        "total_return": -0.01124347748043808
+      },
+      "holdout": {
+        "start": "2024-01-02",
+        "end": "2026-06-12",
+        "annualized_return": 0.23227961843336753,
+        "annualized_volatility": 0.14439155279942925,
+        "sharpe": 1.5193616751742776,
+        "sortino": 2.1824873832383807,
+        "max_drawdown": -0.15022782115344213,
+        "worst_month": -0.04658750662743327,
+        "maximum_underwater_days": 173,
+        "total_return": 0.6634656801383187
+      }
+    },
+    "SMH": {
+      "development": {
+        "start": "2021-01-04",
+        "end": "2023-12-29",
+        "annualized_return": 0.1787531970666305,
+        "annualized_volatility": 0.3414039371341059,
+        "sharpe": 0.6519429016465185,
+        "sortino": 0.9660679299470036,
+        "max_drawdown": -0.45302631169327834,
+        "worst_month": -0.16702103165365,
+        "maximum_underwater_days": 562,
+        "total_return": 0.6346259101370384
+      },
+      "holdout": {
+        "start": "2024-01-02",
+        "end": "2026-06-12",
+        "annualized_return": 0.6862836032124671,
+        "annualized_volatility": 0.37153594494378334,
+        "sharpe": 1.5929785650927195,
+        "sortino": 2.363278579293794,
+        "max_drawdown": -0.35738759167647627,
+        "worst_month": -0.0915066551065774,
+        "maximum_underwater_days": 356,
+        "total_return": 2.5720559245837924
+      }
+    },
+    "QQQ": {
+      "development": {
+        "start": "2021-01-04",
+        "end": "2023-12-29",
+        "annualized_return": 0.10549131825045355,
+        "annualized_volatility": 0.23748459821462703,
+        "sharpe": 0.5410788668603528,
+        "sortino": 0.7716793298052409,
+        "max_drawdown": -0.3511871757744284,
+        "worst_month": -0.13595741255287375,
+        "maximum_underwater_days": 715,
+        "total_return": 0.34942108850907583
+      },
+      "holdout": {
+        "start": "2024-01-02",
+        "end": "2026-06-12",
+        "annualized_return": 0.267917941312132,
+        "annualized_volatility": 0.2076322650787189,
+        "sharpe": 1.2469126891405486,
+        "sortino": 1.8367439460862791,
+        "max_drawdown": -0.22768307643968788,
+        "worst_month": -0.07586169722777292,
+        "maximum_underwater_days": 167,
+        "total_return": 0.7831275022653572
+      }
+    },
+    "SPY": {
+      "development": {
+        "start": "2021-01-04",
+        "end": "2023-12-29",
+        "annualized_return": 0.10493029896756467,
+        "annualized_volatility": 0.17585125098709298,
+        "sharpe": 0.655422962637881,
+        "sortino": 0.9389564142780414,
+        "max_drawdown": -0.24496364963219475,
+        "worst_month": -0.0924459138453464,
+        "maximum_underwater_days": 708,
+        "total_return": 0.34737584380630504
+      },
+      "holdout": {
+        "start": "2024-01-02",
+        "end": "2026-06-12",
+        "annualized_return": 0.21385232388559516,
+        "annualized_volatility": 0.15942550305821013,
+        "sharpe": 1.2951647903538117,
+        "sortino": 1.9276497302562654,
+        "max_drawdown": -0.1875522083543727,
+        "worst_month": -0.05571900184331413,
+        "maximum_underwater_days": 126,
+        "total_return": 0.6035066726811267
+      }
+    }
+  },
+  "calendar_year_returns": {
+    "ai_buildout": {
+      "2021": -0.13760899909271207,
+      "2022": 0.0053183940927830076,
+      "2023": 0.06054946239441361,
+      "2024": 0.009137910754094092,
+      "2025": 0.46914037492107963,
+      "2026": 0.5035523381581015
+    },
+    "ai_buildout_momentum": {
+      "2021": -0.08587705709028237,
+      "2022": -0.04173497192620901,
+      "2023": 0.06588404486121457,
+      "2024": 0.17691680261509957,
+      "2025": 0.12536612544508374,
+      "2026": 0.5745736454586479
+    },
+    "ai_buildout_full": {
+      "2021": -0.41801595375447786,
+      "2022": -0.25497255519410533,
+      "2023": 0.37547885002978343,
+      "2024": -0.043745137961477054,
+      "2025": 1.6458496464979757,
+      "2026": 1.0012156774415968
+    },
+    "ai_universe_equal": {
+      "2021": 0.05616060331041339,
+      "2022": -0.14136994929651703,
+      "2023": 0.09031833141356294,
+      "2024": 0.0921229191152646,
+      "2025": 0.16502833300037034,
+      "2026": 0.30739204028110745
+    },
+    "SMH": {
+      "2021": 0.41845806660088325,
+      "2022": -0.33531734694043036,
+      "2023": 0.733754225183745,
+      "2024": 0.39099522274654364,
+      "2025": 0.49172316213849543,
+      "2026": 0.7214894998110286
+    },
+    "QQQ": {
+      "2021": 0.29244655522821894,
+      "2022": -0.32577019122775597,
+      "2023": 0.5485561244027484,
+      "2024": 0.2557826814622923,
+      "2025": 0.2077254412062266,
+      "2026": 0.17570859760138258
+    },
+    "SPY": {
+      "2021": 0.30505471233865,
+      "2022": -0.18175366421200445,
+      "2023": 0.2617577141109275,
+      "2024": 0.2488647122661336,
+      "2025": 0.17719063776702848,
+      "2026": 0.09070819849344791
+    }
+  },
+  "stress_costs": {
+    "25.0": {
+      "start": "2021-01-04",
+      "end": "2026-06-12",
+      "annualized_return": 0.12490375353542671,
+      "annualized_volatility": 0.159904871608444,
+      "sharpe": 0.8155218625991607,
+      "sortino": 1.2606676093846727,
+      "max_drawdown": -0.21926387116935842,
+      "worst_month": -0.08772266758608738,
+      "maximum_underwater_days": 1694,
+      "total_return": 0.8935665634366945
+    },
+    "50.0": {
+      "start": "2021-01-04",
+      "end": "2026-06-12",
+      "annualized_return": 0.09658446103139395,
+      "annualized_volatility": 0.15338950491969228,
+      "sharpe": 0.677367615365452,
+      "sortino": 1.0268036592532557,
+      "max_drawdown": -0.2194782589830504,
+      "worst_month": -0.09114489864143072,
+      "maximum_underwater_days": 1696,
+      "total_return": 0.64896878655645
+    }
+  },
+  "core_comparison": {
+    "periods": 139,
+    "correlation": 0.33815003085016954,
+    "core_sharpe": 1.2979167416746415,
+    "ai_sharpe_on_core_dates": 0.8546778516812268,
+    "half_mix_sharpe": 1.3697738243670932
+  },
+  "bootstrap_vs_primary_benchmark": {
+    "annualized_return_delta_mean": -0.2556948217631924,
+    "annualized_return_delta_ci95_lower": -0.5783816273820069,
+    "annualized_return_delta_ci95_upper": 0.029524914939343446,
+    "annualized_return_delta_probability_positive": 0.0434,
+    "sharpe_delta_mean": -0.3391357490237083,
+    "sharpe_delta_ci95_lower": -1.1857702426526964,
+    "sharpe_delta_ci95_upper": 0.4279488360512165,
+    "sharpe_delta_probability_positive": 0.2026,
+    "max_drawdown_delta_mean": 0.18221629937153544,
+    "max_drawdown_delta_ci95_lower": -0.03180206431304694,
+    "max_drawdown_delta_ci95_upper": 0.42905138211097077,
+    "max_drawdown_delta_probability_positive": 0.9498
+  },
+  "gates": [
+    {
+      "gate": "Higher Sharpe than SMH, full period",
+      "value": -0.20344980731730877,
+      "threshold": "> 0",
+      "passed": false
+    },
+    {
+      "gate": "Higher Sharpe than SMH, 2024-2026 holdout",
+      "value": -0.023847510980745446,
+      "threshold": "> 0",
+      "passed": false
+    },
+    {
+      "gate": "Selection beats the equal-weight AI universe",
+      "value": 0.08204834267247907,
+      "threshold": ">= 0.15",
+      "passed": false
+    },
+    {
+      "gate": "Maximum drawdown floor",
+      "value": -0.21908510893050004,
+      "threshold": ">= -0.45",
+      "passed": true
+    },
+    {
+      "gate": "Drawdown no worse than SMH",
+      "value": 0.2339412027627783,
+      "threshold": ">= 0",
+      "passed": true
+    },
+    {
+      "gate": "Calendar years beating SMH",
+      "value": 1.0,
+      "threshold": ">= 3",
+      "passed": false
+    },
+    {
+      "gate": "Higher Sharpe than SMH at 25 bps costs",
+      "value": -0.27771335484437487,
+      "threshold": "> 0",
+      "passed": false
+    },
+    {
+      "gate": "Adds information beyond Core",
+      "value": 0.33815003085016954,
+      "threshold": "correlation < 0.8 or 50/50 mix Sharpe > Core",
+      "passed": true
+    }
+  ],
+  "universe": {
+    "tickers_with_sic_history": 416,
+    "average_members": 342.93430656934305,
+    "average_eligible": 120.7007299270073,
+    "minimum_eligible": 0
+  },
+  "portfolio": {
+    "rebalances": 137,
+    "average_turnover": 0.26957062923674247,
+    "average_equity_exposure": 0.19018254426201409,
+    "latest_rebalance": "2026-06-04",
+    "latest_holdings": [
+      "ADTN",
+      "APLD",
+      "CSIQ",
+      "DXC",
+      "LPTH",
+      "PLAB",
+      "QBTS",
+      "SYNA",
+      "VECO",
+      "VICR"
+    ],
+    "latest_bucket_weights": {
+      "compute_hosting": 0.188559,
+      "networking_optical": 0.133143,
+      "semiconductor_equipment": 0.073658,
+      "semiconductors": 0.263573
+    }
+  },
+  "limitations": [
+    "The candidate list contains only securities listed when it was built; most stocks delisted before then are missing, which flatters a long-only test.",
+    "Membership uses SEC SIC codes, which are coarse and rarely updated: bitcoin miners that became AI hosts stay outside the universe until their code changes, and SIC 4911/4931 includes all regulated utilities.",
+    "SIC history is sampled for companies whose current code is in a bucket; a company that has since moved out of every bucket is missed.",
+    "Observed after the run, not a rule change: SIC 7374 and 3690 also admit payments, software, fuel-cell and battery companies, and the strategy held several of them in 2021-2022.",
+    "2021-2026 contains one AI boom. Passing shows the rule rode it, not that it will ride the next one.",
+    "The model score comes from Salarium's broad point-in-time model, which predicts 5-day returns; Core uses the 20-day Liquid-500 model."
+  ]
+}

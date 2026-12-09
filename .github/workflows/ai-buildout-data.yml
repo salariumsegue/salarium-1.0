@@ -1,14 +1,7 @@
 name: AI Build-out Research Data
 
 on:
-  push:
-    branches:
-      - "research/ai-buildout"
-    paths:
-      - "configs/ai_buildout_research.json"
-      - "scripts/fetch_ai_buildout_data.py"
-      - "data/ai_buildout/model_universe_tickers.txt"
-      - ".github/workflows/ai-buildout-data.yml"
+  # Run by hand to refresh the SEC SIC history and prices.
   workflow_dispatch:
 
 permissions:
