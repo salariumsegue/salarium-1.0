@@ -6,46 +6,13 @@ import { useEffect, useRef, useState } from "react";
 
 import { SalariumLogo } from "@/components/edge-glyph";
 import { CloseIcon, GitHubIcon, MenuIcon } from "@/components/icons";
-import { GITHUB_URL, NAV_GROUPS } from "@/lib/site-config";
+import { GITHUB_URL, NAV_GROUPS, PRIMARY_LINKS } from "@/lib/site-config";
 
-export default function SiteHeader({
-  version,
-  status,
-}: {
-  version: string;
-  status: string;
-}) {
+export default function SiteHeader({ version }: { version: string; status?: string }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [activeGroup, setActiveGroup] = useState<string | null>(null);
-  const [mobileGroup, setMobileGroup] = useState<string | null>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
-  const firstNavControlRef = useRef<HTMLButtonElement>(null);
-  const desktopNavRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const dismiss = (event: PointerEvent) => {
-      if (!desktopNavRef.current?.contains(event.target as Node)) setActiveGroup(null);
-    };
-    const escape = (event: KeyboardEvent) => {
-      if (event.key !== "Escape" || !activeGroup) return;
-      const group = activeGroup;
-      setActiveGroup(null);
-      desktopNavRef.current?.querySelector<HTMLButtonElement>(`[data-nav-group="${group}"]`)?.focus();
-    };
-    document.addEventListener("pointerdown", dismiss);
-    document.addEventListener("keydown", escape);
-    return () => {
-      document.removeEventListener("pointerdown", dismiss);
-      document.removeEventListener("keydown", escape);
-    };
-  }, [activeGroup]);
-
-  const closeNavigation = () => {
-    setOpen(false);
-    setActiveGroup(null);
-    setMobileGroup(null);
-  };
+  const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -57,59 +24,38 @@ export default function SiteHeader({
     };
     window.addEventListener("keydown", onKeyDown);
     document.body.style.overflow = "hidden";
-    firstNavControlRef.current?.focus();
+    panelRef.current?.querySelector<HTMLAnchorElement>("a")?.focus();
     return () => {
       window.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = "";
     };
   }, [open]);
 
+  const isCurrent = (href: string) => (pathname === href ? "page" : undefined);
+
   return (
     <header className="site-header">
-      <div className="site-container flex h-20 items-center justify-between gap-6">
-        <Link href="/" className="group" onClick={closeNavigation} aria-label="Salarium home">
+      <div className="site-container site-header-inner">
+        <Link href="/" onClick={() => setOpen(false)} aria-label="Salarium home">
           <SalariumLogo />
         </Link>
 
-        <nav ref={desktopNavRef} className="hidden items-center gap-1 xl:flex" aria-label="Primary navigation">
-          {NAV_GROUPS.map((group) => {
-            const active = pathname === group.href || group.items.some((item) => pathname === item.href && item.href !== "/dashboard");
-            return (
-              <div key={group.label} className="nav-group" onMouseEnter={() => setActiveGroup(group.label)} onMouseLeave={() => setActiveGroup(null)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setActiveGroup(null); }}>
-                <button type="button" className={`nav-link nav-group-toggle ${active ? "nav-link-active" : ""}`} data-nav-group={group.label} aria-expanded={activeGroup === group.label} aria-controls={`nav-menu-${group.label.toLowerCase()}`} onClick={() => setActiveGroup(group.label)}>
-                  {group.label}<span className="nav-chevron" aria-hidden="true">⌄</span>
-                </button>
-                {(
-                  <div id={`nav-menu-${group.label.toLowerCase()}`} className="nav-dropdown" hidden={activeGroup !== group.label}>
-                    {group.items.map((item) => <Link key={item.href} href={item.href} className="nav-dropdown-link" aria-current={pathname === item.href ? "page" : undefined} onClick={closeNavigation}>{item.label}<span aria-hidden="true">↗</span></Link>)}
-                  </div>
-                )}
-              </div>
-            );
-          })}
+        <nav className="site-nav" aria-label="Primary navigation">
+          {PRIMARY_LINKS.map((link) => (
+            <Link key={link.href} href={link.href} aria-current={isCurrent(link.href)}>{link.label}</Link>
+          ))}
         </nav>
 
-        <div className="flex items-center gap-3">
-          <div className="release-status hidden sm:flex" aria-label={`Release ${version}, ${status.replaceAll("_", " ")}`}>
-            <span className="status-dot" />
-            <span>{version.toUpperCase()}</span>
-            <span className="text-white/15">/</span>
-            <span>{status.replaceAll("_", " ").toUpperCase()}</span>
-          </div>
-          <a
-            href={GITHUB_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="icon-button hidden sm:inline-flex"
-            aria-label="Open Salarium on GitHub"
-          >
+        <div className="site-header-tools">
+          <span className="release-tag">Model {version}</span>
+          <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="icon-button" aria-label="Salarium source code on GitHub">
             <GitHubIcon className="h-4 w-4" />
           </a>
           <button
             ref={toggleRef}
             type="button"
-            className="icon-button xl:hidden"
-            aria-label={open ? "Close navigation" : "Open navigation"}
+            className="icon-button mobile-toggle"
+            aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-navigation"
             onClick={() => setOpen((value) => !value)}
@@ -120,24 +66,20 @@ export default function SiteHeader({
       </div>
 
       {open && (
-        <div id="mobile-navigation" className="border-t border-white/10 bg-black/95 xl:hidden">
-          <nav className="site-container mobile-nav" aria-label="Mobile navigation">
-            {NAV_GROUPS.map((group) => {
-              const active = pathname === group.href || group.items.some((item) => pathname === item.href && item.href !== "/dashboard");
-              return <div key={group.label} className="mobile-nav-group">
-                <button ref={group === NAV_GROUPS[0] ? firstNavControlRef : undefined} type="button" className={`mobile-nav-row ${active ? "mobile-nav-active" : ""}`} aria-expanded={mobileGroup === group.label} aria-controls={`mobile-menu-${group.label.toLowerCase()}`} onClick={() => setMobileGroup(mobileGroup === group.label ? null : group.label)}>{group.label}<span aria-hidden="true">{mobileGroup === group.label ? "−" : "+"}</span></button>
-                {mobileGroup === group.label && <div id={`mobile-menu-${group.label.toLowerCase()}`} className="mobile-nav-submenu">{group.items.map((item) => <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined} onClick={closeNavigation}>{item.label}<span aria-hidden="true">↗</span></Link>)}</div>}
-              </div>;
-            })}
-            <a
-              href={GITHUB_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-2 flex items-center gap-3 border border-white/10 px-4 py-4 text-sm text-white/55"
-            >
-              <GitHubIcon className="h-4 w-4" />
-              VIEW SOURCE ON GITHUB
-            </a>
+        <div id="mobile-navigation" ref={panelRef} className="mobile-nav-panel">
+          <nav className="site-container" aria-label="All pages">
+            {NAV_GROUPS.map((group) => (
+              <div key={group.label}>
+                <h2>{group.label}</h2>
+                <ul>
+                  {group.items.map((item) => (
+                    <li key={item.href}>
+                      <Link href={item.href} aria-current={isCurrent(item.href)} onClick={() => setOpen(false)}>{item.label}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </nav>
         </div>
       )}

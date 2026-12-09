@@ -23,16 +23,16 @@ export default function AboutPage() {
             <p className="eyebrow">Why Salarium exists</p>
             <h1 className="mt-5 text-5xl font-semibold tracking-tight text-balance sm:text-7xl">
               A student-built
-              <span className="block text-white/32">quantitative research project.</span>
+              <span className="block text-ink-3">quantitative research project.</span>
             </h1>
-            <p className="mt-6 max-w-3xl text-base leading-7 text-white/48">
-              Salarium ranks a set of U.S. stocks, builds paper portfolios from those rankings, and records each update. You can inspect the rules, results, and limits here.
+            <p className="mt-6 max-w-3xl text-base leading-7 text-ink-2">
+              Salarium ranks 500 liquid US stocks, builds 4 paper portfolios from those rankings, and records each update. You can inspect the rules, results, and limits here.
             </p>
           </div>
 
-          <aside className="border border-emerald-400/25 bg-emerald-400/[0.035] p-6 sm:p-8">
-            <p className="eyebrow text-emerald-300">The standard</p>
-            <blockquote className="mt-5 text-2xl font-medium leading-9 tracking-[-0.025em] text-white/85">
+          <aside className="border border-gain/25 bg-gain/[0.035] p-6 sm:p-8">
+            <p className="eyebrow text-gain">The standard</p>
+            <blockquote className="mt-5 text-2xl font-medium leading-9 tracking-[-0.025em] text-ink">
               I want every result to show its inputs, assumptions, and weak points.
             </blockquote>
           </aside>
@@ -47,7 +47,7 @@ export default function AboutPage() {
             <p className="eyebrow">Project identity</p>
             <h2 className="mt-4 text-4xl font-medium tracking-tight">Finance, code, and a clear record.</h2>
           </div>
-          <div className="space-y-6 text-base leading-8 text-white/45">
+          <div className="space-y-6 text-base leading-8 text-ink-2">
             <p>
               Salarium is a stock research project built in public. It ranks shares, turns those rankings into paper portfolios, and publishes the rules and results. It is not a fund, and its simulated returns are not live performance.
             </p>
@@ -61,14 +61,14 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="page-section border-y border-white/8 bg-white/[0.012]">
+      <section className="page-section border-y border-rule bg-ink/[0.03]">
         <div className="grid gap-10 lg:grid-cols-[.8fr_1.2fr]">
           <div><p className="eyebrow">How the work is checked</p><h2 className="mt-4 text-4xl font-medium tracking-tight">Software helps with the research. Rules decide what gets published.</h2></div>
-          <div className="text-base leading-8 text-white/45"><p>Scripts check market data, compare model settings, and calculate portfolio results. Each published result must pass date, cost, and portfolio checks that can be reviewed in the repository.</p><p className="mt-5">The model ranks stocks. It does not understand a company or make investment decisions for a person.</p></div>
+          <div className="text-base leading-8 text-ink-2"><p>Scripts check market data, compare model settings, and calculate portfolio results. Each published result must pass date, cost, and portfolio checks that can be reviewed in the repository.</p><p className="mt-5">The model ranks stocks. It does not understand a company or make investment decisions for a person.</p></div>
         </div>
       </section>
 
-      <section className="page-section border-y border-white/8 bg-white/[0.012]">
+      <section className="page-section border-y border-rule bg-ink/[0.03]">
         <div className="max-w-3xl">
           <p className="eyebrow">How the model is checked</p>
           <h2 className="mt-4 text-4xl font-medium tracking-tight">The checks behind the results</h2>
@@ -90,12 +90,12 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="page-section border-y border-white/8 bg-black/45">
+      <section className="page-section border-y border-rule bg-paper">
         <div className="grid gap-8 lg:grid-cols-[1fr_0.85fr]">
           <div>
             <p className="eyebrow">For readers who want the detail</p>
             <h2 className="mt-4 text-3xl font-medium">Code, model card, and release notes</h2>
-            <p className="mt-4 max-w-2xl text-sm leading-7 text-white/42">
+            <p className="mt-4 max-w-2xl text-sm leading-7 text-ink-2">
               The code includes the stock-ranking model, portfolio calculations, experiment results, and the website. The links below take you to the source files and documents.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
@@ -105,25 +105,25 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="border border-white/10 bg-white/[0.018] p-6 sm:p-8">
-            <p className="eyebrow">In five steps</p>
+          <div className="border border-rule bg-ink/[0.03] p-6 sm:p-8">
+            <p className="eyebrow">In 5 steps</p>
             <h2 className="mt-4 text-2xl font-medium">How the model works</h2>
-            <ol className="mt-6 grid gap-4 text-sm leading-6 text-white/44">
-              <li><span className="mr-3 font-mono text-emerald-300">01</span>Salarium scores a fixed list of 500 liquid stocks.</li>
-              <li><span className="mr-3 font-mono text-emerald-300">02</span>It keeps the ten highest-ranked stocks.</li>
-              <li><span className="mr-3 font-mono text-emerald-300">03</span>It reduces duplicated risk when several stocks move together.</li>
-              <li><span className="mr-3 font-mono text-emerald-300">04</span>It scales exposure down when portfolio risk is elevated.</li>
-              <li><span className="mr-3 font-mono text-emerald-300">05</span>It publishes the results along with their limits.</li>
+            <ol className="mt-6 grid gap-4 text-sm leading-6 text-ink-2">
+              <li><span className="mr-3 tabular-nums text-gain">01</span>Salarium scores a fixed list of 500 liquid stocks.</li>
+              <li><span className="mr-3 tabular-nums text-gain">02</span>It keeps the 10 highest-ranked stocks.</li>
+              <li><span className="mr-3 tabular-nums text-gain">03</span>It reduces duplicated risk when several stocks move together.</li>
+              <li><span className="mr-3 tabular-nums text-gain">04</span>It scales exposure down when portfolio risk is elevated.</li>
+              <li><span className="mr-3 tabular-nums text-gain">05</span>It publishes the results along with their limits.</li>
             </ol>
           </div>
         </div>
       </section>
 
       <section className="page-section">
-        <div className="border border-red-400/20 bg-red-400/[0.025] p-6 sm:p-9">
-          <p className="eyebrow text-red-300">What this is not</p>
+        <div className="border border-loss/20 bg-loss/[0.025] p-6 sm:p-9">
+          <p className="eyebrow text-loss">What this is not</p>
           <h2 className="mt-4 text-3xl font-medium">This is a research project, not an investment service.</h2>
-          <p className="mt-4 max-w-4xl text-sm leading-7 text-white/42">
+          <p className="mt-4 max-w-4xl text-sm leading-7 text-ink-2">
             Salarium does not connect to a broker, place trades, or give personal investment advice. Simulated returns may not repeat. You can inspect the model, its assumptions, and its results in the linked source files.
           </p>
           <a href="/disclosures" className="button-secondary mt-7">Read full disclosures</a>
@@ -135,10 +135,10 @@ export default function AboutPage() {
 
 function Pillar({ number: index, title, body }: { number: string; title: string; body: string }) {
   return (
-    <article className="min-h-64 border border-white/10 bg-black/25 p-6">
-      <span className="font-mono text-sm text-emerald-300">{index}</span>
+    <article className="min-h-64 border border-rule bg-paper p-6">
+      <span className="tabular-nums text-sm text-gain">{index}</span>
       <h3 className="mt-12 text-xl font-medium">{title}</h3>
-      <p className="mt-3 text-sm leading-6 text-white/38">{body}</p>
+      <p className="mt-3 text-sm leading-6 text-ink-3">{body}</p>
     </article>
   );
 }

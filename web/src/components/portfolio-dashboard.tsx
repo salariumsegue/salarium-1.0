@@ -10,7 +10,8 @@ const money = (n: number) =>
     currency: "USD",
     maximumFractionDigits: 2,
   }).format(n);
-const colors = ["#8dfcc9", "#91b9ff", "#d1b0ff", "#ffc17e"];
+// Muted inks that stay readable on cream paper: green, blue, plum, ochre.
+const colors = ["#1f4d34", "#2f5d8a", "#7a3b69", "#a0661c"];
 export default function PortfolioDashboard({
   data,
 }: {
@@ -44,10 +45,10 @@ export default function PortfolioDashboard({
       <div className="record-banner">
         <span>
           {data.signal_date
-            ? `MARKET CLOSE / ${data.signal_date}`
-            : "AWAITING FIRST ELIGIBLE CLOSE"}
+            ? `Last recorded close: ${data.signal_date}`
+            : "Awaiting first eligible close"}
         </span>
-        <span>$100,000 PER ACCOUNT · PAPER ONLY</span>
+        <span>$100,000 per account · Paper only</span>
       </div>
       <p className="research-muted">{data.message}</p>
       <div className="portfolio-account-grid">
@@ -67,7 +68,7 @@ export default function PortfolioDashboard({
             >
               <span>
                 {p.name}
-                {p.experimental ? " / EXPERIMENTAL" : ""}
+                {p.experimental ? " (experimental)" : ""}
               </span>
               <strong>{money(last?.nav ?? data.starting_capital)}</strong>
               <small>
@@ -86,7 +87,7 @@ export default function PortfolioDashboard({
       </div>
       <section className="research-panel">
           <h2>Same start date. Same market closes.</h2>
-        {dates.length > 0 ? (
+        {dates.length > 1 ? (
           <>
             <div className="portfolio-chart-scroll">
               <svg
@@ -95,8 +96,8 @@ export default function PortfolioDashboard({
                 role="img"
                 aria-label="Paper NAV comparison in US dollars"
               >
-                <text x="10" y="24" fill="#a7b6cb" fontSize="15">
-                  NAV / USD
+                <text x="10" y="24" fill="#686c66" fontSize="15">
+                  Account value, USD
                 </text>
                 {[low, (low + high) / 2, high].map((n) => (
                   <g key={n}>
@@ -105,9 +106,9 @@ export default function PortfolioDashboard({
                       x2="830"
                       y1={y(n)}
                       y2={y(n)}
-                      stroke="#28354a"
+                      stroke="#d8d3c6"
                     />
-                    <text x="5" y={y(n) + 4} fill="#a7b6cb" fontSize="15">
+                    <text x="5" y={y(n) + 4} fill="#686c66" fontSize="15">
                       {Math.round(n).toLocaleString()}
                     </text>
                   </g>
@@ -139,18 +140,18 @@ export default function PortfolioDashboard({
                     .map((o, j) => `${j ? "L" : "M"}${x(o.date)},${y(o.nav)}`)
                     .join(" ")}
                   fill="none"
-                  stroke="#b7b9c1"
+                  stroke="#9a968a"
                   strokeWidth="1.5"
                   strokeDasharray="5 5"
                 />
-                <text x="70" y="288" fill="#a7b6cb" fontSize="15">
+                <text x="70" y="288" fill="#686c66" fontSize="15">
                   {dates[0]}
                 </text>
                 <text
                   x="830"
                   y="288"
                   textAnchor="end"
-                  fill="#a7b6cb"
+                  fill="#686c66"
                   fontSize="15"
                 >
                   {dates.at(-1)}
@@ -165,15 +166,16 @@ export default function PortfolioDashboard({
                 </span>
               ))}
               <span>
-                <i style={{ background: "#b7b9c1" }} />
+                <i style={{ background: "#9a968a" }} />
                 SPY
               </span>
             </div>
           </>
         ) : (
           <p>
-            No curve is drawn until the first eligible close. Starting balances
-            are not measured returns.
+            {dates.length === 1
+              ? `Only the opening close (${dates[0]}) is recorded, so there is no line to draw yet. The chart appears once a second close is recorded.`
+              : "No curve is drawn until the first eligible close. Starting balances are not measured returns."}
           </p>
         )}
         <p className="research-muted">
@@ -186,7 +188,7 @@ export default function PortfolioDashboard({
       <section aria-live="polite">
         <div className="section-heading">
           <div>
-            <p className="eyebrow">SELECTED ACCOUNT</p>
+            <p className="eyebrow">Selected account</p>
             <h2>{account.name}</h2>
             <p className="research-muted">{account.description}</p>
             {account.experimental && (
@@ -233,7 +235,7 @@ export default function PortfolioDashboard({
           <div className="research-panel">
             <h2>Ready for the first close</h2>
             <p>
-              This account has no positions or outcomes yet. All four policies
+              This account has no positions or outcomes yet. All 4 policies
               launch together after the configured start boundary.
             </p>
             <Link href="/research/performance">See the historical research record ↗</Link>
@@ -265,7 +267,7 @@ export default function PortfolioDashboard({
                 <div className="record-banner">
                   <span>
                     {record.date} /{" "}
-                    {record.rebalance ? "REBALANCE" : "MARK ONLY"}
+                    {record.rebalance ? "Rebalance" : "Mark only"}
                   </span>
                   <span>NAV {money(record.nav)}</span>
                 </div>
@@ -324,8 +326,8 @@ export default function PortfolioDashboard({
                     <article className="research-panel" key={category}>
                       <p className="eyebrow">
                         {category === "cost"
-                          ? "MODELED COSTS"
-                          : `${category.toUpperCase()} CONTRIBUTION`}
+                          ? "Modeled costs"
+                          : `${category} CONTRIBUTION`}
                       </p>
                       <h2>
                         {money(
@@ -354,7 +356,7 @@ export default function PortfolioDashboard({
               <div className="research-grid">
                 {dependencyGroups.map((g) => (
                   <article className="research-panel" key={g.id}>
-                    <p className="eyebrow">QUALITATIVE BUSINESS THEME</p>
+                    <p className="eyebrow">Qualitative business theme</p>
                     <h2>{g.label}</h2>
                     <strong>
                       {percent(

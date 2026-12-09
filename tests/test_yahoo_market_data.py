@@ -198,3 +198,22 @@ def test_provider_rejects_partial_universe(
 
     with pytest.raises(RuntimeError, match="MSFT"):
         provider.fetch(request)
+
+
+def test_reshape_drops_single_unusable_bar_instead_of_failing() -> None:
+    raw = make_yahoo_response()
+    raw.loc[raw.index[1], ("Open", "MSFT")] = 0.0
+    raw.loc[raw.index[0], ("High", "AAPL")] = 90.0
+
+    normalized = reshape_yahoo_download(
+        raw=raw,
+        requested_tickers=("AAPL", "MSFT"),
+    )
+
+    kept = set(
+        zip(
+            normalized["ticker"],
+            normalized["date"].dt.strftime("%Y-%m-%d"),
+        )
+    )
+    assert kept == {("AAPL", "2025-01-03"), ("MSFT", "2025-01-02")}

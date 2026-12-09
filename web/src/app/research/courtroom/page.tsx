@@ -16,7 +16,6 @@ export default function CourtroomPage() {
   return (
     <main id="main-content" className="site-main research-page">
       <section className="site-container">
-        <p className="eyebrow">OIL SLEEVE / CASE 001</p>
         <h1>
           Oil cut the drawdown.
           <br />
@@ -38,7 +37,7 @@ export default function CourtroomPage() {
         </div>
         <div className="court-columns">
           <article className="research-panel">
-            <p className="eyebrow">THE CASE FOR</p>
+            <p className="eyebrow">The case for</p>
             <h2>The portfolio fell less.</h2>
             <p>
               Maximum drawdown improved by{" "}
@@ -53,7 +52,7 @@ export default function CourtroomPage() {
             </p>
           </article>
           <article className="research-panel objection">
-            <p className="eyebrow">THE CASE AGAINST</p>
+            <p className="eyebrow">The case against</p>
             <h2>It did not recover much faster.</h2>
             <p>
               The longest recovery shortened by{" "}
@@ -78,13 +77,22 @@ export default function CourtroomPage() {
               key={g.key}
             >
               <span>{g.label}</span>
-              <b>{g.passed ? "PASS" : "FAIL"}</b>
+              <b>{g.passed ? "Pass" : "Fail"}</b>
             </div>
           ))}
         </div>
         <p className="research-muted">
-          The result uses all nine published tests, and a missing test counts as a fail. Passing all nine would still need a separate release decision. The two summaries above are my reading of the saved research.
+          The result uses all 9 published tests, and a missing test counts as a fail. Passing all 9 would still need a separate release decision. The two summaries above are my reading of the saved research.
         </p>
+        <section className="rs-section" aria-labelledby="still-tracked">
+          <h2 id="still-tracked">Why it is still a paper account</h2>
+          <p>
+            A backtest verdict is itself a guess about the future. The oil sleeve came close: it passed {verdict.passed} of {verdict.gates.length} tests and missed the recovery-time target. Rather than delete it, I kept it running as a fourth paper account, with the same start date and costs as Core, so there is a forward record of whether the rejection was right.
+          </p>
+          <p>
+            It does not feed any other portfolio, it is labelled experimental everywhere it appears, and it can only be added to the model by passing all {verdict.gates.length} tests again on new data and a separate release decision.
+          </p>
+        </section>
         <details className="research-panel">
           <summary>Timing and limits of the evidence</summary>
           <p>

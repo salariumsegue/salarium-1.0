@@ -65,12 +65,12 @@ export default function DisclosuresPage() {
     <main id="main-content" className="site-main">
       <section className="page-section pb-12 pt-16 lg:pt-20">
         <div className="max-w-4xl">
-          <p className="eyebrow text-red-300">Research boundaries</p>
+          <p className="eyebrow text-loss">Research boundaries</p>
           <h1 className="mt-5 text-5xl font-semibold tracking-tight text-balance sm:text-7xl">
             Research limitations
-            <span className="block text-white/32">and data disclosures.</span>
+            <span className="block text-ink-3">and data disclosures.</span>
           </h1>
-          <p className="mt-6 max-w-3xl text-base leading-7 text-white/48">
+          <p className="mt-6 max-w-3xl text-base leading-7 text-ink-2">
             These notes explain how the data and historical tests were built, what costs they include, and what a real account could do differently.
           </p>
         </div>
@@ -80,24 +80,20 @@ export default function DisclosuresPage() {
 
       <section className="page-section">
         <div className="grid gap-4 md:grid-cols-2">
-          {sections.map((section, index) => (
-            <article key={section.title} className="border border-white/10 bg-white/[0.018] p-6 sm:p-7">
-              <div className="flex items-center justify-between gap-5">
-                <span className="font-mono text-sm text-red-300">{String(index + 1).padStart(2, "0")}</span>
-                <span className="h-1.5 w-1.5 rounded-full bg-red-300" />
-              </div>
-              <h2 className="mt-8 text-xl font-medium">{section.title}</h2>
-              <p className="mt-3 text-sm leading-7 text-white/42">{section.body}</p>
+          {sections.map((section) => (
+            <article key={section.title} className="border border-rule bg-ink/[0.03] p-6 sm:p-7">
+              <h2 className="text-xl font-medium">{section.title}</h2>
+              <p className="mt-3 text-sm leading-7 text-ink-2">{section.body}</p>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="page-section border-y border-white/8 bg-white/[0.012]">
+      <section className="page-section border-y border-rule bg-ink/[0.03]">
         <div className="max-w-3xl">
           <p className="eyebrow">Artifact freshness</p>
           <h2 className="mt-4 text-4xl font-medium tracking-tight">When the published data was made</h2>
-          <p className="mt-5 text-sm leading-7 text-white/42">
+          <p className="mt-5 text-sm leading-7 text-ink-2">
             Dates below show when each data file was made. Paper rankings update after eligible market closes. They are delayed research data, not live quotes or a brokerage statement.
           </p>
         </div>
@@ -111,14 +107,14 @@ export default function DisclosuresPage() {
 
       <section className="page-section">
         <div className="grid gap-6 lg:grid-cols-[1fr_0.72fr]">
-          <div className="border border-red-400/25 bg-red-400/[0.03] p-6 sm:p-9">
-            <p className="eyebrow text-red-300">Before using these results</p>
+          <div className="border border-loss/25 bg-loss/[0.03] p-6 sm:p-9">
+            <p className="eyebrow text-loss">Before using these results</p>
             <h2 className="mt-4 text-3xl font-medium">The model can still be wrong</h2>
-            <p className="mt-4 max-w-3xl text-sm leading-7 text-white/45">
+            <p className="mt-4 max-w-3xl text-sm leading-7 text-ink-2">
               Check the assumptions and consider your own circumstances before making a financial decision. The published results cannot tell you whether this strategy suits you.
             </p>
           </div>
-          <div className="border border-white/10 bg-white/[0.018] p-6 sm:p-8">
+          <div className="border border-rule bg-ink/[0.03] p-6 sm:p-8">
             <p className="eyebrow">Read the supporting pages</p>
             <div className="mt-6 grid gap-3">
               <Link href="/research" className="button-primary">Review research evidence <span aria-hidden="true">→</span></Link>
@@ -135,10 +131,10 @@ export default function DisclosuresPage() {
 
 function Artifact({ label, value, note }: { label: string; value: string; note: string }) {
   return (
-    <article className="border border-white/10 bg-black/25 p-5">
-      <p className="text-[9px] uppercase tracking-[0.16em] text-white/25">{label}</p>
-      <p className="mt-3 font-mono text-sm text-white/72">{value}</p>
-      <p className="mt-2 text-xs text-white/28">{note}</p>
+    <article className="border border-rule bg-paper p-5">
+      <p className="text-xs normal-case tracking-normal text-ink-3">{label}</p>
+      <p className="mt-3 tabular-nums text-sm text-ink">{value}</p>
+      <p className="mt-2 text-xs text-ink-3">{note}</p>
     </article>
   );
 }

@@ -35,14 +35,17 @@ export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || nu
 // Captured once when the module loads, i.e. at build time for static pages.
 export const BUILD_TIME_MS = Date.now();
 
+// Every public page, grouped. The mobile menu and the footer list all of them,
+// so no page depends on a hover menu to be found.
 export const NAV_GROUPS = [
   {
-    label: "Portfolios",
-    href: "/dashboard",
+    label: "Results",
+    href: "/research/performance",
     items: [
-      { href: "/dashboard", label: "Four paper portfolios" },
-      { href: "/dependencies", label: "Business dependencies" },
-      { href: "/replay", label: "Decision archive" },
+      { href: "/research/performance", label: "Did it work? Full results" },
+      { href: "/dashboard", label: "4 paper portfolios" },
+      { href: "/replay", label: "Past rebalances" },
+      { href: "/dependencies", label: "Where holdings overlap" },
     ],
   },
   {
@@ -50,26 +53,35 @@ export const NAV_GROUPS = [
     href: "/research",
     items: [
       { href: "/research", label: "Research overview" },
+      { href: "/research/experiments", label: "Experiments, including failures" },
+      { href: "/research/courtroom", label: "The oil hedge decision" },
       { href: "/candidates", label: "Research candidates" },
-      { href: "/research/courtroom", label: "Oil sleeve case" },
-      { href: "/research/experiments", label: "Experiments" },
-      { href: "/research/performance", label: "Historical results" },
     ],
   },
   {
-    label: "Project",
+    label: "Method",
     href: "/methodology",
     items: [
-      { href: "/methodology", label: "Methodology" },
-      { href: "/architecture", label: "Architecture" },
-      { href: "/about", label: "About Salarium" },
+      { href: "/methodology", label: "Model settings" },
+      { href: "/architecture", label: "How the pipeline fits together" },
+      { href: "/about", label: "About and contact" },
       { href: "/disclosures", label: "Disclosures" },
     ],
   },
 ] as const;
 
+// Shown in the desktop header. Short, plain labels; no dropdowns.
+export const PRIMARY_LINKS = [
+  { href: "/research/performance", label: "Results" },
+  { href: "/dashboard", label: "Paper portfolios" },
+  { href: "/research", label: "Research" },
+  { href: "/methodology", label: "Method" },
+  { href: "/architecture", label: "Pipeline" },
+  { href: "/about", label: "About" },
+] as const;
+
 export const DATA_LINKS = [
-  { href: "/data/paper_portfolios.json", label: "Four paper accounts" },
+  { href: "/data/paper_portfolios.json", label: "4 paper accounts" },
   { href: "/data/forward_paper_snapshot.json", label: "Forward paper snapshot" },
   { href: "/data/release_snapshot.json", label: "Release snapshot" },
   { href: "/data/release_rankings_snapshot.json", label: "20D release rankings" },

@@ -49,8 +49,8 @@ export default function DecisionReplay({
       </div>
       <div aria-live="polite">
         <div className="record-banner">
-          <span>REBALANCE DATE / {entry.date}</span>
-          <span>RECORDED / {entry.available_at}</span>
+          <span>Rebalance date: {entry.date}</span>
+          <span>Recorded: {entry.available_at.slice(0, 16).replace("T", " ")} UTC</span>
         </div>
         <p className="research-muted">
           This is the published record available at the recorded timestamp. A
@@ -60,7 +60,7 @@ export default function DecisionReplay({
         </p>
         <div className="research-grid">
           <article className="research-panel">
-            <p className="eyebrow">01 / Inputs on record</p>
+            <p className="eyebrow">What the model saw</p>
             <h2>{s.latest_signal_state.date}</h2>
             <p>
               Signal date · {s.data_quality.feature_rows} feature rows ·{" "}
@@ -72,7 +72,7 @@ export default function DecisionReplay({
             </p>
           </article>
           <article className="research-panel">
-            <p className="eyebrow">02 / Portfolio decision</p>
+            <p className="eyebrow">What it decided</p>
             <h2>{percent(p.shadow_equity_exposure)} equity</h2>
             <p>
               {percent(p.cash_weight)} cash proxy ({p.cash_proxy}).{" "}

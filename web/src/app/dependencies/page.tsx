@@ -10,7 +10,7 @@ export default function DependenciesPage() {
   return (
     <main id="main-content" className="site-main research-page">
       <section className="site-container">
-        <p className="eyebrow">HOLDINGS / SHARED BUSINESS RISKS</p>
+        <p className="eyebrow">Shared business risks</p>
         <h1>
           Shared business risks
           <br />
