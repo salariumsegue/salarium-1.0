@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
 
 export default function RetiredRankingsRoute() {
-  redirect("/candidates");
+  redirect("/research");
 }

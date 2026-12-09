@@ -95,12 +95,12 @@ def sample_half_years(filings: pd.DataFrame) -> pd.DataFrame:
 def header_sic(client: SecClient, cik: int, accession: str) -> int | None:
     compact = accession.replace("-", "")
     base = f"https://www.sec.gov/Archives/edgar/data/{cik}/{compact}"
-    text = client.get(f"{base}/{accession}.hdr.sgml", f"headers/{cik}/{accession}.hdr.sgml")
-    match = SGML_SIC_PATTERN.search(text) if text else None
-    if match:
-        return int(match.group(1))
     text = client.get(f"{base}/{accession}-index-headers.html", f"headers/{cik}/{accession}.html")
     match = SIC_PATTERN.search(text) if text else None
+    if match:
+        return int(match.group(1))
+    text = client.get(f"{base}/{accession}.hdr.sgml", f"headers/{cik}/{accession}.hdr.sgml")
+    match = SGML_SIC_PATTERN.search(text) if text else None
     return int(match.group(1)) if match else None
 
 
@@ -110,6 +110,13 @@ def build_sic_history(config: dict[str, Any], client: SecClient) -> pd.DataFrame
     bucket_by_sic = sic_bucket_map(universe["buckets"])
     candidates = pd.read_csv(ROOT / universe["candidate_source"])
     candidates["symbol"] = candidates["yahoo_symbol"].fillna(candidates["ticker"]).map(normalize_symbol)
+    model_universe = ROOT / "data/ai_buildout/model_universe_tickers.txt"
+    if universe.get("requires_model_universe_membership") and model_universe.exists():
+        # Only tickers the Salarium broad model ever scored can be eligible, so
+        # there is no need to classify the rest.
+        scored = {normalize_symbol(line) for line in model_universe.read_text().split() if line.strip()}
+        candidates = candidates.loc[candidates["symbol"].isin(scored)]
+        print(f"Restricted to {len(candidates)} candidates in the model universe", flush=True)
 
     mapping_text = client.get("https://www.sec.gov/files/company_tickers.json", "company_tickers.json")
     mapping = {normalize_symbol(v["ticker"]): int(v["cik_str"]) for v in json.loads(mapping_text or "{}").values()}
@@ -134,6 +141,8 @@ def build_sic_history(config: dict[str, Any], client: SecClient) -> pd.DataFrame
         if current_sic not in bucket_by_sic:
             continue
         sampled = sample_half_years(filings_since(client, cik, submissions, start))
+        if count % 25 == 0:
+            print(f"  classifying {count}: CIK {cik}, {len(sampled)} sampled filings, {len(rows)} rows so far", flush=True)
         for _, filing in sampled.iterrows():
             sic = header_sic(client, cik, str(filing["accessionNumber"]))
             for symbol in group["symbol"]:

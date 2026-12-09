@@ -50,6 +50,11 @@ jobs:
       - name: Update the four independent paper accounts
         run: python scripts/run_paper_portfolios.py
 
+      - name: Update the experimental AI Compute Build-out account
+        # Experimental: a failure here must never block the four governed accounts.
+        continue-on-error: true
+        run: python scripts/run_ai_paper_portfolio.py
+
       - name: Preserve any new rebalance decision
         run: python scripts/export_decision_archive.py --include-working
 
@@ -94,6 +99,8 @@ jobs:
             reports/shadow/drawdown_budget_shadow_state.json \
             reports/shadow/paper_portfolios_state.json \
             web/public/data/paper_portfolios.json \
+            reports/shadow/paper_ai_state.json \
+            web/public/data/paper_portfolio_ai.json \
             web/public/data/decision_archive.json \
             web/public/data/forward_paper_snapshot.json
           git diff --cached --check

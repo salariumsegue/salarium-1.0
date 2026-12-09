@@ -17,9 +17,9 @@ const destinations = [
     href: "/research/performance",
   },
   {
-    title: "Compare the 4 paper portfolios",
+    title: "Compare the paper portfolios",
     description:
-      "Core, Defensive, Drawdown Control, and the experimental Oil account, tracked on the same dates.",
+      "Core, Defensive, Drawdown Control, the experimental Oil account, and the experimental AI Compute Build-out account.",
     href: "/dashboard",
   },
   {
@@ -27,6 +27,12 @@ const destinations = [
     description:
       "The case for and against a 20% oil sleeve, the 9 tests it faced, and the one it failed.",
     href: "/research/courtroom",
+  },
+  {
+    title: "The AI build-out test",
+    description:
+      "A rules-based version of the AI-infrastructure thesis, tested on point-in-time data against SMH, with its gates.",
+    href: "/research/ai-buildout",
   },
   {
     title: "Tests that passed and tests that failed",
@@ -41,13 +47,7 @@ const destinations = [
     href: "/replay",
   },
   {
-    title: "Where holdings overlap",
-    description:
-      "Holdings that depend on the same customers, suppliers, or trends.",
-    href: "/dependencies",
-  },
-  {
-    title: "Read the method and architecture",
+    title: "Read the method",
     description:
       "Follow the data, ranking, weighting, and risk controls behind the research portfolio.",
     href: "/methodology",

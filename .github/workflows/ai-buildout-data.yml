@@ -7,6 +7,7 @@ on:
     paths:
       - "configs/ai_buildout_research.json"
       - "scripts/fetch_ai_buildout_data.py"
+      - "data/ai_buildout/model_universe_tickers.txt"
       - ".github/workflows/ai-buildout-data.yml"
   workflow_dispatch:
 
@@ -40,7 +41,7 @@ jobs:
           python -m pip install -r requirements.txt
 
       - name: Restore SEC response cache
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: data/ai_buildout/cache
           key: ai-buildout-sec-${{ hashFiles('configs/ai_buildout_research.json') }}
@@ -53,6 +54,13 @@ jobs:
           set -o pipefail
           mkdir -p data/ai_buildout
           python scripts/fetch_ai_buildout_data.py 2>&1 | tee data/ai_buildout/fetch_log.txt
+
+      - name: Save SEC response cache, even after a failure
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: data/ai_buildout/cache
+          key: ai-buildout-sec-${{ hashFiles('configs/ai_buildout_research.json') }}-${{ github.run_id }}
 
       - name: Commit the fetched research inputs
         if: always()

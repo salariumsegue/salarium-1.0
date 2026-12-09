@@ -114,3 +114,17 @@ def test_period_returns_compound_daily_returns():
     daily = pd.DataFrame({"date": pd.bdate_range("2021-01-04", periods=4), "return": [0.0, 0.1, 0.1, 0.0]})
     periods = period_returns(daily, list(daily["date"].iloc[[0, 2]]) + [daily["date"].iloc[3]])
     assert periods.iloc[0] == pytest.approx(0.21)
+
+
+def test_ai_paper_account_is_allowlisted_and_waits_for_launch():
+    from scripts.run_ai_paper_portfolio import awaiting_payload
+    from scripts.validate_forward_paper_release_diff import ALLOWED_RELEASE_PATHS
+
+    assert "web/public/data/paper_portfolio_ai.json" in ALLOWED_RELEASE_PATHS
+    assert "reports/shadow/paper_ai_state.json" in ALLOWED_RELEASE_PATHS
+    config = json.loads((ROOT / "configs/paper_portfolio_ai.json").read_text())
+    payload = awaiting_payload(config, "hash", "2026-12-09T00:00:00Z")
+    assert payload["status"] == "awaiting_launch"
+    assert payload["paper_only"] is True
+    assert payload["portfolio"]["experimental"] is True
+    assert payload["portfolio"]["observations"] == []

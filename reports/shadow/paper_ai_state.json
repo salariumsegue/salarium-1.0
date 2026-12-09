@@ -1,0 +1,42 @@
+{
+  "benchmark": [],
+  "config_sha256": "8616ec23910e4c8864c234db3561c827ff539526079ef6b786bf82b93d33d0ca",
+  "generated_at": "2026-12-09T02:08:13.441051+00:00",
+  "launch_after": "2026-12-08",
+  "message": "The AI Compute Build-out account begins at the first governed close after its launch date. No historical outcomes are backfilled.",
+  "paper_only": true,
+  "policy_config": {
+    "benchmark": "SMH",
+    "cash_proxy": "BIL",
+    "launch_after_signal_date": "2026-12-08",
+    "paper_only": true,
+    "portfolio": {
+      "controller": true,
+      "description": "Top 10 of a point-in-time AI infrastructure universe (SEC industry codes for semis, equipment, memory, networking, servers, power and compute hosting), ranked by 12-1 momentum, maximum-diversification weights with a 25% signal blend, 15% stock and 40% bucket caps, 75% baseline equity and the 78% high-water-mark controller. Experimental; a test of a public thesis, not part of Core.",
+      "experimental": true,
+      "key": "ai_buildout",
+      "name": "AI Compute Build-out",
+      "oil_budget": 0,
+      "signal": "momentum"
+    },
+    "rebalance_sessions": 10,
+    "research_protocol": "configs/ai_buildout_research.json",
+    "schema_version": "1.0",
+    "starting_capital": 100000,
+    "transaction_cost_bps": 10
+  },
+  "portfolio": {
+    "controller": true,
+    "description": "Top 10 of a point-in-time AI infrastructure universe (SEC industry codes for semis, equipment, memory, networking, servers, power and compute hosting), ranked by 12-1 momentum, maximum-diversification weights with a 25% signal blend, 15% stock and 40% bucket caps, 75% baseline equity and the 78% high-water-mark controller. Experimental; a test of a public thesis, not part of Core.",
+    "experimental": true,
+    "key": "ai_buildout",
+    "name": "AI Compute Build-out",
+    "observations": [],
+    "oil_budget": 0,
+    "signal": "momentum",
+    "status": "awaiting_launch"
+  },
+  "schema_version": "1.0",
+  "signal_date": null,
+  "status": "awaiting_launch"
+}

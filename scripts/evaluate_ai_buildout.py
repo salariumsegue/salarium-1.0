@@ -42,11 +42,71 @@ def subset(daily: pd.DataFrame, years: list[int]) -> pd.DataFrame:
     return daily.loc[pd.to_datetime(daily["date"]).dt.year.isin(years)].reset_index(drop=True)
 
 
+def git_commit() -> str:
+    import subprocess
+
+    try:
+        return subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        return "unknown"
+
+
+def write_website_artifact(summary: dict, combined: pd.DataFrame, config: dict, path: Path) -> None:
+    keys = [v["key"] for v in config["comparators"]["variants"]] + list(config["comparators"]["benchmarks"])
+    monthly = combined.assign(date=pd.to_datetime(combined["date"])).set_index("date").resample("ME").last()
+    series = [
+        {"date": str(index.date()), **{key: round(float(row[key]) * 100000, 2) for key in keys}}
+        for index, row in monthly.iterrows()
+    ]
+    labels = {v["key"]: v["label"] for v in config["comparators"]["variants"]}
+    labels.update({"SMH": "SMH (semiconductor ETF)", "QQQ": "QQQ (Nasdaq-100)", "SPY": "SPY (S&P 500)"})
+    artifact = {
+        "schema_version": "1.0",
+        "title": summary["title"],
+        "generated_at": summary["generated_at"],
+        "verdict": summary["verdict"],
+        "promotion": summary["promotion"],
+        "hypothesis": config["experiment"]["hypothesis"],
+        "thesis_source": config["experiment"]["thesis_source"],
+        "frozen_at_utc": config["experiment"]["frozen_at_utc"],
+        "period": {"start": summary["metrics"]["ai_buildout"]["start"], "end": summary["metrics"]["ai_buildout"]["end"]},
+        "labels": labels,
+        "metrics": {key: summary["metrics"][key] for key in keys},
+        "holdout": {key: summary["development_holdout"][key]["holdout"] for key in keys},
+        "development": {key: summary["development_holdout"][key]["development"] for key in keys},
+        "calendar_year_returns": {key: summary["calendar_year_returns"][key] for key in keys},
+        "stress_costs": summary["stress_costs"],
+        "core_comparison": summary["core_comparison"],
+        "bootstrap_vs_smh": summary["bootstrap_vs_primary_benchmark"],
+        "gates": summary["gates"],
+        "universe": summary["universe"],
+        "portfolio": summary["portfolio"],
+        "buckets": {name: codes for name, codes in config["universe"]["buckets"].items()},
+        "rules": {
+            "top_n": config["portfolio"]["top_n"],
+            "buffer_rank": config["portfolio"]["buffer_rank"],
+            "rebalance_sessions": config["portfolio"]["rebalance_sessions"],
+            "signal_blend": config["portfolio"]["signal_blend"],
+            "maximum_stock_weight": config["portfolio"]["maximum_stock_weight"],
+            "maximum_bucket_weight": config["portfolio"]["maximum_bucket_weight"],
+            "baseline_equity_exposure": config["portfolio"]["baseline_equity_exposure"],
+            "transaction_cost_bps": config["portfolio"]["transaction_cost_bps"],
+        },
+        "limitations": summary["limitations"],
+        "monthly_value_of_100k": series,
+        "provenance": {"config_sha256": summary["config_sha256"], "git_commit": git_commit(), "config_path": "configs/ai_buildout_research.json"},
+        "paper_only": True,
+    }
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(artifact, indent=2, default=str) + "\n")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", default="configs/ai_buildout_research.json")
     parser.add_argument("--data-directory", default="data/ai_buildout")
     parser.add_argument("--output-directory", default="results/ai_buildout")
+    parser.add_argument("--website-output", default="web/public/data/ai_buildout_research.json")
     args = parser.parse_args()
 
     config_path = ROOT / args.config
@@ -173,6 +233,7 @@ def main() -> int:
             "The candidate list contains only securities listed when it was built; most stocks delisted before then are missing, which flatters a long-only test.",
             "Membership uses SEC SIC codes, which are coarse and rarely updated: bitcoin miners that became AI hosts stay outside the universe until their code changes, and SIC 4911/4931 includes all regulated utilities.",
             "SIC history is sampled for companies whose current code is in a bucket; a company that has since moved out of every bucket is missed.",
+            "Observed after the run, not a rule change: SIC 7374 and 3690 also admit payments, software, fuel-cell and battery companies, and the strategy held several of them in 2021-2022.",
             "2021-2026 contains one AI boom. Passing shows the rule rode it, not that it will ride the next one.",
             "The model score comes from Salarium's broad point-in-time model, which predicts 5-day returns; Core uses the 20-day Liquid-500 model.",
         ],
@@ -184,6 +245,7 @@ def main() -> int:
         combined[key] = path["nav"].to_numpy()
     combined.to_csv(output / "daily_nav.csv", index=False, float_format="%.6f")
     log.drop(columns=["bucket_weights"]).to_csv(output / "rebalances.csv", index=False)
+    write_website_artifact(summary, combined, config, ROOT / args.website_output)
     print(json.dumps({"verdict": summary["verdict"], "gates": gates}, indent=2, default=str))
     for key, metrics in summaries.items():
         print(f"{key:20s} ret {metrics['annualized_return']:.3f} vol {metrics['annualized_volatility']:.3f} "

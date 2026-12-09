@@ -17,6 +17,14 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  async redirects() {
+    // Pages retired in the December 2026 trim keep their old links working.
+    return [
+      { source: "/architecture", destination: "/methodology", permanent: true },
+      { source: "/dependencies", destination: "/dashboard", permanent: true },
+      { source: "/candidates", destination: "/research", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

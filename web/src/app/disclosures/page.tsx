@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import DataStatusStrip from "@/components/data-status-strip";
 import { formatDate, formatDateTime } from "@/lib/format";
-import { loadCandidateSnapshot, loadForwardPaperSnapshot, loadRankingSnapshot, loadReleaseSnapshot } from "@/lib/site-data";
+import { loadForwardPaperSnapshot, loadRankingSnapshot, loadReleaseSnapshot } from "@/lib/site-data";
 
 export const metadata: Metadata = {
   title: "Disclosures",
@@ -15,7 +15,6 @@ export const metadata: Metadata = {
 export default function DisclosuresPage() {
   const release = loadReleaseSnapshot();
   const ranking = loadRankingSnapshot();
-  const candidates = loadCandidateSnapshot();
   const forward = loadForwardPaperSnapshot();
 
   const sections = [
@@ -101,7 +100,6 @@ export default function DisclosuresPage() {
           <Artifact label="Paper ranking date" value={forward.status === "available" ? formatDate(forward.data.latest_signal_state.date) : "Unavailable"} note={forward.status === "available" ? `${forward.data.latest_signal_state.universe_count} stocks scored · no orders` : "No published paper snapshot"} />
           <Artifact label="Release file date" value={formatDateTime(release.generated_at_utc)} note={release.provenance.git_commit.slice(0, 12)} />
           <Artifact label="Historical ranking date" value={formatDate(ranking.latest_signal_state.date)} note={`${ranking.latest_signal_state.count} saved rankings`} />
-          <Artifact label="Watchlist date" value={formatDate(candidates.as_of_date)} note={`${candidates.evidence_summary.candidate_count} stocks under review`} />
         </div>
       </section>
 
@@ -118,7 +116,7 @@ export default function DisclosuresPage() {
             <p className="eyebrow">Read the supporting pages</p>
             <div className="mt-6 grid gap-3">
               <Link href="/research" className="button-primary">Review research evidence <span aria-hidden="true">→</span></Link>
-              <Link href="/architecture" className="button-secondary">See how the model works</Link>
+              <Link href="/methodology" className="button-secondary">See how the model works</Link>
               <a href="/data/forward_paper_snapshot.json" className="button-secondary">Open paper JSON</a>
               <a href="/data/release_snapshot.json" className="button-secondary">Open release JSON</a>
             </div>
