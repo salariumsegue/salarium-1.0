@@ -1,17 +1,40 @@
 Candidates: 5216; without a current SEC CIK: 198
-Traceback (most recent call last):
-  File "/home/runner/work/salarium-1.0/salarium-1.0/scripts/fetch_ai_buildout_data.py", line 198, in <module>
-    raise SystemExit(main())
-                     ~~~~^^
-  File "/home/runner/work/salarium-1.0/salarium-1.0/scripts/fetch_ai_buildout_data.py", line 183, in main
-    history = build_sic_history(config, client)
-  File "/home/runner/work/salarium-1.0/salarium-1.0/scripts/fetch_ai_buildout_data.py", line 131, in build_sic_history
-    sic = header_sic(client, cik, str(filing["accessionNumber"]))
-  File "/home/runner/work/salarium-1.0/salarium-1.0/scripts/fetch_ai_buildout_data.py", line 93, in header_sic
-    text = client.get(url, f"headers/{cik}/{accession}.html")
-  File "/home/runner/work/salarium-1.0/salarium-1.0/scripts/fetch_ai_buildout_data.py", line 60, in get
-    response.raise_for_status()
-    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
-  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/requests/models.py", line 1167, in raise_for_status
-    raise HTTPError(http_error_msg, response=self)
-requests.exceptions.HTTPError: 502 Server Error: Bad Gateway for url: https://www.sec.gov/Archives/edgar/data/33533/000117494721000861/0001174947-21-000861-index-headers.html
+  submissions 250/4976
+  submissions 500/4976
+  giving up on https://www.sec.gov/Archives/edgar/data/753308/000075330825000040/0000753308-25-000040.hdr.sgml
+  giving up on https://www.sec.gov/Archives/edgar/data/771266/000149315226016338/0001493152-26-016338.hdr.sgml
+  giving up on https://www.sec.gov/Archives/edgar/data/772406/000077240626000006/0000772406-26-000006.hdr.sgml
+  submissions 750/4976
+  submissions 1000/4976
+  submissions 1250/4976
+  giving up on https://www.sec.gov/Archives/edgar/data/1030471/000095017024103718/0000950170-24-103718.hdr.sgml
+  submissions 1500/4976
+  giving up on https://www.sec.gov/Archives/edgar/data/1173382/000117338220000002/0001173382-20-000002.hdr.sgml
+  submissions 1750/4976
+  submissions 2000/4976
+  submissions 2250/4976
+  giving up on https://www.sec.gov/Archives/edgar/data/1518461/000147793222006008/0001477932-22-006008.hdr.sgml
+  submissions 2500/4976
+  giving up on https://www.sec.gov/Archives/edgar/data/1575793/000156459019031269/0001564590-19-031269.hdr.sgml
+  submissions 2750/4976
+  submissions 3000/4976
+  submissions 3250/4976
+  giving up on https://www.sec.gov/Archives/edgar/data/1758530/000110465925065526/0001104659-25-065526.hdr.sgml
+  submissions 3500/4976
+  submissions 3750/4976
+  submissions 4000/4976
+  giving up on https://www.sec.gov/Archives/edgar/data/1918102/000101376225003765/0001013762-25-003765.hdr.sgml
+  submissions 4250/4976
+  submissions 4500/4976
+  submissions 4750/4976
+SIC history: 5679 filings, 416 tickers
+  prices 50/420
+  prices 100/420
+  prices 150/420
+  prices 200/420
+  prices 250/420
+  prices 300/420
+  prices 350/420
+  prices 400/420
+  prices 420/420
+Prices: 675369 rows, 420 tickers, last 2026-12-08 00:00:00
