@@ -4,7 +4,7 @@ Exploratory analysis, 12 December 2026. This uses historical Liquid-500 research
 
 ## Position sizing
 
-All 139 stock baskets matched between the 0% and 25% score blends in the maximum-diversification strategy with legacy risk scaling. Annualized net return rose from 46.13% to 48.22%, Sharpe moved from 1.2989 to 1.2979 and drawdown deepened from 47.97% to 49.56%. The paired mean net improvement per ten sessions was 7.6 basis points (approximate 95% interval −3.4 to +18.7). Both policies used model selection.
+All 137 baskets matched on the corrected ten-session calendar. With the same selections, switching from risk weights to a 25% score blend moved annualized net return from 21.77% to 21.75% and Sharpe from 0.784 to 0.777. The mean paired ten-session difference was +0.6 basis points (approximate 95% interval −7.3 to +8.5). The geometric return accounts for compounding. This test cannot measure selection skill.
 
 ## Ranking
 
@@ -12,19 +12,19 @@ On each rebalance date, rank the 20-session out-of-sample score and future 20-se
 
 | Dates | Rebalances | Raw mean rank correlation | Adjusted mean | Adjusted 95% interval |
 | --- | ---: | ---: | ---: | ---: |
-| Jan 2021 to May 2026 | 139 | 0.01071 | 0.00171 | −0.01181 to 0.01523 |
-| Jan 2024 onward | 62 | 0.04931 | 0.00873 | −0.01281 to 0.03026 |
+| Jan 2021 to June 4, 2026 | 137 | 0.01166 | −0.00526 | −0.01957 to 0.00904 |
+| Jan 2024 onward | 61 | 0.06086 | 0.01440 | −0.00140 to 0.03020 |
 
 Both intervals include zero. The recent window is a subset. Neither result establishes independent predictive power or rules out a small edge. This measures cross-sectional ranking across the eligible sample. 
 ## Matched selection comparison
 
 On the same eligible names, select ten by score, 12–1 momentum or 20-session momentum. Retain holdings ranked through 15. Fully invest at equal weights at the next session close with 10 bps per dollar traded, including initial purchases. Let weights drift between rebalances. The end value uses marked holdings without liquidation. These controls intentionally remove Core’s exposure and weighting rules.
 
-Across 138 adjacent intervals (1,355 sessions) the model earned 76.48% annualized, 12–1 momentum 74.11% and 20-session momentum 68.33%. These high historical figures share survivorship bias and full stock exposure. They are unsuitable as forecasts. Average paired model advantages per interval were 0.281 percentage points versus 12–1 (95% interval −1.339 to +1.900) and 0.362 versus short momentum (−1.300 to +2.025). Neither difference excludes zero.
+Across 136 adjacent intervals (1,360 sessions) the model earned 39.74% annualized, 12–1 momentum 73.71% and 20-session momentum 73.18%. One new model holding (FISV, November 12, 2025) lacked an execution quote. Its slot stayed in cash at zero interest until the next rebalance. No replacement was selected. All strategies share survivorship bias. Average paired model differences per interval were −0.676 percentage points versus 12–1 (95% interval −1.966 to +0.613) and −0.814 versus short momentum (−2.227 to +0.600). Neither difference excludes zero.
 
-The saved rebalance calendar includes three short year-end intervals of 2, 1 and 2 sessions. This comparison stops each holding period at the next execution, avoiding double-counting across those boundaries. The original simulator (scripts/evaluate_signal_aware_covariance.py) takes every tenth date separately within each test year, assigns each a full ten-session outcome, and annualizes at 25.2 observations per year. Dec 30, 2021, Dec 30, 2022 and Dec 30, 2024 therefore overlap January by 8, 9 and 8 sessions respectively. The published estimates need a continuous-calendar rerun. The direction of the return bias is unknown.
+The original annual reset counted 25 sessions twice at three year boundaries. Carrying holdings and the ten-session cadence across years changed the selection dates as well. The earlier 48.22% annualized simulation has been superseded. The matched comparison stops at the last available execution, while the sizing comparison includes the final ten-session outcome.
 
-Run `python scripts/audit_rank_signal.py` from the research checkout with the three local CSV inputs named in the script. Large inputs are outside the public release. Intervals use Bartlett HAC with four lags and a normal approximation to account for overlapping targets.
+Build the continuous results following [the research instructions](../lab/README.md), then run `python scripts/audit_rank_signal.py` in the same research checkout. Large inputs remain outside the public release. Intervals use Bartlett HAC with four lags and a normal approximation, without adjustment for model selection.
 
 ## AI exposure
 
