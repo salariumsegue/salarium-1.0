@@ -102,23 +102,17 @@ def build_signal_aware_base_path(
         pd.Timestamp(date): day.sort_values(["score", "ticker"], ascending=[False, True]).reset_index(drop=True)
         for date, day in panel.groupby("date", sort=True)
     }
-    rebalance_dates: list[pd.Timestamp] = []
-    for _, yearly in panel.groupby("test_year", sort=True):
-        dates = sorted(pd.Timestamp(value) for value in yearly["date"].unique())
-        rebalance_dates.extend(dates[::rebalance_days])
+    # A new training fold does not close positions or restart the trading clock.
+    rebalance_dates = sorted(day_lookup)[::rebalance_days]
 
     records: list[dict[str, object]] = []
     previous_base_weights: dict[str, float] = {}
-    current_test_year: int | None = None
 
     for rebalance_date in rebalance_dates:
         ranked = day_lookup[pd.Timestamp(rebalance_date)]
         if len(ranked) < top_n:
             continue
         test_year = int(ranked["test_year"].iloc[0])
-        if current_test_year != test_year:
-            previous_base_weights = {}
-            current_test_year = test_year
 
         holdings = cov.select_buffered_holdings(
             ranked["ticker"].tolist(),

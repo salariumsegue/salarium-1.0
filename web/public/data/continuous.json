@@ -1,0 +1,781 @@
+{
+  "core": {
+    "model_horizon_days": 20,
+    "rebalance_every_days": 10,
+    "base_policy": "signal_shrinkage_max_diversification_blend_0.25",
+    "exposure_policy": "legacy_risk_scaled",
+    "target_volatility": null,
+    "leverage_cap": 1.0,
+    "period": "overall",
+    "num_rebalances": 137,
+    "annualized_net_return": 0.2175125474423,
+    "net_sharpe": 0.7771426987578,
+    "net_sortino": 1.1530920615398,
+    "max_drawdown": -0.4819432438798,
+    "calmar": 0.4513239892965,
+    "avg_net_return": 0.0098823922144,
+    "avg_realized_return_ic": 0.0035078330279,
+    "avg_model_target_ic": 0.0090076213822,
+    "avg_turnover": 0.7119168102678,
+    "annualized_turnover": 17.9403036187484,
+    "return_per_annual_turnover": 0.0121242400388,
+    "avg_transaction_cost": 0.0007119168103,
+    "avg_financing_cost": 0.0,
+    "avg_exposure": 0.5313868613139,
+    "min_exposure": 0.45,
+    "max_exposure": 1.0,
+    "leveraged_period_share": 0.0,
+    "deleveraged_period_share": 0.8759124087591,
+    "net_hit_rate": 0.5620437956204,
+    "risk_anchor": "shrinkage_max_diversification",
+    "signal_blend": 0.25,
+    "annualized_net_volatility": 0.3204511657905,
+    "avg_base_effective_n": 8.5500957656145,
+    "avg_base_max_weight": 0.1571017315382,
+    "avg_base_top3_weight_share": 0.4385725238415,
+    "avg_weighted_score_z": 2.5029473086801,
+    "avg_weight_score_correlation": 0.1366817531147,
+    "avg_pairwise_correlation": 0.2234018770335,
+    "avg_ex_ante_annualized_volatility": 0.5064029098422,
+    "optimizer_fallback_rate": 0.0,
+    "pareto_return_sharpe_drawdown": false
+  },
+  "anchor": {
+    "model_horizon_days": 20,
+    "rebalance_every_days": 10,
+    "base_policy": "signal_shrinkage_max_diversification_blend_0.00",
+    "exposure_policy": "legacy_risk_scaled",
+    "target_volatility": null,
+    "leverage_cap": 1.0,
+    "period": "overall",
+    "num_rebalances": 137,
+    "annualized_net_return": 0.2177019641222,
+    "net_sharpe": 0.7843200677144,
+    "net_sortino": 1.1826667573419,
+    "max_drawdown": -0.4624575260116,
+    "calmar": 0.4707501811025,
+    "avg_net_return": 0.0098256281259,
+    "avg_realized_return_ic": 0.0035078330279,
+    "avg_model_target_ic": 0.0090076213822,
+    "avg_turnover": 0.7357801912761,
+    "annualized_turnover": 18.5416608201574,
+    "return_per_annual_turnover": 0.0117412332279,
+    "avg_transaction_cost": 0.0007357801913,
+    "avg_financing_cost": 0.0,
+    "avg_exposure": 0.5313868613139,
+    "min_exposure": 0.45,
+    "max_exposure": 1.0,
+    "leveraged_period_share": 0.0,
+    "deleveraged_period_share": 0.8759124087591,
+    "net_hit_rate": 0.5401459854015,
+    "risk_anchor": "shrinkage_max_diversification",
+    "signal_blend": 0.0,
+    "annualized_net_volatility": 0.3156948788715,
+    "avg_base_effective_n": 7.7812340961507,
+    "avg_base_max_weight": 0.1714238547187,
+    "avg_base_top3_weight_share": 0.4820059917105,
+    "avg_weighted_score_z": 2.4834202093692,
+    "avg_weight_score_correlation": -0.0219302993036,
+    "avg_pairwise_correlation": 0.2234018770335,
+    "avg_ex_ante_annualized_volatility": 0.4938718797486,
+    "optimizer_fallback_rate": 0.0,
+    "pareto_return_sharpe_drawdown": false
+  },
+  "points": [
+    {
+      "date": "2021-01-04",
+      "value": 100000.0,
+      "benchmark_value": 100000.0
+    },
+    {
+      "date": "2021-01-19",
+      "value": 108787.08339,
+      "benchmark_value": 102673.591199
+    },
+    {
+      "date": "2021-02-02",
+      "value": 112283.767308,
+      "benchmark_value": 103459.922155
+    },
+    {
+      "date": "2021-02-17",
+      "value": 116035.545319,
+      "benchmark_value": 106399.283485
+    },
+    {
+      "date": "2021-03-03",
+      "value": 112186.662946,
+      "benchmark_value": 103424.675663
+    },
+    {
+      "date": "2021-03-17",
+      "value": 113837.877425,
+      "benchmark_value": 107719.828268
+    },
+    {
+      "date": "2021-03-31",
+      "value": 103242.342353,
+      "benchmark_value": 107819.614606
+    },
+    {
+      "date": "2021-04-15",
+      "value": 100595.980286,
+      "benchmark_value": 113135.409356
+    },
+    {
+      "date": "2021-04-29",
+      "value": 98298.440031,
+      "benchmark_value": 114275.239006
+    },
+    {
+      "date": "2021-05-13",
+      "value": 77262.073957,
+      "benchmark_value": 111614.64133
+    },
+    {
+      "date": "2021-05-27",
+      "value": 83537.500701,
+      "benchmark_value": 114065.800877
+    },
+    {
+      "date": "2021-06-11",
+      "value": 83513.935469,
+      "benchmark_value": 115431.448693
+    },
+    {
+      "date": "2021-06-25",
+      "value": 83860.548252,
+      "benchmark_value": 116436.833698
+    },
+    {
+      "date": "2021-07-12",
+      "value": 86085.367169,
+      "benchmark_value": 119294.464162
+    },
+    {
+      "date": "2021-07-26",
+      "value": 84633.771607,
+      "benchmark_value": 120369.834172
+    },
+    {
+      "date": "2021-08-09",
+      "value": 88575.325658,
+      "benchmark_value": 120672.793585
+    },
+    {
+      "date": "2021-08-23",
+      "value": 87265.245677,
+      "benchmark_value": 122072.957118
+    },
+    {
+      "date": "2021-09-07",
+      "value": 92259.645545,
+      "benchmark_value": 123219.265706
+    },
+    {
+      "date": "2021-09-21",
+      "value": 91243.684437,
+      "benchmark_value": 118732.026406
+    },
+    {
+      "date": "2021-10-05",
+      "value": 91514.656997,
+      "benchmark_value": 118586.896415
+    },
+    {
+      "date": "2021-10-19",
+      "value": 94948.212847,
+      "benchmark_value": 123389.509379
+    },
+    {
+      "date": "2021-11-02",
+      "value": 100025.257386,
+      "benchmark_value": 126472.610446
+    },
+    {
+      "date": "2021-11-16",
+      "value": 101325.738069,
+      "benchmark_value": 128493.308291
+    },
+    {
+      "date": "2021-12-01",
+      "value": 93682.96601,
+      "benchmark_value": 123351.188288
+    },
+    {
+      "date": "2021-12-15",
+      "value": 91066.971216,
+      "benchmark_value": 128854.756383
+    },
+    {
+      "date": "2021-12-30",
+      "value": 89353.616008,
+      "benchmark_value": 130835.172523
+    },
+    {
+      "date": "2022-01-13",
+      "value": 81242.921715,
+      "benchmark_value": 127639.594599
+    },
+    {
+      "date": "2022-01-28",
+      "value": 74529.117602,
+      "benchmark_value": 121435.267434
+    },
+    {
+      "date": "2022-02-11",
+      "value": 78380.950304,
+      "benchmark_value": 121025.802125
+    },
+    {
+      "date": "2022-02-28",
+      "value": 76383.631743,
+      "benchmark_value": 119973.469329
+    },
+    {
+      "date": "2022-03-14",
+      "value": 69298.494631,
+      "benchmark_value": 114579.704527
+    },
+    {
+      "date": "2022-03-28",
+      "value": 77682.825027,
+      "benchmark_value": 125660.221148
+    },
+    {
+      "date": "2022-04-11",
+      "value": 74932.393767,
+      "benchmark_value": 121253.001633
+    },
+    {
+      "date": "2022-04-26",
+      "value": 68881.60932,
+      "benchmark_value": 114687.591765
+    },
+    {
+      "date": "2022-05-10",
+      "value": 65434.955585,
+      "benchmark_value": 109999.22021
+    },
+    {
+      "date": "2022-05-24",
+      "value": 66908.865718,
+      "benchmark_value": 108565.957949
+    },
+    {
+      "date": "2022-06-08",
+      "value": 70712.016349,
+      "benchmark_value": 113342.539307
+    },
+    {
+      "date": "2022-06-23",
+      "value": 67549.161271,
+      "benchmark_value": 104652.920089
+    },
+    {
+      "date": "2022-07-08",
+      "value": 68365.755099,
+      "benchmark_value": 107589.96433
+    },
+    {
+      "date": "2022-07-22",
+      "value": 74675.863272,
+      "benchmark_value": 109367.109364
+    },
+    {
+      "date": "2022-08-05",
+      "value": 81101.623649,
+      "benchmark_value": 114454.982744
+    },
+    {
+      "date": "2022-08-19",
+      "value": 82975.210172,
+      "benchmark_value": 116854.970268
+    },
+    {
+      "date": "2022-09-02",
+      "value": 82361.006728,
+      "benchmark_value": 108578.167227
+    },
+    {
+      "date": "2022-09-19",
+      "value": 82699.063483,
+      "benchmark_value": 107998.547363
+    },
+    {
+      "date": "2022-10-03",
+      "value": 80387.062549,
+      "benchmark_value": 101900.289413
+    },
+    {
+      "date": "2022-10-17",
+      "value": 77046.268031,
+      "benchmark_value": 101958.653326
+    },
+    {
+      "date": "2022-10-31",
+      "value": 76483.481251,
+      "benchmark_value": 107348.158248
+    },
+    {
+      "date": "2022-11-14",
+      "value": 73219.078523,
+      "benchmark_value": 109824.698834
+    },
+    {
+      "date": "2022-11-29",
+      "value": 69268.317075,
+      "benchmark_value": 109855.293323
+    },
+    {
+      "date": "2022-12-13",
+      "value": 67066.395118,
+      "benchmark_value": 111728.677766
+    },
+    {
+      "date": "2022-12-28",
+      "value": 60112.998203,
+      "benchmark_value": 105174.470133
+    },
+    {
+      "date": "2023-01-12",
+      "value": 71008.46798,
+      "benchmark_value": 110842.801093
+    },
+    {
+      "date": "2023-01-27",
+      "value": 75811.226265,
+      "benchmark_value": 113277.678633
+    },
+    {
+      "date": "2023-02-10",
+      "value": 76290.356275,
+      "benchmark_value": 113936.685538
+    },
+    {
+      "date": "2023-02-27",
+      "value": 72424.671443,
+      "benchmark_value": 111057.818059
+    },
+    {
+      "date": "2023-03-13",
+      "value": 69145.369828,
+      "benchmark_value": 107603.742099
+    },
+    {
+      "date": "2023-03-27",
+      "value": 69800.036203,
+      "benchmark_value": 111134.094854
+    },
+    {
+      "date": "2023-04-11",
+      "value": 77401.219941,
+      "benchmark_value": 114842.400059
+    },
+    {
+      "date": "2023-04-25",
+      "value": 73077.427549,
+      "benchmark_value": 113822.150036
+    },
+    {
+      "date": "2023-05-09",
+      "value": 74493.131031,
+      "benchmark_value": 115181.559535
+    },
+    {
+      "date": "2023-05-23",
+      "value": 73231.795765,
+      "benchmark_value": 116067.293618
+    },
+    {
+      "date": "2023-06-07",
+      "value": 76625.83741,
+      "benchmark_value": 119559.770876
+    },
+    {
+      "date": "2023-06-22",
+      "value": 78218.008581,
+      "benchmark_value": 122805.986111
+    },
+    {
+      "date": "2023-07-07",
+      "value": 82631.200976,
+      "benchmark_value": 123379.911282
+    },
+    {
+      "date": "2023-07-21",
+      "value": 88645.61952,
+      "benchmark_value": 127214.506761
+    },
+    {
+      "date": "2023-08-04",
+      "value": 87654.317691,
+      "benchmark_value": 125703.746778
+    },
+    {
+      "date": "2023-08-18",
+      "value": 82283.188316,
+      "benchmark_value": 122803.178868
+    },
+    {
+      "date": "2023-09-01",
+      "value": 83614.19563,
+      "benchmark_value": 126935.992639
+    },
+    {
+      "date": "2023-09-18",
+      "value": 81633.478534,
+      "benchmark_value": 125249.347762
+    },
+    {
+      "date": "2023-10-02",
+      "value": 76462.315717,
+      "benchmark_value": 120641.735678
+    },
+    {
+      "date": "2023-10-16",
+      "value": 77103.298943,
+      "benchmark_value": 123106.485845
+    },
+    {
+      "date": "2023-10-30",
+      "value": 71882.62562,
+      "benchmark_value": 117332.852092
+    },
+    {
+      "date": "2023-11-13",
+      "value": 71648.696817,
+      "benchmark_value": 124278.148735
+    },
+    {
+      "date": "2023-11-28",
+      "value": 75108.497239,
+      "benchmark_value": 128439.658764
+    },
+    {
+      "date": "2023-12-12",
+      "value": 76197.378797,
+      "benchmark_value": 131028.604912
+    },
+    {
+      "date": "2023-12-27",
+      "value": 84962.597601,
+      "benchmark_value": 135077.745027
+    },
+    {
+      "date": "2024-01-11",
+      "value": 78591.731263,
+      "benchmark_value": 135032.392461
+    },
+    {
+      "date": "2024-01-26",
+      "value": 75836.348814,
+      "benchmark_value": 138167.610212
+    },
+    {
+      "date": "2024-02-09",
+      "value": 82127.2606,
+      "benchmark_value": 142076.700109
+    },
+    {
+      "date": "2024-02-26",
+      "value": 85642.32247,
+      "benchmark_value": 143434.532204
+    },
+    {
+      "date": "2024-03-11",
+      "value": 85521.304844,
+      "benchmark_value": 144934.116688
+    },
+    {
+      "date": "2024-03-25",
+      "value": 84918.365056,
+      "benchmark_value": 147798.600389
+    },
+    {
+      "date": "2024-04-09",
+      "value": 85178.067957,
+      "benchmark_value": 147670.643594
+    },
+    {
+      "date": "2024-04-23",
+      "value": 84632.409214,
+      "benchmark_value": 143783.512574
+    },
+    {
+      "date": "2024-05-07",
+      "value": 85462.757437,
+      "benchmark_value": 147050.742026
+    },
+    {
+      "date": "2024-05-21",
+      "value": 92253.010991,
+      "benchmark_value": 151094.232007
+    },
+    {
+      "date": "2024-06-05",
+      "value": 92310.913332,
+      "benchmark_value": 152035.451465
+    },
+    {
+      "date": "2024-06-20",
+      "value": 91732.337486,
+      "benchmark_value": 155541.528254
+    },
+    {
+      "date": "2024-07-05",
+      "value": 91736.734154,
+      "benchmark_value": 158222.810406
+    },
+    {
+      "date": "2024-07-19",
+      "value": 96208.627292,
+      "benchmark_value": 156611.00751
+    },
+    {
+      "date": "2024-08-02",
+      "value": 88525.678097,
+      "benchmark_value": 152021.03204
+    },
+    {
+      "date": "2024-08-16",
+      "value": 91058.187146,
+      "benchmark_value": 158128.66529
+    },
+    {
+      "date": "2024-08-30",
+      "value": 92373.578067,
+      "benchmark_value": 160801.659392
+    },
+    {
+      "date": "2024-09-16",
+      "value": 91906.884494,
+      "benchmark_value": 160562.036721
+    },
+    {
+      "date": "2024-09-30",
+      "value": 96571.973695,
+      "benchmark_value": 164179.22685
+    },
+    {
+      "date": "2024-10-14",
+      "value": 99226.242258,
+      "benchmark_value": 167200.960701
+    },
+    {
+      "date": "2024-10-28",
+      "value": 109829.154551,
+      "benchmark_value": 166202.295255
+    },
+    {
+      "date": "2024-11-11",
+      "value": 120556.038975,
+      "benchmark_value": 171332.901107
+    },
+    {
+      "date": "2024-11-25",
+      "value": 135018.002491,
+      "benchmark_value": 170980.935257
+    },
+    {
+      "date": "2024-12-10",
+      "value": 142394.194932,
+      "benchmark_value": 172488.932557
+    },
+    {
+      "date": "2024-12-24",
+      "value": 159947.37716,
+      "benchmark_value": 172638.794757
+    },
+    {
+      "date": "2025-01-10",
+      "value": 152655.879609,
+      "benchmark_value": 166664.037662
+    },
+    {
+      "date": "2025-01-27",
+      "value": 160567.50726,
+      "benchmark_value": 172084.671787
+    },
+    {
+      "date": "2025-02-10",
+      "value": 169444.818403,
+      "benchmark_value": 173658.028825
+    },
+    {
+      "date": "2025-02-25",
+      "value": 136085.739934,
+      "benchmark_value": 170611.7873
+    },
+    {
+      "date": "2025-03-11",
+      "value": 128254.201489,
+      "benchmark_value": 159609.766531
+    },
+    {
+      "date": "2025-03-25",
+      "value": 134595.921675,
+      "benchmark_value": 165716.918539
+    },
+    {
+      "date": "2025-04-08",
+      "value": 114992.762815,
+      "benchmark_value": 142972.825445
+    },
+    {
+      "date": "2025-04-23",
+      "value": 132707.627735,
+      "benchmark_value": 154186.476665
+    },
+    {
+      "date": "2025-05-07",
+      "value": 149928.186237,
+      "benchmark_value": 161596.011042
+    },
+    {
+      "date": "2025-05-21",
+      "value": 157685.827241,
+      "benchmark_value": 167847.90983
+    },
+    {
+      "date": "2025-06-05",
+      "value": 168683.368582,
+      "benchmark_value": 170782.360713
+    },
+    {
+      "date": "2025-06-20",
+      "value": 179836.084013,
+      "benchmark_value": 171642.499872
+    },
+    {
+      "date": "2025-07-07",
+      "value": 184291.392705,
+      "benchmark_value": 179267.470073
+    },
+    {
+      "date": "2025-07-21",
+      "value": 182655.944381,
+      "benchmark_value": 181604.022823
+    },
+    {
+      "date": "2025-08-04",
+      "value": 177773.044744,
+      "benchmark_value": 182297.206794
+    },
+    {
+      "date": "2025-08-18",
+      "value": 169377.004068,
+      "benchmark_value": 185800.66349
+    },
+    {
+      "date": "2025-09-02",
+      "value": 171021.934352,
+      "benchmark_value": 184925.516722
+    },
+    {
+      "date": "2025-09-16",
+      "value": 179449.474925,
+      "benchmark_value": 190624.023313
+    },
+    {
+      "date": "2025-09-30",
+      "value": 189205.748198,
+      "benchmark_value": 192942.378002
+    },
+    {
+      "date": "2025-10-14",
+      "value": 216999.499318,
+      "benchmark_value": 191798.377592
+    },
+    {
+      "date": "2025-10-28",
+      "value": 216788.224661,
+      "benchmark_value": 198989.766932
+    },
+    {
+      "date": "2025-11-11",
+      "value": 205158.761944,
+      "benchmark_value": 197813.897634
+    },
+    {
+      "date": "2025-11-25",
+      "value": 200372.766591,
+      "benchmark_value": 195502.690274
+    },
+    {
+      "date": "2025-12-10",
+      "value": 211478.767221,
+      "benchmark_value": 199137.472457
+    },
+    {
+      "date": "2025-12-24",
+      "value": 212170.628433,
+      "benchmark_value": 200542.163226
+    },
+    {
+      "date": "2026-01-09",
+      "value": 226552.067583,
+      "benchmark_value": 201614.030866
+    },
+    {
+      "date": "2026-01-26",
+      "value": 223230.532069,
+      "benchmark_value": 201224.795528
+    },
+    {
+      "date": "2026-02-09",
+      "value": 228700.863671,
+      "benchmark_value": 201579.167586
+    },
+    {
+      "date": "2026-02-24",
+      "value": 223635.031764,
+      "benchmark_value": 199661.990157
+    },
+    {
+      "date": "2026-03-10",
+      "value": 230951.609405,
+      "benchmark_value": 196707.808368
+    },
+    {
+      "date": "2026-03-24",
+      "value": 220756.103947,
+      "benchmark_value": 190254.447586
+    },
+    {
+      "date": "2026-04-08",
+      "value": 222626.793142,
+      "benchmark_value": 196904.244061
+    },
+    {
+      "date": "2026-04-22",
+      "value": 242293.4778,
+      "benchmark_value": 207157.09642
+    },
+    {
+      "date": "2026-05-06",
+      "value": 251722.937102,
+      "benchmark_value": 213745.703916
+    },
+    {
+      "date": "2026-05-20",
+      "value": 263587.034236,
+      "benchmark_value": 215906.959957
+    },
+    {
+      "date": "2026-06-04",
+      "value": 292608.004475,
+      "benchmark_value": 220520.747974
+    },
+    {
+      "date": "2026-06-18",
+      "value": 291525.846919,
+      "benchmark_value": 218066.397973
+    }
+  ],
+  "hashes": {
+    "results": "8e2024b48cdf05395579d3ced6cafd845c9a23c58b650e6919559462c67af2f5",
+    "summary": "02cb0d4c7128006cfbd6fe99970a9e84ec351ced4e2768f5710a930a807bf7dc",
+    "spy": "573b7b9c0c4ea1c33fe14170dece3530e46a89880fd75b4340d5d40404a24413"
+  }
+}
