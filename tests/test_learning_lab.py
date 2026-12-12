@@ -13,7 +13,7 @@ from lab.close import mark
 
 def fixture():
     rng = np.random.default_rng(88)
-    prices = pd.DataFrame(np.exp(rng.normal(0,.01,(300,52))).cumprod(),
+    prices = pd.DataFrame(np.exp(rng.normal(0,.01,(300,52))).cumprod(axis=0),
                           index=pd.bdate_range("2024-01-02",periods=300),
                           columns=["SPY","BIL"]+[str(i) for i in range(50)])
     frame = cross_section(prices.iloc[:260])
