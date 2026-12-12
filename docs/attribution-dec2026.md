@@ -15,7 +15,14 @@ On each rebalance date, rank the 20-session out-of-sample score and future 20-se
 | Jan 2021 to May 2026 | 139 | 0.01071 | 0.00171 | −0.01181 to 0.01523 |
 | Jan 2024 onward | 62 | 0.04931 | 0.00873 | −0.01281 to 0.03026 |
 
-Both intervals include zero. The recent window is a subset. Neither result establishes independent predictive power or rules out a small edge. This measures cross-sectional ranking across the eligible sample. A tradable top-ten momentum comparison still requires matched turnover, exposure, costs and execution dates.
+Both intervals include zero. The recent window is a subset. Neither result establishes independent predictive power or rules out a small edge. This measures cross-sectional ranking across the eligible sample. 
+## Matched selection comparison
+
+On the same eligible names, select ten by score, 12–1 momentum or 20-session momentum. Retain holdings ranked through 15. Fully invest at equal weights at the next session close with 10 bps per dollar traded, including initial purchases. Let weights drift between rebalances. The end value uses marked holdings without liquidation. These controls intentionally remove Core’s exposure and weighting rules.
+
+Across 138 adjacent intervals (1,355 sessions) the model earned 76.48% annualized, 12–1 momentum 74.11% and 20-session momentum 68.33%. These high historical figures share survivorship bias and full stock exposure. They are unsuitable as forecasts. Average paired model advantages per interval were 0.281 percentage points versus 12–1 (95% interval −1.339 to +1.900) and 0.362 versus short momentum (−1.300 to +2.025). Neither difference excludes zero.
+
+The saved rebalance calendar includes three short year-end intervals of 2, 1 and 2 sessions. This comparison stops each holding period at the next execution, avoiding double-counting across those boundaries. The original release’s annualization and handling of those boundaries warrant a separate audit.
 
 Run `python scripts/audit_rank_signal.py` from the research checkout with the three local CSV inputs named in the script. Large inputs are outside the public release. Intervals use Bartlett HAC with four lags and a normal approximation to account for overlapping targets.
 
