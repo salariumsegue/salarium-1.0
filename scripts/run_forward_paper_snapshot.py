@@ -104,6 +104,7 @@ def load_market_history(
     symbols: tuple[str, ...],
     start_date: str,
     end_date: str,
+    optional_symbols: frozenset[str] = frozenset(),
 ) -> pd.DataFrame:
     request = MarketDataRequest.create(symbols, start_date, end_date)
     if provider_name == "csv":
@@ -116,6 +117,7 @@ def load_market_history(
             batch_size=50,
             retries=3,
             retry_delay_seconds=2.0,
+            optional_symbols=optional_symbols,
         )
     else:
         raise ValueError(f"Unsupported provider: {provider_name}")
@@ -445,6 +447,9 @@ def main() -> int:
         symbols=symbols,
         start_date=start_date,
         end_date=end_date,
+        # Account valuations still use the strict default. Keep the full
+        # frozen denominator for both market and feature coverage below.
+        optional_symbols=frozenset(symbols) - {drawdown_spec.cash_proxy.upper()},
     )
     history = normalize_history(raw_history, symbol_to_ticker)
     universe_history = history.loc[
@@ -635,6 +640,7 @@ def main() -> int:
             "market_rows": int(len(history)),
             "market_names_on_signal_date": market_names,
             "market_coverage": market_coverage,
+            "missing_history_symbols": sorted(set(symbols) - set(raw_history["ticker"])),
             "feature_rows": int(len(features)),
             "feature_coverage": feature_coverage,
             "maximum_stale_calendar_days": int(provider_config["maximum_stale_calendar_days"]),

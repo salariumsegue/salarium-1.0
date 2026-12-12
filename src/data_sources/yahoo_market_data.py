@@ -231,6 +231,7 @@ class YahooMarketDataProvider(MarketDataProvider):
         retries: int = 3,
         retry_delay_seconds: float = 2.0,
         downloader: YahooDownloader | None = None,
+        optional_symbols: frozenset[str] = frozenset(),
     ) -> None:
         if batch_size <= 0:
             raise ValueError("batch_size must be positive")
@@ -242,6 +243,7 @@ class YahooMarketDataProvider(MarketDataProvider):
         self.batch_size = batch_size
         self.retries = retries
         self.retry_delay_seconds = retry_delay_seconds
+        self.optional_symbols = optional_symbols
         self.downloader = downloader or yf.download
 
     def cache_path(
@@ -297,11 +299,18 @@ class YahooMarketDataProvider(MarketDataProvider):
             - set(result["ticker"].unique())
         )
 
-        if missing_tickers:
+        if set(missing_tickers) - self.optional_symbols:
             raise RuntimeError(
                 "Yahoo returned no valid rows for: "
                 + ", ".join(missing_tickers)
             )
+
+        if missing_tickers:
+            # Only the broad screen opts in. Never let partial data enter
+            # the cache shared with strict requests for the same symbols.
+            print("Yahoo: unavailable screen symbols: " + ", ".join(missing_tickers),
+                  file=sys.stderr)
+            return result
 
         cache_path.parent.mkdir(
             parents=True,

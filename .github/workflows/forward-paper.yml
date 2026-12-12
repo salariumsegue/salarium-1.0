@@ -1,6 +1,12 @@
 name: Salarium Forward Paper Close
 
 on:
+  # Re-evaluate the latest eligible close when the feed adapter is repaired.
+  # Published snapshots never match this filter.
+  push:
+    branches: [main]
+    paths:
+      - src/data_sources/yahoo_market_data.py
   schedule:
     - cron: "30 18 * * 1-5"
       timezone: "America/New_York"
