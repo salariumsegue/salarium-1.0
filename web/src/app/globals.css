@@ -1,28 +1,27 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #1b1d1b;
-  --color-ink-2: #4a4e49;
-  --color-ink-3: #686c66;
-  --color-paper: #f7f4ec;
-  --color-rule: #d8d3c6;
-  --color-gain: #1f4d34;
-  --color-loss: #a03428;
+  --color-ink: #12202b;
+  --color-ink-2: #405363;
+  --color-ink-3: #596c78;
+  --color-paper: #ffffff;
+  --color-rule: #dbe2e6;
+  --color-gain: #006a58;
+  --color-loss: #a63736;
 }
 
 :root {
   color-scheme: light;
   /* Paper and ink. The green is the ink of the Salarium bust; red is for losses only. */
-  --paper: #f7f4ec;
-  --paper-2: #efebe0;
-  --ink: #1b1d1b;
-  --ink-2: #4a4e49;
-  --ink-3: #686c66;
-  --rule: #d8d3c6;
-  --rule-strong: #b9b3a3;
-  --gain: #1f4d34;
-  --loss: #a03428;
-  --serif: "Source Serif 4", "Source Serif Pro", Georgia, serif;
+  --paper: #ffffff;
+  --paper-2: #f4f7f8;
+  --ink: #12202b;
+  --ink-2: #405363;
+  --ink-3: #596c78;
+  --rule: #dbe2e6;
+  --rule-strong: #aebdc5;
+  --gain: #006a58;
+  --loss: #a63736;
   --sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
   --display: var(--sans);
   --background: var(--paper);
@@ -3487,8 +3486,8 @@ summary::-webkit-details-marker {
    This layer is last on purpose and overrides the older rules above.
    ========================================================================== */
 html, body { background: var(--paper); color: var(--ink); }
-body { font-family: var(--sans); font-size: 1.0625rem; line-height: 1.6; letter-spacing: 0; font-feature-settings: "tnum" 0; }
-::selection { background: #d9e4d6; color: var(--ink); }
+body { font-family: var(--sans); font-size: 1rem; line-height: 1.62; letter-spacing: 0; font-feature-settings: "tnum" 0; }
+::selection { background: #ccece6; color: var(--ink); }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid var(--gain); outline-offset: 2px; }
 .site-container, .page-section, .site-section { width: min(100% - 2.5rem, var(--content)); }
 .site-main { background: transparent; }
@@ -3497,7 +3496,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 /* Type */
 .site-main h1, .site-main h2, .site-main h3, .site-main h4 {
-  font-family: var(--serif); color: var(--ink); text-transform: none; letter-spacing: -0.005em; font-style: normal;
+  font-family: var(--sans); color: var(--ink); text-transform: none; letter-spacing: -0.032em; font-style: normal; text-wrap: balance;
 }
 .site-main h1 { font-size: clamp(2.1rem, 4.2vw, 3.25rem) !important; font-weight: 600; line-height: 1.08; max-width: 24ch; }
 .site-main h2 { font-size: clamp(1.5rem, 2.6vw, 2.05rem); font-weight: 600; line-height: 1.15; }
@@ -3512,7 +3511,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .research-lead, .site-main h1 + p { color: var(--ink-2); font-size: 1.125rem; line-height: 1.6; }
 .research-muted, .hash-text { color: var(--ink-3); font-size: 0.9rem; }
 .hash-text { font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 0.8rem; word-break: break-all; }
-.site-main blockquote { font-family: var(--serif); font-size: 1.35rem; line-height: 1.45; color: var(--ink); }
+.site-main blockquote { font-family: var(--sans); font-size: 1.35rem; line-height: 1.45; color: var(--ink); }
 
 /* Links and buttons */
 .site-main a:not([class]), .text-link, .research-link, .research-panel a, .section-heading > a, .research-index-action, .research-index-note a, .passport-body a, .dependency-branches a {
@@ -3537,7 +3536,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .site-main [class*="gap-px"][class*="bg-rule"] { background: transparent !important; gap: 0 1.5rem !important; }
 .metric-card { padding: 1rem 0 1.25rem !important; }
 .metric-card > p:first-child, .portfolio-account > span { color: var(--ink-3); font-size: 0.875rem; letter-spacing: 0; text-transform: none; }
-.metric-card > p:nth-child(2) { font-family: var(--serif); font-weight: 600; letter-spacing: 0; color: var(--ink); }
+.metric-card > p:nth-child(2) { font-family: var(--sans); font-weight: 600; letter-spacing: 0; color: var(--ink); }
 .metric-card > p:nth-child(2).text-gain { color: var(--gain); }
 .metric-card > p:nth-child(2).text-loss { color: var(--loss); }
 .research-panel { padding: 1.25rem 0 !important; }
@@ -3546,7 +3545,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .site-main .rounded-full { border-radius: 999px; }
 .status-badge, .site-main span.inline-flex.border { border: 0 !important; background: none !important; padding: 0 !important; font-size: 0.875rem !important; letter-spacing: 0 !important; font-weight: 600; }
 .verdict-banner { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; align-items: baseline; padding: 1rem 0 !important; border-bottom: 1px solid var(--rule) !important; }
-.verdict-banner strong { font-family: var(--serif); font-size: 1.35rem; color: var(--loss); }
+.verdict-banner strong { font-family: var(--sans); font-size: 1.35rem; color: var(--loss); }
 .gate-grid { display: grid; grid-template-columns: 1fr; gap: 0; border-top: 1px solid var(--rule); }
 .gate { display: flex; justify-content: space-between; gap: 1rem; padding: 0.6rem 0; border: 0; border-bottom: 1px solid var(--rule); background: none; }
 .gate b { color: var(--gain); font-weight: 600; letter-spacing: 0; }
@@ -3561,7 +3560,7 @@ details > summary, .site-main details > summary { font-family: var(--sans); font
 .site-main tbody th { border-bottom: 1px solid var(--rule); }
 .site-main td { color: var(--ink); border-color: var(--rule); }
 .site-main tbody tr:hover { background: var(--paper-2); }
-.site-main input, .site-main select { border: 1px solid var(--rule-strong); border-radius: 0; background: #fffdf7; color: var(--ink); font-family: var(--sans); }
+.site-main input, .site-main select { border: 1px solid var(--rule-strong); border-radius: 0; background: #ffffff; color: var(--ink); font-family: var(--sans); }
 .dependency-tabs button, .filter-button { border: 1px solid var(--rule-strong); background: transparent; color: var(--ink); font-family: var(--sans); font-size: 0.9rem; font-weight: 500; letter-spacing: 0; text-transform: none; padding: 0.45rem 0.8rem; }
 .dependency-tabs button[aria-pressed="true"], .filter-button-active, .filter-button-active:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 
@@ -3570,7 +3569,7 @@ details > summary, .site-main details > summary { font-family: var(--sans); font
 .site-header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 4rem; }
 .salarium-logo { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--ink); }
 .salarium-logo img { display: block; width: 2.25rem; height: 2.25rem; }
-.salarium-wordmark { font-family: var(--serif); font-size: 1.3rem; font-weight: 600; letter-spacing: 0; line-height: 1; }
+.salarium-wordmark { font-family: var(--sans); font-size: 1.3rem; font-weight: 600; letter-spacing: 0; line-height: 1; }
 .site-nav { display: none; align-items: center; gap: 1.6rem; }
 .site-nav a { color: var(--ink-2); font-size: 0.95rem; text-decoration: none; padding-block: 0.25rem; border-bottom: 1px solid transparent; }
 .site-nav a:hover { color: var(--ink); border-bottom-color: var(--ink-3); }
@@ -3590,7 +3589,7 @@ details > summary, .site-main details > summary { font-family: var(--sans); font
 /* Footer */
 .site-footer { margin-top: 6rem; border-top: 1px solid var(--ink); background: var(--paper-2); color: var(--ink-2); font-size: 0.95rem; }
 .site-footer-grid { display: grid; gap: 2rem; padding-block: 2.5rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
-.site-footer h2 { margin: 0 0 0.6rem; color: var(--ink); font-family: var(--serif); font-size: 1.05rem; font-weight: 600; }
+.site-footer h2 { margin: 0 0 0.6rem; color: var(--ink); font-family: var(--sans); font-size: 1.05rem; font-weight: 600; }
 .site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
 .site-footer a { color: var(--ink-2); text-decoration: none; }
 .site-footer a:hover { color: var(--gain); text-decoration: underline; }
@@ -3598,19 +3597,48 @@ details > summary, .site-main details > summary { font-family: var(--sans); font
 
 /* Home */
 .hp { padding-bottom: 2rem; }
-.hp-intro { display: grid; gap: 2.5rem; align-items: end; padding-block: clamp(2.5rem, 6vw, 4.5rem) 2.5rem; border-bottom: 1px solid var(--rule); }
-.hp-intro h1 { max-width: 20ch; }
+.hp-intro { display: grid; gap: 2.5rem; align-items: center; padding-block: clamp(2.25rem, 5vw, 4.75rem); border-bottom: 1px solid var(--rule); }
+.hp-intro #home-title { max-width: 17ch; font-size: clamp(2.65rem, 5.6vw, 4.65rem) !important; line-height: 1.02; letter-spacing: -.056em; margin: 0; }
+.research-credit { font-weight: 500; font-size: .9rem; color: var(--gain); margin-bottom: 1.25rem; }
+.research-credit span { padding-inline: .55rem; color: var(--rule-strong); }
+.hp-intro #home-title + p { max-width: 55ch; text-wrap: pretty; }
+.hp-intro .button-primary, .hp-actions .button-secondary { border-radius: .3rem; padding: .7rem 1.2rem; }
+.hp-intro .button-secondary { border-color: var(--rule-strong); }
+.hp-intro .button-primary { background: var(--gain); border-color: var(--gain); }
+.hp-intro .button-primary:hover { background: var(--ink); border-color: var(--ink); }
+.site-header .salarium-wordmark { letter-spacing: -.045em; font-size: 1.45rem; }
+.hp-verdict h2 { max-width: 21ch; margin-bottom: 1rem; }
+.hp-verdict p { color: var(--ink-2); margin-bottom: 1rem; }
+.hp-verdict .result-lead { font-size: 1.18rem; line-height: 1.52; color: var(--ink); }
+.hp .close-link { display: inline-block; font-size: .94rem; font-weight: 500; color: var(--gain); padding-block: .4rem; }
+.hp .close-link:hover { text-decoration: underline; }
+.hp #portfolios, #portfolios { scroll-margin-top: 5rem; }
+.account-scroll { overflow-x: auto; margin-block: 1rem; }
+.hp-accounts { min-width: 42rem; }
+.hp-accounts th:nth-child(2) { text-align: right; }
+.hp-accounts td:nth-child(3) { width: 41%; }
+.hp-two h3 + p { margin-bottom: 1rem; }
+.hp-contact dd { overflow-wrap: anywhere; }
+.hp-section .hp-note { max-width: 85ch; }
+@media (max-width: 899px) {
+  .hp-intro figure { display: none; }
+  .hp .hp-verdict { gap: 1.25rem; }
+  .hp .hp-section { padding-block: 2rem; }
+  .site-main .cmp-table { font-size: clamp(.79rem, 3.5vw, .94rem); }
+  .cmp-table :is(td,th) { padding-inline: .24rem; }
+  .hp .hp-contact dl { grid-template-columns: 1fr; }
+  .hp-two > *, .hp-verdict > * { min-width: 0; }
+}
 .hp-intro p { margin-top: 1.25rem; color: var(--ink-2); font-size: 1.15rem; }
 .hp-intro figure { margin: 0; }
-.hp-intro figure img { display: block; width: min(15rem, 60vw); height: auto; }
-.hp-intro figcaption { margin-top: 0.5rem; color: var(--ink-3); font-size: 0.85rem; max-width: 15rem; }
+.hp-intro figure img { display: block; width: clamp(14rem, 23vw, 18rem); height: auto; filter: grayscale(1) contrast(1.13); }
 .hp-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
-@media (min-width: 900px) { .hp-intro { grid-template-columns: 1fr auto; } }
+@media (min-width: 900px) { .hp-intro { grid-template-columns: 1fr auto; } .hp-intro figure { padding-right: 3vw; } }
 .hp-section { padding-block: 3rem; border-bottom: 1px solid var(--rule); }
 .hp-section > h2 { margin: 0 0 1rem; }
 .hp-verdict { display: grid; gap: 2rem; }
 @media (min-width: 900px) { .hp-verdict { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 3.5rem; } }
-.hp-verdict-answer { margin: 0 0 0.75rem; font-family: var(--serif); font-size: clamp(1.35rem, 2.4vw, 1.75rem); line-height: 1.3; color: var(--ink); max-width: 34ch !important; }
+.hp-verdict-answer { margin: 0 0 0.75rem; font-family: var(--sans); font-size: clamp(1.35rem, 2.4vw, 1.75rem); line-height: 1.3; color: var(--ink); max-width: 34ch !important; }
 .hp-verdict ul { margin: 1rem 0 0; padding-left: 1.1rem; display: grid; gap: 0.6rem; color: var(--ink-2); }
 .hp-verdict li::marker { color: var(--ink-3); }
 .cmp-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
@@ -3622,7 +3650,7 @@ details > summary, .site-main details > summary { font-family: var(--sans); font
 .cmp-table tbody th { font-weight: 400; color: var(--ink-2); }
 .cmp-table .neg { color: var(--loss); }
 .cmp-table .pos { color: var(--gain); }
-.cmp-table .worse { background: #f3e3dc; }
+.cmp-table .worse { background: #fcf4f3; }
 .hp-two { display: grid; gap: 2rem; }
 @media (min-width: 900px) { .hp-two { grid-template-columns: 1fr 1fr; gap: 3.5rem; } }
 .hp-steps { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.9rem; color: var(--ink-2); }
@@ -3635,7 +3663,7 @@ details > summary, .site-main details > summary { font-family: var(--sans); font
 .hp-accounts thead th { color: var(--ink-3); font-weight: 500; font-size: 0.85rem; border-bottom: 1px solid var(--ink); }
 .hp-accounts td.money { text-align: right; white-space: nowrap; }
 .hp-accounts small { display: block; color: var(--ink-3); font-size: 0.85rem; }
-.hp-status { margin: 0 0 1.25rem; padding: 0.75rem 1rem; border-left: 3px solid #8a5a12; background: #f3ead6; color: var(--ink); }
+.hp-status { margin: 0 0 1.25rem; padding: 0.75rem 1rem; border-left: 3px solid #8a5a12; background: #f8f5ef; color: var(--ink); }
 .hp-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
 .hp-links li { display: grid; gap: 0.15rem; padding: 0.9rem 0; border-bottom: 1px solid var(--rule); }
 @media (min-width: 760px) { .hp-links li { grid-template-columns: 16rem 1fr; gap: 1.5rem; } }
