@@ -18,10 +18,10 @@ export function VerdictReasons({ v, pit }: { v: Verdict; pit?: UniverseRow }) {
         <b>Risk.</b> It fell {pct(Math.abs(v.salarium.maxDrawdown))} from peak to trough (SPY: {pct(Math.abs(v.spy.maxDrawdown))}) and swung {pct(v.salarium.volatility, 0)} a year against {pct(v.spy.volatility, 0)}. It lost money in {listYears(v.losingYears)}{listYears(v.yearsBehindSpy) === listYears(v.losingYears) ? ", the only years it trailed SPY" : ` and trailed SPY in ${listYears(v.yearsBehindSpy)}`}. All of the gain came after 2022.
       </li>
       <li>
-        <b>Position sizing.</b> Both rules selected the same stocks. Using risk weights alone returned {pct(v.signalOff.annualReturn)} annually with a Sharpe ratio of {v.signalOff.sharpe.toFixed(2)}. Blending the score into the weights added {(signalGap * 100).toFixed(1)} percentage points a year. This test leaves selection unchanged.
+        <b>Position sizing.</b> Both rules selected the same stocks. Using risk weights alone returned {pct(v.signalOff.annualReturn)} annually with a Sharpe ratio of {v.signalOff.sharpe.toFixed(2)}. The annual difference from blending in the score was {(signalGap * 100).toFixed(2)} percentage points. This test leaves selection unchanged.
       </li>
       <li>
-        <b>Overlapping returns.</b> The simulation restarts its ten-session schedule each January. Three year-end intervals overlap the next holding period, counting 25 sessions twice in total. The published return and risk estimates are provisional pending a continuous-calendar rerun.
+        <b>Calendar correction.</b> The old run counted 25 sessions twice and restarted its trading clock in January. Keeping the ten-session cycle and holdings intact changed later selections and reduced annualized return from 48.2% to {pct(v.salarium.annualReturn)}.
       </li>
       <li>
         <b>Survivorship bias.</b> The 500 stocks are today&apos;s most liquid names, applied to past dates, so companies that later failed are missing.
@@ -46,7 +46,7 @@ export function ComparisonTable({ v }: { v: Verdict }) {
   ];
   return (
     <table className="cmp-table">
-      <caption>Simulated, {formatDate(v.period.start)} to {formatDate(v.period.end)}. Sharpe uses 10-day returns with no risk-free rate, the same way for both. SPY is buy-and-hold on adjusted closes. Shaded rows are where Salarium was worse.</caption>
+      <caption>Simulated, {formatDate(v.period.start)} to {formatDate(v.period.end)}. Sharpe uses ten-session returns with no risk-free rate, the same way for both. SPY is buy-and-hold on adjusted closes. Shaded rows are where Salarium was worse.</caption>
       <thead><tr><th scope="col">Measure</th><th scope="col">Salarium</th><th scope="col">SPY</th></tr></thead>
       <tbody>
         {rows.map(([label, salarium, spy, worse]) => (

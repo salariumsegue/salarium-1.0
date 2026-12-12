@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { loadReleaseSnapshot } from "@/lib/site-data";
+import report from "../../../public/data/continuous.json";
 
 export const metadata: Metadata = {
   title: "Research",
@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 };
 
 const destinations = [
+  { title: "Adaptive research lab", href: "/lab", description: "Follow the prediction ledger, competing models and weekly research trials." },
   {
     title: "Did it work? Returns and risk",
     description:
@@ -63,15 +64,15 @@ const nextIdeas = [
 ];
 
 export default function ResearchPage() {
-  const release = loadReleaseSnapshot();
-  const core = release.results.core_balanced;
+
+  const core = report.core;
 
   return (
     <main id="main-content" className="site-main research-index">
       <section className="page-section">
         <h1>What I tested and how it turned out</h1>
         <p className="research-lead">
-          Every return on these pages is simulated or paper-tracked; no real money is involved. The backtest covers {release.research.period} with {core.num_rebalances} out-of-sample rebalances. There is no live track record.
+          Every return on these pages is simulated or paper-tracked; no real money is involved. The backtest covers January 2021 through June 18, 2026 with {core.num_rebalances} out-of-sample rebalances. There is no live track record.
         </p>
         <ul className="hp-links" style={{ marginTop: "2rem" }}>
           {destinations.map((item) => (

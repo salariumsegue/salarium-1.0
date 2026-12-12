@@ -1,7 +1,7 @@
 // Plain answer to "did Salarium work?", computed from the published artifacts
 // so the wording on the site cannot drift away from the numbers.
 
-import type { HypotheticalAccountSnapshot, ReleaseSnapshot } from "@/lib/site-types";
+import report from "../../public/data/continuous.json";
 import type { PaperPortfolios } from "@/lib/paper-portfolios";
 
 const PERIODS_PER_YEAR = 252 / 10; // one point per 10-trading-day rebalance
@@ -48,10 +48,8 @@ function stats(values: number[]): SideStats {
   };
 }
 
-export function buildVerdict(account: HypotheticalAccountSnapshot, release: ReleaseSnapshot, paper: PaperPortfolios): Verdict {
-  const points = account.points;
-  const core = release.results.core_balanced;
-  const anchor = release.results.pure_risk_anchor;
+export function buildVerdict(paper: PaperPortfolios): Verdict {
+  const { points, core, anchor } = report;
   const spy = stats(points.map((point) => point.benchmark_value));
   const computed = stats(points.map((point) => point.value));
 
@@ -75,8 +73,8 @@ export function buildVerdict(account: HypotheticalAccountSnapshot, release: Rele
   const closes = Math.max(0, ...paper.portfolios.map((portfolio) => portfolio.observations.length));
 
   return {
-    period: { start: account.period.start, end: account.period.end, rebalances: core.num_rebalances },
-    // Headline figures come from the release record itself; volatility is the release's too.
+    period: { start: points[0].date, end: points.at(-1)!.date, rebalances: core.num_rebalances },
+    // Continuous calendar only. Daily continuation is shown separately.
     salarium: {
       annualReturn: core.annualized_net_return,
       volatility: core.annualized_net_volatility,
@@ -84,7 +82,7 @@ export function buildVerdict(account: HypotheticalAccountSnapshot, release: Rele
       maxDrawdown: core.max_drawdown,
       endingValue: computed.endingValue,
     },
-    spy: { ...spy, annualReturn: account.benchmark.statistics.annualized_total_return, maxDrawdown: account.benchmark.statistics.max_drawdown },
+    spy,
     signalOff: { annualReturn: anchor.annualized_net_return, sharpe: anchor.net_sharpe, maxDrawdown: anchor.max_drawdown },
     years,
     losingYears: years.filter((row) => row.salarium < 0).map((row) => row.year),
