@@ -1,9 +1,16 @@
 {
-  "benchmark": [],
+  "benchmark": [
+    {
+      "date": "2026-12-11",
+      "nav": 99900.09990009991
+    }
+  ],
+  "benchmark_ticker": "SMH",
+  "benchmark_units": 233.94164387905582,
   "config_sha256": "8616ec23910e4c8864c234db3561c827ff539526079ef6b786bf82b93d33d0ca",
-  "generated_at": "2026-12-09T02:08:13.441051+00:00",
-  "launch_after": "2026-12-08",
-  "message": "The AI Compute Build-out account begins at the first governed close after its launch date. No historical outcomes are backfilled.",
+  "generated_at": "2026-12-12T19:15:31.938741+00:00",
+  "launch_date": "2026-12-11",
+  "message": "Experimental paper account testing an AI-infrastructure thesis. It does not feed Core or any other account.",
   "paper_only": true,
   "policy_config": {
     "benchmark": "SMH",
@@ -26,17 +33,321 @@
     "transaction_cost_bps": 10
   },
   "portfolio": {
-    "controller": true,
+    "config_sha256": "8616ec23910e4c8864c234db3561c827ff539526079ef6b786bf82b93d33d0ca",
+    "days_underwater": 1,
     "description": "Top 10 of a point-in-time AI infrastructure universe (SEC industry codes for semis, equipment, memory, networking, servers, power and compute hosting), ranked by 12-1 momentum, maximum-diversification weights with a 25% signal blend, 15% stock and 40% bucket caps, 75% baseline equity and the 78% high-water-mark controller. Experimental; a test of a public thesis, not part of Core.",
     "experimental": true,
+    "high_water_mark": 100000,
     "key": "ai_buildout",
+    "last_prices": {
+      "AEHR": 44.779998779296875,
+      "AMD": 420.2799987792969,
+      "AXTI": 33.65999984741211,
+      "BIL": 91.51000213623047,
+      "DELL": 300.79998779296875,
+      "HNGE": 115.05999755859375,
+      "MU": 756.75,
+      "MXL": 43.599998474121094,
+      "PENG": 35.86000061035156,
+      "RNG": 67.86000061035156,
+      "SNDK": 85.58999633789062
+    },
+    "last_rebalance_date": "2026-12-11",
+    "launch_date": "2026-12-11",
+    "maximum_days_underwater": 1,
+    "maximum_drawdown": -0.0009990009990008542,
     "name": "AI Compute Build-out",
-    "observations": [],
-    "oil_budget": 0,
-    "signal": "momentum",
-    "status": "awaiting_launch"
+    "observations": [
+      {
+        "attribution": {
+          "cash": 0.0,
+          "cost": -99.90009990008548,
+          "equity": 0.0,
+          "oil": 0.0
+        },
+        "cost": 99.90009990008548,
+        "date": "2026-12-11",
+        "drawdown": -0.0009990009990008542,
+        "holdings": [
+          {
+            "price": 44.779998779296875,
+            "shares": 95.38713682135662,
+            "ticker": "AEHR",
+            "value": 4271.4358704209735,
+            "weight": 0.04275707306291394
+          },
+          {
+            "price": 420.2799987792969,
+            "shares": 20.307242637577254,
+            "ticker": "AMD",
+            "value": 8534.727910931853,
+            "weight": 0.08543262638842784
+          },
+          {
+            "price": 33.65999984741211,
+            "shares": 62.40722027075259,
+            "ticker": "AXTI",
+            "value": 2100.627024790946,
+            "weight": 0.021027276518157365
+          },
+          {
+            "price": 91.51000213623047,
+            "shares": 371.17291195632265,
+            "ticker": "BIL",
+            "value": 33966.03396603397,
+            "weight": 0.33999999999999997
+          },
+          {
+            "price": 300.79998779296875,
+            "shares": 29.42847872999947,
+            "ticker": "DELL",
+            "value": 8852.08604274948,
+            "weight": 0.08860938128792228
+          },
+          {
+            "price": 115.05999755859375,
+            "shares": 78.19797950619912,
+            "ticker": "HNGE",
+            "value": 8997.459331070235,
+            "weight": 0.09006456790401304
+          },
+          {
+            "price": 756.75,
+            "shares": 11.099913927232599,
+            "ticker": "MU",
+            "value": 8399.859864433269,
+            "weight": 0.08408259724297701
+          },
+          {
+            "price": 43.599998474121094,
+            "shares": 60.272845921877405,
+            "ticker": "MXL",
+            "value": 2627.8959902247907,
+            "weight": 0.02630523886215015
+          },
+          {
+            "price": 35.86000061035156,
+            "shares": 105.74962619946797,
+            "ticker": "PENG",
+            "value": 3792.181660057371,
+            "weight": 0.03795973841717428
+          },
+          {
+            "price": 67.86000061035156,
+            "shares": 129.896938113614,
+            "ticker": "RNG",
+            "value": 8814.806299672646,
+            "weight": 0.08823621105972317
+          },
+          {
+            "price": 85.58999633789062,
+            "shares": 111.49651066744704,
+            "ticker": "SNDK",
+            "value": 9542.985939714375,
+            "weight": 0.09552528925654089
+          }
+        ],
+        "nav": 99900.09990009991,
+        "rankings": [
+          {
+            "bucket": "memory_storage",
+            "score": 2.9186638290576257,
+            "ticker": "SNDK"
+          },
+          {
+            "bucket": "semiconductors",
+            "score": 1.8758953053925569,
+            "ticker": "MU"
+          },
+          {
+            "bucket": "semiconductors",
+            "score": 1.7676092400789924,
+            "ticker": "MXL"
+          },
+          {
+            "bucket": "semiconductors",
+            "score": 1.6276738818885836,
+            "ticker": "AXTI"
+          },
+          {
+            "bucket": "compute_hosting",
+            "score": 1.4910046556732652,
+            "ticker": "HNGE"
+          },
+          {
+            "bucket": "servers_hardware",
+            "score": 1.4446974356251174,
+            "ticker": "DELL"
+          },
+          {
+            "bucket": "compute_hosting",
+            "score": 1.432065448284471,
+            "ticker": "RNG"
+          },
+          {
+            "bucket": "semiconductor_equipment",
+            "score": 1.4294452929328068,
+            "ticker": "AEHR"
+          },
+          {
+            "bucket": "semiconductors",
+            "score": 1.3247452094754588,
+            "ticker": "AMD"
+          },
+          {
+            "bucket": "semiconductors",
+            "score": 1.0458295148481236,
+            "ticker": "PENG"
+          },
+          {
+            "bucket": "semiconductors",
+            "score": 0.9638085888465553,
+            "ticker": "ICHR"
+          },
+          {
+            "bucket": "memory_storage",
+            "score": 0.8030972683454922,
+            "ticker": "QMCO"
+          },
+          {
+            "bucket": "memory_storage",
+            "score": 0.7838391316762174,
+            "ticker": "STX"
+          },
+          {
+            "bucket": "semiconductors",
+            "score": 0.7395988974170624,
+            "ticker": "MRVL"
+          },
+          {
+            "bucket": "semiconductors",
+            "score": 0.739004682748553,
+            "ticker": "STM"
+          },
+          {
+            "bucket": "semiconductor_equipment",
+            "score": 0.7303415078143725,
+            "ticker": "COHU"
+          },
+          {
+            "bucket": "semiconductors",
+            "score": 0.7141284067696387,
+            "ticker": "UCTT"
+          },
+          {
+            "bucket": "semiconductors",
+            "score": 0.7104866027988406,
+            "ticker": "TXN"
+          },
+          {
+            "bucket": "memory_storage",
+            "score": 0.7076016085370371,
+            "ticker": "WDC"
+          },
+          {
+            "bucket": "power_electrical",
+            "score": 0.6942616413794258,
+            "ticker": "BE"
+          },
+          {
+            "bucket": "semiconductors",
+            "score": 0.6873541008217037,
+            "ticker": "DIOD"
+          },
+          {
+            "bucket": "servers_hardware",
+            "score": 0.6736409505208334,
+            "ticker": "PANW"
+          },
+          {
+            "bucket": "semiconductors",
+            "score": 0.6372755730983286,
+            "ticker": "VIAV"
+          },
+          {
+            "bucket": "networking_optical",
+            "score": 0.6281972578742956,
+            "ticker": "VICR"
+          },
+          {
+            "bucket": "networking_optical",
+            "score": 0.6250937450269083,
+            "ticker": "LITE"
+          }
+        ],
+        "rebalance": true,
+        "recorded_at": "2026-12-12T19:15:31.938741+00:00",
+        "return": -0.0009990009990008542,
+        "source_sha256": "7c804d44cb95a7aa98daa6339d5321838443a0a802ba459c07295f9f1b614fbb",
+        "trades": [
+          {
+            "dollars": 4271.4358704209735,
+            "ticker": "AEHR"
+          },
+          {
+            "dollars": 8534.727910931853,
+            "ticker": "AMD"
+          },
+          {
+            "dollars": 2100.627024790946,
+            "ticker": "AXTI"
+          },
+          {
+            "dollars": 33966.03396603397,
+            "ticker": "BIL"
+          },
+          {
+            "dollars": 8852.08604274948,
+            "ticker": "DELL"
+          },
+          {
+            "dollars": 8997.459331070235,
+            "ticker": "HNGE"
+          },
+          {
+            "dollars": 8399.859864433269,
+            "ticker": "MU"
+          },
+          {
+            "dollars": 2627.8959902247907,
+            "ticker": "MXL"
+          },
+          {
+            "dollars": 3792.181660057371,
+            "ticker": "PENG"
+          },
+          {
+            "dollars": 8814.806299672646,
+            "ticker": "RNG"
+          },
+          {
+            "dollars": 9542.985939714375,
+            "ticker": "SNDK"
+          }
+        ]
+      }
+    ],
+    "positions": {
+      "AEHR": 95.38713682135662,
+      "AMD": 20.307242637577254,
+      "AXTI": 62.40722027075259,
+      "BIL": 371.17291195632265,
+      "DELL": 29.42847872999947,
+      "HNGE": 78.19797950619912,
+      "MU": 11.099913927232599,
+      "MXL": 60.272845921877405,
+      "PENG": 105.74962619946797,
+      "RNG": 129.896938113614,
+      "SNDK": 111.49651066744704
+    },
+    "starting_capital": 100000,
+    "status": "active_paper",
+    "total_costs": 99.90009990008548
   },
   "schema_version": "1.0",
-  "signal_date": null,
-  "status": "awaiting_launch"
+  "signal_date": "2026-12-11",
+  "starting_capital": 100000,
+  "status": "active_paper",
+  "transaction_cost_bps": 10,
+  "universe_members": 412
 }
