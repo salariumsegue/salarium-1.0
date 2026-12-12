@@ -21,6 +21,9 @@ export function VerdictReasons({ v, pit }: { v: Verdict; pit?: UniverseRow }) {
         <b>Position sizing.</b> Both rules selected the same stocks. Using risk weights alone returned {pct(v.signalOff.annualReturn)} annually with a Sharpe ratio of {v.signalOff.sharpe.toFixed(2)}. Blending the score into the weights added {(signalGap * 100).toFixed(1)} percentage points a year. This test leaves selection unchanged.
       </li>
       <li>
+        <b>Overlapping returns.</b> The simulation restarts its ten-session schedule each January. Three year-end intervals overlap the next holding period, counting 25 sessions twice in total. The published return and risk estimates are provisional pending a continuous-calendar rerun.
+      </li>
+      <li>
         <b>Survivorship bias.</b> The 500 stocks are today&apos;s most liquid names, applied to past dates, so companies that later failed are missing.
         {pit && typeof pit.annualized_net_return_liquid500 === "number" && typeof pit.annualized_net_return_broad_pit === "number" && (
           <> When an earlier version was re-run on stocks as they were actually listed at the time, its return fell from {pct(pit.annualized_net_return_liquid500)} to {pct(pit.annualized_net_return_broad_pit)} a year and the ranking correlation turned negative.</>

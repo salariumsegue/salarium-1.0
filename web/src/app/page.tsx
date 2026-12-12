@@ -44,7 +44,7 @@ export default function HomePage() {
           <div>
             <h2 id="verdict-title">Higher returns came with deeper losses</h2>
             <p className="result-lead">The backtest earned {pct(v.salarium.annualReturn)} a year after costs. At its worst, the account lost {pct(Math.abs(v.salarium.maxDrawdown))} from its peak.</p>
-            <p>All the gains came after 2022. Selecting the universe using today&apos;s liquid stocks also leaves out companies that disappeared. The paper accounts track how these rules perform going forward.</p>
+            <p>The historical test uses today&apos;s stock universe and counts some trading days twice across three year ends. Treat the figures as provisional. The paper accounts follow a separate calendar.</p>
             <Link className="close-link" href="#portfolios">Paper record · {v.forward.closes} {v.forward.closes === 1 ? "close" : "closes"}{lastClose && ` through ${formatDate(lastClose)}`} ↘</Link>
           </div>
           <div>
