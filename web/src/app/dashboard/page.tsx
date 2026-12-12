@@ -18,7 +18,7 @@ export default function DashboardPage() {
   return (
     <main id="main-content" className="site-main research-page">
       <section className="site-container">
-        <h1>The 4 paper portfolios</h1>
+        <h1>Paper portfolios</h1>
         <p className="research-lead">
           Core, Defensive, Drawdown Control and the experimental Oil Diversifier
           each started with $100,000 on the same day and follow their own published
@@ -26,9 +26,9 @@ export default function DashboardPage() {
         </p>
         <PortfolioDashboard data={data} />
         <section className="rs-section" aria-labelledby="ai-account">
-          <h2 id="ai-account">A fifth, experimental account: AI Compute Build-out</h2>
+          <h2 id="ai-account">AI Compute Build-out</h2>
           <p>
-            A separate $100,000 paper account tests a rules-based version of the AI-infrastructure thesis: the 10 strongest chip, memory, networking, server, power and hosting stocks, against SMH. It runs on its own file so it can never change the four accounts above.{" "}
+            A separate $100,000 paper account tests a rules-based version of the AI-infrastructure thesis: ten infrastructure stocks ranked by 12–1 momentum, measured against SMH. It runs on its own file so it can never change the four accounts above.{" "}
             <Link href="/research/ai-buildout">Read the backtest, the gates and the account&apos;s record</Link>.
           </p>
         </section>

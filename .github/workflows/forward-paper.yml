@@ -1,12 +1,6 @@
 name: Salarium Forward Paper Close
 
 on:
-  # Re-evaluate the latest eligible close when the feed adapter is repaired.
-  # Published snapshots never match this filter.
-  push:
-    branches: [main]
-    paths:
-      - src/data_sources/yahoo_market_data.py
   schedule:
     - cron: "30 18 * * 1-5"
       timezone: "America/New_York"
@@ -60,6 +54,9 @@ jobs:
         # Experimental: a failure here must never block the four governed accounts.
         continue-on-error: true
         run: python scripts/run_ai_paper_portfolio.py
+
+      - name: Reconcile closing values and preserve prior observations
+        run: python scripts/check_paper_history.py
 
       - name: Preserve any new rebalance decision
         run: python scripts/export_decision_archive.py --include-working
