@@ -1,0 +1,78 @@
+name: Daily research close
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "15 19 * * 1-5"
+      timezone: America/New_York
+    - cron: "15 22 * * 1-5"
+      timezone: America/New_York
+  push:
+    branches: [main]
+    paths: ['lab/close.py', 'lab/ledger.py']
+  pull_request:
+    paths: ['lab/close.py', 'lab/ledger.py']
+permissions:
+  contents: read
+concurrency:
+  group: research-close-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  calculate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python -m lab.close
+      - name: Stage only derived research records
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          mkdir -p /tmp/records
+          for file in web/public/data/continuation.json web/public/data/lab.json; do
+            if test -f "$file"; then cp "$file" /tmp/records/; fi
+          done
+          if test -d research_ledger; then cp -R research_ledger /tmp/records/; fi
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          name: derived
+          path: /tmp/records
+          retention-days: 2
+  publish:
+    needs: calculate
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: derived
+          path: /tmp/records
+      - run: |
+          set -eu
+          for file in continuation.json lab.json; do
+            if test -f "/tmp/records/$file"; then
+              cp "/tmp/records/$file" web/public/data/
+              git add "web/public/data/$file"
+            fi
+          done
+          if test -d /tmp/records/research_ledger; then
+            mkdir -p research_ledger
+            cp -Rn /tmp/records/research_ledger/. research_ledger/
+            git add -f research_ledger
+          fi
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publish dated research observations"
+          git push origin HEAD:main
