@@ -9,6 +9,7 @@ const SRC = path.join(ROOT, "src");
 const DATA = path.join(ROOT, "public", "data");
 
 const ROUTES = new Map([
+  ["/lab", "src/app/lab/page.tsx"],
   ["/dashboard", "src/app/dashboard/page.tsx"],
   ["/replay", "src/app/replay/page.tsx"],
   ["/research/courtroom", "src/app/research/courtroom/page.tsx"],
@@ -25,6 +26,8 @@ const PRIMARY_NAV_ROUTES = ["/dashboard", "/research", "/methodology"];
 
 const ALLOWED_INTERNAL = new Set([
   ...ROUTES.keys(),
+  "/data/challengers.json",
+  "/data/continuous.json",
   "/data/paper_portfolios.json",
   "/data/paper_portfolio_ai.json",
   "/data/ai_buildout_research.json",

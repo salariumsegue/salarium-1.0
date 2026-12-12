@@ -6,16 +6,13 @@ import path from "node:path";
 import HistoricalAccountChart from "@/components/historical-account-chart";
 import { ComparisonTable, YearTable } from "@/components/verdict";
 import type { PaperPortfolios } from "@/lib/paper-portfolios";
-import { loadHypotheticalAccountSnapshot, loadReleaseSnapshot } from "@/lib/site-data";
 import { formatDate } from "@/lib/format";
 import { BUILD_TIME_MS, CONTACT_EMAIL, GITHUB_URL, ISSUES_URL, LINKEDIN_URL } from "@/lib/site-config";
 import { buildVerdict, pct, usd } from "@/lib/verdict";
 
 export default function HomePage() {
   const paper = JSON.parse(fs.readFileSync(path.join(process.cwd(), "public/data/paper_portfolios.json"), "utf8")) as PaperPortfolios;
-  const release = loadReleaseSnapshot();
-  const account = loadHypotheticalAccountSnapshot();
-  const v = buildVerdict(account, release, paper);
+  const v = buildVerdict(paper);
 
   const lastClose = paper.signal_date;
   const daysSinceClose = lastClose ? Math.floor((BUILD_TIME_MS - new Date(`${lastClose}T00:00:00Z`).getTime()) / 86_400_000) : 0;
@@ -42,9 +39,9 @@ export default function HomePage() {
       <section className="site-container hp-section" aria-labelledby="verdict-title">
         <div className="hp-verdict">
           <div>
-            <h2 id="verdict-title">Higher returns came with deeper losses</h2>
+            <h2 id="verdict-title">Higher returns, twice the drawdown</h2>
             <p className="result-lead">The backtest earned {pct(v.salarium.annualReturn)} a year after costs. At its worst, the account lost {pct(Math.abs(v.salarium.maxDrawdown))} from its peak.</p>
-            <p>The historical test uses today&apos;s stock universe and counts some trading days twice across three year ends. Treat the figures as provisional. The paper accounts follow a separate calendar.</p>
+            <p>The corrected test ends June 18, 2026. SPY earned {pct(v.spy.annualReturn)} annually with a higher Sharpe ratio. The stock universe still favors survivors.</p>
             <Link className="close-link" href="#portfolios">Paper record · {v.forward.closes} {v.forward.closes === 1 ? "close" : "closes"}{lastClose && ` through ${formatDate(lastClose)}`} ↘</Link>
           </div>
           <div>
@@ -56,14 +53,14 @@ export default function HomePage() {
 
       <section className="site-container hp-section" aria-labelledby="history-title">
         <h2 id="history-title">Growth of $100,000</h2>
-        <p className="hp-note">Hover or tap the chart to read any rebalance date. Both lines include dividends; Salarium also pays modeled trading costs. Taxes and market impact beyond those costs are left out.</p>
-        <div className="hp-chart"><HistoricalAccountChart snapshot={account} /></div>
-        <div className="hp-two" style={{ marginTop: "2rem" }}>
+        <div className="hp-chart"><HistoricalAccountChart /></div>
+        <h3 style={{ marginTop: "2rem" }}>Historical test through June 18, 2026</h3>
+        <div className="hp-two" style={{ marginTop: "1rem" }}>
           <YearTable v={v} />
           <div>
             <h3>How much did the score matter?</h3>
-            <p>Across all {v.period.rebalances} rebalances, the two weighting rules held the same stocks. Removing the score from position sizing reduced annual return from {pct(v.salarium.annualReturn)} to {pct(v.signalOff.annualReturn)}. Both Sharpe ratios rounded to {v.salarium.sharpe.toFixed(2)}.</p>
-            <p>That comparison isolates sizing. A separate test of the rankings found little predictive power after accounting for momentum and volatility.</p>
+            <p>Across all {v.period.rebalances} rebalances, the two weighting rules held the same stocks. Annualized returns were {pct(v.salarium.annualReturn, 2)} with the blend and {pct(v.signalOff.annualReturn, 2)} using risk weights alone.</p>
+            <p>That comparison isolates sizing. In a separate test, adjusting for momentum and volatility left little evidence of predictive power.</p>
             <a href={GITHUB_URL + "/blob/main/docs/attribution-dec2026.md"}>Read the ranking test</a>
           </div>
         </div>
@@ -77,7 +74,7 @@ export default function HomePage() {
               <li><b>Score.</b> A random-forest model, trained on 2018–2026 prices and frozen since August 2026, scores 500 liquid US stocks on how they are likely to rank against each other over the next 20 trading days. The score determines rank.</li>
               <li><b>Pick.</b> The 10 highest-ranked stocks go in. A holding stays as long as it ranks in the top 15, which cuts trading.</li>
               <li><b>Weight.</b> Weights come 75% from a risk model (60-day covariance, so stocks that move together share a budget) and 25% from the score. No stock can be more than 18%.</li>
-              <li><b>Scale.</b> When the portfolio&apos;s expected volatility is high, part of it moves to cash. In the backtest it was 53% invested on average.</li>
+              <li><b>Scale.</b> The historical regime rule averaged 53% in equities. The daily simulation uses a neutral 75% target.</li>
             </ol>
             <p className="hp-note" style={{ marginTop: "1rem" }}><Link href="/methodology">Every setting, and why it was chosen</Link></p>
           </div>
@@ -125,6 +122,7 @@ export default function HomePage() {
       <section className="site-container hp-section" aria-labelledby="more-title">
         <h2 id="more-title">Research archive</h2>
         <ul className="hp-links">
+          <li><Link href="/lab">Research lab</Link><span>Compare learning models with momentum and inspect the dated forecasts.</span></li>
           <li><Link href="/replay">Past rebalances</Link><span>The rankings, holdings and limits the model had on each rebalance date.</span></li>
           <li><Link href="/research/ai-buildout">The AI build-out test</Link><span>How the exposure rule limited participation in the semiconductor rally.</span></li>
           <li><a href="/api/evidence-bundle" download>Download the research bundle</a><span>Model card, saved rebalances and the data behind each number on this page.</span></li>
