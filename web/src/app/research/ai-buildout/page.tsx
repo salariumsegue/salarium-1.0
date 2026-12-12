@@ -166,7 +166,17 @@ export default function AiBuildoutPage() {
           <p className="research-muted">Log scale, month-end values, after 10 bps trading costs. The strategy averaged {percent(research.portfolio.average_equity_exposure, 0)} in stocks. SMH, QQQ and SPY stayed fully invested.</p>
           <h3>Why exposure fell so far</h3>
           <p>At a portfolio high, the rule puts three times the 22% cushion into stocks. That caps the target at 66% even though the stated limit is 75%. After a 15% loss, the target falls to 24.7%. After a 20% loss, it falls to 7.5%. The rest earns the Treasury bill return, so a market rebound can take a long time to reach the portfolio.</p>
-          <p>Removing both limits raised annual return to 22.6%, but the worst loss reached 68.8%. A fixed 75% allocation would isolate the effect of the drawdown rule.</p>
+          <p>The controller held less than 10% in stocks for 588 of 1,367 sessions. Raising exposure improved returns but reduced Sharpe and more than doubled the worst loss.</p>
+          <table className="cmp-table">
+            <caption>Exploratory replay, January 2021 to June 2026. All 137 baskets matched. Fixed targets reset at each rebalance. All variants include the same 10 basis point trading cost rate.</caption>
+            <thead><tr><th scope="col">Equity rule</th><th scope="col">Annual return</th><th scope="col">Sharpe</th><th scope="col">Max drawdown</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Controller</th><td>14.1%</td><td>0.89</td><td>−21.9%</td></tr>
+              <tr><th scope="row">Fixed 66%</th><td>18.8%</td><td>0.69</td><td>−51.5%</td></tr>
+              <tr><th scope="row">Fixed 75%</th><td>20.2%</td><td>0.68</td><td>−56.7%</td></tr>
+              <tr><th scope="row">Fixed 100%</th><td>22.6%</td><td>0.66</td><td>−68.8%</td></tr>
+            </tbody>
+          </table>
         </section>
 
         <section className="rs-section" aria-labelledby="aib-compare">
