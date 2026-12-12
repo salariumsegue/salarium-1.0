@@ -138,7 +138,7 @@ export default function AiBuildoutPage() {
     <main id="main-content" className="site-main research-page">
       <section className="site-container">
         <h1>
-          Betting on the AI build-out.
+          AI infrastructure
           <br />
           {research.verdict === "passed_all_gates" ? "It cleared every gate." : `It passed ${passed} of ${research.gates.length} gates.`}
         </h1>
@@ -163,7 +163,10 @@ export default function AiBuildoutPage() {
         <section className="rs-section" aria-labelledby="aib-growth">
           <h2 id="aib-growth">Growth of $100,000</h2>
           <GrowthChart research={research} />
-          <p className="research-muted">Log scale, month-end values, after 10 bps trading costs. The strategy holds at most 75% in stocks and the rest in Treasury bills, and cuts stocks as it falls toward 78% of its previous high, reaching zero there. That rule kept its average stock exposure to {percent(research.portfolio.average_equity_exposure, 0)}, which is why its drawdown is small and its return lags. SMH, QQQ and SPY are fully invested buy-and-hold.</p>
+          <p className="research-muted">Log scale, month-end values, after 10 bps trading costs. The strategy averaged {percent(research.portfolio.average_equity_exposure, 0)} in stocks. SMH, QQQ and SPY stayed fully invested.</p>
+          <h3>Why exposure fell so far</h3>
+          <p>At a portfolio high, the rule puts three times the 22% cushion into stocks. That caps the target at 66% even though the stated limit is 75%. After a 15% loss, the target falls to 24.7%. After a 20% loss, it falls to 7.5%. The rest earns the Treasury bill return, so a market rebound can take a long time to reach the portfolio.</p>
+          <p>Removing both limits raised annual return to 22.6%, but the worst loss reached 68.8%. A fixed 75% allocation would isolate the effect of the drawdown rule.</p>
         </section>
 
         <section className="rs-section" aria-labelledby="aib-compare">
@@ -239,12 +242,12 @@ export default function AiBuildoutPage() {
           <h2 id="aib-paper">The paper account</h2>
           {paper.status === "active_paper" && lastObservation ? (
             <p>
-              The account started with $100,000 and was worth ${Math.round(lastObservation.nav).toLocaleString("en-US")} on {lastObservation.date}
+              This account uses 12–1 momentum for selection. The account started with $100,000 and was worth ${Math.round(lastObservation.nav).toLocaleString("en-US")} on {lastObservation.date}
               {lastBenchmark ? `, against $${Math.round(lastBenchmark.nav).toLocaleString("en-US")} in SMH` : ""}. It is marked experimental and never feeds Core. <Link href="/dashboard">See all paper portfolios</Link>.
             </p>
           ) : (
             <p>
-              The paper account begins at the first market close after {paper.launch_after}, with $100,000 and the same costs as the other accounts. No earlier results are backfilled. Because the Salarium broad model is not run every night, the paper account ranks by 12-1 momentum, the model-free check in the table above.
+              The account is waiting for its first verified close after {paper.launch_after}, with $100,000 and the same costs as the other accounts. No earlier results are backfilled. Because the Salarium broad model is not run every night, the paper account ranks by 12-1 momentum, the model-free check in the table above.
             </p>
           )}
         </section>

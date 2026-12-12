@@ -1,0 +1,26 @@
+# What the Salarium score contributed
+
+Exploratory analysis, 12 December 2026. This uses historical Liquid-500 research outputs. The universe and the decisions made after viewing these years limit what the results can establish.
+
+## Position sizing
+
+All 139 stock baskets matched between the 0% and 25% score blends in the maximum-diversification strategy with legacy risk scaling. Annualized net return rose from 46.13% to 48.22%, Sharpe moved from 1.2989 to 1.2979 and drawdown deepened from 47.97% to 49.56%. The paired mean net improvement per ten sessions was 7.6 basis points (approximate 95% interval −3.4 to +18.7). Both policies used model selection.
+
+## Ranking
+
+On each rebalance date, rank the 20-session out-of-sample score and future 20-session return among names with available history. Regress each set of ranks on the same ranks of trailing 20-session volatility, 20-session momentum and 252-to-21-session momentum. Correlate the two residuals, then average across dates with equal date weights. This removes linear rank exposures before any portfolio construction. Sector and other nonlinear exposures remain.
+
+| Dates | Rebalances | Raw mean rank correlation | Adjusted mean | Adjusted 95% interval |
+| --- | ---: | ---: | ---: | ---: |
+| Jan 2021 to May 2026 | 139 | 0.01071 | 0.00171 | −0.01181 to 0.01523 |
+| Jan 2024 onward | 62 | 0.04931 | 0.00873 | −0.01281 to 0.03026 |
+
+Both intervals include zero. The recent window is a subset. Neither result establishes independent predictive power or rules out a small edge. This measures cross-sectional ranking across the eligible sample. A tradable top-ten momentum comparison still requires matched turnover, exposure, costs and execution dates.
+
+Run `python scripts/audit_rank_signal.py` from the research checkout with the three local CSV inputs named in the script. Large inputs are outside the public release. Intervals use Bartlett HAC with four lags and a normal approximation to account for overlapping targets.
+
+## AI exposure
+
+The programmed equity target is min(75%, max(0, 3 × (1 − 0.78 × peak / NAV))). With NAV at or below its high the largest possible target is 66%. At drawdowns of 10%, 15%, 20% and 22%, the targets are 40%, 24.71%, 7.5% and zero. At zero, recovery depends on Treasury income until the next allocation. A gap can still breach the floor.
+
+The historical 19.02% average therefore reflects a path-dependent rule. The full-investment variant returned 22.6% with a 68.8% maximum loss versus 14.1% and 21.9% under the controller. Removing cash and the controller together cannot identify their separate effects. Compare fixed 75%, fixed 66% and the existing controller with identical selected names and transaction costs before changing any live rule. The experimental paper account uses momentum, so it cannot validate the model-ranked backtest.
