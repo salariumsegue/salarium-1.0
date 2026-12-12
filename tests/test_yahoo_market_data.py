@@ -217,3 +217,21 @@ def test_reshape_drops_single_unusable_bar_instead_of_failing() -> None:
         )
     )
     assert kept == {("AAPL", "2025-01-03"), ("MSFT", "2025-01-02")}
+
+
+def test_unavailable_screen_name_never_poison_strict_cache(tmp_path, capsys):
+    def download(**kwargs):
+        raw = make_yahoo_response()
+        raw[("Open", "MSFT")] = 0.0
+        return raw
+
+    request = MarketDataRequest.create(["AAPL", "MSFT"], "2025-01-01", "2025-02-01")
+    screen = YahooMarketDataProvider(tmp_path, downloader=download,
+                                     optional_symbols=frozenset({"MSFT"}))
+    assert set(screen.fetch(request)["ticker"]) == {"AAPL"}
+    assert "unavailable screen symbols: MSFT" in capsys.readouterr().err
+    assert not screen.cache_path(request).exists()
+    for optional in (frozenset(), frozenset({"AAPL"})):
+        with pytest.raises(RuntimeError, match="MSFT"):
+            YahooMarketDataProvider(tmp_path, downloader=download,
+                                    optional_symbols=optional).fetch(request)
