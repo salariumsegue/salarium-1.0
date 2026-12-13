@@ -67,4 +67,4 @@ insider 2025q2: 392094 rows so far
 insider 2025q3: 400831 rows so far
 insider 2025q4: 408013 rows so far
 insider 2026q1: 415538 rows so far
-{"quarters": 69, "first": "2009q1", "last": "2026q1", "missing": ["2026q2", "2026q3", "2026q4"], "rows": 415538, "part": "insider", "seconds": 355, "http": {"200": 69, "404": 3}, "finished": "2026-12-13T03:36:20+00:00"}
+{"quarters": 69, "first": "2009q1", "last": "2026q1", "missing": ["2026q2", "2026q3", "2026q4"], "rows": 415538, "part": "insider", "seconds": 278, "http": {"200": 69, "404": 3}, "finished": "2026-12-13T04:20:54+00:00"}
