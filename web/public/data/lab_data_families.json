@@ -47,7 +47,7 @@
       "key": "estimate_revisions",
       "name": "Earnings estimate revisions",
       "source": "Yahoo consensus EPS trend",
-      "status": "in_preparation",
+      "status": "collecting",
       "used_by": "Discovery engine, after enough history builds up",
       "detail": "Free revision history is not available, so this is a forward-only record. It cannot be tested on any date before collection starts."
     }
