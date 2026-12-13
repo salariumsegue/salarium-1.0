@@ -35,7 +35,6 @@ if str(ROOT) not in sys.path:
 
 FACTS_URL = "https://www.sec.gov/Archives/edgar/daily-index/xbrl/companyfacts.zip"
 TICKERS_URL = "https://www.sec.gov/files/company_tickers.json"
-DEFAULT_AGENT = "Salarium Research/2.0 (+https://github.com/salariumsegue/salarium-1.0/issues)"
 FORMS = {"10-K", "10-Q", "10-K/A", "10-Q/A", "10-KT"}
 TAGS = {
     "us-gaap": [
@@ -193,7 +192,8 @@ def main() -> int:
     p.add_argument("--skip-prices", action="store_true")
     a = p.parse_args()
     a.output.mkdir(parents=True, exist_ok=True)
-    agent = os.getenv("SEC_USER_AGENT", "").strip() or DEFAULT_AGENT
+    from lab.sec_agent import user_agent
+    agent = user_agent()
     session = requests.Session()
     session.headers.update({"User-Agent": agent, "Accept-Encoding": "gzip, deflate"})
     tickers = universe(a.membership, a.since)

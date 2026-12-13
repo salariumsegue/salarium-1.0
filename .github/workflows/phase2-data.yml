@@ -12,6 +12,7 @@ on:
     paths:
       - .github/workflows/phase2-data.yml
       - scripts/fetch_phase2_data.py
+      - lab/sec_agent.py
 
 permissions:
   contents: write
@@ -33,7 +34,7 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - name: Fetch SEC facts and prices
         env:
-          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || 'Salarium Research/2.0 (+https://github.com/salariumsegue/salarium-1.0/issues)' }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
         run: python scripts/fetch_phase2_data.py 2>&1 | tee fetch.log
       - name: Store inputs on the data branch
         if: always()
