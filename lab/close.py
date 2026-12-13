@@ -1,5 +1,6 @@
 """Daily hypothetical continuation. Never writes to any official account."""
 import json
+import os
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -69,6 +70,20 @@ def mark(weights, changes):
     return growth, {t: v / growth for t, v in values.items()}
 
 
+def executable(target, quotes, held):
+    """Unfilled new stock slots stay in BIL. Never assume a held exit price."""
+    result = target.copy()
+    for ticker in set(target) | set(held):
+        price = quotes.get(ticker, np.nan)
+        if np.isfinite(price) and price > 0:
+            continue
+        if ticker in held or ticker == "BIL":
+            raise ValueError(f"Invalid execution mark for {ticker}")
+        print("Unfilled entry, retained in BIL", ticker)
+        result["BIL"] += result.pop(ticker)
+    return result
+
+
 def extend(config, model, base, old, prices, returns, score):
     if old and (old["model"] != model or old["base"] != base):
         raise ValueError("Model or historical base changed")
@@ -94,6 +109,7 @@ def extend(config, model, base, old, prices, returns, score):
                 raise ValueError(f"Covariance failed for {signal}")
             target = {t: .75*w for t, w in base_weights.items() if w > 0}
             target["BIL"] = .25
+            target = executable(target, prices.loc[day], weights)
             cost = sum(abs(weights.get(t, 0) - target.get(t, 0)) for t in weights.keys() | target.keys())
             value *= 1 - .001 * cost
             weights = target
@@ -110,9 +126,11 @@ def main():
     print("CLOSE", result["points"][-1], "sessions", len(result["points"]), flush=True)
     if feed[3] != result:
         atomic_json_dump(result, OUTPUT)
-    if Path("lab/ledger.py").exists():
-        from lab.ledger import capture
-        capture(feed[4], feed[6], feed[1], now)
+    if os.getenv("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+            print("chart_ready=true", file=output)
+    from lab.ledger import capture
+    capture(feed[4], feed[6], feed[1], now)
 
 
 if __name__ == "__main__":

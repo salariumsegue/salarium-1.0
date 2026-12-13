@@ -69,3 +69,15 @@ def test_continuous_release():
     assert len(points)==138 and points[-1]["date"]=="2026-06-18"
     assert all(a["date"] < b["date"] for a,b in zip(points,points[1:]))
     assert np.isclose((points[-1]["value"]/100000)**(25.2/137)-1,data["core"]["annualized_net_return"])
+
+
+def test_execution_requires_actual_quotes():
+    from lab.close import executable
+    target = {"BIL": .25, "A": .5, "B": .25}
+    quotes = {"BIL": 91., "A": 34., "B": np.inf}
+    assert executable(target, quotes, {"BIL": 1.}) == {"A": .5, "BIL": .5}
+    assert target["BIL"] == .25
+    with pytest.raises(ValueError):
+        executable(target, quotes, {"B": 1.})
+    with pytest.raises(ValueError):
+        executable(target, {"A": 40.}, {})
