@@ -66,7 +66,7 @@ def placebo_p(score_: pd.Series, panel: pd.DataFrame, observed: float, seed: int
 
 def long_short(score_: pd.Series, panel: pd.DataFrame, bps: float) -> pd.Series:
     """Top-minus-bottom quintile, equal weight, monthly, net of turnover costs."""
-    df = pd.DataFrame(dict(date=panel.date, ticker=panel.ticker, s=score_, r=panel.fwd)).dropna()
+    df = pd.DataFrame(dict(date=panel.date, ticker=panel.ticker, s=score_, r=panel.fwd)).dropna(subset=["s"])
     prev = pd.Series(dtype=float)
     out = {}
     for d, g in df.groupby("date"):
@@ -76,6 +76,8 @@ def long_short(score_: pd.Series, panel: pd.DataFrame, bps: float) -> pd.Series:
         long, short = g[q > 0.8], g[q <= 0.2]
         if long.empty or short.empty:   # heavy ties (for example, most firms with no insider buying)
             continue
+        if long.r.isna().any() or short.r.isna().any():
+            return pd.Series(dtype=float)  # no passing cost test without exit marks
         w = pd.concat([pd.Series(1 / len(long), index=long.ticker.values),
                        pd.Series(-1 / len(short), index=short.ticker.values)])
         turnover = w.sub(prev, fill_value=0).abs().sum()
@@ -88,12 +90,16 @@ def attack(spec: dict, panels: dict[str, pd.DataFrame], protocol: dict, trials: 
            ic_history: dict | None = None) -> dict:
     """Run every discovery-window attack. Returns metrics, attacks and the verdict."""
     d0, d1 = protocol["discovery"]
+    panels = {k: v[v.exit_date <= pd.Timestamp(d1)] if "exit_date" in v else v
+              for k,v in panels.items() if v is not None}
     pit = panels["pit"]
     window = pit[(pit.date >= pd.Timestamp(d0)) & (pit.date <= pd.Timestamp(d1))]
     s = score(window, spec, ic_history)
     ic = ic_series(s, window)
     mean, t = float(ic.mean()) if len(ic) else float("nan"), nw_t(ic)
     coverage = float(s.notna().groupby(window.date).mean().mean()) if len(s) else 0.0
+    if "member_count" in window and len(window):
+        coverage = float((s.notna().groupby(window.date).sum() / window.groupby("date").member_count.first()).mean())
     attacks = []
     attacks.append(_attack("coverage", coverage >= 0.5, coverage, ">= 0.50",
                            "Share of point-in-time members with a usable value"))
@@ -159,6 +165,8 @@ def holdout(spec: dict, panels: dict[str, pd.DataFrame], protocol: dict, ic_hist
     h0, h1 = protocol["holdout"]
     pit = panels["pit"]
     w = pit[(pit.date >= pd.Timestamp(h0)) & (pit.date <= pd.Timestamp(h1))]
+    if "exit_date" in w:
+        w = w[w.exit_date <= pd.Timestamp(h1)]
     ic = ic_series(score(w, spec, ic_history), w)
     t = nw_t(ic)
     return dict(ic_mean=round(float(ic.mean()), 5), t=round(t, 3), months=len(ic),

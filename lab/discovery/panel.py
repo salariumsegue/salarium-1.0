@@ -165,15 +165,18 @@ def _quarter_features(facts: pd.DataFrame, keys: pd.DataFrame, lag_days: int) ->
         for k, name in ((0, "q0"), (1, "q1"), (4, "q4"), (5, "q5")):
             series[name] = g.val.shift(k)
             series[name + "_end"] = g.end.shift(k)
+            series[name + "_known"] = g.known.shift(k)
         for name, s in series.items():
             part[name] = s
         part = part.sort_values("known")
         left = keys.reset_index().sort_values("date")
         hit = pd.merge_asof(left, part[["ticker", "known", "end", "q0", "q1", "q4", "q5",
-                                        "q1_end", "q4_end", "q5_end"]],
+                                        "q1_end", "q4_end", "q5_end", "q1_known", "q4_known", "q5_known"]],
                             left_on="date", right_on="known", by="ticker", direction="backward")
         hit = hit.set_index("index")
         ok = (hit.date - hit.end).dt.days <= QUARTER_MAX_AGE_DAYS
+        for col in ("q1_known", "q4_known", "q5_known"):
+            ok &= hit[col] <= hit.date
         ok &= (hit.end - hit.q4_end).dt.days.between(350, 380)
         ok &= (hit.end - hit.q1_end).dt.days.between(80, 100)
         ok &= (hit.q1_end - hit.q5_end).dt.days.between(350, 380)
@@ -237,17 +240,17 @@ def price_features(inp: Inputs, dates: list[pd.Timestamp]) -> dict[pd.Timestamp,
             cov = window.sub(window.mean()).mul(m - m.mean(), axis=0).mean()
             beta = cov / m.var(ddof=0)
         dollar = (inp.closes.iloc[i - 62:i + 1] * inp.volume.iloc[i - 62:i + 1]).median()
-        # Forward return: enter at the next close, hold 21 sessions. A series that ends
-        # early (delisting, merger) keeps the return up to its last available close.
+        # Do not invent liquidation proceeds when the exit quote is missing.
         j0, j1 = i + 1, min(i + 22, len(px) - 1)
         if j0 >= len(px) or j1 - j0 < 21:
             fwd = pd.Series(np.nan, index=px.columns)
         else:
             start = px.iloc[j0]
-            end = px.iloc[j0:j1 + 1].ffill().iloc[-1]
+            end = px.iloc[j1]
             fwd = end / start - 1
         out[d] = pd.DataFrame(dict(price=inp.closes.iloc[i], mom12_1=mom, rev1m=rev, vol60=vol,
-                                   beta=beta, dollar_volume=dollar, fwd=fwd))
+                                   beta=beta, dollar_volume=dollar, fwd=fwd,
+                                   exit_date=px.index[i+22] if i+22<len(px) else pd.NaT))
     return out
 
 
