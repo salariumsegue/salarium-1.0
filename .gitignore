@@ -116,3 +116,4 @@ web/.next/
 # AI build-out SEC response cache
 data/ai_buildout/cache/
 data/phase2/inputs/
+data/phase2/alt/
