@@ -33,7 +33,13 @@ def residual(frame, values, sectors=True):
     return y-x@np.linalg.lstsq(x,y,rcond=None)[0]
 
 
-def prepare(inp):
+def prepare(inp, sensitivity=False):
+    from phase3.expand import expand, apply_proxy
+    extension=expand(inp)
+    for kind in ("insider","text"):
+        frame=getattr(inp,kind,None)
+        if frame is not None:
+            setattr(inp,kind,frame[frame.filed<END].copy())
     for attr in ("prices","volume","closes","split_after"):
         table = getattr(inp,attr)
         setattr(inp,attr,table.loc[table.index<END].copy())
@@ -46,6 +52,8 @@ def prepare(inp):
     p["sector"] = assign(p,inp.cik)
     market = inp.prices.SPY
     p["regime"] = p.date.map((market > market.rolling(200).mean()).map({True:"above",False:"below"}))
+    if sensitivity:
+        apply_proxy(p,inp)
     assets = p.assets.where(p.assets>0)
     p["cash_return"] = p.cfo/assets
     p["margin"] = p.operating_income/p.revenue.where(p.revenue>0)
@@ -58,6 +66,8 @@ def prepare(inp):
     sample[BASE] = sample.groupby("date")[BASE].rank(pct=True)-.5
     coverage = dict(available=len(p),classified=int(p.sector.notna().sum()),usable=len(sample),
                     unmapped=int(p.sector.isna().sum()),unresolved=int(sample.fwd.isna().sum()))
+    coverage["annual"]=extension
+    coverage["proxy_rows"]=int(sample.proxy_used.sum()) if sensitivity else 0
     return sample, recovery, coverage
 
 
@@ -155,15 +165,34 @@ def run(sample):
 if __name__=="__main__":
     folder=Path("data/phase2/inputs")
     if not FILE.exists():
-        acquire()
-    sample,recovery,coverage=prepare(load_inputs(folder,Path("data/phase2/sp500_membership.csv")))
-    files=[FILE,Path("data/phase2/sp500_membership.csv"),Path(__file__),Path("phase3/recovery.py"),
+        raise FileNotFoundError("Use the versioned SIC snapshot")
+    from phase3.context4 import investigate
+    from phase3.search4 import discover
+    membership=Path("data/phase2/sp500_membership.csv")
+    inp=load_inputs(folder,membership,Path("data/phase2/alt"))
+    sample,recovery,coverage=prepare(inp)
+    context=investigate(inp,sample)
+    generation=json.loads((folder/"manifest.json").read_text())["generated"][:10]
+    search=discover(sample,int(generation.replace("-","")))
+    directory=Path("research_search")
+    directory.mkdir(exist_ok=True)
+    journal=directory/(generation+".json")
+    entry=json.dumps(search,sort_keys=True,allow_nan=False)+"\n"
+    if journal.exists() and journal.read_text()!=entry:
+        raise ValueError("Generation already exists with different results")
+    journal.write_text(entry)
+    lite={**search,"folds":[{k:v for k,v in row.items() if k!="trials"} for row in search["folds"]]}
+    extra,_,wide=prepare(load_inputs(folder,membership),sensitivity=True)
+    sensitivity=dict(coverage=wide,models=run(extra)["models"] if wide["proxy_rows"] else [])
+    print("EXTENSION",coverage,wide,context,search["attempts"],flush=True)
+    files=[*sorted(Path("data/phase2/alt").glob("*.*")),Path("phase3/expand.py"),Path("phase3/context4.py"),Path("phase3/search4.py"),Path("lab/discovery/altdata.py"),FILE,Path("data/phase2/sp500_membership.csv"),Path(__file__),Path("phase3/recovery.py"),
            Path("phase3/sectors.py"),Path("lab/discovery/panel.py"),folder/"prices.csv.gz",folder/"sec_facts.csv.gz",
            folder/"cik_map.csv",folder/"manifest.json"]
     hashes={str(file.relative_to(Path.cwd()) if file.is_absolute() else file):
             hashlib.sha256(file.read_bytes()).hexdigest() for file in files}
-    report=dict(digests=hashes,**run(sample),recovery=recovery,coverage=coverage,
+    report=dict(generation=generation,search=lite,context=context,sensitivity=sensitivity,digests=hashes,**run(sample),recovery=recovery,coverage=coverage,
                 inputs=json.loads((folder/"manifest.json").read_text())["generated"],
                 status="Exploratory only",promotion=False)
     print("PHASE3",coverage,recovery["recovered"],recovery["missing"],report["models"])
     Path("web/public/data/intelligence.json").write_text(json.dumps(report,sort_keys=True,allow_nan=False)+"\n")
+

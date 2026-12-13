@@ -1,9 +1,6 @@
 name: Retired issuer evidence
 on:
   workflow_dispatch:
-  push:
-    branches: [codex/phase4-evidence]
-    paths: ['phase3/archive4.py']
 permissions:
   contents: read
 jobs:

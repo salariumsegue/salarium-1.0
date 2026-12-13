@@ -1,0 +1,2145 @@
+{
+  "admitted": false,
+  "checked": [
+    "AES",
+    "AET",
+    "ALXN",
+    "ANDV",
+    "ANSS",
+    "APC",
+    "ATVI",
+    "AVB",
+    "BHGE",
+    "CA",
+    "CELG",
+    "CERN",
+    "CHK",
+    "CMA",
+    "COL",
+    "CSRA",
+    "CTXS",
+    "CXO",
+    "DFS",
+    "DISCK",
+    "DISH",
+    "DRE",
+    "EA",
+    "EQR",
+    "ESRX",
+    "ETFC",
+    "EVHC",
+    "FL",
+    "FLIR",
+    "GGP",
+    "HBI",
+    "HES",
+    "HOLX",
+    "INFO",
+    "IPG",
+    "JNPR",
+    "JWN",
+    "K",
+    "LEG",
+    "LLL",
+    "MON",
+    "MRO",
+    "NBL",
+    "NFX"
+  ],
+  "details": {
+    "AABA": {
+      "agreement": null,
+      "label": "AABA",
+      "last": "2017-06-16",
+      "overlap": 0,
+      "rows": 1877,
+      "sources": [
+        "archive-patch",
+        "tiingo"
+      ]
+    },
+    "ABMD": {
+      "agreement": null,
+      "label": "ABMD",
+      "last": "2019-12-31",
+      "overlap": 0,
+      "rows": 400,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "ACS": {
+      "agreement": null,
+      "label": "ACS-201002",
+      "last": "2010-02-05",
+      "overlap": 0,
+      "rows": 24,
+      "sources": [
+        "crsp"
+      ]
+    },
+    "ADT": {
+      "agreement": null,
+      "label": "ADT-201604",
+      "last": "2016-04-29",
+      "overlap": 0,
+      "rows": 899,
+      "sources": [
+        "crsp-patch",
+        "wiki"
+      ]
+    },
+    "AES": {
+      "agreement": 0.9785373608903021,
+      "label": "AES",
+      "last": "2019-12-31",
+      "overlap": 1258,
+      "rows": 2516,
+      "sources": [
+        "yahoo"
+      ]
+    },
+    "AET": {
+      "agreement": 0.9793322734499205,
+      "label": "AET-201811",
+      "last": "2018-11-28",
+      "overlap": 1258,
+      "rows": 2243,
+      "sources": [
+        "archive-patch",
+        "tiingo",
+        "wiki-patch"
+      ]
+    },
+    "AKS": {
+      "agreement": null,
+      "label": "AKS",
+      "last": "2011-12-16",
+      "overlap": 0,
+      "rows": 495,
+      "sources": [
+        "archive-patch",
+        "tiingo"
+      ]
+    },
+    "ALTR": {
+      "agreement": null,
+      "label": "ALTR-201512",
+      "last": "2015-12-24",
+      "overlap": 0,
+      "rows": 1506,
+      "sources": [
+        "wiki"
+      ]
+    },
+    "ALXN": {
+      "agreement": 1.0,
+      "label": "ALXN",
+      "last": "2019-12-31",
+      "overlap": 1258,
+      "rows": 1912,
+      "sources": [
+        "archive-patch",
+        "tiingo"
+      ]
+    },
+    "ANDV": {
+      "agreement": 0.9825119236883942,
+      "label": "ANDV-201809",
+      "last": "2018-09-28",
+      "overlap": 1258,
+      "rows": 2201,
+      "sources": [
+        "archive-patch",
+        "tiingo"
+      ]
+    },
+    "ANRZQ": {
+      "agreement": null,
+      "label": "ANRZQ-201607",
+      "last": "2012-10-01",
+      "overlap": 0,
+      "rows": 337,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "ANSS": {
+      "agreement": 1.0,
+      "label": "ANSS",
+      "last": "2019-12-31",
+      "overlap": 161,
+      "rows": 639,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "APC": {
+      "agreement": 0.9928457869634341,
+      "label": "APC-201908",
+      "last": "2019-08-08",
+      "overlap": 1258,
+      "rows": 2416,
+      "sources": [
+        "archive-patch",
+        "tiingo"
+      ]
+    },
+    "APOL": {
+      "agreement": null,
+      "label": "APOL-201702",
+      "last": "2013-06-28",
+      "overlap": 0,
+      "rows": 878,
+      "sources": [
+        "wiki"
+      ]
+    },
+    "ARG": {
+      "agreement": null,
+      "label": "ARG-201605",
+      "last": "2016-05-20",
+      "overlap": 0,
+      "rows": 1607,
+      "sources": [
+        "crsp-patch",
+        "tiingo"
+      ]
+    },
+    "ATGE": {
+      "agreement": null,
+      "label": "ATGE",
+      "last": "2012-09-28",
+      "overlap": 0,
+      "rows": 692,
+      "sources": [
+        "kaggle"
+      ]
+    },
+    "ATVI": {
+      "agreement": 0.996742671009772,
+      "label": "ATVI",
+      "last": "2019-12-31",
+      "overlap": 614,
+      "rows": 1092,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "AVB": {
+      "agreement": 0.9785373608903021,
+      "label": "AVB",
+      "last": "2019-12-31",
+      "overlap": 1258,
+      "rows": 2516,
+      "sources": [
+        "archive-patch",
+        "tiingo"
+      ]
+    },
+    "AVP": {
+      "agreement": null,
+      "label": "AVP",
+      "last": "2015-03-20",
+      "overlap": 0,
+      "rows": 1312,
+      "sources": [
+        "archive-patch",
+        "tiingo"
+      ]
+    },
+    "AYE": {
+      "agreement": null,
+      "label": "AYE-201102",
+      "last": "2011-02-25",
+      "overlap": 0,
+      "rows": 290,
+      "sources": [
+        "crsp-patch",
+        "tiingo"
+      ]
+    },
+    "BBBY": {
+      "agreement": null,
+      "label": "BBBY-202305",
+      "last": "2017-07-25",
+      "overlap": 0,
+      "rows": 1903,
+      "sources": [
+        "wiki"
+      ]
+    },
+    "BCR": {
+      "agreement": null,
+      "label": "BCR-201712",
+      "last": "2017-12-28",
+      "overlap": 0,
+      "rows": 2012,
+      "sources": [
+        "crsp-patch",
+        "tiingo"
+      ]
+    },
+    "BDK": {
+      "agreement": null,
+      "label": "BDK-201003",
+      "last": "2010-03-12",
+      "overlap": 0,
+      "rows": 48,
+      "sources": [
+        "crsp"
+      ]
+    },
+    "BEAM": {
+      "agreement": null,
+      "label": "BEAM-201404",
+      "last": "2014-04-30",
+      "overlap": 0,
+      "rows": 1088,
+      "sources": [
+        "wiki"
+      ]
+    },
+    "BHGE": {
+      "agreement": 0.9666666666666667,
+      "label": "BHGE",
+      "last": "2019-10-17",
+      "overlap": 150,
+      "rows": 577,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "BIG": {
+      "agreement": null,
+      "label": "BIG",
+      "last": "2013-02-13",
+      "overlap": 0,
+      "rows": 784,
+      "sources": [
+        "archive-patch",
+        "wiki"
+      ]
+    },
+    "BJS": {
+      "agreement": null,
+      "label": "BJS-201004",
+      "last": "2010-04-28",
+      "overlap": 0,
+      "rows": 80,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "BMC": {
+      "agreement": null,
+      "label": "BMC-201309",
+      "last": "2013-09-10",
+      "overlap": 0,
+      "rows": 928,
+      "sources": [
+        "crsp"
+      ]
+    },
+    "BMS": {
+      "agreement": null,
+      "label": "BMS",
+      "last": "2014-12-04",
+      "overlap": 0,
+      "rows": 1240,
+      "sources": [
+        "archive-patch",
+        "tiingo"
+      ]
+    },
+    "BNI": {
+      "agreement": null,
+      "label": "BNI-201002",
+      "last": "2010-02-12",
+      "overlap": 0,
+      "rows": 29,
+      "sources": [
+        "crsp"
+      ]
+    },
+    "BRCM": {
+      "agreement": null,
+      "label": "BRCM-201601",
+      "last": "2016-01-29",
+      "overlap": 0,
+      "rows": 1529,
+      "sources": [
+        "wiki"
+      ]
+    },
+    "BTUUQ": {
+      "agreement": null,
+      "label": "BTUUQ-201704",
+      "last": "2014-09-19",
+      "overlap": 0,
+      "rows": 1187,
+      "sources": [
+        "wiki"
+      ]
+    },
+    "BXLT": {
+      "agreement": null,
+      "label": "BXLT-201606",
+      "last": "2016-06-02",
+      "overlap": 0,
+      "rows": 233,
+      "sources": [
+        "wiki"
+      ]
+    },
+    "CA": {
+      "agreement": 0.9841017488076311,
+      "label": "CA-201811",
+      "last": "2018-11-02",
+      "overlap": 1258,
+      "rows": 2226,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "CAM": {
+      "agreement": null,
+      "label": "CAM-201604",
+      "last": "2016-04-01",
+      "overlap": 0,
+      "rows": 1572,
+      "sources": [
+        "crsp-patch",
+        "wiki"
+      ]
+    },
+    "CBE": {
+      "agreement": null,
+      "label": "CBE-201211",
+      "last": "2012-11-29",
+      "overlap": 0,
+      "rows": 255,
+      "sources": [
+        "crsp"
+      ]
+    },
+    "CCE": {
+      "agreement": null,
+      "label": "CCE",
+      "last": "2016-05-27",
+      "overlap": 0,
+      "rows": 1612,
+      "sources": [
+        "archive-patch",
+        "wiki"
+      ]
+    },
+    "CEG": {
+      "agreement": null,
+      "label": "CEG-201203",
+      "last": "2012-03-12",
+      "overlap": 0,
+      "rows": 552,
+      "sources": [
+        "crsp-patch",
+        "tiingo"
+      ]
+    },
+    "CELG": {
+      "agreement": 0.9984101748807631,
+      "label": "CELG",
+      "last": "2019-11-20",
+      "overlap": 1258,
+      "rows": 2489,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "CEPH": {
+      "agreement": null,
+      "label": "CEPH-201110",
+      "last": "2011-10-13",
+      "overlap": 0,
+      "rows": 450,
+      "sources": [
+        "crsp"
+      ]
+    },
+    "CERN": {
+      "agreement": 1.0,
+      "label": "CERN",
+      "last": "2019-12-31",
+      "overlap": 1258,
+      "rows": 2435,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "CFN": {
+      "agreement": null,
+      "label": "CFN-201503",
+      "last": "2015-03-16",
+      "overlap": 0,
+      "rows": 1308,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "CHK": {
+      "agreement": 0.9888712241653418,
+      "label": "CHK",
+      "last": "2018-03-16",
+      "overlap": 1258,
+      "rows": 2065,
+      "sources": [
+        "archive-patch",
+        "tiingo",
+        "wiki-patch"
+      ]
+    },
+    "CMA": {
+      "agreement": 0.9769475357710652,
+      "label": "CMA",
+      "last": "2019-12-31",
+      "overlap": 1258,
+      "rows": 2516,
+      "sources": [
+        "archive-patch",
+        "tiingo"
+      ]
+    },
+    "CMCSK": {
+      "agreement": null,
+      "label": "CMCSK-201512",
+      "last": "2015-12-11",
+      "overlap": 0,
+      "rows": 59,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "COL": {
+      "agreement": 0.980127186009539,
+      "label": "COL-201811",
+      "last": "2018-11-26",
+      "overlap": 1258,
+      "rows": 2241,
+      "sources": [
+        "archive-patch",
+        "tiingo"
+      ]
+    },
+    "COV": {
+      "agreement": null,
+      "label": "COV-201501",
+      "last": "2015-01-26",
+      "overlap": 0,
+      "rows": 983,
+      "sources": [
+        "crsp-patch",
+        "tiingo"
+      ]
+    },
+    "CPGX": {
+      "agreement": null,
+      "label": "CPGX-201606",
+      "last": "2016-06-30",
+      "overlap": 0,
+      "rows": 252,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "CSRA": {
+      "agreement": 0.9836660617059891,
+      "label": "CSRA-201804",
+      "last": "2018-04-03",
+      "overlap": 551,
+      "rows": 589,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "CTXS": {
+      "agreement": 0.9992050874403816,
+      "label": "CTXS",
+      "last": "2019-12-31",
+      "overlap": 1258,
+      "rows": 2516,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "CVC": {
+      "agreement": null,
+      "label": "CVC-201606",
+      "last": "2016-06-20",
+      "overlap": 0,
+      "rows": 1384,
+      "sources": [
+        "crsp-patch",
+        "wiki"
+      ]
+    },
+    "CVH": {
+      "agreement": null,
+      "label": "CVH-201305",
+      "last": "2013-05-06",
+      "overlap": 0,
+      "rows": 840,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "CXO": {
+      "agreement": 1.0,
+      "label": "CXO",
+      "last": "2019-12-31",
+      "overlap": 495,
+      "rows": 973,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "DELL": {
+      "agreement": null,
+      "label": "DELL-201310",
+      "last": "2013-10-28",
+      "overlap": 0,
+      "rows": 962,
+      "sources": [
+        "wiki"
+      ]
+    },
+    "DF": {
+      "agreement": null,
+      "label": "DF",
+      "last": "2013-05-23",
+      "overlap": 0,
+      "rows": 853,
+      "sources": [
+        "archive-patch",
+        "wiki"
+      ]
+    },
+    "DFS": {
+      "agreement": 0.9785373608903021,
+      "label": "DFS",
+      "last": "2019-12-31",
+      "overlap": 1258,
+      "rows": 2516,
+      "sources": [
+        "archive-patch",
+        "tiingo"
+      ]
+    },
+    "DISCK": {
+      "agreement": 1.0,
+      "label": "DISCK",
+      "last": "2019-12-31",
+      "overlap": 882,
+      "rows": 1360,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "DISH": {
+      "agreement": 1.0,
+      "label": "DISH",
+      "last": "2019-12-31",
+      "overlap": 229,
+      "rows": 707,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "DNB": {
+      "agreement": null,
+      "label": "DNB",
+      "last": "2017-04-04",
+      "overlap": 0,
+      "rows": 1826,
+      "sources": [
+        "archive-patch",
+        "wiki"
+      ]
+    },
+    "DNR": {
+      "agreement": null,
+      "label": "DNR",
+      "last": "2015-03-20",
+      "overlap": 0,
+      "rows": 1312,
+      "sources": [
+        "archive-patch",
+        "tiingo"
+      ]
+    },
+    "DO": {
+      "agreement": null,
+      "label": "DO",
+      "last": "2016-09-30",
+      "overlap": 0,
+      "rows": 1699,
+      "sources": [
+        "archive-patch",
+        "wiki"
+      ]
+    },
+    "DRE": {
+      "agreement": 0.9777777777777777,
+      "label": "DRE",
+      "last": "2019-12-31",
+      "overlap": 135,
+      "rows": 613,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "DTV": {
+      "agreement": null,
+      "label": "DTV-201507",
+      "last": "2015-07-24",
+      "overlap": 0,
+      "rows": 1399,
+      "sources": [
+        "wiki"
+      ]
+    },
+    "EA": {
+      "agreement": 1.0,
+      "label": "EA",
+      "last": "2019-12-31",
+      "overlap": 1258,
+      "rows": 2516,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "EKDKQ": {
+      "agreement": null,
+      "label": "EKDKQ-201309",
+      "last": "2010-12-17",
+      "overlap": 0,
+      "rows": 243,
+      "sources": [
+        "crsp"
+      ]
+    },
+    "EMC": {
+      "agreement": null,
+      "label": "EMC-201609",
+      "last": "2016-09-06",
+      "overlap": 0,
+      "rows": 1681,
+      "sources": [
+        "crsp-patch",
+        "wiki"
+      ]
+    },
+    "ENDP": {
+      "agreement": null,
+      "label": "ENDP",
+      "last": "2017-03-01",
+      "overlap": 0,
+      "rows": 528,
+      "sources": [
+        "wiki"
+      ]
+    },
+    "EQR": {
+      "agreement": 0.9817024661893397,
+      "label": "EQR",
+      "last": "2018-03-27",
+      "overlap": 1257,
+      "rows": 2071,
+      "sources": [
+        "wiki"
+      ]
+    },
+    "ESRX": {
+      "agreement": 1.0,
+      "label": "ESRX-201812",
+      "last": "2018-12-20",
+      "overlap": 1258,
+      "rows": 2258,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "ESV": {
+      "agreement": null,
+      "label": "ESV",
+      "last": "2016-03-29",
+      "overlap": 0,
+      "rows": 920,
+      "sources": [
+        "archive-patch",
+        "wiki"
+      ]
+    },
+    "ETFC": {
+      "agreement": 1.0,
+      "label": "ETFC",
+      "last": "2019-12-31",
+      "overlap": 1258,
+      "rows": 2516,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "EVHC": {
+      "agreement": 0.9932432432432432,
+      "label": "EVHC-201810",
+      "last": "2018-10-10",
+      "overlap": 296,
+      "rows": 467,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "FDO": {
+      "agreement": null,
+      "label": "FDO-201507",
+      "last": "2015-07-06",
+      "overlap": 0,
+      "rows": 1385,
+      "sources": [
+        "crsp-patch",
+        "tiingo"
+      ]
+    },
+    "FII": {
+      "agreement": null,
+      "label": "FII",
+      "last": "2012-12-31",
+      "overlap": 0,
+      "rows": 754,
+      "sources": [
+        "archive-patch",
+        "tiingo"
+      ]
+    },
+    "FL": {
+      "agreement": 0.9828326180257511,
+      "label": "FL",
+      "last": "2019-08-08",
+      "overlap": 466,
+      "rows": 844,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "FLIR": {
+      "agreement": 0.9841017488076311,
+      "label": "FLIR",
+      "last": "2019-12-31",
+      "overlap": 1258,
+      "rows": 2516,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "FRC": {
+      "agreement": null,
+      "label": "FRC",
+      "last": "2019-12-31",
+      "overlap": 0,
+      "rows": 252,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "FRX": {
+      "agreement": null,
+      "label": "FRX-201406",
+      "last": "2014-06-30",
+      "overlap": 0,
+      "rows": 1130,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "FTR": {
+      "agreement": null,
+      "label": "FTR",
+      "last": "2017-03-17",
+      "overlap": 0,
+      "rows": 1814,
+      "sources": [
+        "wiki"
+      ]
+    },
+    "GGP": {
+      "agreement": 0.9770773638968482,
+      "label": "GGP-201808",
+      "last": "2018-08-27",
+      "overlap": 1047,
+      "rows": 1187,
+      "sources": [
+        "archive-patch",
+        "tiingo"
+      ]
+    },
+    "GMCR": {
+      "agreement": null,
+      "label": "GMCR-201603",
+      "last": "2016-03-02",
+      "overlap": 0,
+      "rows": 490,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "GR": {
+      "agreement": null,
+      "label": "GR-201207",
+      "last": "2012-07-26",
+      "overlap": 0,
+      "rows": 647,
+      "sources": [
+        "crsp"
+      ]
+    },
+    "HAR": {
+      "agreement": null,
+      "label": "HAR-201703",
+      "last": "2017-03-10",
+      "overlap": 0,
+      "rows": 1809,
+      "sources": [
+        "crsp-patch",
+        "wiki"
+      ]
+    },
+    "HBI": {
+      "agreement": 0.9820936639118457,
+      "label": "HBI",
+      "last": "2019-12-31",
+      "overlap": 726,
+      "rows": 1204,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "HCBK": {
+      "agreement": null,
+      "label": "HCBK-201510",
+      "last": "2015-10-30",
+      "overlap": 0,
+      "rows": 1468,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "HES": {
+      "agreement": 0.9769475357710652,
+      "label": "HES",
+      "last": "2019-12-31",
+      "overlap": 1258,
+      "rows": 2516,
+      "sources": [
+        "archive-patch",
+        "tiingo"
+      ]
+    },
+    "HNZ": {
+      "agreement": null,
+      "label": "HNZ-201306",
+      "last": "2013-06-06",
+      "overlap": 0,
+      "rows": 862,
+      "sources": [
+        "crsp-patch",
+        "tiingo"
+      ]
+    },
+    "HOLX": {
+      "agreement": 1.0,
+      "label": "HOLX",
+      "last": "2019-12-31",
+      "overlap": 469,
+      "rows": 947,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "HOT": {
+      "agreement": null,
+      "label": "HOT-201609",
+      "last": "2016-09-22",
+      "overlap": 0,
+      "rows": 1693,
+      "sources": [
+        "crsp-patch",
+        "wiki"
+      ]
+    },
+    "HSH": {
+      "agreement": null,
+      "label": "HSH-201408",
+      "last": "2012-06-28",
+      "overlap": 0,
+      "rows": 628,
+      "sources": [
+        "crsp-patch",
+        "tiingo"
+      ]
+    },
+    "HSP": {
+      "agreement": null,
+      "label": "HSP-201509",
+      "last": "2015-09-02",
+      "overlap": 0,
+      "rows": 1427,
+      "sources": [
+        "crsp-patch",
+        "tiingo"
+      ]
+    },
+    "IGT": {
+      "agreement": null,
+      "label": "IGT-201504",
+      "last": "2014-06-19",
+      "overlap": 0,
+      "rows": 1123,
+      "sources": [
+        "archive-patch",
+        "wiki"
+      ]
+    },
+    "INFO": {
+      "agreement": 1.0,
+      "label": "INFO-202203",
+      "last": "2019-12-31",
+      "overlap": 172,
+      "rows": 650,
+      "sources": [
+        "kaggle"
+      ]
+    },
+    "IPG": {
+      "agreement": 0.9793322734499205,
+      "label": "IPG",
+      "last": "2019-12-31",
+      "overlap": 1258,
+      "rows": 2516,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "JAVA": {
+      "agreement": null,
+      "label": "JAVA-201001",
+      "last": "2010-01-26",
+      "overlap": 0,
+      "rows": 16,
+      "sources": [
+        "crsp"
+      ]
+    },
+    "JCP": {
+      "agreement": null,
+      "label": "JCP",
+      "last": "2013-11-29",
+      "overlap": 0,
+      "rows": 985,
+      "sources": [
+        "wiki"
+      ]
+    },
+    "JNPR": {
+      "agreement": 0.9841017488076311,
+      "label": "JNPR",
+      "last": "2019-12-31",
+      "overlap": 1258,
+      "rows": 2516,
+      "sources": [
+        "archive-patch",
+        "tiingo"
+      ]
+    },
+    "JNS": {
+      "agreement": null,
+      "label": "JNS-201705",
+      "last": "2011-11-22",
+      "overlap": 0,
+      "rows": 478,
+      "sources": [
+        "crsp-patch",
+        "tiingo"
+      ]
+    },
+    "JOY": {
+      "agreement": null,
+      "label": "JOY-201704",
+      "last": "2015-10-07",
+      "overlap": 0,
+      "rows": 1161,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "JWN": {
+      "agreement": 0.9785373608903021,
+      "label": "JWN",
+      "last": "2019-12-31",
+      "overlap": 1258,
+      "rows": 2516,
+      "sources": [
+        "archive-patch",
+        "tiingo"
+      ]
+    },
+    "K": {
+      "agreement": 0.9793322734499205,
+      "label": "K",
+      "last": "2019-12-31",
+      "overlap": 1258,
+      "rows": 2516,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "KRFT": {
+      "agreement": null,
+      "label": "KRFT-201507",
+      "last": "2015-07-02",
+      "overlap": 0,
+      "rows": 691,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "LEG": {
+      "agreement": 0.9793322734499205,
+      "label": "LEG",
+      "last": "2019-12-31",
+      "overlap": 1258,
+      "rows": 2516,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "LIFE": {
+      "agreement": null,
+      "label": "LIFE-201402",
+      "last": "2014-01-23",
+      "overlap": 0,
+      "rows": 1021,
+      "sources": [
+        "archive-tsaustin"
+      ]
+    },
+    "LLL": {
+      "agreement": 0.9809220985691574,
+      "label": "LLL",
+      "last": "2019-06-28",
+      "overlap": 1258,
+      "rows": 2388,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "LLTC": {
+      "agreement": null,
+      "label": "LLTC-201703",
+      "last": "2017-03-10",
+      "overlap": 0,
+      "rows": 1809,
+      "sources": [
+        "wiki"
+      ]
+    },
+    "LM": {
+      "agreement": null,
+      "label": "LM",
+      "last": "2016-12-01",
+      "overlap": 0,
+      "rows": 1742,
+      "sources": [
+        "archive-patch",
+        "tiingo"
+      ]
+    },
+    "LO": {
+      "agreement": null,
+      "label": "LO-201506",
+      "last": "2015-06-11",
+      "overlap": 0,
+      "rows": 1369,
+      "sources": [
+        "archive-patch",
+        "crsp-patch",
+        "tiingo"
+      ]
+    },
+    "LSI": {
+      "agreement": null,
+      "label": "LSI-201405",
+      "last": "2014-05-06",
+      "overlap": 0,
+      "rows": 1092,
+      "sources": [
+        "crsp"
+      ]
+    },
+    "LVLT": {
+      "agreement": null,
+      "label": "LVLT-201710",
+      "last": "2017-10-12",
+      "overlap": 0,
+      "rows": 740,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "LXK": {
+      "agreement": null,
+      "label": "LXK-201611",
+      "last": "2012-09-28",
+      "overlap": 0,
+      "rows": 692,
+      "sources": [
+        "wiki"
+      ]
+    },
+    "MDP": {
+      "agreement": null,
+      "label": "MDP",
+      "last": "2011-01-03",
+      "overlap": 0,
+      "rows": 253,
+      "sources": [
+        "wiki"
+      ]
+    },
+    "MEE": {
+      "agreement": null,
+      "label": "MEE-201106",
+      "last": "2011-06-01",
+      "overlap": 0,
+      "rows": 356,
+      "sources": [
+        "crsp"
+      ]
+    },
+    "MFE": {
+      "agreement": null,
+      "label": "MFE-201102",
+      "last": "2011-02-28",
+      "overlap": 0,
+      "rows": 291,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "MHS": {
+      "agreement": null,
+      "label": "MHS-201203",
+      "last": "2012-03-30",
+      "overlap": 0,
+      "rows": 566,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "MI": {
+      "agreement": null,
+      "label": "MI-201107",
+      "last": "2011-07-05",
+      "overlap": 0,
+      "rows": 379,
+      "sources": [
+        "crsp"
+      ]
+    },
+    "MIL": {
+      "agreement": null,
+      "label": "MIL-201007",
+      "last": "2010-07-14",
+      "overlap": 0,
+      "rows": 133,
+      "sources": [
+        "crsp"
+      ]
+    },
+    "MJN": {
+      "agreement": null,
+      "label": "MJN-201706",
+      "last": "2017-06-14",
+      "overlap": 0,
+      "rows": 1875,
+      "sources": [
+        "crsp-patch",
+        "tiingo"
+      ]
+    },
+    "MMI": {
+      "agreement": null,
+      "label": "MMI-201205",
+      "last": "2012-05-21",
+      "overlap": 0,
+      "rows": 348,
+      "sources": [
+        "crsp"
+      ]
+    },
+    "MNK": {
+      "agreement": null,
+      "label": "MNK",
+      "last": "2017-07-25",
+      "overlap": 0,
+      "rows": 739,
+      "sources": [
+        "wiki"
+      ]
+    },
+    "MOLX": {
+      "agreement": null,
+      "label": "MOLX-201312",
+      "last": "2013-12-06",
+      "overlap": 0,
+      "rows": 990,
+      "sources": [
+        "crsp"
+      ]
+    },
+    "MON": {
+      "agreement": 0.9809220985691574,
+      "label": "MON-201806",
+      "last": "2018-06-06",
+      "overlap": 1258,
+      "rows": 2121,
+      "sources": [
+        "crsp-patch",
+        "tiingo"
+      ]
+    },
+    "MRO": {
+      "agreement": 0.9777424483306836,
+      "label": "MRO",
+      "last": "2019-12-31",
+      "overlap": 1258,
+      "rows": 2516,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "MWV": {
+      "agreement": null,
+      "label": "MWV-201507",
+      "last": "2015-07-01",
+      "overlap": 0,
+      "rows": 1383,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "MWW": {
+      "agreement": null,
+      "label": "MWW-201610",
+      "last": "2011-12-16",
+      "overlap": 0,
+      "rows": 495,
+      "sources": [
+        "wiki"
+      ]
+    },
+    "MXIM": {
+      "agreement": null,
+      "label": "MXIM",
+      "last": "2019-12-31",
+      "overlap": 0,
+      "rows": 271,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "NBL": {
+      "agreement": 0.980127186009539,
+      "label": "NBL",
+      "last": "2019-12-31",
+      "overlap": 1258,
+      "rows": 2516,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "NE": {
+      "agreement": null,
+      "label": "NE-202102",
+      "last": "2015-07-17",
+      "overlap": 0,
+      "rows": 1132,
+      "sources": [
+        "archive-patch",
+        "wiki"
+      ]
+    },
+    "NFX": {
+      "agreement": 0.9936406995230525,
+      "label": "NFX-201902",
+      "last": "2019-02-13",
+      "overlap": 1258,
+      "rows": 2051,
+      "sources": [
+        "archive-patch",
+        "tiingo"
+      ]
+    },
+    "NLSN": {
+      "agreement": null,
+      "label": "NLSN",
+      "last": "2019-12-31",
+      "overlap": 0,
+      "rows": 1633,
+      "sources": [
+        "archive-patch",
+        "tiingo"
+      ]
+    },
+    "NOVL": {
+      "agreement": null,
+      "label": "NOVL-201104",
+      "last": "2011-04-27",
+      "overlap": 0,
+      "rows": 332,
+      "sources": [
+        "crsp"
+      ]
+    },
+    "NSM": {
+      "agreement": null,
+      "label": "NSM-201109",
+      "last": "2011-09-23",
+      "overlap": 0,
+      "rows": 436,
+      "sources": [
+        "crsp"
+      ]
+    },
+    "NVLS": {
+      "agreement": null,
+      "label": "NVLS-201206",
+      "last": "2012-06-04",
+      "overlap": 0,
+      "rows": 610,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "NYX": {
+      "agreement": null,
+      "label": "NYX-201311",
+      "last": "2013-11-12",
+      "overlap": 0,
+      "rows": 973,
+      "sources": [
+        "crsp-patch",
+        "tiingo"
+      ]
+    },
+    "ODP": {
+      "agreement": null,
+      "label": "ODP",
+      "last": "2010-12-17",
+      "overlap": 0,
+      "rows": 243,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "PBCT": {
+      "agreement": null,
+      "label": "PBCT",
+      "last": "2019-12-31",
+      "overlap": 0,
+      "rows": 2516,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "PBG": {
+      "agreement": null,
+      "label": "PBG-201002",
+      "last": "2010-02-26",
+      "overlap": 0,
+      "rows": 38,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "PCL": {
+      "agreement": null,
+      "label": "PCL-201602",
+      "last": "2016-02-19",
+      "overlap": 0,
+      "rows": 1543,
+      "sources": [
+        "crsp-patch",
+        "wiki"
+      ]
+    },
+    "PCP": {
+      "agreement": null,
+      "label": "PCP-201601",
+      "last": "2016-01-29",
+      "overlap": 0,
+      "rows": 1529,
+      "sources": [
+        "crsp-patch",
+        "wiki"
+      ]
+    },
+    "PDCO": {
+      "agreement": null,
+      "label": "PDCO",
+      "last": "2018-03-16",
+      "overlap": 0,
+      "rows": 2065,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "PETM": {
+      "agreement": null,
+      "label": "PETM-201503",
+      "last": "2015-03-11",
+      "overlap": 0,
+      "rows": 609,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "PGN": {
+      "agreement": null,
+      "label": "PGN-201207",
+      "last": "2012-06-29",
+      "overlap": 0,
+      "rows": 629,
+      "sources": [
+        "crsp"
+      ]
+    },
+    "PLL": {
+      "agreement": null,
+      "label": "PLL-201508",
+      "last": "2015-08-28",
+      "overlap": 0,
+      "rows": 1424,
+      "sources": [
+        "crsp-patch",
+        "wiki"
+      ]
+    },
+    "POM": {
+      "agreement": null,
+      "label": "POM-201603",
+      "last": "2016-03-23",
+      "overlap": 0,
+      "rows": 1566,
+      "sources": [
+        "crsp-patch",
+        "wiki"
+      ]
+    },
+    "PTV": {
+      "agreement": null,
+      "label": "PTV-201011",
+      "last": "2010-11-16",
+      "overlap": 0,
+      "rows": 221,
+      "sources": [
+        "crsp"
+      ]
+    },
+    "PXD": {
+      "agreement": null,
+      "label": "PXD",
+      "last": "2019-12-31",
+      "overlap": 0,
+      "rows": 2516,
+      "sources": [
+        "archive-patch",
+        "tiingo"
+      ]
+    },
+    "Q": {
+      "agreement": null,
+      "label": "Q-201103",
+      "last": "2011-03-31",
+      "overlap": 0,
+      "rows": 314,
+      "sources": [
+        "crsp"
+      ]
+    },
+    "QEP": {
+      "agreement": null,
+      "label": "QEP",
+      "last": "2015-06-30",
+      "overlap": 0,
+      "rows": 1258,
+      "sources": [
+        "archive-patch",
+        "tiingo"
+      ]
+    },
+    "QLGC": {
+      "agreement": null,
+      "label": "QLGC-201608",
+      "last": "2011-01-14",
+      "overlap": 0,
+      "rows": 262,
+      "sources": [
+        "wiki"
+      ]
+    },
+    "QRVO": {
+      "agreement": null,
+      "label": "QRVO",
+      "last": "2019-12-31",
+      "overlap": 0,
+      "rows": 1147,
+      "sources": [
+        "yahoo"
+      ]
+    },
+    "RAI": {
+      "agreement": null,
+      "label": "RAI-201707",
+      "last": "2017-07-24",
+      "overlap": 0,
+      "rows": 1902,
+      "sources": [
+        "archive-patch",
+        "crsp-patch",
+        "tiingo"
+      ]
+    },
+    "RDC": {
+      "agreement": null,
+      "label": "RDC",
+      "last": "2014-08-18",
+      "overlap": 0,
+      "rows": 1164,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "RHT": {
+      "agreement": null,
+      "label": "RHT",
+      "last": "2019-07-08",
+      "overlap": 0,
+      "rows": 2393,
+      "sources": [
+        "archive-patch",
+        "tiingo"
+      ]
+    },
+    "RRD": {
+      "agreement": null,
+      "label": "RRD",
+      "last": "2012-12-11",
+      "overlap": 0,
+      "rows": 741,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "RSHCQ": {
+      "agreement": null,
+      "label": "RSHCQ-201510",
+      "last": "2011-06-30",
+      "overlap": 0,
+      "rows": 377,
+      "sources": [
+        "wiki"
+      ]
+    },
+    "RTN": {
+      "agreement": null,
+      "label": "RTN",
+      "last": "2019-12-31",
+      "overlap": 0,
+      "rows": 2516,
+      "sources": [
+        "archive-patch",
+        "tiingo",
+        "wiki-patch"
+      ]
+    },
+    "RX": {
+      "agreement": null,
+      "label": "RX-201002",
+      "last": "2010-02-25",
+      "overlap": 0,
+      "rows": 37,
+      "sources": [
+        "crsp"
+      ]
+    },
+    "S": {
+      "agreement": null,
+      "label": "S-202004",
+      "last": "2013-07-08",
+      "overlap": 0,
+      "rows": 883,
+      "sources": [
+        "archive-patch",
+        "tiingo"
+      ]
+    },
+    "SCG": {
+      "agreement": null,
+      "label": "SCG-201812",
+      "last": "2018-12-31",
+      "overlap": 0,
+      "rows": 2264,
+      "sources": [
+        "archive-patch",
+        "tiingo"
+      ]
+    },
+    "SE": {
+      "agreement": null,
+      "label": "SE-201702",
+      "last": "2017-02-24",
+      "overlap": 0,
+      "rows": 1799,
+      "sources": [
+        "wiki"
+      ]
+    },
+    "SEE": {
+      "agreement": null,
+      "label": "SEE",
+      "last": "2019-12-31",
+      "overlap": 0,
+      "rows": 2516,
+      "sources": [
+        "archive-patch",
+        "tiingo"
+      ]
+    },
+    "SHLD": {
+      "agreement": null,
+      "label": "SHLD-201810",
+      "last": "2012-09-04",
+      "overlap": 0,
+      "rows": 674,
+      "sources": [
+        "wiki"
+      ]
+    },
+    "SIAL": {
+      "agreement": null,
+      "label": "SIAL-201511",
+      "last": "2015-11-17",
+      "overlap": 0,
+      "rows": 1480,
+      "sources": [
+        "archive-patch",
+        "tiingo"
+      ]
+    },
+    "SIVB": {
+      "agreement": null,
+      "label": "SIVB",
+      "last": "2019-12-31",
+      "overlap": 0,
+      "rows": 451,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "SNDK": {
+      "agreement": null,
+      "label": "SNDK-201605",
+      "last": "2016-05-11",
+      "overlap": 0,
+      "rows": 1600,
+      "sources": [
+        "wiki"
+      ]
+    },
+    "SNI": {
+      "agreement": null,
+      "label": "SNI-201803",
+      "last": "2018-03-06",
+      "overlap": 0,
+      "rows": 2057,
+      "sources": [
+        "archive-patch",
+        "crsp-patch",
+        "tiingo"
+      ]
+    },
+    "SPLS": {
+      "agreement": null,
+      "label": "SPLS-201709",
+      "last": "2017-09-12",
+      "overlap": 0,
+      "rows": 1937,
+      "sources": [
+        "wiki"
+      ]
+    },
+    "SRCL": {
+      "agreement": null,
+      "label": "SRCL",
+      "last": "2018-11-30",
+      "overlap": 0,
+      "rows": 2245,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "STI": {
+      "agreement": null,
+      "label": "STI-201912",
+      "last": "2019-12-06",
+      "overlap": 0,
+      "rows": 2500,
+      "sources": [
+        "archive-patch",
+        "tiingo"
+      ]
+    },
+    "STJ": {
+      "agreement": null,
+      "label": "STJ-201701",
+      "last": "2017-01-04",
+      "overlap": 0,
+      "rows": 1764,
+      "sources": [
+        "archive-patch",
+        "crsp-patch",
+        "tiingo"
+      ]
+    },
+    "STR": {
+      "agreement": null,
+      "label": "STR-201609",
+      "last": "2010-06-30",
+      "overlap": 0,
+      "rows": 124,
+      "sources": [
+        "wiki"
+      ]
+    },
+    "SUNEQ": {
+      "agreement": null,
+      "label": "SUNEQ-201712",
+      "last": "2011-12-16",
+      "overlap": 0,
+      "rows": 495,
+      "sources": [
+        "wiki"
+      ]
+    },
+    "SVU": {
+      "agreement": null,
+      "label": "SVU",
+      "last": "2012-04-30",
+      "overlap": 0,
+      "rows": 586,
+      "sources": [
+        "archive-patch",
+        "tiingo"
+      ]
+    },
+    "SWN": {
+      "agreement": null,
+      "label": "SWN",
+      "last": "2017-04-03",
+      "overlap": 0,
+      "rows": 1825,
+      "sources": [
+        "archive-patch",
+        "tiingo"
+      ]
+    },
+    "SWY": {
+      "agreement": null,
+      "label": "SWY-201501",
+      "last": "2015-01-26",
+      "overlap": 0,
+      "rows": 1274,
+      "sources": [
+        "archive-patch",
+        "crsp-patch",
+        "tiingo"
+      ]
+    },
+    "TE": {
+      "agreement": null,
+      "label": "TE-201606",
+      "last": "2016-06-30",
+      "overlap": 0,
+      "rows": 1635,
+      "sources": [
+        "crsp-patch",
+        "wiki"
+      ]
+    },
+    "TEG": {
+      "agreement": null,
+      "label": "TEG-201506",
+      "last": "2015-06-29",
+      "overlap": 0,
+      "rows": 1381,
+      "sources": [
+        "crsp-patch",
+        "tiingo"
+      ]
+    },
+    "TGNA": {
+      "agreement": null,
+      "label": "TGNA",
+      "last": "2017-06-01",
+      "overlap": 0,
+      "rows": 1866,
+      "sources": [
+        "archive-patch",
+        "tiingo"
+      ]
+    },
+    "TIE": {
+      "agreement": null,
+      "label": "TIE-201301",
+      "last": "2012-12-21",
+      "overlap": 0,
+      "rows": 749,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "TIF": {
+      "agreement": null,
+      "label": "TIF",
+      "last": "2019-12-31",
+      "overlap": 0,
+      "rows": 2516,
+      "sources": [
+        "archive-patch",
+        "tiingo"
+      ]
+    },
+    "TLAB": {
+      "agreement": null,
+      "label": "TLAB-201312",
+      "last": "2011-12-20",
+      "overlap": 0,
+      "rows": 497,
+      "sources": [
+        "crsp"
+      ]
+    },
+    "TSS": {
+      "agreement": null,
+      "label": "TSS",
+      "last": "2019-09-17",
+      "overlap": 0,
+      "rows": 2443,
+      "sources": [
+        "archive-patch",
+        "tiingo"
+      ]
+    },
+    "TWC": {
+      "agreement": null,
+      "label": "TWC-201605",
+      "last": "2016-05-17",
+      "overlap": 0,
+      "rows": 1604,
+      "sources": [
+        "archive-patch",
+        "crsp-patch",
+        "tiingo"
+      ]
+    },
+    "TWTR": {
+      "agreement": null,
+      "label": "TWTR",
+      "last": "2019-12-31",
+      "overlap": 0,
+      "rows": 395,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "TWX": {
+      "agreement": null,
+      "label": "TWX-201806",
+      "last": "2018-06-14",
+      "overlap": 0,
+      "rows": 2127,
+      "sources": [
+        "crsp-patch",
+        "tiingo"
+      ]
+    },
+    "VIAB": {
+      "agreement": null,
+      "label": "VIAB",
+      "last": "2019-12-04",
+      "overlap": 0,
+      "rows": 2498,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "WBA": {
+      "agreement": null,
+      "label": "WBA",
+      "last": "2019-12-31",
+      "overlap": 0,
+      "rows": 2516,
+      "sources": [
+        "archive-patch",
+        "tiingo"
+      ]
+    },
+    "WCG": {
+      "agreement": null,
+      "label": "WCG",
+      "last": "2019-12-31",
+      "overlap": 0,
+      "rows": 325,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "WFM": {
+      "agreement": null,
+      "label": "WFM-201708",
+      "last": "2017-08-25",
+      "overlap": 0,
+      "rows": 1926,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "WIN": {
+      "agreement": null,
+      "label": "WIN",
+      "last": "2015-04-06",
+      "overlap": 0,
+      "rows": 1322,
+      "sources": [
+        "wiki"
+      ]
+    },
+    "WPX": {
+      "agreement": null,
+      "label": "WPX",
+      "last": "2014-03-21",
+      "overlap": 0,
+      "rows": 557,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "WRK": {
+      "agreement": null,
+      "label": "WRK",
+      "last": "2019-12-31",
+      "overlap": 0,
+      "rows": 1133,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "WYND": {
+      "agreement": null,
+      "label": "WYND",
+      "last": "2018-05-30",
+      "overlap": 0,
+      "rows": 2116,
+      "sources": [
+        "archive-patch",
+        "tiingo",
+        "wiki-patch"
+      ]
+    },
+    "X": {
+      "agreement": null,
+      "label": "X",
+      "last": "2014-07-01",
+      "overlap": 0,
+      "rows": 1131,
+      "sources": [
+        "tiingo"
+      ]
+    },
+    "XEC": {
+      "agreement": null,
+      "label": "XEC",
+      "last": "2019-12-31",
+      "overlap": 0,
+      "rows": 1393,
+      "sources": [
+        "archive-patch",
+        "tiingo"
+      ]
+    },
+    "XL": {
+      "agreement": null,
+      "label": "XL-201809",
+      "last": "2018-09-11",
+      "overlap": 0,
+      "rows": 2188,
+      "sources": [
+        "archive-patch",
+        "tiingo"
+      ]
+    },
+    "XLNX": {
+      "agreement": null,
+      "label": "XLNX",
+      "last": "2019-12-31",
+      "overlap": 0,
+      "rows": 2516,
+      "sources": [
+        "archive-patch",
+        "tiingo"
+      ]
+    },
+    "XTO": {
+      "agreement": null,
+      "label": "XTO-201006",
+      "last": "2010-06-25",
+      "overlap": 0,
+      "rows": 121,
+      "sources": [
+        "crsp-patch",
+        "tiingo"
+      ]
+    }
+  },
+  "events": {
+    "CA": [
+      "2018-11-05",
+      44.5,
+      "https://www.sec.gov/Archives/edgar/data/356028/000119312518317918/d631849d8k.htm"
+    ],
+    "EVHC": [
+      "2018-10-11",
+      46,
+      "https://www.sec.gov/Archives/edgar/data/1678531/000119312518297466/d637722dex991.htm"
+    ],
+    "MON": [
+      "2018-06-07",
+      128,
+      "https://www.sec.gov/Archives/edgar/data/876661/000087666118000681/ruleprovisionnotice.htm"
+    ]
+  },
+  "matched": 198,
+  "rows": 254202,
+  "secondary": "d59b040daae1316efda6210d5115e0588507e630765dd85154ebdc2f25feed2f",
+  "sha256": "6500676c1304b9989343e5c15dd49a0425e78fe33b99ffd05638b4e27b439ce5",
+  "source": "https://github.com/Johnbrick123/sp500-data/releases/download/data/prices.parquet"
+}
