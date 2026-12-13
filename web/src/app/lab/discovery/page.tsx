@@ -26,6 +26,8 @@ type Discovery = {
     companies: number; fact_rows: number; tickers: number; cik_mapped: number; priced: number; prices_last: string;
     latest_filing: string; cash_flow_companies: number };
 };
+type Estimates = { snapshots: number; first: string | null; earliest_test: string | null;
+  weeks: { date: string; tickers: number; upgrade_share_30d?: number | null }[] };
 type Universe = {
   last_snapshot: string; tickers_since_2010: number; unpriced_tickers: number; unpriced_examples: string[];
   removed_mapped_by_current_ticker: number;
@@ -95,6 +97,7 @@ function Membership({ u }: { u: Universe }) {
 export default function DiscoveryPage() {
   const d = read<Discovery>("public/data/discovery.json");
   const u = read<Universe>("public/data/universe_pit.json");
+  const est = read<Estimates>("public/data/estimates_log.json");
   if (!d) {
     return <main id="main-content" className="site-main lab-report"><section className="page-section">
       <h1>Discovery engine</h1><p>The first research generation has not been published.</p></section></main>;
@@ -110,7 +113,7 @@ export default function DiscoveryPage() {
         <div className="research-credit">Salarium 2.0 / <Link href="/lab">Research lab</Link> / Discovery engine</div>
         <h1>Can the lab find a fundamental signal that survives its own critic?</h1>
         <p className="research-lead">
-          Each week the engine proposes ideas from SEC financial statements, writes them to a ledger before testing,
+          Each week the engine proposes ideas from SEC financial statements, insider trades and the wording of annual reports, writes them to a ledger before testing,
           and then an adversarial validator tries to break each one. Every idea counts against the bar, including the failures.
         </p>
 
@@ -193,12 +196,22 @@ export default function DiscoveryPage() {
           </p>
         </>}
 
+        <h2>Earnings revisions, recorded going forward</h2>
+        <p>
+          There is no free, dated history of analyst estimates, so this signal cannot be tested on the past.
+          Each week the lab saves the consensus earnings trend and the count of upward and downward revisions for every current member.
+          {est && est.snapshots > 0
+            ? <> {est.snapshots} weekly snapshot{est.snapshots > 1 ? "s" : ""} so far, starting {formatDate(est.first!)}, covering {est.weeks[est.weeks.length - 1].tickers} companies in the latest week.
+                {" "}The earliest test date is {formatDate(est.earliest_test!)}, after a full year of outcomes has settled.</>
+            : <> The first snapshot is pending.</>}
+        </p>
+
         <details className="study-notes">
           <summary>Rules the engine cannot change</summary>
           <p>Each idea is written to an append-only ledger before it is scored. Edited entries stop the run. A filing counts from the day after the SEC filing date. Each fiscal period keeps its first reported value, so later restatements cannot leak back.</p>
           <p>The generator sees only search-window results and the adversary&apos;s reasons. It never sees holdout results. Ideas the adversary flags for timing, survivorship or ticker problems are not refined further. {d.protocol.holdout_rule}</p>
           <p>The multiple-testing bar is a Bonferroni correction across every idea ever tried, with a floor of t = 3.0. {d.protocol.promotion} The frozen Core model and the registered oil study are untouched.</p>
-          <p>Known limits: free price data misses most delisted companies. Former members are matched to filings by today&apos;s ticker. There are no sector controls. Signals cover large US companies only.</p>
+          <p>Known limits: free price data misses most delisted companies. Insider trades come from SEC quarterly data sets, which lag by a few months. Former members are matched to filings by today&apos;s ticker. There are no sector controls. Signals cover large US companies only.</p>
           <p>Protocol {d.protocol_hash.slice(0, 12)} · Published {d.generated.slice(0, 16).replace("T", " ")} UTC</p>
         </details>
         <p className="study-links">

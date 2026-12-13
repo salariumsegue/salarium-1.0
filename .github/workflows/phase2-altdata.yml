@@ -1,12 +1,16 @@
 name: Phase 2 new data families
 
 # Insider trades (SEC Form 4 data sets), 10-K language change and a forward log
-# of consensus estimates. Stored on the data/phase2-alt branch. Weekly; the
-# 10-K text pass is heavy and runs only in the first week of each month.
+# of consensus estimates. Stored on the data/phase2-alt branch. Runs weekly after
+# the inputs fetch; the 10-K text pass runs in the first week of each month or
+# whenever the stored text is older than 25 days.
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "0 13 * * 6"
+  # Starts when the weekly SEC facts and price fetch finishes on main.
+  workflow_run:
+    workflows: ["Phase 2 research inputs"]
+    types: [completed]
+    branches: [main]
   push:
     branches: [research/phase2-new-data]
     paths:
@@ -38,7 +42,7 @@ jobs:
           fi
           case "${{ github.event_name }}" in
             workflow_dispatch) text=true ;;
-            schedule) [ "$(date -u +%d)" -le 7 ] && text=true || text=false ;;
+            workflow_run) { [ "$(date -u +%d)" -le 7 ] || [ "$fresh" = false ]; } && text=true || text=false ;;
             *) [ "$fresh" = true ] && text=false || text=true ;;
           esac
           echo "text=$text" >> "$GITHUB_OUTPUT"

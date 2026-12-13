@@ -40,6 +40,7 @@ ALLOWED_INTERNAL = set(ROUTES) | {
     "/data/lab_data_families.json",
     "/data/challengers.json",
     "/data/discovery.json",
+    "/data/estimates_log.json",
     "/data/universe_pit.json",
     "/data/continuous.json",
     "/data/paper_portfolios.json",

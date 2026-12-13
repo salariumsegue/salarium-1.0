@@ -25,6 +25,7 @@ PROTOCOL = Path("lab/discovery/protocol.json")
 LEDGER = Path("discovery_ledger")
 PUBLIC = Path("web/public/data/discovery.json")
 UNIVERSE = Path("web/public/data/universe_pit.json")
+ESTIMATES = Path("web/public/data/estimates_log.json")
 MEMBERSHIP = Path("data/phase2/sp500_membership.csv")
 
 
@@ -204,7 +205,32 @@ def main(argv=None):
     PUBLIC.parent.mkdir(parents=True, exist_ok=True)
     PUBLIC.write_text(json.dumps(summary, indent=1, default=float) + "\n")
     UNIVERSE.write_text(json.dumps(universe_audit(inp, panels["pit"], panels["survivor"]), indent=1) + "\n")
+    ESTIMATES.write_text(json.dumps(estimates_log(a.alt), indent=1) + "\n")
     print(f"trials={summary['trials']} critical_t={summary['critical_t']} openings={summary['holdout_openings']}")
+
+
+def estimates_log(alt: Path) -> dict:
+    """Forward-only record of consensus EPS trends and revisions. No free history
+    exists, so nothing is tested on it until a year of weekly snapshots has settled."""
+    snaps = sorted((alt / "estimates").glob("*.csv")) if alt.exists() else []
+    weeks = []
+    for path in snaps:
+        try:
+            f = pd.read_csv(path)
+        except (pd.errors.EmptyDataError, OSError):
+            continue
+        if f.empty:
+            continue
+        row = dict(date=path.stem, tickers=int(f.ticker.nunique()))
+        rev = f[(f.get("kind") == "revisions") & (f.get("horizon") == "0q")] if "kind" in f else f.iloc[:0]
+        if len(rev) and {"upLast30days", "downLast30days"} <= set(rev.columns):
+            up, down = rev.upLast30days.fillna(0).sum(), rev.downLast30days.fillna(0).sum()
+            row["upgrade_share_30d"] = round(float(up / (up + down)), 4) if up + down else None
+        weeks.append(row)
+    first = weeks[0]["date"] if weeks else None
+    testable = str((pd.Timestamp(first) + pd.DateOffset(years=1)).date()) if first else None
+    return dict(source="Yahoo Finance consensus EPS trend and revisions, logged weekly",
+                snapshots=len(weeks), first=first, earliest_test=testable, weeks=weeks[-60:])
 
 
 def inputs_status(folder: Path, inp) -> dict:
