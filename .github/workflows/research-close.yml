@@ -31,14 +31,20 @@ jobs:
           python-version: "3.14"
           cache: pip
       - run: python -m pip install -r requirements.txt
-      - name: Refresh a small rotating batch of public annual reports
+      - name: Read latest financial statements from the SEC nightly archive
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || 'Salarium Research/2.0 (+https://github.com/salariumsegue/salarium-1.0/issues)' }}
-        run: python -m lab.fundamentals
+        timeout-minutes: 12
+        run: python -m lab.ingest
         continue-on-error: true
       - id: close
         run: python -m lab.close
+        continue-on-error: true
+      - name: Score cash generation outside the locked study
+        if: steps.close.outputs.ledger_ready == 'true'
+        id: cashflow
+        run: python -m lab.cashflow
         continue-on-error: true
       - name: Reject incomplete chart or failed dry run
         if: steps.close.outcome != 'success' && (steps.close.outputs.chart_ready != 'true' || github.ref != 'refs/heads/main' || github.event_name == 'pull_request')
@@ -48,6 +54,11 @@ jobs:
         run: |
           mkdir -p /tmp/records
           cp web/public/data/continuation.json /tmp/records/
+          if test "${{ steps.cashflow.outcome }}" = success; then
+            cp web/public/data/cashflow.json /tmp/records/
+            if test -d cashflow_ledger; then cp -R cashflow_ledger /tmp/records/; fi
+          fi
+          if test -f web/public/data/ingestion.json; then cp web/public/data/ingestion.json /tmp/records/; fi
           if test "${{ steps.close.outputs.ledger_ready }}" = true; then
             cp web/public/data/lab.json /tmp/records/
             cp -R research_ledger /tmp/records/
@@ -79,7 +90,7 @@ jobs:
           path: /tmp/records
       - run: |
           set -eu
-          for file in continuation.json lab.json study.json; do
+          for file in continuation.json lab.json study.json ingestion.json cashflow.json; do
             if test -f "/tmp/records/$file"; then
               cp "/tmp/records/$file" web/public/data/
               git add "web/public/data/$file"
@@ -89,7 +100,7 @@ jobs:
             cp /tmp/records/sec_cache.json lab/
             git add -f lab/sec_cache.json
           fi
-          for ledger in research_ledger study_ledger; do
+          for ledger in research_ledger study_ledger cashflow_ledger; do
             test -d "/tmp/records/$ledger" || continue
             mkdir -p "$ledger"
             while IFS= read -r -d '' src; do
