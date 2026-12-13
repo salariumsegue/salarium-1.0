@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { SalariumLogo } from "@/components/edge-glyph";
 import { CloseIcon, MenuIcon } from "@/components/icons";
-import { FOOTER_LINKS, type NavSection } from "@/lib/site-config";
+import { ABOUT_LINK, FOOTER_LINKS, type NavSection } from "@/lib/site-config";
 
 const pathOf = (href: string) => href.split("#", 1)[0];
 
@@ -122,6 +122,7 @@ export default function SiteHeader({ version, sections }: { version: string; sec
               </div>
             );
           })}
+          <Link className="nav-plain" href={ABOUT_LINK.href} aria-current={isCurrent(ABOUT_LINK.href)} onClick={close}>{ABOUT_LINK.label}</Link>
         </nav>
 
         <div className="site-header-tools">

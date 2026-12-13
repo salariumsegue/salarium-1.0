@@ -102,15 +102,26 @@ export const NAV_SECTIONS: NavSection[] = [
       { href: "/methodology", label: "Model architecture", note: "Core's settings and why each was chosen" },
     ],
   },
+  {
+    key: "tools",
+    label: "Try it",
+    href: "/tools",
+    summary: "Put the frozen Core model to work yourself. Sandboxes for intuition, not evidence.",
+    items: [
+      { href: "/tools", label: "All tools", note: "What each tool does and its limits" },
+      { href: "/tools/ticker", label: "Test a ticker", note: "Any stock's rank, signals and past forecasts" },
+      { href: "/tools/strategy", label: "Build a strategy", note: "Your settings against the Core control" },
+    ],
+  },
 ];
 
-// Secondary pages, reached from the footer only.
+// A plain link beside the dropdowns.
+export const ABOUT_LINK: NavItem = { href: "/about", label: "About" };
+
+// Secondary pages, reached from the footer and the mobile menu.
 export const FOOTER_LINKS: NavItem[] = [
-  { href: "/about", label: "About and model history" },
+  { href: "/about", label: "About, history and contact" },
   { href: "/disclosures", label: "Disclosures" },
-  { href: "/tools", label: "Experimental tools" },
-  { href: "/tools/ticker", label: "Test a ticker" },
-  { href: "/tools/strategy", label: "Strategy sandbox" },
 ];
 
 export const DATA_LINKS = [
