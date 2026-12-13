@@ -106,9 +106,9 @@ export async function POST(request: Request) {
       ["INCR", key("rl", "m", visitor)],
       ["INCR", key("rl", "d", visitor, day)],
       ["INCR", key("rl", "g", day)],
-      ["EXPIRE", key("rl", "m", visitor), 60, "NX"],
-      ["EXPIRE", key("rl", "d", visitor, day), 86_400, "NX"],
-      ["EXPIRE", key("rl", "g", day), 86_400, "NX"],
+      ["EXPIRE", key("rl", "m", visitor), 60],
+      ["EXPIRE", key("rl", "d", visitor, day), 86_400],
+      ["EXPIRE", key("rl", "g", day), 86_400],
     ])) as number[];
     if (minute > PER_VISITOR_PER_MINUTE) return json({ error: "Too many tries. Wait a minute." }, 429);
     if (daily > PER_VISITOR_PER_DAY) return json({ error: `Up to ${PER_VISITOR_PER_DAY} entries a day from one connection.` }, 429);
