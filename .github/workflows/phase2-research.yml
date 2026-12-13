@@ -1,0 +1,46 @@
+name: Weekly discovery generation
+
+# Runs one research generation on the newest Phase 2 inputs and publishes the
+# ledger and dashboard data. No step can trade, change Core or promote a strategy.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 15 * * 6"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: phase2-research
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Load the latest inputs
+        run: |
+          git fetch --depth=1 origin data/phase2-inputs
+          mkdir -p data/phase2/inputs
+          git archive FETCH_HEAD inputs | tar -x -C /tmp
+          cp /tmp/inputs/* data/phase2/inputs/
+          test "$(python -c 'import json;print(json.load(open("data/phase2/inputs/manifest.json"))["sec_status"])')" = updated
+      - name: Run one generation
+        run: python -m lab.discovery.run --generations 1
+      - name: Publish ledger and dashboard data
+        run: |
+          set -eu
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add discovery_ledger web/public/data/discovery.json web/public/data/universe_pit.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "Publish discovery generation $(date -u +%F) [skip ci]"
+          git push origin HEAD:main

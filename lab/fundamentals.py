@@ -182,4 +182,5 @@ if __name__ == "__main__":
     if args.seed_from:
         build_seed(args.seed_from)
     else:
-        print(refresh(os.getenv("SEC_USER_AGENT", ""), str(datetime.now(timezone.utc).date())))
+        from lab.sec_agent import user_agent
+        print(refresh(user_agent(), str(datetime.now(timezone.utc).date())))

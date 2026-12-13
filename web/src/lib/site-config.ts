@@ -53,6 +53,7 @@ export const NAV_GROUPS = [
     items: [
       { href: "/research", label: "Research overview" },
       { href: "/lab", label: "Research lab" },
+      { href: "/lab/discovery", label: "Discovery engine" },
       { href: "/research/experiments", label: "Experiments, including failures" },
       { href: "/research/courtroom", label: "The oil hedge decision" },
       { href: "/research/ai-buildout", label: "The AI build-out test" },

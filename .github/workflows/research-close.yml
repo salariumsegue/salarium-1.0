@@ -34,7 +34,7 @@ jobs:
       - name: Refresh a small rotating batch of public annual reports
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         env:
-          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || 'Salarium Research/2.0 (+https://github.com/salariumsegue/salarium-1.0/issues)' }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
         run: python -m lab.fundamentals
         continue-on-error: true
       - id: close

@@ -1,0 +1,233 @@
+"""Run research generations and publish the record.
+
+python -m lab.discovery.run --inputs data/phase2/inputs --generations 1
+
+Order per generation: propose, register (written to disk before any scoring),
+attack in the discovery window, open the sealed holdout only for survivors,
+publish. Registry entries are append-only and hash-checked on every run.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from lab.discovery import adversary, generator
+from lab.discovery.panel import build_panel, load_inputs, members_on
+from lab.discovery.signals import METRICS, canonical, ic_series, metric_score, with_controls
+
+PROTOCOL = Path("lab/discovery/protocol.json")
+LEDGER = Path("discovery_ledger")
+PUBLIC = Path("web/public/data/discovery.json")
+UNIVERSE = Path("web/public/data/universe_pit.json")
+MEMBERSHIP = Path("data/phase2/sp500_membership.csv")
+
+
+def now():
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def sha(data) -> str:
+    return hashlib.sha256((data if isinstance(data, bytes) else canonical(data).encode())).hexdigest()
+
+
+class Ledger:
+    def __init__(self, root: Path):
+        self.root = root
+        self.registry_path = root / "registry.jsonl"
+        self.holdout_path = root / "holdout_openings.jsonl"
+        (root / "results").mkdir(parents=True, exist_ok=True)
+        self.registry = [json.loads(line) for line in self._lines(self.registry_path)]
+        for h in self.registry:
+            body = {k: v for k, v in h.items() if k != "entry_hash"}
+            if sha(body) != h["entry_hash"]:
+                raise ValueError(f"Registry entry {h['id']} was edited after registration")
+        self.results = {p.stem: json.loads(p.read_text()) for p in (root / "results").glob("*.json")}
+        self.openings = [json.loads(line) for line in self._lines(self.holdout_path)]
+
+    @staticmethod
+    def _lines(path):
+        return [l for l in path.read_text().splitlines() if l.strip()] if path.exists() else []
+
+    def register(self, items):
+        with self.registry_path.open("a") as f:
+            for h in items:
+                h = dict(h, registered=now())
+                h["entry_hash"] = sha(h)
+                f.write(json.dumps(h, sort_keys=True) + "\n")
+                self.registry.append(h)
+
+    def save_result(self, hid, result):
+        path = self.root / "results" / f"{hid}.json"
+        if path.exists():
+            raise ValueError(f"Result for {hid} already recorded")
+        path.write_text(json.dumps(result, indent=1, sort_keys=True, default=float) + "\n")
+        self.results[hid] = result
+
+    def log_opening(self, hid, outcome):
+        entry = dict(id=hid, opened=now(), **outcome)
+        with self.holdout_path.open("a") as f:
+            f.write(json.dumps(entry, sort_keys=True) + "\n")
+        self.openings.append(entry)
+
+
+def pool_history(panel: pd.DataFrame, registry: list[dict]) -> dict[str, pd.Series]:
+    keys = {(m, s) for h in registry if h["spec"]["kind"] == "timing" for m, s in h["spec"]["pool"]}
+    keys |= {(m, s) for _, spec, _ in generator.NAMED if spec["kind"] == "timing" for m, s in spec["pool"]}
+    return {f"{m}:{s}": ic_series(metric_score(panel, m, s), panel) for m, s in sorted(keys)}
+
+
+def universe_audit(inp, pit: pd.DataFrame, survivor: pd.DataFrame) -> dict:
+    months = []
+    have_facts = set(inp.facts.ticker)
+    for d, g in pit.groupby("date"):
+        members = members_on(inp.membership, d)
+        priced = set(g.ticker)
+        months.append(dict(date=str(d.date()), members=len(members), priced=len(priced),
+                           with_filings=len(priced & have_facts),
+                           with_outcome=int(g.fwd.notna().sum())))
+    ew = {}
+    for name, panel in (("pit", pit), ("survivor", survivor)):
+        ew[name] = panel.groupby("date").fwd.mean().dropna()
+    both = ew["pit"].index.intersection(ew["survivor"].index)
+    gap = (ew["survivor"][both] - ew["pit"][both])
+    unpriced = sorted(set(inp.membership.ticker[(inp.membership.end == "") | (inp.membership.end >= "2010-01-01")])
+                      - set(inp.prices.columns))
+    first = pd.to_datetime(inp.membership.start).max()
+    return dict(
+        generated=now(), source="fja05680/sp500 (MIT) dated S&P 500 compositions",
+        last_snapshot=str(first.date()), months=months,
+        tickers_since_2010=int(len(set(inp.membership.ticker[(inp.membership.end == "") |
+                                                             (inp.membership.end >= "2010-01-01")]))),
+        unpriced_tickers=len(unpriced), unpriced_examples=unpriced[:40],
+        removed_mapped_by_current_ticker=int(inp.cik[(inp.cik.removed) & (inp.cik.cik != "")].shape[0]),
+        survivorship=dict(
+            months=int(len(both)),
+            pit_monthly=round(float(ew["pit"][both].mean()), 5),
+            survivor_monthly=round(float(ew["survivor"][both].mean()), 5),
+            gap_annualized=round(float((1 + gap.mean()) ** 12 - 1), 4),
+            note="Equal-weight 21-session returns of today's members backfilled into the past, minus the members "
+                 "actually in the index at each date. Unpriced former members are missing from both, so the "
+                 "true gap is larger."))
+
+
+def summarize(ledger: Ledger, protocol: dict) -> dict:
+    trials = len(ledger.registry)
+    crit = adversary.bonferroni_critical(trials)
+    opened = {o["id"]: o for o in ledger.openings}
+    items = []
+    for h in ledger.registry:
+        r = ledger.results.get(h["id"])
+        if not r:
+            continue
+        failed = list(r["failed"])
+        if r.get("t") is not None and r["t"] < crit and "multiple_testing" not in failed:
+            failed.append("multiple_testing")   # The bar rises as trials accumulate.
+        o = opened.get(h["id"])
+        if failed:
+            status = "rejected"
+        elif o and not o["passed"]:
+            status = "failed holdout"
+        elif o:
+            status = "shadow candidate"
+        else:
+            status = "awaiting holdout"
+        items.append(dict(id=h["id"], name=h["name"], generation=h["generation"], parent=h["parent"],
+                          role=h["role"], rationale=h["rationale"], trigger=h.get("trigger"),
+                          family=sorted({METRICS[m].family for m, _ in generator._metrics_of(h["spec"])}),
+                          spec=h["spec"], ic=r["ic_mean"], t=r["t"], months=r["months"],
+                          coverage=r["coverage"], ic_by_year=r["ic_by_year"], attacks=r["attacks"],
+                          failed=failed, status=status, holdout=o))
+    gens = []
+    for g in sorted({i["generation"] for i in items}):
+        gi = [i for i in items if i["generation"] == g]
+        ts = [i["t"] for i in gi if i["t"] is not None]
+        best_to_date = max((i["t"] for i in items if i["generation"] <= g and i["t"] is not None), default=None)
+        gens.append(dict(generation=g, tested=len(gi), best_t=max(ts) if ts else None,
+                         best_t_to_date=best_to_date,
+                         survived=sum(not i["failed"] for i in gi),
+                         critical_t=round(adversary.bonferroni_critical(
+                             sum(1 for i in items if i["generation"] <= g)), 3)))
+    reasons = {}
+    for i in items:
+        for f in i["failed"]:
+            reasons[f] = reasons.get(f, 0) + 1
+    return dict(generated=now(), protocol=protocol, protocol_hash=sha(protocol), trials=trials,
+                critical_t=round(crit, 3), holdout_openings=len(ledger.openings), generations=gens,
+                rejection_reasons=dict(sorted(reasons.items(), key=lambda kv: -kv[1])),
+                promoted=0, hypotheses=items)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--inputs", type=Path, default=Path("data/phase2/inputs"))
+    ap.add_argument("--generations", type=int, default=1)
+    ap.add_argument("--ledger", type=Path, default=LEDGER)
+    a = ap.parse_args(argv)
+    protocol = json.loads(PROTOCOL.read_text())
+    inp = load_inputs(a.inputs, MEMBERSHIP)
+    start = protocol["panel_start"]
+    panels = {"pit": with_controls(build_panel(inp, start)),
+              "lag": with_controls(build_panel(inp, start, lag_days=protocol["lag_days"])),
+              "survivor": with_controls(build_panel(inp, start, universe="survivor"))}
+    reused = sorted(inp.cik.ticker[(inp.cik.removed) & (inp.cik.cik != "")])
+    protocol_run = dict(protocol, reused_tickers=reused)
+    ledger = Ledger(a.ledger)
+    history = pool_history(panels["pit"], ledger.registry)
+    lag_history = pool_history(panels["lag"], ledger.registry)
+    surv_history = pool_history(panels["survivor"], ledger.registry)
+    start_gen = 1 + max((h["generation"] for h in ledger.registry), default=-1)
+    for g in range(start_gen, start_gen + a.generations):
+        new = generator.propose(ledger.registry, ledger.results, g, protocol["budget_per_generation"])
+        if not new:
+            print(f"generation {g}: nothing new to test")
+            break
+        ledger.register(new)
+        for h in new:
+            # Timing specs need settled pool ICs from the matching panel.
+            spec = h["spec"]
+            res = adversary.attack(spec, panels, protocol_run, len(ledger.registry),
+                                   ic_history=_histories(spec, history, lag_history, surv_history))
+            ledger.save_result(h["id"], dict(res, evaluated=now(), inputs=_inputs_digest(a.inputs)))
+            if res["survived"] and h["id"] not in {o["id"] for o in ledger.openings}:
+                ledger.log_opening(h["id"], adversary.holdout(spec, panels, protocol, history))
+            print(f"g{g} {h['id']} {h['name'][:48]:48s} t={res['t']} failed={','.join(res['failed']) or '-'}")
+    summary = summarize(ledger, protocol)
+    summary["inputs"] = inputs_status(a.inputs, inp)
+    PUBLIC.parent.mkdir(parents=True, exist_ok=True)
+    PUBLIC.write_text(json.dumps(summary, indent=1, default=float) + "\n")
+    UNIVERSE.write_text(json.dumps(universe_audit(inp, panels["pit"], panels["survivor"]), indent=1) + "\n")
+    print(f"trials={summary['trials']} critical_t={summary['critical_t']} openings={summary['holdout_openings']}")
+
+
+def inputs_status(folder: Path, inp) -> dict:
+    m = json.loads((folder / "manifest.json").read_text()) if (folder / "manifest.json").exists() else {}
+    dl = m.get("sec_download", {})
+    return dict(fetched=m.get("generated"), sec_status=m.get("sec_status"), sec_http=dl.get("http"),
+                sec_bytes=dl.get("bytes"), sec_archive_modified=dl.get("last_modified"),
+                companies=m.get("sec_extract", {}).get("companies_found"),
+                fact_rows=m.get("sec_extract", {}).get("fact_rows"),
+                tickers=m.get("tickers"), cik_mapped=m.get("cik_mapped"),
+                priced=m.get("prices", {}).get("tickers"), prices_last=m.get("prices", {}).get("last"),
+                latest_filing=str(inp.facts.filed.max().date()) if len(inp.facts) else None,
+                cash_flow_companies=int(inp.facts[inp.facts.field == "cfo"].ticker.nunique()))
+
+
+def _histories(spec, pit_h, lag_h, surv_h):
+    # The adversary rescoring lag/survivor panels uses the same settled-IC weights from the
+    # point-in-time panel, so the attack isolates the panel change rather than the weights.
+    return pit_h if spec["kind"] == "timing" else None
+
+
+def _inputs_digest(folder: Path) -> str:
+    m = folder / "manifest.json"
+    return sha(m.read_bytes())[:16] if m.exists() else "unknown"
+
+
+if __name__ == "__main__":
+    main()
