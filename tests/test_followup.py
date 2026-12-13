@@ -54,3 +54,14 @@ def test_missing_exit_skips_month_without_changing_coverage():
     r=study(p)
     assert r["coverage"]==pytest.approx(.6) and r["missing_exits"]==1
     assert len(r["skipped"])==1 and r["statistics"]["combo"]["months"]==50
+
+def test_ytd_bridge_no_backdating_or_prior_period_overlap():
+    from followup.rd import trailing
+    f=pd.DataFrame(dict(ticker="A",field="rnd",kind=["annual","ytd9","ytd9"],val=[100.,80.,92.],
+                        start=pd.to_datetime(["2016-01-01","2016-01-01","2017-01-01"]),
+                        end=pd.to_datetime(["2016-12-31","2016-09-30","2017-09-30"]),
+                        filed=pd.to_datetime(["2017-02-01","2017-12-12","2017-10-31"])))
+    r=trailing(f).sort_values("end").iloc[-1]
+    assert r.val==112 and r.filed==pd.Timestamp("2017-12-12")
+    f.loc[2,"start"]+=pd.Timedelta(days=1)
+    assert pd.Timestamp("2017-09-30") not in set(trailing(f).end)

@@ -22,11 +22,20 @@ def trailing(facts):
     f=facts[facts.field.isin(FLOWS)&(facts.filed<END)&(facts.filed>=facts.end)]
     cols=KEY+["start","filed","val"]
     q=f.loc[f.kind=="quarter",cols]
+    # Fiscal Q4 is knowable at the later of annual and nine-month filings.
+    # Keep later direct Q4 disclosures from suppressing earlier derived periods.
+    ytd=f.loc[f.kind=="ytd9",cols]
+    pair=f.loc[f.kind=="annual",cols].merge(ytd,on=["ticker","field","start"],suffixes=("","_9"))
+    pair=pair[(pair.end-pair.end_9).dt.days.between(80,100)]
+    q4=pair.assign(start=pair.end_9+pd.Timedelta(days=1),val=pair.val-pair.val_9,
+                   filed=pair[["filed","filed_9"]].max(axis=1))[cols]
+    q=pd.concat([q,q4],ignore_index=True).sort_values("filed",kind="stable").drop_duplicates(KEY+["start"])
     four=q
     for _ in range(3):
         four=_join_periods(four,q)
     nine=_join_periods(f.loc[f.kind=="ytd9",cols],q)
-    t=pd.concat([four,nine],ignore_index=True)
+    bridge=_join_periods(q4,ytd)  # prior Q4 plus current nine months
+    t=pd.concat([four,nine,bridge],ignore_index=True)
     t=t[(t.end-t.start).dt.days.between(350,380)&np.isfinite(t.val)]
     return t.sort_values("filed",kind="stable").drop_duplicates(KEY)
 
@@ -98,6 +107,7 @@ def study(p,legacy=False):
     gate=bool(not legacy and rate>=.5 and c["t"] is not None and c["t"]>=3.197 and
               len(c["omit_year"])==8 and min(c["omit_year"].values())>0)
     return dict(eligible=len(frame),coverage=rate,missing_exits=int(frame.fwd.isna().sum()),
+                monthly_eligible={str(d.date()):int(v) for d,v in ok.groupby(p.date).sum().items()},
                 skipped=skipped,statistics=out,criteria_met=gate)
 
 
@@ -129,6 +139,14 @@ def main():
     p=prepare(inp)
     strict=study(p)
     wide,added=supplement(p,inp.facts)
+    requirements={"priced":p.price.gt(0),"reported_rd":p.rnd.notna()&p.assets.gt(0),
+                  "market_value":p.market_cap.gt(0),"dividends":p.dividends.notna(),
+                  "buybacks":p.buybacks.notna(),"controls":p[RISK+["sector"]].notna().all(axis=1)}
+    stages={}
+    complete=pd.Series(True,index=p.index)
+    for k,mask in requirements.items():
+        complete &= mask
+        stages[k]=dict(count=int(complete.sum()),coverage=coverage(p,complete))
     groups={str(k):dict(priced=len(g),missing={n:int(g[n].isna().sum()) for n in FIELDS})
             for k,g in p.groupby(p.sector.fillna("Unclassified"))}
     paths=[root/name for name in ["prices.csv.gz","splits.csv","sec_facts.csv.gz","cik_map.csv","manifest.json"]]
@@ -136,7 +154,7 @@ def main():
     hashes={str(f):hashlib.sha256(f.read_bytes()).hexdigest() for f in paths}
     result=dict(protocol="RDY-01",historical_t=2.767,scope="Reused development years only",
                 promotion=False,hashes=hashes,original=original,repaired=study(p,True),primary=strict,
-                lag90=study(prepare(inp,90)),annual=annual,sector_missingness=groups,
+                lag90=study(prepare(inp,90)),annual=annual,cumulative_coverage=stages,sector_missingness=groups,
                 added_field_months=added,trailing_sensitivity=study(wide),agents=propose(p,adjusted))
     dest=Path("research_search/rd")
     dest.mkdir(parents=True,exist_ok=True)
@@ -148,6 +166,7 @@ def main():
     for k in ["original","repaired","primary","lag90","trailing_sensitivity"]:
         r=result[k]
         print("RDY",k,r["coverage"],r["eligible"],r["statistics"]["combo"]["t"])
+    print("STAGES",stages,"MONTHS",strict["statistics"]["combo"]["months"])
     print("SUPPLEMENT",added,"AGENTS",len(result["agents"]["trials"]),file)
 
 
