@@ -7,14 +7,14 @@
 .study-bar,.study-clock {display:flex;gap:2px;margin:1.3rem 0 1rem}
 .study-bar i,.study-weights i {background:var(--gain);height:.65rem;display:block}
 .study-bar :nth-child(2),.study-weights tr:nth-child(2) i {background:#659994}
-.study-bar :nth-child(3),.study-weights tr:nth-child(3) i {background:#334962}
+.study-bar :nth-child(3),.study-weights tr:nth-child(3) i {background:#7d97b8}
 .study-bar :nth-child(4),.study-weights tr:nth-child(4) i {background:#b47b37}
 .study-weights {width:100%;font-size:.91rem;border-collapse:collapse;margin-bottom:1rem}
 .study-weights :is(th,td) {padding:.6rem 0;text-align:right;border-bottom:1px solid var(--rule);font-weight:400}
 .study-weights th:first-child {text-align:left}
 .study-weights i {display:inline-block;width:.65rem;margin-right:.5rem}
 .study-weights thead {color:var(--ink-3)}
-.study-clock i {flex:1;height:1.1rem;background:#dce4e7}
+.study-clock i {flex:1;height:1.1rem;background:#1d262d}
 .study-clock [data-done=true] {background:var(--gain)}
 .study-count b {font-size:1.65rem;letter-spacing:-.04em;margin-right:.3rem}
 .study-tests {margin-top:.9rem;list-style:decimal;padding-left:1.4rem}
