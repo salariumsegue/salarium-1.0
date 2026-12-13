@@ -45,10 +45,23 @@ export type NavSection = { key: string; label: string; href: string; summary: st
 
 export const NAV_SECTIONS: NavSection[] = [
   {
+    key: "lab",
+    label: "Research lab",
+    href: "/lab",
+    summary: "Salarium 2.0: new stock ideas proposed and attacked every week, with the failures kept on the record.",
+    items: [
+      { href: "/lab", label: "Overview", note: "How an idea becomes a paper account" },
+      { href: "/lab/discovery", label: "Discovery engine", note: "Every idea tested and why it failed" },
+      { href: "/lab/runs", label: "Weekly runs", note: "The automated schedule and each generation" },
+      { href: "/lab/data", label: "Data sources", note: "Prices, filings, insider trades and estimates" },
+      { href: "/lab/forecasts", label: "Forecast study", note: "Dated forecasts and competing models" },
+    ],
+  },
+  {
     key: "portfolios",
     label: "Portfolios",
     href: "/portfolios",
-    summary: "Paper accounts that follow published rules against real market closes. No broker, no real money.",
+    summary: "The live experiment record: paper accounts that follow published rules against real closes. No broker, no real money.",
     items: [
       { href: "/portfolios", label: "All paper accounts", note: "Every account, its value and its status" },
     ],
@@ -57,25 +70,12 @@ export const NAV_SECTIONS: NavSection[] = [
     key: "core",
     label: "Core model",
     href: "/core",
-    summary: "Salarium 1.0, frozen since August 2026. It ranks 500 stocks and holds 10.",
+    summary: "The lab's first experiment, frozen since August 2026 and kept running as the control every new idea is measured against.",
     items: [
       { href: "/core", label: "Overview", note: "What Core is and why it stays frozen" },
       { href: "/core/results", label: "Did it work?", note: "Return, risk and drawdown against SPY" },
       { href: "/core/rebalances", label: "Past rebalances", note: "What the model ranked and held on each date" },
       { href: "/methodology", label: "Model settings", note: "Every setting and why it was chosen" },
-    ],
-  },
-  {
-    key: "lab",
-    label: "Research lab",
-    href: "/lab",
-    summary: "Salarium 2.0: new ideas generated and attacked every week. Nothing here changes Core.",
-    items: [
-      { href: "/lab", label: "Overview", note: "How an idea becomes a paper account" },
-      { href: "/lab/discovery", label: "Discovery engine", note: "Every idea tested and why it failed" },
-      { href: "/lab/runs", label: "Weekly runs", note: "The automated schedule and each generation" },
-      { href: "/lab/data", label: "Data sources", note: "Prices, filings, insider trades and estimates" },
-      { href: "/lab/forecasts", label: "Forecast study", note: "Dated forecasts and competing models" },
     ],
   },
   {

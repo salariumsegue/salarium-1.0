@@ -30,9 +30,9 @@ export default function CorePage() {
     <main id="main-content" className="site-main research-page">
       <section className="site-container">
         <div className="research-credit">{release.release.name} <span aria-hidden="true">/</span> release {release.release.version.toUpperCase()}</div>
-        <h1>The Core model</h1>
+        <h1>Core: the first experiment and the control</h1>
         <p className="research-lead">
-          Core ranks the {a.universe} universe of US stocks on how they are likely to perform against each other over the next {a.model_horizon_days} trading days, then holds the top {a.top_n}. The model was frozen in August 2026. New ideas are tested in the research lab and cannot change it.
+          Core ranks the {a.universe} universe of US stocks on how they are likely to perform against each other over the next {a.model_horizon_days} trading days, then holds the top {a.top_n}. It was the lab&apos;s first experiment. Frozen in August 2026, it now runs as the control: every idea from the <Link href="/lab">research lab</Link> is measured against it, and none can change it.
         </p>
         <p className="hub-status">
           <span>Frozen since <b>August 2026</b></span>
