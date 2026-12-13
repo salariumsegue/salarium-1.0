@@ -1,3 +1,4 @@
+import Intelligence from "./intelligence";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -32,6 +33,7 @@ export default function LabPage() {
           <span><b>{labAccounts}</b> lab paper accounts</span>
         </p>
 
+        <Intelligence/>
         <section className="rs-section" aria-labelledby="pipeline-title">
           <h2 id="pipeline-title">How an idea becomes a paper account</h2>
           <ol className="hub-steps">

@@ -1,5 +1,7 @@
 """Development-only annual walk-forward study. No account or holdout access."""
 import json
+import hashlib
+from scipy.stats import t as student
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -86,6 +88,18 @@ def features(frame, ideas):
     return x
 
 
+def interval(series):
+    # Approximate simultaneous intervals over 6 level and 5 paired tests.
+    x=np.asarray(series,dtype=float)
+    if len(x)<24:
+        return None
+    e=x-x.mean()
+    ss=e@e
+    hac=ss+2*sum((1-k/5)*(e[k:]@e[:-k]) for k in range(1,5))
+    half=student.ppf(1-.05/(2*11),len(x)-1)*np.sqrt(max(hac,ss)/(len(x)*(len(x)-1)))
+    return [float(x.mean()-half),float(x.mean()+half)] if half>0 else None
+
+
 def run(sample):
     frames=[]
     for _,g in sample.groupby("date"):
@@ -125,12 +139,15 @@ def run(sample):
     if len(folds)<3:
         raise ValueError("Insufficient independent calendar folds")
     m=pd.DataFrame(metrics)
+    paired=m[m.sector].pivot(index="date",columns="model",values="ic")
     results=[]
     for name,g in m.groupby("model"):
         z=g[g.sector]
         def summary(rows):
             return dict(n=len(rows),mean=float(rows.ic.mean()) if len(rows) else None)
-        results.append(dict(name=name,raw=summary(g[~g.sector]),adjusted=summary(z),
+        diff=(paired[name]-paired["ridge"]).dropna()
+        results.append(dict(name=name,interval=interval(z.ic),difference=float(diff.mean()),
+                            paired_interval=interval(diff),raw=summary(g[~g.sector]),adjusted=summary(z),
                             above=summary(z[z.regime=="above"]),below=summary(z[z.regime=="below"])))
     return dict(folds=folds,models=results,monthly=metrics,first=min(m.date),last=max(m.date))
 
@@ -140,7 +157,12 @@ if __name__=="__main__":
     if not FILE.exists():
         acquire()
     sample,recovery,coverage=prepare(load_inputs(folder,Path("data/phase2/sp500_membership.csv")))
-    report=dict(**run(sample),recovery=recovery,coverage=coverage,
+    files=[FILE,Path("data/phase2/sp500_membership.csv"),Path(__file__),Path("phase3/recovery.py"),
+           Path("phase3/sectors.py"),Path("lab/discovery/panel.py"),folder/"prices.csv.gz",folder/"sec_facts.csv.gz",
+           folder/"cik_map.csv",folder/"manifest.json"]
+    hashes={str(file.relative_to(Path.cwd()) if file.is_absolute() else file):
+            hashlib.sha256(file.read_bytes()).hexdigest() for file in files}
+    report=dict(digests=hashes,**run(sample),recovery=recovery,coverage=coverage,
                 inputs=json.loads((folder/"manifest.json").read_text())["generated"],
                 status="Exploratory only",promotion=False)
     print("PHASE3",coverage,recovery["recovered"],recovery["missing"],report["models"])

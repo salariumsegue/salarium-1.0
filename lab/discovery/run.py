@@ -85,12 +85,12 @@ def pool_history(panel: pd.DataFrame, registry: list[dict]) -> dict[str, pd.Seri
 
 def universe_audit(inp, pit: pd.DataFrame, survivor: pd.DataFrame) -> dict:
     months = []
-    have_facts = set(inp.facts.ticker)
+    first_filing = inp.facts.groupby("ticker").filed.min()
     for d, g in pit.groupby("date"):
         members = members_on(inp.membership, d)
         priced = set(g.ticker)
         months.append(dict(date=str(d.date()), members=len(members), priced=len(priced),
-                           with_filings=len(priced & have_facts),
+                           with_filings=len(priced & set(first_filing[first_filing < d].index)),
                            with_outcome=int(g.fwd.notna().sum())))
     ew = {}
     for name, panel in (("pit", pit), ("survivor", survivor)):
@@ -184,12 +184,13 @@ def main(argv=None):
     lag_history = pool_history(panels["lag"], ledger.registry)
     surv_history = pool_history(panels["survivor"], ledger.registry)
     start_gen = 1 + max((h["generation"] for h in ledger.registry), default=-1)
+    selection = panels["pit"].loc[panels["pit"].exit_date <= pd.Timestamp(protocol["discovery"][1])]
     pending = [h for h in ledger.registry if h["id"] not in ledger.results]
     if pending:   # registered by an interrupted run: evaluate before proposing anything new
         evaluate(pending, ledger, panels, protocol, protocol_run, history, a.inputs)
     for g in range(start_gen, start_gen + a.generations):
         new = generator.propose(ledger.registry, ledger.results, g, protocol["budget_per_generation"],
-                                available_metrics(panels["pit"]))
+                                available_metrics(selection))
         if not new:
             print(f"generation {g}: nothing new to test")
             break
@@ -290,7 +291,7 @@ def evaluate(items, ledger, panels, protocol, protocol_run, history, inputs):
         spec = h["spec"]
         res = adversary.attack(spec, panels, protocol_run, len(ledger.registry),
                                ic_history=history if spec["kind"] == "timing" else None)
-        ledger.save_result(h["id"], dict(res, evaluated=now(), inputs=_inputs_digest(inputs)))
+        ledger.save_result(h["id"], dict(res, screen_revision="settled-exits-v1", evaluated=now(), inputs=_inputs_digest(inputs)))
         if res["survived"] and h["id"] not in {o["id"] for o in ledger.openings}:
             ledger.log_opening(h["id"], adversary.holdout(spec, panels, protocol, history))
         print(f"g{h['generation']} {h['id']} {h['name'][:48]:48s} t={res['t']} failed={','.join(res['failed']) or '-'}")
