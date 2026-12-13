@@ -5,13 +5,22 @@ import Link from "next/link";
 import discovery from "../../../public/data/discovery.json";
 import families from "../../../public/data/lab_data_families.json";
 import { formatDate } from "@/lib/format";
+import { GITHUB_URL } from "@/lib/site-config";
 import { ACCOUNT_REGISTRY } from "@/lib/navigation";
 
 export const metadata: Metadata = {
-  title: "Research lab",
-  description: "Salarium 2.0: a weekly, automated search for new stock signals, the attacks each idea faces, and the paper accounts opened for any that survive.",
+  title: "Laboratory",
+  description: "Salarium's research lab: autonomous weekly discovery, machine-learning and symbolic searches, each generation's result and every rejected hypothesis.",
   alternates: { canonical: "/lab" },
 };
+
+const schedule = [
+  { when: "Saturday, 12:00 UTC", what: "Fetch inputs", detail: "SEC company financials, insider filings and prices go to a separate data branch, so a bad download cannot touch the site." },
+  { when: "Saturday, after the fetch", what: "Run one generation", detail: "The discovery engine proposes new ideas from the newest inputs, attacks each one and appends the results to the ledger." },
+  { when: "Sunday, 18:40 UTC", what: "Research intelligence", detail: "Refits the exploratory models, regime comparisons and symbolic search. Results are published but cannot open accounts." },
+  { when: "Tuesday to Saturday, 08:15 UTC", what: "Audit forecasts", detail: "An independent job verifies and scores the frozen forecast study." },
+  { when: "Weekdays, 18:30 and 21:45 UTC", what: "Update paper accounts", detail: "Records the latest close for the Core accounts, then for any account opened by the discovery engine." },
+];
 
 export default function LabPage() {
   const latest = discovery.generations.at(-1);
@@ -21,10 +30,10 @@ export default function LabPage() {
   return (
     <main id="main-content" className="site-main research-page">
       <section className="site-container">
-        <div className="research-credit">Salarium 2.0 <span aria-hidden="true">/</span> Research lab</div>
+        <div className="research-credit">Salarium <span aria-hidden="true">/</span> Laboratory</div>
         <h1>Looking for a signal that survives its own critic</h1>
         <p className="research-lead">
-          Core showed that sizing mattered more than its ranking. The lab looks for ranking ideas that hold up: every week it fetches new data, proposes ideas, and attacks each one with tests designed to kill it. Nothing here can trade or change Core.
+          Core showed that sizing mattered more than its ranking. The lab looks for ranking ideas that hold up: every week it fetches new data, proposes ideas, and attacks each one with tests designed to kill it. Nothing here can trade or change Core, and only the discovery engine can open a paper account.
         </p>
         <p className="hub-status" role="status">
           <span><b>{discovery.trials}</b> ideas tested</span>
@@ -33,26 +42,27 @@ export default function LabPage() {
           <span><b>{labAccounts}</b> lab paper accounts</span>
         </p>
 
-        <Intelligence/>
         <section className="rs-section" aria-labelledby="pipeline-title">
-          <h2 id="pipeline-title">How an idea becomes a paper account</h2>
-          <ol className="hub-steps">
-            <li><b>Fetch.</b> Every Saturday a scheduled job downloads new prices and SEC filings. {inUse} of {families.families.length} data sources are in use; the rest are being built.</li>
-            <li><b>Propose.</b> The generator writes up to {discovery.protocol.budget_per_generation} ideas a week, each with a stated reason, and records them in an append-only ledger before any result is seen.</li>
-            <li><b>Attack.</b> Each idea is tested on {discovery.protocol.discovery[0].slice(0, 4)}–{discovery.protocol.discovery[1].slice(0, 4)} data against placebo months, factor controls, filing delays, trading costs and survivorship. The bar rises with every idea tried; it now stands at t = {discovery.critical_t.toFixed(2)}.</li>
-            <li><b>Holdout.</b> Only an idea that passes every attack opens the sealed {discovery.protocol.holdout[0].slice(0, 4)}–{discovery.protocol.holdout[1].slice(0, 4)} period, once. It has been opened {discovery.holdout_openings} times.</li>
-            <li><b>Paper account.</b> A holdout pass opens a $100,000 paper account automatically and lists it under <Link href="/portfolios#discovery">Portfolios</Link>. It then needs 12 months of paper record and a human decision before it could join a future release.</li>
-          </ol>
+          <h2 id="pipeline-title">Two kinds of research</h2>
+          <ul className="hp-links">
+            <li><Link href="/lab/discovery">Discovery engine: can open an account</Link><span>Up to {discovery.protocol.budget_per_generation} ideas a week, each logged before testing and attacked on {discovery.protocol.discovery[0].slice(0, 4)}–{discovery.protocol.discovery[1].slice(0, 4)} data. An idea that passes every attack and the sealed holdout gets a new $100,000 paper account automatically under <Link href="/portfolios#discovery">Performance</Link>. The holdout has been opened {discovery.holdout_openings} times.</span></li>
+            <li><b>Research intelligence and symbolic search: exploratory only</b><span>The machine-learning models, regime comparisons and formula search below reuse development years. They inform the next ideas but can never open an account.</span></li>
+          </ul>
+          <p className="hp-note" style={{ marginTop: "1rem" }}><Link href="/methodology#standards">The statistical standards and each pipeline&apos;s authority</Link> · <Link href="/lab/data">{inUse} of {families.families.length} data sources in use</Link></p>
         </section>
 
-        <section className="rs-section" aria-labelledby="lab-pages">
-          <h2 id="lab-pages">In the lab</h2>
-          <ul className="hp-links">
-            <li><Link href="/lab/discovery">Discovery engine</Link><span>Every idea tested so far, the attacks it faced and why it was rejected.</span></li>
-            <li><Link href="/lab/runs">Weekly runs</Link><span>The automated schedule, each generation&apos;s best result and the bar it had to clear.</span></li>
-            <li><Link href="/lab/data">Data sources</Link><span>Prices, company financials, insider buying, filing language and estimate revisions, with what each is used for.</span></li>
-            <li><Link href="/lab/forecasts">Forecast study</Link><span>Dated daily forecasts from learning models and momentum, scored against what happened next.</span></li>
+        <div id="generations"><Intelligence/></div>
+
+        <section className="rs-section" id="schedule" aria-labelledby="schedule-title">
+          <h2 id="schedule-title">The weekly schedule</h2>
+          <ul className="history-list">
+            {schedule.map((step) => (
+              <li key={step.what}><span className="hp-note">{step.when}</span><div><h3>{step.what}</h3><p>{step.detail}</p></div></li>
+            ))}
           </ul>
+          <p className="hp-note">
+            <a href={`${GITHUB_URL}/tree/main/discovery_ledger`} target="_blank" rel="noreferrer">The ledger on GitHub</a> · <a href={`${GITHUB_URL}/actions`} target="_blank" rel="noreferrer">Run logs</a>
+          </p>
         </section>
       </section>
     </main>

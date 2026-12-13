@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 
+import ResearchStandards from "./standards";
 import ProvenanceDisclosure from "@/components/provenance-disclosure";
 import { PageIntro } from "@/components/ui";
 import { humanize, percent } from "@/lib/format";
 import { loadReleaseSnapshot } from "@/lib/site-data";
 
-export const metadata: Metadata = { title: "Methodology", description: "Read the stock model's settings, why they were chosen, and what the tests do not prove.", alternates: { canonical: "/methodology" } };
+export const metadata: Metadata = { title: "Methodology", description: "Salarium's statistical standards, which pipelines can open paper accounts, data quality, the Core model's architecture and its limitations.", alternates: { canonical: "/methodology" } };
 
 export default function MethodologyPage() {
   const release = loadReleaseSnapshot(); const a = release.architecture;
@@ -25,7 +26,9 @@ export default function MethodologyPage() {
     ["How does the test avoid future data?", "Each year's scores come from a model fit on earlier years. The repository also contains date and data checks, but those checks cannot remove survivorship or every data risk."],
     ["Is there a final untouched test period?", "The model card reports annual out-of-sample results for 2021–2026. It does not show a separate final period that was never used during model selection."],
   ];
-  return <main id="main-content" className="site-main"><section className="page-section"><PageIntro eyebrow="Model settings" title="How the stock model is set up" muted="And what the tests can tell us." description="See the current settings, why they were selected, and where the public research leaves questions open." />
+  return <main id="main-content" className="site-main"><section className="page-section"><PageIntro eyebrow="Methodology" title="How Salarium tests ideas" muted="Explained once, here." description="The statistical standards every idea faces, the limits of the data, and how the frozen Core model is built." />
+    <ResearchStandards />
+    <h2 id="architecture" className="rs-section">Model architecture: Core</h2>
     <div className="mt-10 methodology-grid"><div><p className="eyebrow">Current settings</p><dl className="config-ledger">{configuration.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></div><div><p className="eyebrow">Why these settings?</p><div className="mt-5 space-y-2">{explanations.map(([question, answer]) => <details key={question} className="methodology-disclosure"><summary>{question}<span aria-hidden="true">＋</span></summary><p>{answer}</p></details>)}</div></div></div>
     <div className="mt-10"><ProvenanceDisclosure record={{ source: "Salarium 1.0 model card and governed release snapshot", artifact: release.provenance.source_report, outOfSamplePeriod: release.research.period, portfolio: "Core balanced", model: `${a.model_horizon_days}D expanding-window rank model`, commit: release.provenance.git_commit, generatedAt: release.generated_at_utc }} /></div>
   </section></main>;

@@ -1,17 +1,11 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import discovery from "../../../public/data/discovery.json";
 import { formatDate } from "@/lib/format";
 import { GITHUB_URL, RELEASE_NOTES_URL } from "@/lib/site-config";
 
-export const metadata: Metadata = {
-  title: "Model history",
-  description: "How Salarium changed: from a small stock-ranking experiment to the frozen 1.0 release, its paper accounts, and the Salarium 2.0 research lab.",
-  alternates: { canonical: "/evolution" },
-};
-
-export default function EvolutionPage() {
+// Formerly the /evolution page; it now lives on About (old links redirect).
+export default function ModelHistory() {
   const events = [
     {
       when: "Earlier",
@@ -54,22 +48,22 @@ export default function EvolutionPage() {
     },
     {
       when: formatDate(discovery.protocol.registered),
-      title: "Salarium 2.0 research lab",
+      title: "The research lab",
       body: `The discovery protocol was registered and weekly automated runs began. ${discovery.trials} ideas have been tested so far and ${discovery.promoted === 0 ? "none has" : `${discovery.promoted} have`} passed.`,
       link: { href: "/lab", label: "The research lab" },
     },
     {
-      when: "Next",
+      when: "December 2026",
       title: "New data families",
-      body: "Insider buying, changes in annual-report language and earnings estimate revisions are being added as inputs to the discovery engine.",
+      body: "Insider buying, changes in annual-report language and earnings estimate revisions feed the discovery engine as they are verified.",
       link: { href: "/lab/data", label: "Data sources and their status" },
     },
   ];
 
   return (
-    <main id="main-content" className="site-main research-page">
-      <section className="site-container">
-        <h1>Model history</h1>
+    <section id="history" className="page-section research-page" aria-labelledby="history-title">
+      <div className="site-container">
+        <h2 id="history-title">Model history</h2>
         <p className="research-lead">
           What changed, when, and why. Mistakes stay in the record next to the improvements, and the frozen Core model is only ever replaced by a new numbered release.
         </p>
@@ -91,13 +85,13 @@ export default function EvolutionPage() {
           <ul className="hp-links">
             <li><b>Core stays frozen</b><span>Research results never edit the released model. A change ships only as a new numbered release.</span></li>
             <li><b>Ideas are logged first</b><span>Every lab idea is recorded before its result is known, and failures stay published.</span></li>
-            <li><b>Paper before promotion</b><span>An idea that passes the holdout gets a paper account and needs 12 months of record plus a human decision.</span></li>
+            <li><b>Paper before promotion</b><span>Only the weekly discovery engine can open a paper account, for an idea that passes every attack and the sealed holdout. It then needs 12 months of record plus a human decision. The exploratory models and symbolic search cannot open accounts.</span></li>
           </ul>
           <p className="hp-note" style={{ marginTop: "1rem" }}>
             <a href={RELEASE_NOTES_URL} target="_blank" rel="noreferrer">Release notes</a> · <a href={`${GITHUB_URL}/commits/main`} target="_blank" rel="noreferrer">Full change history on GitHub</a>
           </p>
         </section>
-      </section>
-    </main>
+      </div>
+    </section>
   );
 }

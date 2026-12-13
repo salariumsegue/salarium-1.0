@@ -17,23 +17,19 @@ const ROUTES = new Map([
   ["/core/rebalances", "src/app/core/rebalances/page.tsx"],
   ["/lab", "src/app/lab/page.tsx"],
   ["/lab/discovery", "src/app/lab/discovery/page.tsx"],
-  ["/lab/runs", "src/app/lab/runs/page.tsx"],
   ["/lab/data", "src/app/lab/data/page.tsx"],
   ["/lab/forecasts", "src/app/lab/forecasts/page.tsx"],
   ["/research", "src/app/research/page.tsx"],
-  ["/research/experiments", "src/app/research/experiments/page.tsx"],
   ["/research/courtroom", "src/app/research/courtroom/page.tsx"],
   ["/research/ai-buildout", "src/app/research/ai-buildout/page.tsx"],
   ["/methodology", "src/app/methodology/page.tsx"],
-  ["/evolution", "src/app/evolution/page.tsx"],
   ["/about", "src/app/about/page.tsx"],
   ["/disclosures", "src/app/disclosures/page.tsx"],
   ["/tools", "src/app/tools/page.tsx"],
   ["/tools/ticker", "src/app/tools/ticker/page.tsx"],
   ["/tools/strategy", "src/app/tools/strategy/page.tsx"],
-  ["/tools/challenge", "src/app/tools/challenge/page.tsx"],
 ]);
-const PRIMARY_NAV_ROUTES = ["/portfolios", "/core", "/lab", "/research", "/methodology", "/evolution", "/disclosures"];
+const PRIMARY_NAV_ROUTES = ["/portfolios", "/core", "/lab", "/research", "/methodology", "/disclosures"];
 
 const ALLOWED_INTERNAL = new Set([
   ...ROUTES.keys(),
@@ -167,7 +163,7 @@ if (!read("src/app/rankings/page.tsx").includes('redirect("/core/rebalances")'))
 }
 // Pages moved in the December 2026 restructure keep permanent redirects.
 const nextConfig = read("next.config.ts");
-for (const [from, to] of [["/dashboard", "/portfolios/core"], ["/research/performance", "/core/results"], ["/replay", "/core/rebalances"]]) {
+for (const [from, to] of [["/dashboard", "/portfolios/core"], ["/research/performance", "/core/results"], ["/replay", "/core/rebalances"], ["/evolution", "/about"], ["/lab/runs", "/lab"], ["/research/experiments", "/research"], ["/tools/challenge", "/tools"]]) {
   if (!nextConfig.includes(`source: "${from}", destination: "${to}"`)) errors.push(`Moved URL ${from} must redirect to ${to}`);
 }
 // The account registry drives the Portfolios menu; every entry must resolve.

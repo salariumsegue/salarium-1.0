@@ -67,7 +67,7 @@ export default function CorePage() {
             <li><Link href="/core/rebalances">Past rebalances</Link><span>What the model ranked, held and changed on each recorded date, without later information.</span></li>
             <li><Link href="/portfolios/core">Paper accounts</Link><span>Core and its variants on paper since October 6, 2026, with holdings, trades and costs.</span></li>
             <li><Link href="/methodology">Model settings</Link><span>Every setting, why it was chosen and what the tests cannot show.</span></li>
-            <li><Link href="/evolution">Model history</Link><span>How Salarium got from its first version to the frozen release and the 2.0 lab.</span></li>
+            <li><Link href="/about#history">Model history</Link><span>How Salarium got from its first version to the frozen release and the research lab.</span></li>
           </ul>
         </section>
       </section>

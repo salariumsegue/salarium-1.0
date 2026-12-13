@@ -5,8 +5,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import { SalariumLogo } from "@/components/edge-glyph";
-import { CloseIcon, GitHubIcon, MenuIcon } from "@/components/icons";
-import { ABOUT_LINK, GITHUB_URL, type NavSection } from "@/lib/site-config";
+import { CloseIcon, MenuIcon } from "@/components/icons";
+import { FOOTER_LINKS, type NavSection } from "@/lib/site-config";
 
 const pathOf = (href: string) => href.split("#", 1)[0];
 
@@ -122,14 +122,10 @@ export default function SiteHeader({ version, sections }: { version: string; sec
               </div>
             );
           })}
-          <Link className="nav-plain" href={ABOUT_LINK.href} aria-current={isCurrent(ABOUT_LINK.href)} onClick={close}>{ABOUT_LINK.label}</Link>
         </nav>
 
         <div className="site-header-tools">
           <span className="release-tag">Model {version}</span>
-          <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="icon-button" aria-label="Salarium source code on GitHub">
-            <GitHubIcon className="h-4 w-4" />
-          </a>
           <button
             ref={toggleRef}
             type="button"
@@ -160,9 +156,11 @@ export default function SiteHeader({ version, sections }: { version: string; sec
               </div>
             ))}
             <div>
-              <h2>Salarium</h2>
+              <h2>More</h2>
               <ul>
-                <li><Link href={ABOUT_LINK.href} aria-current={isCurrent(ABOUT_LINK.href)} onClick={() => setOpen(false)}>About and contact</Link></li>
+                {FOOTER_LINKS.map((item) => (
+                  <li key={item.href}><Link href={item.href} aria-current={isCurrent(item.href)} onClick={() => setOpen(false)}>{item.label}</Link></li>
+                ))}
               </ul>
             </div>
           </nav>

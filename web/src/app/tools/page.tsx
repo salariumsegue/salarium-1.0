@@ -5,8 +5,8 @@ import latest from "../../../public/data/visitor/latest.json";
 import { formatDate } from "@/lib/format";
 
 export const metadata: Metadata = {
-  title: "Try it",
-  description: "Look up any Liquid-500 stock's model rank, build your own strategy against the frozen Core control, or pick stocks against the model.",
+  title: "Experimental tools",
+  description: "Secondary sandboxes: look up any Liquid-500 stock's Core rank or build your own strategy against the frozen Core control.",
   alternates: { canonical: "/tools" },
 };
 
@@ -14,10 +14,10 @@ export default function ToolsPage() {
   return (
     <main id="main-content" className="site-main research-page">
       <section className="site-container">
-        <div className="research-credit">Salarium <span aria-hidden="true">/</span> Try it</div>
+        <div className="research-credit">Salarium <span aria-hidden="true">/</span> Experimental tools</div>
         <h1>Put the model to work yourself</h1>
         <p className="research-lead">
-          Three tools built on the same data the lab publishes. Look up a stock, rebuild the strategy with your own settings, or pick stocks and see whether you beat the model over the next 20 trading days.
+          Two sandboxes built on the data the lab publishes. They are secondary to the research: useful for intuition, never evidence.
         </p>
         <p className="hub-status" role="status">
           <span><b>{latest.count}</b> stocks scored</span>
@@ -37,13 +37,6 @@ export default function ToolsPage() {
             <div>
               <h2><Link href="/tools/strategy">Build a strategy</Link></h2>
               <p>Set the number of holdings, how often to rebalance and how much to invest, then compare your backtest with Core&apos;s rules on the same data. Exploratory only: it invites overfitting.</p>
-            </div>
-          </li>
-          <li>
-            <span className="vt-index">03</span>
-            <div>
-              <h2><Link href="/tools/challenge">Forecast challenge</Link></h2>
-              <p>Pick up to five stocks. Your picks lock at the next market close and are scored against the model&apos;s top 10 over 20 trading days, on a public leaderboard.</p>
             </div>
           </li>
         </ul>

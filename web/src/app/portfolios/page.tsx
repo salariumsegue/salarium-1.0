@@ -93,7 +93,7 @@ export default function PortfoliosPage() {
           <ol className="hub-steps">
             <li><b>Release accounts</b> come from the frozen Salarium 1.0 model and its tested variants. They opened together on October 6, 2026.</li>
             <li><b>Thematic tests</b> turn a public investment thesis into fixed rules, backtest them, then track them on paper. They never feed Core.</li>
-            <li><b>Lab accounts</b> are opened by the weekly research run, only for an idea that passes validation and the sealed holdout. A paper account is the start of the test, not a verdict.</li>
+            <li><b>Lab accounts</b> are opened automatically by the weekly discovery engine, and only for an idea that passes every attack and the sealed holdout. It is the only pipeline that can open an account: the research intelligence models, symbolic search and forecast study are exploratory. A paper account is the start of the test, not a verdict. <Link href="/methodology#standards">Which pipelines can open accounts</Link>.</li>
           </ol>
           <p className="hp-note" style={{ marginTop: "1rem" }}>
             <Link href="/portfolios/core">Holdings, trades and costs for the release accounts</Link> · <a href="/data/paper_account_registry.json">Account registry (JSON)</a> · <Link href="/disclosures">Disclosures</Link>

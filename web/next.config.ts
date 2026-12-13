@@ -29,7 +29,13 @@ const nextConfig: NextConfig = {
       { source: "/research/performance", destination: "/core/results", permanent: true },
       { source: "/replay", destination: "/core/rebalances", permanent: true },
       { source: "/results", destination: "/core/results", permanent: true },
-      { source: "/history", destination: "/evolution", permanent: true },
+      { source: "/history", destination: "/about", permanent: true },
+      // December 2026 consolidation into Overview, Laboratory, Performance,
+      // Research and Methodology. Merged pages keep their old links working.
+      { source: "/evolution", destination: "/about", permanent: true },
+      { source: "/lab/runs", destination: "/lab", permanent: true },
+      { source: "/research/experiments", destination: "/research", permanent: true },
+      { source: "/tools/challenge", destination: "/tools", permanent: true },
     ];
   },
   async headers() {

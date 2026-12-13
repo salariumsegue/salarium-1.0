@@ -6,8 +6,8 @@ import { GITHUB_URL } from "@/lib/site-config";
 import { formatDate } from "@/lib/format";
 
 export const metadata = {
-  title: "Discovery engine",
-  description: "Machine-generated fundamental hypotheses, the attacks each one faced, and why most were rejected.",
+  title: "Tested and rejected ideas",
+  description: "The discovery engine's ledger: every machine-generated hypothesis, the attacks each one faced, and why most were rejected.",
 };
 
 type Attack = { name: string; passed: boolean; value: number | null; threshold: string; detail: string };
@@ -58,21 +58,6 @@ const pretty = (name: string) => WORDS.reduce((s, [re, w]) => s.replace(re, w), 
 const num = (v: number | null | undefined, d = 2) => (v == null ? "n/a" : v.toFixed(d));
 const signed = (v: number | null | undefined, d = 3) => (v == null ? "n/a" : (v > 0 ? "+" : "") + v.toFixed(d));
 
-function Progress({ gens, critical }: { gens: Generation[]; critical: number }) {
-  const top = Math.max(critical, ...gens.map((g) => Math.abs(g.best_t ?? 0))) * 1.1;
-  return (
-    <div className="disc-progress" role="img" aria-label="Best t-statistic by generation against the multiple-testing bar">
-      {gens.map((g) => (
-        <div key={g.generation} className="disc-gen">
-          <span className="disc-col" style={{ height: `${(Math.max(g.best_t ?? 0, 0) / top) * 100}%` }} />
-          <span className="disc-bar" style={{ bottom: `${(g.critical_t / top) * 100}%` }} />
-          <small>{g.generation}</small>
-        </div>
-      ))}
-    </div>
-  );
-}
-
 function Membership({ u }: { u: Universe }) {
   const yearly = Object.values(
     u.months.reduce<Record<string, { y: string; m: number; p: number; n: number }>>((acc, r) => {
@@ -112,7 +97,7 @@ export default function DiscoveryPage() {
   return (
     <main id="main-content" className="site-main lab-report">
       <section className="page-section">
-        <div className="research-credit">Salarium 2.0 / <Link href="/lab">Research lab</Link> / Discovery engine</div>
+        <div className="research-credit">Salarium / <Link href="/lab">Laboratory</Link> / Tested and rejected ideas</div>
         <h1>Can the lab find a fundamental signal that survives its own critic?</h1>
         <p className="research-lead">
           Each week the engine proposes ideas from SEC financial statements, insider trades and the wording of annual reports, writes them to a ledger before testing,
@@ -130,23 +115,16 @@ export default function DiscoveryPage() {
         <p>
           {survivors.length === 0
             ? <>No idea has survived. The strongest so far, <strong>{pretty(best?.name ?? "")}</strong>, reached t = {num(best?.t)} against a bar of {d.critical_t.toFixed(2)}{best?.failed.length ? <>, and it failed on: {best.failed.map((f) => ATTACKS[f] ?? f).join("; ").toLowerCase()}.</> : "."}</>
-            : <>{survivors.length} idea{survivors.length > 1 ? "s" : ""} survived every discovery-window attack and went to the sealed holdout. Results are listed below. A pass makes a shadow candidate only.</>}
+            : <>{survivors.length} idea{survivors.length > 1 ? "s" : ""} survived every discovery-window attack and went to the sealed holdout. Results are listed below. A holdout pass opens a new paper account.</>}
           {" "}The search uses {formatDate(d.protocol.discovery[0])} to {formatDate(d.protocol.discovery[1])}. Results from {formatDate(d.protocol.holdout[0])} onward stay sealed until an idea passes every attack.
         </p>
 
-        <div className="study-split">
-          <div>
-            <h2>Learning progress</h2>
-            <Progress gens={d.generations} critical={d.critical_t} />
-            <p className="hp-note">Columns show the best t-statistic in each generation. The line shows the multiple-testing bar at that point. It rises as more ideas are tried, so more searching makes passing harder.</p>
-          </div>
-          <div>
-            <h2>Why ideas were rejected</h2>
-            <ul className="disc-reasons">{reasons.map(([k, n]) => (
-              <li key={k}><span>{ATTACKS[k] ?? k}</span><b>{n}</b><i style={{ width: `${(100 * n) / most}%` }} /></li>
-            ))}</ul>
-          </div>
-        </div>
+        <p className="hp-note"><Link href="/lab#generations">How close each generation came to the bar</Link> · <Link href="/methodology#standards">The statistical standards</Link></p>
+
+        <h2>Why ideas were rejected</h2>
+        <ul className="disc-reasons">{reasons.map(([k, n]) => (
+          <li key={k}><span>{ATTACKS[k] ?? k}</span><b>{n}</b><i style={{ width: `${(100 * n) / most}%` }} /></li>
+        ))}</ul>
 
         <h2>Every idea tested</h2>
         <p>Ranked by strength in the search window. Open an idea to see each attack, its threshold and the year-by-year correlation.</p>
@@ -169,7 +147,7 @@ export default function DiscoveryPage() {
                 ))}</tbody>
               </table>
               <p className="hp-note">Rank IC by year: {Object.entries(h.ic_by_year).map(([y, v]) => `${y} ${signed(v)}`).join(" · ")}. Coverage {Math.round(h.coverage * 100)}% of members over {h.months} months. ID {h.id}.</p>
-              {h.holdout && <p><strong>Sealed holdout:</strong> IC {signed(h.holdout.ic_mean)}, t {num(h.holdout.t)} over {h.holdout.months} months. {h.holdout.passed ? "Passed. Shadow tracking only." : "Failed."}</p>}
+              {h.holdout && <p><strong>Sealed holdout:</strong> IC {signed(h.holdout.ic_mean)}, t {num(h.holdout.t)} over {h.holdout.months} months. {h.holdout.passed ? "Passed. A new paper account was opened." : "Failed."}</p>}
             </details>
           ))}
         </div>
@@ -230,7 +208,7 @@ export default function DiscoveryPage() {
           <summary>Rules the engine cannot change</summary>
           <p>Each idea is written to an append-only ledger before it is scored. Edited entries stop the run. A filing counts from the day after the SEC filing date. Each fiscal period keeps its first reported value, so later restatements cannot leak back.</p>
           <p>The generator sees only search-window results and the adversary&apos;s reasons. It never sees holdout results. Ideas the adversary flags for timing, survivorship or ticker problems are not refined further. {d.protocol.holdout_rule}</p>
-          <p>The multiple-testing bar is a Bonferroni correction across every idea ever tried, with a floor of t = 3.0. {d.protocol.promotion} The frozen Core model and the registered oil study are untouched.</p>
+          <p>The multiple-testing bar is a Bonferroni correction across every idea ever tried, with a floor of t = 3.0. A holdout pass opens a new $100,000 paper account automatically; a release still needs 12 months of paper record and human approval. The frozen Core model and the registered oil study are untouched.</p>
           <p>Known limits: free price data misses most delisted companies. Insider trades come from SEC quarterly data sets, which lag by a few months. Former members are matched to filings by today&apos;s ticker. There are no sector controls. Signals cover large US companies only.</p>
           <p>Protocol {d.protocol_hash.slice(0, 12)} · Published {d.generated.slice(0, 16).replace("T", " ")} UTC</p>
         </details>
