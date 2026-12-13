@@ -10,6 +10,7 @@ import "./globals.css";
 
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
+import { buildNavSections } from "@/lib/navigation";
 import { SITE_URL } from "@/lib/site-config";
 import { loadReleaseSnapshot } from "@/lib/site-data";
 
@@ -73,6 +74,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   const release = loadReleaseSnapshot();
+  const navSections = buildNavSections();
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -95,9 +97,9 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       <body>
         <a href="#main-content" className="skip-link">Skip to content</a>
         <div className="flex min-h-screen flex-col">
-          <SiteHeader version={release.release.version} status={release.release.status} />
+          <SiteHeader version={release.release.version} status={release.release.status} sections={navSections} />
           <div className="flex-1">{children}</div>
-          <SiteFooter commit={release.provenance.git_commit} generatedAt={release.generated_at_utc} />
+          <SiteFooter sections={navSections} commit={release.provenance.git_commit} generatedAt={release.generated_at_utc} />
         </div>
         <script
           type="application/ld+json"

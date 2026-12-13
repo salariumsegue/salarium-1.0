@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-13",
+  "note": "Every paper account the site lists, in display order. Release and thematic accounts are added by hand. When an idea from the discovery engine passes validation and its sealed holdout, the weekly research run appends one entry with group 'discovery' and opens its own paper file. Adding an entry never changes another account.",
+  "groups": [
+    {
+      "key": "release",
+      "label": "Release accounts",
+      "href": "/portfolios/core",
+      "summary": "Core and three variants of it, all opened on October 6, 2026 from the frozen Salarium 1.0 model."
+    },
+    {
+      "key": "thematic",
+      "label": "Thematic tests",
+      "href": "/research/ai-buildout",
+      "summary": "Rules-based tests of a public investment thesis. They never feed Core."
+    },
+    {
+      "key": "discovery",
+      "label": "Opened by the research lab",
+      "href": "/portfolios#discovery",
+      "summary": "Opened automatically for an idea that survives every attack and the sealed holdout."
+    }
+  ],
+  "accounts": [
+    {
+      "key": "core",
+      "name": "Core",
+      "group": "release",
+      "source": "paper_portfolios.json",
+      "href": "/portfolios/core",
+      "role": "The released model: 10 stocks from 500, rebalanced every 10 trading days.",
+      "note": "Active rules.",
+      "origin": "release",
+      "hypothesis_id": null
+    },
+    {
+      "key": "defensive",
+      "name": "Defensive",
+      "group": "release",
+      "source": "paper_portfolios.json",
+      "href": "/portfolios/core",
+      "role": "Minimum-variance weights at Core's exposure, with no score blend.",
+      "note": "Active rules.",
+      "origin": "release",
+      "hypothesis_id": null
+    },
+    {
+      "key": "drawdown",
+      "name": "Drawdown Control",
+      "group": "release",
+      "source": "paper_portfolios.json",
+      "href": "/portfolios/core",
+      "role": "Core's weights with a soft floor at 78% of the account's high.",
+      "note": "Under evaluation.",
+      "origin": "release",
+      "hypothesis_id": null
+    },
+    {
+      "key": "oil",
+      "name": "Oil Diversifier",
+      "group": "release",
+      "source": "paper_portfolios.json",
+      "href": "/research/courtroom",
+      "role": "20% oil (USO) beside 80% of Core's equity exposure.",
+      "note": "Rejected. The oil hedge cut the backtest drawdown but missed its recovery target, so it will not join Core. It keeps running on paper as a control, so the failed idea stays on the record and its live results can be checked against the verdict.",
+      "origin": "release",
+      "hypothesis_id": null
+    },
+    {
+      "key": "ai_buildout",
+      "name": "AI Compute Build-out",
+      "group": "thematic",
+      "source": "paper_portfolio_ai.json",
+      "href": "/research/ai-buildout",
+      "role": "10 AI-infrastructure stocks ranked by 12-1 momentum, measured against SMH.",
+      "note": "Experimental. Opened December 11, 2026.",
+      "origin": "manual",
+      "hypothesis_id": null
+    }
+  ]
+}

@@ -26,7 +26,7 @@ export default function HomePage() {
           <h1 id="home-title">Can ten stocks beat the S&amp;P 500?</h1>
           <p>Every ten trading days, Salarium ranks a universe of 500 US stocks and builds a ten-stock portfolio. Follow the historical test and the paper accounts as new prices arrive.</p>
           <div className="hp-actions">
-            <Link className="button-primary" href="/research/performance">Explore results</Link>
+            <Link className="button-primary" href="/core/results">Explore results</Link>
             <a className="button-secondary" href={GITHUB_URL} target="_blank" rel="noreferrer">Source code</a>
           </div>
         </div>
@@ -46,7 +46,7 @@ export default function HomePage() {
           </div>
           <div>
             <ComparisonTable v={v} />
-            <p className="hp-note" style={{ marginTop: "1rem" }}><Link href="/research/performance">Review the evidence and limitations</Link></p>
+            <p className="hp-note" style={{ marginTop: "1rem" }}><Link href="/core/results">Review the evidence and limitations</Link></p>
           </div>
         </div>
       </section>
@@ -100,7 +100,7 @@ export default function HomePage() {
               const last = portfolio.observations.at(-1);
               return (
                 <tr key={portfolio.key}>
-                  <td><Link href="/dashboard">{portfolio.name}</Link></td>
+                  <td><Link href="/portfolios">{portfolio.name}</Link></td>
                   <td className="money">{usd(last?.nav ?? paper.starting_capital)}<small>{last ? `${formatDate(last.date)}, ${portfolio.observations.length} ${portfolio.observations.length === 1 ? "close" : "closes"}` : "not opened"}</small></td>
                   <td>{portfolio.description}</td>
                   <td>
@@ -116,14 +116,14 @@ export default function HomePage() {
           </tbody>
         </table>
         </div>
-        <p className="hp-note" style={{ marginTop: "1rem" }}><Link href="/dashboard">Holdings, trades and costs for each account</Link> · <Link href="/research/courtroom">Why the oil hedge was rejected</Link></p>
+        <p className="hp-note" style={{ marginTop: "1rem" }}><Link href="/portfolios/core">Holdings, trades and costs for each account</Link> · <Link href="/research/courtroom">Why the oil hedge was rejected</Link></p>
       </section>
 
       <section className="site-container hp-section" aria-labelledby="more-title">
-        <h2 id="more-title">Research archive</h2>
+        <h2 id="more-title">More research</h2>
         <ul className="hp-links">
-          <li><Link href="/lab">Research lab</Link><span>Compare learning models with momentum and inspect the dated forecasts.</span></li>
-          <li><Link href="/replay">Past rebalances</Link><span>The rankings, holdings and limits the model had on each rebalance date.</span></li>
+          <li><Link href="/lab">Research lab</Link><span>Salarium 2.0: new ideas generated and attacked every week, with a paper account for any that survive.</span></li>
+          <li><Link href="/core/rebalances">Past rebalances</Link><span>The rankings, holdings and limits the model had on each rebalance date.</span></li>
           <li><Link href="/research/ai-buildout">The AI build-out test</Link><span>How the exposure rule limited participation in the semiconductor rally.</span></li>
           <li><a href="/api/evidence-bundle" download>Download the research bundle</a><span>Model card, saved rebalances and the data behind each number on this page.</span></li>
         </ul>

@@ -3,56 +3,35 @@ import Link from "next/link";
 import report from "../../../public/data/continuous.json";
 
 export const metadata: Metadata = {
-  title: "Research",
+  title: "Studies",
   description:
-    "Browse Salarium's portfolio policies, research evidence, rejected experiments, historical results, and model decisions.",
+    "Finished Salarium research questions: the experiment log, the oil hedge decision and the AI build-out test, including what failed.",
   alternates: { canonical: "/research" },
 };
 
 const destinations = [
-  { title: "Adaptive research lab", href: "/lab", description: "Follow the prediction ledger, competing models and weekly research trials." },
   {
-    title: "Did it work? Returns and risk",
-    description:
-      "The plain verdict, the backtest against SPY year by year, and the separate drawdown-rule test.",
-    href: "/research/performance",
-  },
-  {
-    title: "Compare the paper portfolios",
-    description:
-      "Core, Defensive, Drawdown Control, the experimental Oil account, and the experimental AI Compute Build-out account.",
-    href: "/dashboard",
+    title: "Tests that passed and tests that failed",
+    description: "Each design question, the result, and the decision it led to.",
+    href: "/research/experiments",
   },
   {
     title: "Why the oil hedge was rejected",
-    description:
-      "The case for and against a 20% oil sleeve, the 9 tests it faced, and the one it failed.",
+    description: "The case for and against a 20% oil sleeve, the 9 tests it faced, and the one it failed.",
     href: "/research/courtroom",
   },
   {
     title: "The AI build-out test",
-    description:
-      "A rules-based version of the AI-infrastructure thesis, tested on point-in-time data against SMH, with its gates.",
+    description: "A rules-based version of the AI-infrastructure thesis, tested on point-in-time data against SMH, with its gates.",
     href: "/research/ai-buildout",
   },
-  {
-    title: "Tests that passed and tests that failed",
-    description:
-      "Each design question, the result, and the decision it led to.",
-    href: "/research/experiments",
-  },
-  {
-    title: "Replay a past rebalance",
-    description:
-      "What the model ranked, held, and changed on a recorded date.",
-    href: "/replay",
-  },
-  {
-    title: "Read the method",
-    description:
-      "Follow the data, ranking, weighting, and risk controls behind the research portfolio.",
-    href: "/methodology",
-  },
+];
+
+// Live work lives in other sections; these links point there.
+const elsewhere = [
+  { title: "Core model results", href: "/core/results", description: "The released model's return and risk against SPY, year by year." },
+  { title: "Research lab", href: "/lab", description: "Ideas being generated and tested every week for Salarium 2.0." },
+  { title: "Paper portfolios", href: "/portfolios", description: "Every paper account, including those opened for these studies." },
 ];
 
 const nextIdeas = [
@@ -70,12 +49,18 @@ export default function ResearchPage() {
   return (
     <main id="main-content" className="site-main research-index">
       <section className="page-section">
-        <h1>What I tested and how it turned out</h1>
+        <h1>Finished studies</h1>
         <p className="research-lead">
           Every return on these pages is simulated or paper-tracked; no real money is involved. The backtest covers January 2021 through June 18, 2026 with {core.num_rebalances} out-of-sample rebalances. There is no live track record.
         </p>
         <ul className="hp-links" style={{ marginTop: "2rem" }}>
           {destinations.map((item) => (
+            <li key={item.href}><Link href={item.href}>{item.title}</Link><span>{item.description}</span></li>
+          ))}
+        </ul>
+        <h2 style={{ marginTop: "3rem" }}>Elsewhere on the site</h2>
+        <ul className="hp-links">
+          {elsewhere.map((item) => (
             <li key={item.href}><Link href={item.href}>{item.title}</Link><span>{item.description}</span></li>
           ))}
           <li><Link href="/disclosures">Disclosures</Link><span>What a historical return can and cannot tell you, and what these figures leave out.</span></li>

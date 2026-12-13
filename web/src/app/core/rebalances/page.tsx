@@ -5,7 +5,7 @@ import DecisionReplay from "@/components/decision-replay";
 import type { DecisionArchive } from "@/lib/evidence";
 export const metadata: Metadata = {
   title: "Decision replay",
-  alternates: { canonical: "/replay" },
+  alternates: { canonical: "/core/rebalances" },
 };
 export default function ReplayPage() {
   const archive = JSON.parse(

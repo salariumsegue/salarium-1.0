@@ -6,7 +6,7 @@ import PortfolioDashboard from "@/components/portfolio-dashboard";
 import type { PaperPortfolios } from "@/lib/paper-portfolios";
 export const metadata: Metadata = {
   title: "Paper portfolios",
-  alternates: { canonical: "/dashboard" },
+  alternates: { canonical: "/portfolios/core" },
 };
 export default function DashboardPage() {
   const data = JSON.parse(

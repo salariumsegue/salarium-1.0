@@ -3,20 +3,10 @@ import { createHash } from "node:crypto";
 import process from "node:process";
 import { spawn } from "node:child_process";
 
-const HTML_ROUTES = ["/dashboard",
-  "/replay",
-  "/research/courtroom",
-  "/research/ai-buildout",
-  "/",
-  "/methodology",
-  "/research",
-  "/research/performance",
-  "/research/experiments",
-  "/lab/discovery",
-  "/about",
-  "/disclosures",
-];
+const HTML_ROUTES = ["/", "/portfolios", "/portfolios/core", "/core", "/core/results", "/core/rebalances", "/lab", "/lab/discovery", "/lab/runs", "/lab/data", "/lab/forecasts", "/research", "/research/experiments", "/research/courtroom", "/research/ai-buildout", "/methodology", "/evolution", "/about", "/disclosures"];
 const DATA_ROUTES = ["/data/paper_portfolios.json",
+  "/data/paper_account_registry.json",
+  "/data/lab_data_families.json",
   "/data/discovery.json",
   "/data/paper_portfolio_ai.json",
   "/data/ai_buildout_research.json",

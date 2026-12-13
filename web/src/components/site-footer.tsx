@@ -1,17 +1,17 @@
 import Link from "next/link";
 
-import { CONTACT_EMAIL, DATA_LINKS, GITHUB_URL, ISSUES_URL, LINKEDIN_URL, MODEL_CARD_URL, NAV_GROUPS, RELEASE_NOTES_URL } from "@/lib/site-config";
+import { CONTACT_EMAIL, DATA_LINKS, GITHUB_URL, ISSUES_URL, LINKEDIN_URL, MODEL_CARD_URL, RELEASE_NOTES_URL, type NavSection } from "@/lib/site-config";
 import { formatDate } from "@/lib/format";
 
-export default function SiteFooter({ commit, generatedAt }: { commit: string; generatedAt: string }) {
+export default function SiteFooter({ sections, commit, generatedAt }: { sections: NavSection[]; commit: string; generatedAt: string }) {
   return (
     <footer className="site-footer">
       <div className="site-container site-footer-grid">
-        {NAV_GROUPS.map((group) => (
-          <div key={group.label}>
-            <h2>{group.label}</h2>
+        {sections.map((section) => (
+          <div key={section.key}>
+            <h2><Link href={section.href}>{section.label}</Link></h2>
             <ul>
-              {group.items.map((item) => <li key={item.href}><Link href={item.href}>{item.label}</Link></li>)}
+              {section.items.filter((item) => item.href !== section.href).map((item) => <li key={item.href + item.label}><Link href={item.href}>{item.label}</Link></li>)}
             </ul>
           </div>
         ))}
@@ -30,6 +30,7 @@ export default function SiteFooter({ commit, generatedAt }: { commit: string; ge
             {CONTACT_EMAIL && <li><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>}
             <li><a href={LINKEDIN_URL} target="_blank" rel="noreferrer">Niall Gillen on LinkedIn</a></li>
             <li><a href={ISSUES_URL} target="_blank" rel="noreferrer">Report an error on GitHub</a></li>
+            <li><Link href="/about">About Salarium</Link></li>
             <li><Link href="/disclosures">Disclosures</Link></li>
           </ul>
         </div>

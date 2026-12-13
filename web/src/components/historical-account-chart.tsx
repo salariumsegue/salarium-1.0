@@ -108,7 +108,7 @@ export default function HistoricalAccountChart() {
         </g>
       </svg>
       <p className="account-chart-hint">Log scale · Latest close {formatDate(tail.at(-1)!.date)} · Checks for a new close every five minutes. Market prices update after the US close.</p>
-      <p className="hp-note">Through June 18, 2026, the chart uses the corrected ten-session backtest. The shaded continuation replays the frozen model at 75% equity with the balance in BIL, next-close trades and 0.10% costs per dollar traded. The model was frozen in August, so earlier replay dates use hindsight. This simulation is separate from the <a href="/dashboard">paper accounts</a>.</p>
+      <p className="hp-note">Through June 18, 2026, the chart uses the corrected ten-session backtest. The shaded continuation replays the frozen model at 75% equity with the balance in BIL, next-close trades and 0.10% costs per dollar traded. The model was frozen in August, so earlier replay dates use hindsight. This simulation is separate from the <a href="/portfolios/core">paper accounts</a>.</p>
     </div>
   );
 }

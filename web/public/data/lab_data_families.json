@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-13",
+  "note": "Data sources behind Salarium. status is one of in_use, collecting or in_preparation. A family moves to collecting when its weekly fetch has succeeded, and to in_use when the discovery engine can generate ideas from it.",
+  "families": [
+    {
+      "key": "prices",
+      "name": "Daily prices",
+      "source": "Yahoo Finance daily bars",
+      "status": "in_use",
+      "used_by": "Core model, paper accounts and the discovery engine",
+      "detail": "Adjusted closes for every stock and benchmark. A bad bar is dropped rather than allowed to stop the update."
+    },
+    {
+      "key": "membership",
+      "name": "Point-in-time S&P 500 membership",
+      "source": "fja05680/sp500 (MIT license)",
+      "status": "in_use",
+      "used_by": "Discovery engine",
+      "detail": "Which companies were in the index on each date, so tests include firms that later left it."
+    },
+    {
+      "key": "fundamentals",
+      "name": "Company financials",
+      "source": "SEC companyfacts (XBRL), weekly bulk download",
+      "status": "in_use",
+      "used_by": "Discovery engine",
+      "detail": "Income statement, balance sheet and cash-flow facts, read 90 days after the period ends so no test uses a number before it was filed."
+    },
+    {
+      "key": "insider",
+      "name": "Insider buying",
+      "source": "SEC insider transactions data sets (Forms 3, 4 and 5)",
+      "status": "in_preparation",
+      "used_by": "Discovery engine, once collected",
+      "detail": "Open-market purchases and sales by officers and directors, dated by the day the SEC received the filing."
+    },
+    {
+      "key": "filing_language",
+      "name": "Filing language",
+      "source": "10-K annual reports from SEC EDGAR",
+      "status": "in_preparation",
+      "used_by": "Discovery engine, once collected",
+      "detail": "How much each annual report's wording changed from the year before. Only the similarity and length statistics are stored, not the filings."
+    },
+    {
+      "key": "estimate_revisions",
+      "name": "Earnings estimate revisions",
+      "source": "Yahoo consensus EPS trend",
+      "status": "in_preparation",
+      "used_by": "Discovery engine, after enough history builds up",
+      "detail": "Free revision history is not available, so this is a forward-only record. It cannot be tested on any date before collection starts."
+    }
+  ]
+}

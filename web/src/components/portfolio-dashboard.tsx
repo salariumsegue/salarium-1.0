@@ -251,7 +251,7 @@ export default function PortfolioDashboard({
               This account has no positions or outcomes yet. All 4 policies
               launch together after the configured start boundary.
             </p>
-            <Link href="/research/performance">See the historical research record ↗</Link>
+            <Link href="/core/results">See the historical research record ↗</Link>
           </div>
         ) : (
           <>
