@@ -1,0 +1,100 @@
+name: Phase 2 new data families
+
+# Insider trades (SEC Form 4 data sets), 10-K language change and a forward log
+# of consensus estimates. Stored on the data/phase2-alt branch. Weekly; the
+# 10-K text pass is heavy and runs only in the first week of each month.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 13 * * 6"
+  push:
+    branches: [research/phase2-new-data]
+    paths:
+      - .github/workflows/phase2-altdata.yml
+      - scripts/fetch_phase2_altdata.py
+
+permissions:
+  contents: write
+
+concurrency:
+  group: phase2-altdata
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      text: ${{ steps.p.outputs.text }}
+    steps:
+      - id: p
+        run: |
+          if [ "${{ github.event_name }}" != schedule ] || [ "$(date -u +%d)" -le 7 ]; then echo text=true >> "$GITHUB_OUTPUT"; else echo text=false >> "$GITHUB_OUTPUT"; fi
+
+  fetch:
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [insider, estimates, text0, text1, text2, text3]
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        if: ${{ !startsWith(matrix.part, 'text') || needs.plan.outputs.text == 'true' }}
+      - uses: actions/setup-python@v5
+        if: ${{ !startsWith(matrix.part, 'text') || needs.plan.outputs.text == 'true' }}
+        with:
+          python-version: "3.14"
+          cache: pip
+      - name: Fetch
+        if: ${{ !startsWith(matrix.part, 'text') || needs.plan.outputs.text == 'true' }}
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: |
+          set -o pipefail
+          python -m pip install -q -r requirements.txt
+          git fetch --depth=1 origin data/phase2-inputs
+          mkdir -p data/phase2/inputs
+          git show FETCH_HEAD:inputs/cik_map.csv > data/phase2/inputs/cik_map.csv
+          mkdir -p data/phase2/alt
+          part="${{ matrix.part }}"
+          case "$part" in
+            text*) python scripts/fetch_phase2_altdata.py text --shard "${part#text}" --shards 4 ;;
+            *) python scripts/fetch_phase2_altdata.py "${{ matrix.part }}" ;;
+          esac 2>&1 | tee "data/phase2/alt/log_${{ matrix.part }}.txt" || true
+      - uses: actions/upload-artifact@v4
+        if: ${{ !startsWith(matrix.part, 'text') || needs.plan.outputs.text == 'true' }}
+        with:
+          name: alt-${{ matrix.part }}
+          path: data/phase2/alt
+          if-no-files-found: warn
+
+  store:
+    needs: fetch
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/alt
+          merge-multiple: true
+      - name: Commit to the data branch
+        run: |
+          set -eu
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code origin refs/heads/data/phase2-alt >/dev/null; then
+            git fetch --depth=1 origin data/phase2-alt
+            git checkout -B data/phase2-alt FETCH_HEAD
+          else
+            git checkout --orphan data/phase2-alt
+            git rm -rqf .
+          fi
+          mkdir -p alt/estimates
+          # Estimates accumulate; every other file is replaced by the newest fetch.
+          if [ -d /tmp/alt/estimates ]; then cp /tmp/alt/estimates/*.csv alt/estimates/ 2>/dev/null || true; fi
+          for f in /tmp/alt/*; do [ -f "$f" ] && cp "$f" alt/; done
+          git add -f alt
+          git diff --cached --quiet || git commit -qm "Phase 2 alternative data $(date -u +%F) [skip ci]"
+          git push origin HEAD:refs/heads/data/phase2-alt
