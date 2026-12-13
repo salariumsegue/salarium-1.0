@@ -1,0 +1,90 @@
+name: Visitor Tools Data
+
+# Publishes the data behind the site's "Try it" pages: the ticker lookup, the
+# strategy builder panel and the forecast challenge closes. It reads the frozen
+# Core model and never writes to it, to the paper accounts or to any study ledger.
+
+on:
+  schedule:
+    # After the Forward Paper Close (18:30 New York) has finished.
+    - cron: "15 20 * * 1-5"
+      timezone: "America/New_York"
+  push:
+    paths:
+      - scripts/export_visitor_tools.py
+      - .github/workflows/visitor-tools.yml
+  workflow_dispatch:
+    inputs:
+      rebuild_walkforward:
+        description: "Refit the 2021-2026 walk-forward history (normally never)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: salarium-visitor-tools-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: true
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Score the Liquid-500 and export visitor data
+        run: |
+          args=""
+          if [ "${{ inputs.rebuild_walkforward }}" = "true" ]; then args="--rebuild-walkforward"; fi
+          python scripts/export_visitor_tools.py --provider yahoo $args
+
+      - name: Check for changes
+        id: diff
+        run: |
+          git add -A -- reports/visitor web/public/data/visitor
+          if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Validate, build and smoke-test the site
+        if: steps.diff.outputs.changed == 'true'
+        working-directory: web
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+        run: |
+          npm ci
+          npm run check
+
+      - name: Commit and push
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          TARGET_BRANCH: ${{ github.ref_name }}
+        run: |
+          latest=$(python -c 'import json; print(json.load(open("web/public/data/visitor/latest.json"))["date"])')
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh visitor tools data ${latest}"
+          for attempt in 1 2 3; do
+            git pull --rebase origin "$TARGET_BRANCH" && git push origin "HEAD:${TARGET_BRANCH}" && exit 0
+            sleep 10
+          done
+          exit 1
