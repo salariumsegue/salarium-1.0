@@ -274,6 +274,7 @@ function RankChart({ history }: { history: HistoryRow[] }) {
   const boundary = history.findIndex((h) => h[5] === "f");
   const years = Array.from(new Set(history.map((h) => h[0].slice(0, 4))));
   return (
+    <div className="vt-chart-scroll">
     <svg className="vt-chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Weekly model rank over time, coloured by outcome">
       {[0, 0.5, 1].map((p) => (
         <g key={p}>
@@ -293,5 +294,6 @@ function RankChart({ history }: { history: HistoryRow[] }) {
         return <circle key={h[0]} cx={x(times[i])} cy={y(p)} r={h[5] === "f" ? 3.2 : 2.4} fill={color} opacity={h[5] === "f" ? 1 : 0.75} />;
       })}
     </svg>
+    </div>
   );
 }

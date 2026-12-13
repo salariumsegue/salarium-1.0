@@ -31,7 +31,7 @@ export default function StrategyBuilder({ publishedCagr, publishedDrawdown }: { 
     setTriedCount(tried.current.size);
   }, [holdings, every, exposure]);
 
-  const settings: StrategySettings = { holdings, every, exposure, buffer: holdings, costBps: 10 };
+  const settings: StrategySettings = { holdings, every, exposure, buffer: holdings + 5, costBps: 10 };
   const result = useMemo(() => (panel ? runStrategy(panel, settings) : null), [panel, holdings, every, exposure]); // eslint-disable-line react-hooks/exhaustive-deps
   const control = useMemo(() => (panel ? runStrategy(panel, CORE_CONTROL) : null), [panel]);
   const spy = useMemo(() => {
@@ -54,7 +54,7 @@ export default function StrategyBuilder({ publishedCagr, publishedDrawdown }: { 
           <label className="vt-label" htmlFor="holdings">Holdings</label>
           <output htmlFor="holdings">{holdings} stocks</output>
           <input id="holdings" type="range" min={3} max={50} step={1} value={holdings} onChange={(e) => setHoldings(Number(e.target.value))} />
-          <p>Equal weights, chosen from the top of the ranking.</p>
+          <p>Equal weights from the top of the ranking. A holding is kept while it stays within the top {holdings + 5}.</p>
         </div>
         <div className="vt-control">
           <span className="vt-label" id="every-label">Rebalance</span>
@@ -115,7 +115,7 @@ export default function StrategyBuilder({ publishedCagr, publishedDrawdown }: { 
           </div>
           <p className="hp-note" style={{ marginTop: "0.75rem" }}>
             Average turnover per rebalance: {pct(result.turnover, 0)} of the account. &ldquo;Since model froze&rdquo; is total return from {formatDate(panel.frozen_training_end)}, the only stretch the model never saw in training.
-            {result.holdingsNow.length > 0 && <> This strategy would hold today: {result.holdingsNow.slice(0, 12).join(", ")}{result.holdingsNow.length > 12 ? ` and ${result.holdingsNow.length - 12} more` : ""}.</>}
+            {result.holdingsNow.length > 0 && <> Starting fresh today it would buy: {result.holdingsNow.slice(0, 12).join(", ")}{result.holdingsNow.length > 12 ? ` and ${result.holdingsNow.length - 12} more` : ""}.</>}
           </p>
           <div className="vt-warning" role="status" aria-live="polite">
             <strong>{triedCount} setting{triedCount === 1 ? "" : "s"} tried</strong>
@@ -130,7 +130,9 @@ export default function StrategyBuilder({ publishedCagr, publishedDrawdown }: { 
 function verdict(mine: Stats, control: Stats, tries: number) {
   const ahead = mine.sharpe - control.sharpe;
   const base =
-    Math.abs(ahead) < 0.05
+    mine === control || (mine.cagr === control.cagr && mine.maxDrawdown === control.maxDrawdown)
+      ? "These are Core's rules, so the two lines match. Move a slider to try your own."
+      : Math.abs(ahead) < 0.05
       ? "Your settings perform about the same as the control on a risk-adjusted basis."
       : ahead > 0
         ? `Your settings beat the control's Sharpe ratio by ${ahead.toFixed(2)} on this history.`
@@ -179,6 +181,7 @@ function GrowthChart({ panel, series }: { panel: PanelData; series: { label: str
   const years = panel.dates.map((d, i) => [d.slice(0, 4), i] as const).filter(([year], i, all) => i === 0 || year !== all[i - 1][0]);
   return (
     <>
+      <div className="vt-chart-scroll">
       <svg className="vt-chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Growth of one dollar for your strategy, the Core control and SPY, log scale">
         {boundary > 0 && <rect x={x(boundary)} y={T} width={W - R - x(boundary)} height={H - T - B} fill="rgba(66,217,139,0.05)" />}
         {ticks.map((v) => (
@@ -192,6 +195,7 @@ function GrowthChart({ panel, series }: { panel: PanelData; series: { label: str
           <polyline key={s.label} fill="none" stroke={s.color} strokeWidth={s.label === "Your strategy" ? 2 : 1.4} points={s.nav.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ")} />
         ))}
       </svg>
+      </div>
       <div className="vt-legend">
         {series.map((s) => <span key={s.label} style={{ ["--c" as string]: s.color }}>{s.label} ${s.nav.at(-1)?.toFixed(2)}</span>)}
         {boundary > 0 && <span style={{ ["--c" as string]: "rgba(66,217,139,0.4)" }}>Shaded: frozen model, never trained on</span>}

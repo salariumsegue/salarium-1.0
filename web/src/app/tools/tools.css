@@ -87,3 +87,11 @@
 .vt-tools h2 { margin: 0; font-size: 1.4rem; }
 .vt-tools h2 a { text-decoration: none; }
 .vt-tools p { margin: 0.35rem 0 0; color: var(--ink-2); }
+
+details.vt-panel > summary { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); cursor: pointer; }
+details.vt-panel > summary:hover { color: var(--gain); }
+details.vt-panel[open] > summary { margin-bottom: 1rem; }
+details.vt-panel p, details.vt-panel li { color: var(--ink-2); line-height: 1.6; }
+
+.vt-chart-scroll { overflow-x: auto; }
+@media (max-width: 699px) { .vt-chart-scroll .vt-chart { min-width: 640px; } }

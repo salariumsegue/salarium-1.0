@@ -26,7 +26,7 @@ export default function StrategyPage() {
         </div>
         <StrategyBuilder publishedCagr={published.annualized_net_return} publishedDrawdown={published.maximum_drawdown} />
         <details className="vt-panel">
-          <summary className="vt-label" style={{ cursor: "pointer" }}>How the backtest works, and what it leaves out</summary>
+          <summary>How the backtest works, and what it leaves out</summary>
           <p>
             Every week from January 2021 the stocks are ranked by the model. Before June 2026 the ranks come from a yearly walk-forward refit that only used earlier data; after that they come from the frozen Core model itself. On each rebalance date the strategy buys the top-ranked stocks in equal weights and holds them, letting the weights drift, until the next rebalance.
           </p>

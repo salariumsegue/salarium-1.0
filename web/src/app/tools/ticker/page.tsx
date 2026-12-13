@@ -20,7 +20,7 @@ export default function TickerPage() {
         </p>
         <TickerLookup />
         <details className="vt-panel">
-          <summary className="vt-label" style={{ cursor: "pointer" }}>Where these forecasts come from</summary>
+          <summary>Where these forecasts come from</summary>
           <p>
             <b>Frozen model</b> forecasts come from the Core model exactly as frozen on 10 June 2026, run on each close since then. None of those closes were in its training data. Forecasts before the nightly job started were scored after the fact from the same frozen file and are marked as backfilled in the data; newer ones are recorded each evening and never rewritten.
           </p>

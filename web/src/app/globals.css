@@ -3916,3 +3916,14 @@ body { font-family: var(--sans); }
 .site-main h1 { margin-bottom: 1.25rem; }
 .research-page p + p, .site-main .rs-section p + p { margin-top: 0.9rem; }
 .hp-console figure { display: block !important; }
+
+/* Six header sections (Try it added December 2026): keep each label on one line. */
+.nav-trigger, .site-nav .nav-plain, .site-header .release-tag { white-space: nowrap; }
+@media (max-width: 1499px) {
+  .site-header .release-tag { display: none !important; }
+  .nav-trigger, .site-nav .nav-plain { letter-spacing: 0.07em; padding-inline: 0.45rem; }
+}
+@media (max-width: 1199px) {
+  .nav-trigger, .site-nav .nav-plain { font-size: 0.72rem; letter-spacing: 0.04em; padding-inline: 0.3rem; }
+  .site-header .salarium-wordmark { letter-spacing: 0.12em; }
+}

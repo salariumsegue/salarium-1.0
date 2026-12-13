@@ -19,8 +19,8 @@ export default function ChallengePage() {
           Pick up to five stocks from the Liquid-500. Your picks lock at the next market close and are held for 20 trading days. The model plays the same game with its top 10 from the close before your lock. Whoever earns more wins, and everything goes on the public leaderboard.
         </p>
         <Challenge />
-        <details className="vt-panel">
-          <summary className="vt-label" style={{ cursor: "pointer" }}>Rules</summary>
+        <details className="vt-panel" open>
+          <summary>Rules</summary>
           <ul style={{ paddingLeft: "1.1rem", lineHeight: 1.6 }}>
             <li><b>No lookahead.</b> Your entry price is the first 4:00 pm New York close after you submit, so nobody can pick with a price they have already seen. The model&apos;s picks come from the close before that, which you can also see on the ticker page.</li>
             <li><b>Scoring.</b> Both baskets are equal-weighted and held for 20 trading days. Returns use closing prices adjusted for splits, not dividends. SPY is shown for reference.</li>
