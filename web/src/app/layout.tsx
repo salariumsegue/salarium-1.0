@@ -17,11 +17,11 @@ import { loadReleaseSnapshot } from "@/lib/site-data";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Salarium — Open Stock Research",
+    default: "Salarium — Open Stock Research Lab",
     template: "%s | Salarium",
   },
   description:
-    "Open Quantitative Research on stock selection: an out-of-sample model with 4 paper portfolios, published results, and source code.",
+    "Open Quantitative Research on stock selection: a lab that proposes ideas every week, attacks each one and publishes the failures, with a frozen control model and paper accounts.",
   applicationName: "Salarium",
   authors: [{ name: "Niall Gillen" }],
   creator: "Niall Gillen",
@@ -47,14 +47,14 @@ export const metadata: Metadata = {
     type: "website",
     url: SITE_URL,
     siteName: "Salarium",
-    title: "Salarium — Open Stock Research",
+    title: "Salarium — Open Stock Research Lab",
     description:
       "Review research candidates, paper portfolios, model rules, and historical results.",
     images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Salarium — Open Stock Research",
+    title: "Salarium — Open Stock Research Lab",
     description:
       "Review research candidates, paper portfolios, model rules, and historical results.",
     images: ["/opengraph-image"],
