@@ -8,6 +8,7 @@ Outputs under data/phase2/inputs/:
   sec_facts.csv.gz     one row per reported fact (10-K/10-Q and amendments)
   cik_map.csv          ticker -> CIK with how the mapping was made
   prices.csv.gz        date,ticker,close,adj_close,volume
+  splits.csv           date,ticker,ratio from Yahoo split history
   manifest.json        counts, timings, HTTP status, coverage gaps
 """
 from __future__ import annotations
@@ -165,6 +166,24 @@ def prices(tickers: list[str], start: str, batch: int = 80) -> tuple[pd.DataFram
     return data, missing
 
 
+def splits(tickers: list[str]) -> pd.DataFrame:
+    """Split history, so filed share counts can be matched to split-adjusted closes."""
+    import yfinance as yf
+    from concurrent.futures import ThreadPoolExecutor
+
+    def one(t):
+        for attempt in range(3):
+            try:
+                s = yf.Ticker(yahoo_symbol(t)).splits
+                return [(str(d)[:10], t, float(r)) for d, r in s.items() if r and r > 0]
+            except Exception:  # noqa: BLE001 - retried, then treated as no splits
+                time.sleep(2 + attempt)
+        return []
+    with ThreadPoolExecutor(8) as pool:
+        rows = [r for chunk in pool.map(one, tickers) for r in chunk]
+    return pd.DataFrame(rows, columns=["date", "ticker", "ratio"]).sort_values(["ticker", "date"])
+
+
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--membership", type=Path, default=Path("data/phase2/sp500_membership.csv"))
@@ -205,6 +224,9 @@ def main() -> int:
         frame, missing = prices(tickers + ["SPY"], a.price_start)
         frame.to_csv(a.output / "prices.csv.gz", index=False, float_format="%.6g",
                      compression={"method": "gzip", "mtime": 0})
+        events = splits(sorted(set(frame.ticker)))
+        events.to_csv(a.output / "splits.csv", index=False)
+        manifest["splits"] = len(events)
         manifest["prices"] = dict(rows=len(frame), tickers=int(frame.ticker.nunique()),
                                   first=str(frame.date.min())[:10], last=str(frame.date.max())[:10],
                                   missing=missing)
