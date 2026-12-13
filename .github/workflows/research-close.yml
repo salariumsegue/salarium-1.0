@@ -8,9 +8,9 @@ on:
       timezone: America/New_York
   push:
     branches: [main]
-    paths: ['lab/close.py', 'lab/ledger.py']
+    paths: ['lab/*.py', 'lab/protocol-v2.md', '.github/workflows/research-close.yml']
   pull_request:
-    paths: ['lab/close.py', 'lab/ledger.py']
+    paths: ['lab/*.py', 'lab/protocol-v2.md', '.github/workflows/research-close.yml']
 permissions:
   contents: read
 concurrency:
@@ -31,6 +31,12 @@ jobs:
           python-version: "3.14"
           cache: pip
       - run: python -m pip install -r requirements.txt
+      - name: Refresh a small rotating batch of public annual reports
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || 'Salarium Research/2.0 (+https://github.com/salariumsegue/salarium-1.0/issues)' }}
+        run: python -m lab.fundamentals
+        continue-on-error: true
       - id: close
         run: python -m lab.close
         continue-on-error: true
@@ -42,9 +48,14 @@ jobs:
         run: |
           mkdir -p /tmp/records
           cp web/public/data/continuation.json /tmp/records/
-          if test "${{ steps.close.outcome }}" = success; then
+          if test "${{ steps.close.outputs.ledger_ready }}" = true; then
             cp web/public/data/lab.json /tmp/records/
             cp -R research_ledger /tmp/records/
+          fi
+          if test -f lab/sec_cache.json; then cp lab/sec_cache.json /tmp/records/; fi
+          if test "${{ steps.close.outcome }}" = success && test -f web/public/data/study.json; then
+            cp web/public/data/study.json /tmp/records/
+            cp -R study_ledger /tmp/records/
           fi
       - uses: actions/upload-artifact@v4
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
@@ -68,14 +79,19 @@ jobs:
           path: /tmp/records
       - run: |
           set -eu
-          for file in continuation.json lab.json; do
+          for file in continuation.json lab.json study.json; do
             if test -f "/tmp/records/$file"; then
               cp "/tmp/records/$file" web/public/data/
               git add "web/public/data/$file"
             fi
           done
-          if test -d /tmp/records/research_ledger; then
-            mkdir -p research_ledger
+          if test -f /tmp/records/sec_cache.json; then
+            cp /tmp/records/sec_cache.json lab/
+            git add -f lab/sec_cache.json
+          fi
+          for ledger in research_ledger study_ledger; do
+            test -d "/tmp/records/$ledger" || continue
+            mkdir -p "$ledger"
             while IFS= read -r -d '' src; do
               dest="${src#/tmp/records/}"
               if test -e "$dest"; then
@@ -83,14 +99,14 @@ jobs:
               else
                 install -D -m 644 "$src" "$dest"
               fi
-            done < <(find /tmp/records/research_ledger -type f -name '*.json' -print0)
-            git add -f research_ledger
-          fi
+            done < <(find "/tmp/records/$ledger" -type f -name '*.json' -print0)
+            git add -f "$ledger"
+          done
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Publish dated research observations"
           git push origin HEAD:main
-      - name: Report ledger failure after publishing verified chart
+      - name: Report research failure after publishing verified outputs
         if: needs.calculate.outputs.outcome != 'success'
         run: exit 1

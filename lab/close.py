@@ -131,6 +131,11 @@ def main():
             print("chart_ready=true", file=output)
     from lab.ledger import capture
     capture(feed[4], feed[6], feed[1], now)
+    if os.getenv("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+            print("ledger_ready=true", file=output)
+    from lab.study import study
+    study(feed[4], datetime.now(ZoneInfo("America/New_York")))
 
 
 if __name__ == "__main__":
