@@ -23,6 +23,7 @@ type Study = {
   date:string; recorded_at:string; coverage:number; eligible:number; latest_filed:string;
   forecasts:number; settled:number; weights:Record<string,number>; window:number;
   latest_loss:Record<string,number>|null; hash:string; lock:string; filings:string;
+  sensitivity?:Record<string,{lower:number;upper:number;decision:string}>;
   validation:{n:number; required:number; results:Record<string,{
     mean:number; lower:number|null; upper:number|null; decision:string
   }>};
@@ -54,20 +55,22 @@ function StudyPanel({s,latest}:{s:Study;latest?:string}){
         <p>Each period covers 20 trading sessions. All five tests use the same stocks within a period. The validator waits for all {required} nonoverlapping periods before judging the five claims together.</p>
         <ol className="study-tests">{Object.entries(tests).map(([key,label])=>{
           const r=testsRun[key];
-          return <li key={key}>{label}{r && <div><strong>{r.decision}</strong> · {r.mean.toFixed(4)} {r.lower!=null && r.upper!=null && `[${r.lower.toFixed(4)}, ${r.upper.toFixed(4)}]`}</div>}</li>;
+          const guard=s.sensitivity?.[key];
+          return <li key={key}>{label}{r && <div><strong>{guard?.decision??"Awaiting sensitivity check"}</strong><br/>Registered estimate · {r.mean.toFixed(4)} {r.lower!=null && r.upper!=null && `[${r.lower.toFixed(4)}, ${r.upper.toFixed(4)}]`}{guard && <div>Persistence check [{guard.lower.toFixed(4)}, {guard.upper.toFixed(4)}]</div>}</div>}</li>;
         })}</ol>
       </div>
     </div>
     <details className="study-notes">
       <summary>Data sources and statistical safeguards</summary>
-      <p>{s.filings}. The latest filing used was {formatDate(s.latest_filed)}. Missing filings reduce coverage. The stock list favors surviving companies.</p>
+      <p>{s.filings}. The most recent filing in this sample was {formatDate(s.latest_filed)}. Missing filings reduce coverage. The stock list favors surviving companies.</p>
       <p>Outcomes run from the next close through the following 20 sessions. We remove the effects of market beta, volatility and two momentum measures from both rankings and realized returns. The test measures their remaining correlation, or the difference between two correlations.</p>
-      <p>Of {s.forecasts} dated forecasts, {s.settled} have outcomes. The learning rule uses up to 63 completed daily forecasts, which can overlap. Validation applies a separate calendar, accounts for serial dependence and adjusts for five comparisons. Its approximate intervals target 95% coverage across the family. A positive result still needs a separate cost and risk test.</p>
+      <p>Of {s.forecasts} dated forecasts, {s.settled} have outcomes. The learning rule uses up to 63 completed daily forecasts, which can overlap. Validation applies a separate calendar, accounts for serial dependence and adjusts for five comparisons. Its approximate intervals target 95% coverage across the family. In simulations, persistent errors made that test too confident. We also require the direction to hold across a range of assumptions about how long errors persist. This second check can only make a result inconclusive. A positive result still needs a separate cost and risk test.</p>
       <p>Forecast {s.hash.slice(0,12)} · Protocol {s.lock.slice(0,12)}</p>
     </details>
     <p className="study-links"><a href={GITHUB_URL+"/blob/main/lab/protocol-v2.md"}>Registered protocol</a>
       <a href={GITHUB_URL+"/blob/main/study_ledger/v2/forecasts/"+s.date+".json"}>Frozen forecast</a>
-      <a href={GITHUB_URL+"/blob/main/lab/validation.py"}>Validation code</a></p>
+      <a href={GITHUB_URL+"/blob/main/lab/validation.py"}>Validation code</a>
+      <a href={GITHUB_URL+"/blob/main/lab/sensitivity.md"}>Stress tests</a></p>
   </div>;
 }
 const file = "public/data/lab.json";

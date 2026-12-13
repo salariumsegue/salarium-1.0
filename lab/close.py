@@ -136,6 +136,8 @@ def main():
             print("ledger_ready=true", file=output)
     from lab.study import study
     study(feed[4], datetime.now(ZoneInfo("America/New_York")))
+    from lab.sensitivity import review
+    review()
 
 
 if __name__ == "__main__":
