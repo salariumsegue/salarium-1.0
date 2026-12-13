@@ -50,6 +50,8 @@ const ATTACKS: Record<string, string> = {
 function read<T>(file: string): T | null {
   return fs.existsSync(file) ? (JSON.parse(fs.readFileSync(file, "utf8")) as T) : null;
 }
+const WORDS: [RegExp, string][] = [[/\brnd\b/g, "R&D"], [/\bfcf\b/g, "free cash flow"], [/\broa\b/g, "return on assets"]];
+const pretty = (name: string) => WORDS.reduce((s, [re, w]) => s.replace(re, w), name);
 const num = (v: number | null | undefined, d = 2) => (v == null ? "n/a" : v.toFixed(d));
 const signed = (v: number | null | undefined, d = 3) => (v == null ? "n/a" : (v > 0 ? "+" : "") + v.toFixed(d));
 
@@ -122,7 +124,7 @@ export default function DiscoveryPage() {
         <h2>Where things stand</h2>
         <p>
           {survivors.length === 0
-            ? <>No idea has survived. The strongest so far, <strong>{best?.name}</strong>, reached t = {num(best?.t)} against a bar of {d.critical_t.toFixed(2)}{best?.failed.length ? <>, and it failed on: {best.failed.map((f) => ATTACKS[f] ?? f).join("; ").toLowerCase()}.</> : "."}</>
+            ? <>No idea has survived. The strongest so far, <strong>{pretty(best?.name ?? "")}</strong>, reached t = {num(best?.t)} against a bar of {d.critical_t.toFixed(2)}{best?.failed.length ? <>, and it failed on: {best.failed.map((f) => ATTACKS[f] ?? f).join("; ").toLowerCase()}.</> : "."}</>
             : <>{survivors.length} idea{survivors.length > 1 ? "s" : ""} survived every discovery-window attack and went to the sealed holdout. Results are listed below. A pass makes a shadow candidate only.</>}
           {" "}The search uses {formatDate(d.protocol.discovery[0])} to {formatDate(d.protocol.discovery[1])}. Results from {formatDate(d.protocol.holdout[0])} onward stay sealed until an idea passes every attack.
         </p>
@@ -147,7 +149,7 @@ export default function DiscoveryPage() {
           {ranked.map((h) => (
             <details key={h.id} className="disc-item">
               <summary>
-                <span className="disc-name">{h.name}<small>Generation {h.generation} · {h.role}</small></span>
+                <span className="disc-name">{pretty(h.name)}<small>Generation {h.generation} · {h.role}</small></span>
                 <span className="disc-stat">IC {signed(h.ic)}</span>
                 <span className="disc-stat">t {num(h.t)}</span>
                 <span className={`disc-status disc-${h.status.replace(/\s+/g, "-")}`}>{h.status}</span>
