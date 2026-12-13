@@ -9,3 +9,11 @@ All policies share selection and rebalance dates. Every purchase and sale, inclu
 The dashboard provides account selection, holdings, cumulative attribution, sourced qualitative dependencies, recorded-close replay and evidence downloads. Missing prices or failed rebalance construction halt publication. Configuration changes require a new account version; the publisher does not rewrite an existing record. No orders, brokerage connection or live capital are introduced.
 
 The scheduled forward-paper workflow runs `scripts/run_paper_portfolios.py` after publishing the governed signal in its working tree. State is committed in `reports/shadow/paper_portfolios_state.json`; the public mirror is `web/public/data/paper_portfolios.json`. Updates on the same close are idempotent. The runner uses the shared portfolio engine in `src/multi_portfolio.py`.
+
+## Accounting version 2.0
+
+Effective for the first new observation after December 11, 2026. October 6 and December 11 remain legacy observations, with same-close sizing and a gap in the record. No returns are imputed. The investment policy files and historical observations stay unchanged.
+
+For subsequent rebalances the four accounts record rankings, policy weights, decision date and source digest at session nine. Session ten uses those stored targets and its own closing prices. The prior publication must precede 13:00 UTC on execution day. A missed session or unavailable entry quote expires the entire group's targets. The next valid close records a new proposal. Unpriced existing holdings block publication. A pending order is a simulated allocation only. No broker receives orders.
+
+For these four accounts and the experimental AI account, prior units are translated to the latest adjusted-price basis before marking holdings. Each starting position retains its previously published dollar value. SPY and the AI benchmark use the same two-date price ratio. Fractional unit changes caused by restatement do not count as turnover. Historical NAVs remain as published.

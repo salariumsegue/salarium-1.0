@@ -18,7 +18,7 @@ from scripts.run_forward_paper_snapshot import (
     current_price_map,
 )
 from src.forward_paper import atomic_json_dump, build_daily_returns, sha256_file
-from src.multi_portfolio import advance, validate_prices
+from src.multi_portfolio import advance, eligible_order, rebase, target_weights, validate_prices
 
 
 def main():
@@ -89,18 +89,21 @@ def main():
     rows = source["latest_signal_state"]["rankings"]
     scored = pd.DataFrame(rows)
     held = {a for p in (old or {}).get("portfolios", []) for a in p["positions"]}
-    symbols = set(scored.ticker) | held | {"BIL", "USO", "SPY"}
+    queued = {a for p in (old or {}).get("portfolios", [])
+              for a in p.get("pending_order", {}).get("weights", {})}
+    symbols = set(scored.ticker) | held | queued | {"BIL", "USO", "SPY"}
     history = load_market_history(
         provider_name="yahoo",
         csv_path=None,
         cache_directory=ROOT / "data/cache/paper_portfolios",
         symbols=tuple(sorted(symbols)),
+        optional_symbols=frozenset(queued - held - set(scored.ticker) - {"BIL", "SPY", "USO"}),
         start_date=(pd.Timestamp(date) - timedelta(days=180)).date().isoformat(),
         end_date=(pd.Timestamp(date) + timedelta(days=1)).date().isoformat(),
     )
     history = history.loc[history["date"].le(pd.Timestamp(date))]
     prices = current_price_map(history, signal_date=pd.Timestamp(date))
-    validate_prices(prices, symbols)
+    validate_prices(prices, held | {"BIL", "USO", "SPY"})
     returns = build_daily_returns(history)
     sessions = sorted(history.loc[history.ticker.eq("SPY"), "date"].unique())
     base_config = json.loads((ROOT / "configs/forward_paper.json").read_text())
@@ -108,14 +111,21 @@ def main():
     core_old = next(
         (p for p in (old or {}).get("portfolios", []) if p["key"] == "core"), None
     )
-    due = (
-        not core_old
-        or sum(
-            pd.Timestamp(s) > pd.Timestamp(core_old["last_rebalance_date"])
-            for s in sessions
-        )
-        >= config["rebalance_sessions"]
-    )
+    prior_quotes = {}
+    order_map = {}
+    if old:
+        prior_quotes = current_price_map(history, signal_date=pd.Timestamp(old["signal_date"]))
+        validate_prices(prior_quotes, held | {"SPY"})
+        previous_session = str(pd.Timestamp(sessions[-2]).date())
+        order_map = {p["key"]: eligible_order(p, previous_session, prices)
+                     for p in old["portfolios"]}
+    # Keep all four comparisons synchronized. Expired or unpriced orders are re-scored.
+    # Require a timestamp before 13:00 UTC (before the regular US open even in summer).
+    execute = (bool(order_map) and all(order_map.values())
+               and pd.Timestamp(old["generated_at"]) < pd.Timestamp(date + "T13:00:00Z"))
+    elapsed = sum(pd.Timestamp(s) > pd.Timestamp(core_old["last_rebalance_date"])
+                  for s in sessions) if core_old else 0
+    queue = bool(core_old) and not execute and elapsed >= config["rebalance_sessions"] - 1
     previous = [
         a for a in (core_old or {}).get("positions", {}) if a not in {"BIL", "USO"}
     ]
@@ -125,7 +135,7 @@ def main():
         cfg["portfolio"]["risk_anchor"] = policy["anchor"]
         cfg["portfolio"]["signal_blend"] = policy["signal_blend"]
         weights = {}
-        if due:
+        if queue or not old:
             weights, holdings, diagnostics = construct_base_weights(
                 scored=scored,
                 daily_returns=returns,
@@ -139,21 +149,33 @@ def main():
             (p for p in (old or {}).get("portfolios", []) if p["key"] == policy["key"]),
             None,
         )
+        order = order_map[policy["key"]] if execute else None
         account = advance(
-            prior,
+            rebase(prior, prior_quotes),
             policy=policy,
             date=date,
             recorded_at=now,
             prices=prices,
-            base_weights=weights,
+            base_weights=order["base"] if order else weights,
+            committed_weights=order["weights"] if order else None,
             source_hash=sha256_file(source_path),
             config_hash=config_hash,
             starting_capital=config["starting_capital"],
             cost_bps=config["transaction_cost_bps"],
-            due=due,
+            due=execute or not old,
         )
-        if account["observations"][-1]["rebalance"]:
-            account["observations"][-1]["rankings"] = rows
+        observation = account["observations"][-1]
+        if order:
+            observation.update(rankings=order["rankings"], decision_date=order["as_of"],
+                               decision_source_sha256=order["source"])
+        elif not old:
+            observation["rankings"] = rows
+        if queue:
+            frozen = target_weights(weights, policy, observation["nav"], account["high_water_mark"])
+            account["pending_order"] = dict(as_of=date, weights=frozen, base=weights,
+                                            rankings=rows, source=sha256_file(source_path))
+        if queued and not execute:
+            observation["order_status"] = "expired or unavailable close, no fill"
         accounts.append(account)
     benchmark = (old or {}).get("benchmark", [])
     benchmark_units = (old or {}).get(
@@ -162,6 +184,8 @@ def main():
         / (1 + config["transaction_cost_bps"] / 10000)
         / prices["SPY"],
     )
+    if old:
+        benchmark_units = benchmark[-1]["nav"] / prior_quotes["SPY"]
     benchmark = benchmark + [{"date": date, "nav": benchmark_units * prices["SPY"]}]
     payload = {
         "policy_config": config,
@@ -178,6 +202,7 @@ def main():
             history.sort_values(["ticker", "date"]).to_csv(index=False).encode()
         ).hexdigest(),
         "provider": "yahoo_research_feed",
+        "accounting_version": "2.0",
         "transaction_cost_bps": config["transaction_cost_bps"],
         "portfolios": accounts,
         "benchmark": benchmark,

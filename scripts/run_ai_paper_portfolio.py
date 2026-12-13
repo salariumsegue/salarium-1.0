@@ -19,7 +19,7 @@ if str(ROOT) not in sys.path:
 
 from scripts.fetch_ai_buildout_data import download_prices
 from src.forward_paper import atomic_json_dump, sha256_file
-from src.multi_portfolio import advance, validate_prices
+from src.multi_portfolio import advance, rebase, validate_prices
 from src.research.ai_buildout import (
     construct_base_weights,
     eligible_scores,
@@ -126,6 +126,10 @@ def main() -> int:
             raise ValueError("AI account covariance gate failed")
         validate_prices(prices, set(weights))
 
+    if old:
+        prior_quotes = adjusted.loc[pd.Timestamp(old["signal_date"])].to_dict()
+        validate_prices(prior_quotes, held | {benchmark})
+        prior = rebase(prior, prior_quotes)
     account = advance(
         prior,
         policy=config["portfolio"],
@@ -145,6 +149,8 @@ def main() -> int:
         "benchmark_units",
         config["starting_capital"] / (1 + config["transaction_cost_bps"] / 10000) / prices[benchmark],
     )
+    if old:
+        units = old["benchmark"][-1]["nav"] / prior_quotes[benchmark]
     payload = {
         "schema_version": "1.0",
         "status": "active_paper",
