@@ -204,8 +204,14 @@ def estimates(out: Path, tickers: list[str]) -> dict:
                     continue
                 for period, r in table.iterrows():
                     row = {"asof": today, "ticker": t, "kind": kind, "horizon": str(period)}
-                    row.update({str(k): (None if pd.isna(v) else float(v)) for k, v in r.items()
-                                if str(k) not in row})
+                    for k, v in r.items():
+                        if str(k) in row:
+                            continue
+                        try:
+                            row[str(k)] = None if pd.isna(v) else float(v)
+                        except (TypeError, ValueError):
+                            row[str(k)] = str(v)      # for example the currency code
+
                     rows.append(row)
         except Exception as exc:  # noqa: BLE001 - counted and the first few printed
             if len(errors) < 5:
