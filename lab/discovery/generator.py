@@ -25,7 +25,9 @@ NAMED = [  # The five Phase 2 strategies, registered first.
            "asset_growth", "fcf_yield", "leverage")]),
      "Factor payoffs vary by regime; weight each by its recently settled information coefficient."),
 ]
-EXPLORE_ORDER = ["cash_profitability", "fcf_yield", "gross_profitability", "operating_profitability",
+# Data families added 2026-12-13, after generation 3. Proposed before older metrics.
+NEW_FAMILIES = ["insider_buying", "insider_breadth", "insider_net", "filing_similarity", "filing_length_change"]
+EXPLORE_ORDER = NEW_FAMILIES + ["cash_profitability", "fcf_yield", "gross_profitability", "operating_profitability",
                  "roa_change", "margin_change", "earnings_growth", "asset_growth", "shareholder_yield",
                  "asset_turnover", "turnover_change", "revenue_growth", "earnings_yield", "book_to_market",
                  "sales_to_price", "capex_intensity", "leverage", "liquidity", "cash_to_assets",
@@ -52,13 +54,16 @@ def _metrics_of(spec):
     return [tuple(p) for p in spec.get("parts", spec.get("pool", []))]
 
 
-def propose(registry: list[dict], results: dict[str, dict], generation: int, budget: int) -> list[dict]:
+def propose(registry: list[dict], results: dict[str, dict], generation: int, budget: int,
+            available: set[str] | None = None) -> list[dict]:
     """Return new hypotheses for this generation. Caller registers them before evaluation."""
     seen = {h["id"] for h in registry}
     new: list[dict] = []
 
     def add(spec, name, rationale, parent=None, role="Fundamental Analyst", reason=None):
         sid = spec_id(spec)
+        if available is not None and not {m for m, _ in _metrics_of(spec)} <= available:
+            return False          # Data for this metric is not loaded; do not spend a trial.
         if sid in seen or len(new) >= budget:
             return False          # Archivist: already tested, or budget spent.
         seen.add(sid)

@@ -26,9 +26,22 @@ jobs:
     outputs:
       text: ${{ steps.p.outputs.text }}
     steps:
+      - uses: actions/checkout@v4
       - id: p
         run: |
-          if [ "${{ github.event_name }}" != schedule ] || [ "$(date -u +%d)" -le 7 ]; then echo text=true >> "$GITHUB_OUTPUT"; else echo text=false >> "$GITHUB_OUTPUT"; fi
+          # The 10-K pass runs by hand, in the first week of each month, or on a push
+          # when the stored text data is missing or older than 25 days.
+          fresh=false
+          if git fetch -q --depth=1 origin data/phase2-alt 2>/dev/null && git cat-file -e FETCH_HEAD:alt/filing_text_0.csv 2>/dev/null; then
+            age=$(( ($(date +%s) - $(git log -1 --format=%ct FETCH_HEAD)) / 86400 ))
+            [ "$age" -le 25 ] && fresh=true
+          fi
+          case "${{ github.event_name }}" in
+            workflow_dispatch) text=true ;;
+            schedule) [ "$(date -u +%d)" -le 7 ] && text=true || text=false ;;
+            *) [ "$fresh" = true ] && text=false || text=true ;;
+          esac
+          echo "text=$text" >> "$GITHUB_OUTPUT"
 
   fetch:
     needs: plan

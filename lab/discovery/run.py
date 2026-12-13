@@ -19,7 +19,7 @@ import pandas as pd
 
 from lab.discovery import adversary, generator
 from lab.discovery.panel import build_panel, load_inputs, members_on
-from lab.discovery.signals import METRICS, canonical, ic_series, metric_score, with_controls
+from lab.discovery.signals import METRICS, available_metrics, canonical, ic_series, metric_score, with_controls
 
 PROTOCOL = Path("lab/discovery/protocol.json")
 LEDGER = Path("discovery_ledger")
@@ -166,11 +166,12 @@ def summarize(ledger: Ledger, protocol: dict) -> dict:
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--inputs", type=Path, default=Path("data/phase2/inputs"))
+    ap.add_argument("--alt", type=Path, default=Path("data/phase2/alt"))
     ap.add_argument("--generations", type=int, default=1)
     ap.add_argument("--ledger", type=Path, default=LEDGER)
     a = ap.parse_args(argv)
     protocol = json.loads(PROTOCOL.read_text())
-    inp = load_inputs(a.inputs, MEMBERSHIP)
+    inp = load_inputs(a.inputs, MEMBERSHIP, a.alt)
     start = protocol["panel_start"]
     panels = {"pit": with_controls(build_panel(inp, start)),
               "lag": with_controls(build_panel(inp, start, lag_days=protocol["lag_days"])),
@@ -183,7 +184,8 @@ def main(argv=None):
     surv_history = pool_history(panels["survivor"], ledger.registry)
     start_gen = 1 + max((h["generation"] for h in ledger.registry), default=-1)
     for g in range(start_gen, start_gen + a.generations):
-        new = generator.propose(ledger.registry, ledger.results, g, protocol["budget_per_generation"])
+        new = generator.propose(ledger.registry, ledger.results, g, protocol["budget_per_generation"],
+                                available_metrics(panels["pit"]))
         if not new:
             print(f"generation {g}: nothing new to test")
             break

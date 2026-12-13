@@ -182,3 +182,28 @@ def test_registered_study_code_is_untouched_and_workflow_agent_has_contact():
     flow = Path(".github/workflows/research-close.yml").read_text()
     assert "secrets.SEC_USER_AGENT || 'Salarium-1.0 research project ngillen@iu.edu'" in flow
     assert callable(study.lock)
+
+
+def test_alt_features_are_point_in_time_and_zero_only_when_covered():
+    from lab.discovery.altdata import insider_features, text_features
+    trades = pd.DataFrame(dict(ticker=["X", "X", "X"], code=["P", "S", "P"], owner=["a", "b", "c"],
+                               value=[100.0, 40.0, 7.0],
+                               filed=pd.to_datetime(["2020-01-10", "2020-02-01", "2020-03-31"])))
+    k = keys(("X", "2020-03-31"), ("X", "2020-04-01"), ("Y", "2020-04-01"))
+    f = insider_features(trades, k, 0)
+    assert f.buy_value.tolist()[0] == 100 and f.buy_value.tolist()[1] == 107
+    assert f.sellers.tolist()[1] == 1 and np.isnan(f.buy_value.tolist()[2])
+    assert insider_features(trades, k, 60).buy_value.tolist()[1] == 100  # the March 31 filing is not yet public
+    text = pd.DataFrame(dict(ticker=["X"], filed=pd.to_datetime(["2020-02-20"]), similarity=[0.9],
+                             words=[110.0], prev_words=[100.0]))
+    t = text_features(text, keys(("X", "2020-02-20"), ("X", "2020-02-21")), 0)
+    assert np.isnan(t.filing_similarity.iloc[0]) and t.filing_similarity.iloc[1] == 0.9
+
+
+def test_generator_skips_metrics_without_data():
+    gen0 = generator.propose([], {}, 0, 10)
+    results = {h["id"]: dict(t=0.1, failed=["signal"]) for h in gen0}
+    without = generator.propose(gen0, results, 1, 10, available={"roa", "accruals"})
+    assert [h["spec"]["metric"] for h in without] == ["roa"]
+    with_alt = generator.propose(gen0, results, 1, 10)
+    assert with_alt[0]["spec"]["metric"] == "insider_buying"

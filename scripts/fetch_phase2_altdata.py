@@ -193,22 +193,31 @@ def estimates(out: Path, tickers: list[str]) -> dict:
 
     today = date.today().isoformat()
 
+    errors = []
+
     def one(t):
+        rows = []
         try:
-            trend = yf.Ticker(t.replace(".", "-")).eps_trend
-            if trend is None or trend.empty:
-                return []
-            return [dict(asof=today, ticker=t, period=str(p), **{k: (None if pd.isna(v) else float(v))
-                                                                  for k, v in r.items()})
-                    for p, r in trend.iterrows()]
-        except Exception:  # noqa: BLE001 - counted as missing
-            return []
+            tk = yf.Ticker(t.replace(".", "-"))
+            for kind, table in (("trend", tk.eps_trend), ("revisions", tk.eps_revisions)):
+                if table is None or table.empty:
+                    continue
+                for period, r in table.iterrows():
+                    row = {"asof": today, "ticker": t, "kind": kind, "horizon": str(period)}
+                    row.update({str(k): (None if pd.isna(v) else float(v)) for k, v in r.items()
+                                if str(k) not in row})
+                    rows.append(row)
+        except Exception as exc:  # noqa: BLE001 - counted and the first few printed
+            if len(errors) < 5:
+                print(f"estimates {t}: {type(exc).__name__}: {exc}", flush=True)
+            errors.append(t)
+        return rows
     with ThreadPoolExecutor(6) as pool:
         rows = [r for chunk in pool.map(one, tickers) for r in chunk]
     folder = out / "estimates"
     folder.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(rows).to_csv(folder / f"{today}.csv", index=False)
-    return dict(date=today, tickers=len({r["ticker"] for r in rows}), requested=len(tickers))
+    return dict(date=today, tickers=len({r["ticker"] for r in rows}), requested=len(tickers), errors=len(errors))
 
 
 def main() -> int:
