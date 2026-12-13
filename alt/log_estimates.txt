@@ -1,7 +1,2 @@
-estimates ACGL: ValueError: could not convert string to float: 'USD'
-estimates ABT: ValueError: could not convert string to float: 'USD'
-estimates A: ValueError: could not convert string to float: 'USD'
-estimates ABNB: ValueError: could not convert string to float: 'USD'
-estimates ABBV: ValueError: could not convert string to float: 'USD'
 HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"No fundamentals data found for symbol: FOX"}}}
-{"date": "2026-12-13", "tickers": 0, "requested": 503, "errors": 501, "part": "estimates", "seconds": 6, "http": {}, "finished": "2026-12-13T04:16:35+00:00"}
+{"date": "2026-12-13", "tickers": 501, "requested": 503, "errors": 0, "part": "estimates", "seconds": 8, "http": {}, "finished": "2026-12-13T04:23:04+00:00"}
