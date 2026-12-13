@@ -15,6 +15,8 @@ function cell(s:Stat){
 export default function Intelligence(){
  const file="public/data/intelligence.json";
  const report:Report|null=fs.existsSync(file)?JSON.parse(fs.readFileSync(file,"utf8")):null;
+ const archiveFile="public/data/archive-coverage.json";
+ const archive:{symbols:number;rows:number}|null=fs.existsSync(archiveFile)?JSON.parse(fs.readFileSync(archiveFile,"utf8")):null;
  const runs=discovery.generations;
  const scale=Math.max(3.5,...runs.map(g=>Math.max(g.critical_t,g.best_t)));
  return <section className="rs-section intel" aria-labelledby="intel-title">
@@ -43,6 +45,7 @@ export default function Intelligence(){
     </details>
     <details><summary>Historical coverage and unresolved gaps</summary>
     <p>Repaired {report.recovery.recovered} of {report.recovery.before} missing membership symbols using verified issuer continuity. {report.recovery.symbols.join(", ")}. {report.recovery.missing} remain unresolved. Delisting proceeds are unverified.</p>
+    {archive && <p>A separate archive matched {archive.rows.toLocaleString("en-US")} daily prices across {archive.symbols} missing symbols by ticker and membership dates. These quotes stay outside the models until issuer identity, corporate actions and delisting proceeds are verified.</p>}
     <p>{report.coverage.classified.toLocaleString("en-US")} of {report.coverage.available.toLocaleString("en-US")} priced stock-months have dated industry codes. {report.coverage.usable.toLocaleString("en-US")} meet input and group-size requirements. {report.coverage.unresolved} of these lack outcomes. Missing exits can still bias estimates.</p>
     </details>
    </>:<p>Awaiting the first verified development run.</p>}
