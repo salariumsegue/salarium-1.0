@@ -1,2 +1,2 @@
 HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"No fundamentals data found for symbol: FOX"}}}
-{"date": "2026-12-13", "tickers": 501, "requested": 503, "errors": 0, "part": "estimates", "seconds": 8, "http": {}, "finished": "2026-12-13T04:23:04+00:00"}
+{"date": "2026-12-13", "tickers": 501, "requested": 503, "errors": 0, "part": "estimates", "seconds": 10, "http": {}, "finished": "2026-12-13T04:33:37+00:00"}
