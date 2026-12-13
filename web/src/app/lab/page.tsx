@@ -1,3 +1,4 @@
+import "./study.css";
 import fs from "node:fs";
 import Link from "next/link";
 import results from "../../../public/data/challengers.json";
@@ -11,18 +12,81 @@ type Lab = {date:string; recorded_at:string; matched:number; eligible:number; gr
   accounts:Record<string,Account>; agents:Record<string,string>; latest_ic:Record<string,number>|null;
   last_trials:{id:string;parent:string;mask:string[];score:number;reason:string}[]};
 const names: Record<string,string> = {core:"Frozen score",expanding:"Expanding history",rolling:"Rolling three years",online:"Online · 90-day half-life",ensemble:"Rank ensemble",search:"Research candidate",momentum:"12–1 momentum",short:"20-session momentum",rsi:"RSI reversal"};
+const tests:Record<string,string> = {
+  machine:"Can the three price models predict residual returns?",
+  quality:"Do profitable firms with lower leverage rank better?",
+  adaptive:"Does the adaptive blend predict residual returns?",
+  adaptive_minus_equal:"Does learning beat equal weighting?",
+  adaptive_minus_core:"Does the blend beat the frozen Core score?"
+};
+type Study = {
+  date:string; recorded_at:string; coverage:number; eligible:number; latest_filed:string;
+  forecasts:number; settled:number; weights:Record<string,number>; window:number;
+  latest_loss:Record<string,number>|null; hash:string; lock:string; filings:string;
+  validation:{n:number; required:number; results:Record<string,{
+    mean:number; lower:number|null; upper:number|null; decision:string
+  }>};
+};
+function StudyPanel({s,latest}:{s:Study;latest?:string}){
+  const {n, required, results:testsRun}=s.validation;
+  const labels:Record<string,string> = {expanding:"All history",rolling:"Last three years",online:"Recent data",quality:"Profitability and leverage"};
+  return <div className="study-panel">
+    {latest && s.date < latest && <p role="status">The study is behind the market ledger. The figures below use the last verified forecast.</p>}
+    <div className="study-stamp">
+      <strong>Market close · {formatDate(s.date)}</strong>
+      <span>Recorded {new Date(s.recorded_at).toISOString().slice(0,16).replace("T"," ")} UTC</span>
+    </div>
+    <div className="study-split">
+      <div>
+        <h2>What goes into the ranking</h2>
+        <p><strong>{s.coverage} of {s.eligible} stocks</strong> had both market scores and a qualifying annual report. We compare net income and liabilities with assets from the same filing.</p>
+        <div className="study-bar" aria-hidden="true">{Object.entries(labels).map(([key])=><i key={key} style={{width:pct(s.weights[key],4)}}/>)}</div>
+        <table className="study-weights">
+          <thead><tr><th>Input</th><th>Weight</th><th>Last error</th></tr></thead>
+          <tbody>{Object.entries(labels).map(([key,label])=><tr key={key}><th scope="row"><i/>{label}</th><td>{pct(s.weights[key])}</td><td>{s.latest_loss?.[key]?.toFixed(3)??"Pending"}</td></tr>)}</tbody>
+        </table>
+        <p className="hp-note">{s.window ? `Weights use errors from ${s.window} earlier forecasts.` : "Weights start equal until the first outcome is available for training."} Lower mean squared error on adjusted ranks earns more weight. Each input keeps at least 12.5%.</p>
+      </div>
+      <div>
+        <h2>Independent validation</h2>
+        <div className="study-count"><b>{n} / {required}</b> periods complete</div>
+        <div className="study-clock" aria-hidden="true">{Array.from({length:required},(_,i)=><i key={i} data-done={i<n}/>)}</div>
+        <p>Each period covers 20 trading sessions. All five tests use the same stocks within a period. The validator waits for all {required} nonoverlapping periods before judging the five claims together.</p>
+        <ol className="study-tests">{Object.entries(tests).map(([key,label])=>{
+          const r=testsRun[key];
+          return <li key={key}>{label}{r && <div><strong>{r.decision}</strong> · {r.mean.toFixed(4)} {r.lower!=null && r.upper!=null && `[${r.lower.toFixed(4)}, ${r.upper.toFixed(4)}]`}</div>}</li>;
+        })}</ol>
+      </div>
+    </div>
+    <details className="study-notes">
+      <summary>Data sources and statistical safeguards</summary>
+      <p>{s.filings}. The latest filing used was {formatDate(s.latest_filed)}. Missing filings reduce coverage. The stock list favors surviving companies.</p>
+      <p>Outcomes run from the next close through the following 20 sessions. We remove the effects of market beta, volatility and two momentum measures from both rankings and realized returns. The test measures their remaining correlation, or the difference between two correlations.</p>
+      <p>Of {s.forecasts} dated forecasts, {s.settled} have outcomes. The learning rule uses up to 63 completed daily forecasts, which can overlap. Validation applies a separate calendar, accounts for serial dependence and adjusts for five comparisons. Its approximate intervals target 95% coverage across the family. A positive result still needs a separate cost and risk test.</p>
+      <p>Forecast {s.hash.slice(0,12)} · Protocol {s.lock.slice(0,12)}</p>
+    </details>
+    <p className="study-links"><a href={GITHUB_URL+"/blob/main/lab/protocol-v2.md"}>Registered protocol</a>
+      <a href={GITHUB_URL+"/blob/main/study_ledger/v2/forecasts/"+s.date+".json"}>Frozen forecast</a>
+      <a href={GITHUB_URL+"/blob/main/lab/validation.py"}>Validation code</a></p>
+  </div>;
+}
 const file = "public/data/lab.json";
 
 export default function LabPage(){
  const lab:Lab|null = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file,"utf8")) : null;
+ const studyFile="public/data/study.json";
+ const study:Study|null=fs.existsSync(studyFile) ? JSON.parse(fs.readFileSync(studyFile,"utf8")) : null;
  return <main id="main-content" className="site-main lab-report">
   <section className="page-section">
-    <div className="research-credit">Research lab / Paper only</div>
-    <h1>Does learning from new data improve the rankings?</h1>
-    <p className="research-lead">Every close creates a dated set of predictions. Each model must wait for the next close to enter and another 20 trading sessions to learn from the outcome. Core stays frozen.</p>
+    <div className="research-credit">Salarium 2.0 / Research lab</div>
+    <h1>Can financial statements improve stock rankings?</h1>
+    <p className="research-lead">Three machine learning models study price movements. A fourth signal uses annual reports. Each day the lab records a prediction, measures past errors and adjusts how much each signal counts.</p>
+    {study ? <StudyPanel s={study} latest={lab?.date}/> : <p>The first qualifying forecast is pending. <a href={GITHUB_URL+"/blob/main/lab/protocol-v2.md"}>Read the registered test</a></p>}
     {lab ? <>
+      <h2>Separate paper accounts</h2>
+      <p>These eight accounts compare price signals across the broader stock list. The financial statement experiment above only ranks stocks. It has no trading authority.</p>
       <dl className="lab-summary">{[["Signal date",formatDate(lab.date)],["Scored stocks",lab.eligible],["Forecast dates",lab.forecasts],["Resolved dates",lab.resolved],["Feature sets tested",lab.trials]].map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
-      <h2>Forward comparison</h2>
+
       <p>{lab.matched} stocks qualified for a matched comparison. Each account starts with $100,000, targets 20 stocks at 5% each and trades every ten sessions. Costs are 0.10% of traded value. We limit each known two-digit SEC industry to five positions. The filing history covers {lab.grouped} matched stocks. Unclassified names have no industry cap.</p>
       <div className="account-scroll" tabIndex={0} role="region" aria-label="Model accounts"><table className="cmp-table">
        <thead><tr><th>Ranking</th><th>Value</th><th>Latest action</th><th>Residual IC</th></tr></thead>

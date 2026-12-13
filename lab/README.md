@@ -1,5 +1,13 @@
 # Salarium research lab
 
+## Salarium 2.0
+
+The [registered protocol](protocol-v2.md) describes the prospective five-test family. The nightly job refreshes a rotating batch of 25 SEC issuers before computing the existing market predictions. The research close stage uses the same adjusted-price feed and adds one forecast per qualifying date under `study_ledger/v2`. The public summary is `web/public/data/study.json`. The earlier eight model accounts keep their existing investment rules.
+
+Run `python -m lab.fundamentals` with a declared SEC_USER_AGENT for a local update. The main workflow uses the project identifier and public issue tracker unless a repository secret overrides it. No secret is needed for offline research. The rotating cache records retrieval dates separately from filing dates. If a request fails, check the workflow's attempted and updated counts. The seed alone will age out. Below 150 names or 95% outcome coverage the study stops and the last report stays visible. A failed study step leaves the verified chart and original forecast ledger publishable.
+
+Run `python -m lab.close` in a clean research checkout to generate a candidate close. This writes files. Only the main workflow publishes dated outputs. Compare summary hashes with the archived prediction and review any drift before rerunning. Never delete a failed cohort. The formula lock includes the code, seeds and protocol. New candidate definitions require a separate study version. No secrets, broker credentials, or generated executable code are stored in the forecast ledger.
+
 ## Operating boundary
 
 The forward model and original four account files remain untouched. The independent research close runs at 19:15 and retries at 22:15 New York time on weekdays. The second run is idempotent. A weekend recovery can record the last completed close with the actual generation timestamp. There is no broker path. No score triggers a Core change.
