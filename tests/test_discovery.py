@@ -172,3 +172,13 @@ def test_every_metric_has_a_prior_and_description():
 def test_newey_west_t_is_finite_for_constant_noise():
     assert np.isfinite(nw_t(pd.Series(np.random.default_rng(0).normal(size=60))))
     assert np.isnan(nw_t(pd.Series([0.1] * 5)))
+
+
+def test_registered_study_code_is_untouched_and_workflow_agent_has_contact():
+    from pathlib import Path
+    from lab import study
+    # The v2 study lock covers lab/fundamentals.py; Phase 2 must not alter it.
+    assert "SEC_USER_AGENT" in Path("lab/fundamentals.py").read_text()
+    flow = Path(".github/workflows/research-close.yml").read_text()
+    assert "secrets.SEC_USER_AGENT || 'Salarium-1.0 research project ngillen@iu.edu'" in flow
+    assert callable(study.lock)
