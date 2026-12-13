@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import process from "node:process";
 import { spawn } from "node:child_process";
 
-const HTML_ROUTES = ["/", "/portfolios", "/portfolios/core", "/core", "/core/results", "/core/rebalances", "/lab", "/lab/discovery", "/lab/runs", "/lab/data", "/lab/forecasts", "/research", "/research/experiments", "/research/courtroom", "/research/ai-buildout", "/methodology", "/evolution", "/about", "/disclosures", "/tools", "/tools/ticker", "/tools/strategy", "/tools/challenge"];
+const HTML_ROUTES = ["/", "/portfolios", "/portfolios/core", "/core", "/core/results", "/core/rebalances", "/lab", "/lab/discovery", "/lab/data", "/lab/forecasts", "/research", "/research/courtroom", "/research/ai-buildout", "/methodology", "/about", "/disclosures", "/tools", "/tools/ticker", "/tools/strategy"];
 const DATA_ROUTES = ["/data/paper_portfolios.json",
   "/data/paper_account_registry.json",
   "/data/lab_data_families.json",
@@ -217,6 +217,14 @@ try {
         `Rendered internal link ${raw} returned ${response.status}`,
       );
     }
+  }
+
+  // Pages merged in the December 2026 consolidation must keep redirecting.
+  for (const [from, to] of [["/evolution", "/about"], ["/lab/runs", "/lab"], ["/research/experiments", "/research"], ["/tools/challenge", "/tools"]]) {
+    const response = await fetch(`${baseUrl}${from}`, { redirect: "manual" });
+    const location = response.headers.get("location") ?? "";
+    if (![301, 307, 308].includes(response.status) || !location.endsWith(to))
+      throw new Error(`${from} should redirect to ${to}; got ${response.status} ${location}`);
   }
 
   const missing = await fetch(`${baseUrl}/definitely-not-a-salarium-route`, {

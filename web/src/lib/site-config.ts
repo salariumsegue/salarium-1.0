@@ -35,87 +35,83 @@ export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || nu
 // Captured once when the module loads, i.e. at build time for static pages.
 export const BUILD_TIME_MS = Date.now();
 
-// Every public page, grouped into the five sections of the header. The header
-// dropdowns, the mobile menu and the footer all render from this list, so no page
-// depends on a hover menu to be found. The Portfolios section also gains one link
-// per group in data/paper_account_registry.json (see lib/navigation.ts), so
-// accounts the research lab opens appear without a code change.
+// The five header sections. The header dropdowns, the mobile menu and the
+// footer all render from this list, so no page depends on a hover menu to be
+// found. The Performance section also gains one link per group in
+// data/paper_account_registry.json (see lib/navigation.ts), so accounts the
+// discovery engine opens appear without a code change.
 export type NavItem = { href: string; label: string; note?: string };
 export type NavSection = { key: string; label: string; href: string; summary: string; items: NavItem[] };
 
 export const NAV_SECTIONS: NavSection[] = [
   {
+    key: "overview",
+    label: "Overview",
+    href: "/",
+    summary: "What Salarium is investigating, what it has found, whether it works and how hard it has been tested.",
+    items: [
+      { href: "/", label: "Salarium", note: "The open quantitative research lab" },
+      { href: "/#status", label: "Research status", note: "Hypotheses tested, survivors and thresholds" },
+      { href: "/#findings", label: "Latest findings", note: "What held up and what was rejected" },
+      { href: "/#integrity", label: "Research integrity", note: "Independent validation and known limits" },
+    ],
+  },
+  {
     key: "lab",
-    label: "Research lab",
+    label: "Laboratory",
     href: "/lab",
-    summary: "Salarium 2.0: new stock ideas proposed and attacked every week, with the failures kept on the record.",
+    summary: "Autonomous discovery, machine learning and symbolic search, with every rejected hypothesis kept on the record.",
     items: [
-      { href: "/lab", label: "Overview", note: "How an idea becomes a paper account" },
-      { href: "/lab/discovery", label: "Discovery engine", note: "Every idea tested and why it failed" },
-      { href: "/lab/runs", label: "Weekly runs", note: "The automated schedule and each generation" },
+      { href: "/lab", label: "Research intelligence", note: "Generations, models, symbolic search and the weekly schedule" },
+      { href: "/lab/discovery", label: "Tested and rejected ideas", note: "Every hypothesis and the attack that killed it" },
       { href: "/lab/data", label: "Data sources", note: "Prices, filings, insider trades and estimates" },
-      { href: "/lab/forecasts", label: "Forecast study", note: "Dated forecasts and competing models" },
     ],
   },
   {
-    key: "tools",
-    label: "Try it",
-    href: "/tools",
-    summary: "Put the model to work: look up a stock, build your own strategy, or pick stocks against it.",
-    items: [
-      { href: "/tools/ticker", label: "Test a ticker", note: "Any stock's rank, signals and past forecasts" },
-      { href: "/tools/strategy", label: "Build a strategy", note: "Your settings against the Core control" },
-      { href: "/tools/challenge", label: "Forecast challenge", note: "Beat the model over 20 trading days" },
-    ],
-  },
-  {
-    key: "portfolios",
-    label: "Portfolios",
+    key: "performance",
+    label: "Performance",
     href: "/portfolios",
-    summary: "The live experiment record: paper accounts that follow published rules against real closes. No broker, no real money.",
+    summary: "The Core backtest, live paper accounts and forward forecast validation, each against a benchmark. No broker, no real money.",
     items: [
-      { href: "/portfolios", label: "All paper accounts", note: "Every account, its value and its status" },
+      { href: "/core/results", label: "Core backtest", note: "Return, risk and drawdown against SPY" },
+      { href: "/portfolios", label: "Paper portfolios", note: "Every account, its value and its status" },
+      { href: "/lab/forecasts", label: "Forward validation", note: "Dated forecasts scored after the fact" },
+      { href: "/core", label: "Core model", note: "The frozen control every idea is measured against" },
+      { href: "/core/rebalances", label: "Past rebalances", note: "What Core ranked and held on each date" },
     ],
   },
   {
-    key: "core",
-    label: "Core model",
-    href: "/core",
-    summary: "The lab's first experiment, frozen since August 2026 and kept running as the control every new idea is measured against.",
-    items: [
-      { href: "/core", label: "Overview", note: "What Core is and why it stays frozen" },
-      { href: "/core/results", label: "Did it work?", note: "Return, risk and drawdown against SPY" },
-      { href: "/core/rebalances", label: "Past rebalances", note: "What the model ranked and held on each date" },
-      { href: "/methodology", label: "Model settings", note: "Every setting and why it was chosen" },
-    ],
-  },
-  {
-    key: "studies",
-    label: "Studies",
+    key: "research",
+    label: "Research",
     href: "/research",
-    summary: "Finished research questions, including the ones that failed.",
+    summary: "Completed studies and the archive of every design experiment, including the ones that failed.",
     items: [
-      { href: "/research", label: "All studies", note: "Every finished question in one list" },
-      { href: "/research/experiments", label: "Experiment log", note: "Each test, its result and the decision" },
-      { href: "/research/courtroom", label: "The oil hedge decision", note: "Why the oil sleeve was rejected" },
-      { href: "/research/ai-buildout", label: "The AI build-out test", note: "A public thesis, tested with rules" },
+      { href: "/research", label: "Completed studies", note: "Finished questions and the experiment archive" },
+      { href: "/research/courtroom", label: "Oil hedge (archived)", note: "Improved drawdown, failed the recovery gate" },
+      { href: "/research/ai-buildout", label: "AI infrastructure (archived)", note: "A public thesis, tested with rules" },
     ],
   },
   {
     key: "method",
-    label: "Method",
+    label: "Methodology",
     href: "/methodology",
-    summary: "How results are produced, how the model has changed and what the figures cannot show.",
+    summary: "Statistical standards, data quality, model architecture and limitations, explained once.",
     items: [
-      { href: "/methodology", label: "Methodology", note: "Data, ranking, weighting and risk limits" },
-      { href: "/evolution", label: "Model history", note: "From the 1.0 release to the 2.0 lab" },
-      { href: "/disclosures", label: "Disclosures", note: "Research and education only" },
+      { href: "/methodology#standards", label: "Statistical standards", note: "Thresholds, holdouts and which pipelines can open accounts" },
+      { href: "/methodology#data-quality", label: "Data quality", note: "Survivorship, coverage and point-in-time limits" },
+      { href: "/methodology", label: "Model architecture", note: "Core's settings and why each was chosen" },
     ],
   },
 ];
 
-// A plain link beside the dropdowns.
-export const ABOUT_LINK: NavItem = { href: "/about", label: "About" };
+// Secondary pages, reached from the footer only.
+export const FOOTER_LINKS: NavItem[] = [
+  { href: "/about", label: "About and model history" },
+  { href: "/disclosures", label: "Disclosures" },
+  { href: "/tools", label: "Experimental tools" },
+  { href: "/tools/ticker", label: "Test a ticker" },
+  { href: "/tools/strategy", label: "Strategy sandbox" },
+];
 
 export const DATA_LINKS = [
   { href: "/data/paper_account_registry.json", label: "Paper account registry" },

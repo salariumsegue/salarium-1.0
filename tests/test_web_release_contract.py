@@ -22,21 +22,17 @@ ROUTES = {
     "/core/rebalances": APP / "core" / "rebalances" / "page.tsx",
     "/lab": APP / "lab" / "page.tsx",
     "/lab/discovery": APP / "lab" / "discovery" / "page.tsx",
-    "/lab/runs": APP / "lab" / "runs" / "page.tsx",
     "/lab/data": APP / "lab" / "data" / "page.tsx",
     "/lab/forecasts": APP / "lab" / "forecasts" / "page.tsx",
     "/research": APP / "research" / "page.tsx",
-    "/research/experiments": APP / "research" / "experiments" / "page.tsx",
     "/research/courtroom": APP / "research" / "courtroom" / "page.tsx",
     "/research/ai-buildout": APP / "research" / "ai-buildout" / "page.tsx",
     "/methodology": APP / "methodology" / "page.tsx",
-    "/evolution": APP / "evolution" / "page.tsx",
     "/about": APP / "about" / "page.tsx",
     "/disclosures": APP / "disclosures" / "page.tsx",
     "/tools": APP / "tools" / "page.tsx",
     "/tools/ticker": APP / "tools" / "ticker" / "page.tsx",
     "/tools/strategy": APP / "tools" / "strategy" / "page.tsx",
-    "/tools/challenge": APP / "tools" / "challenge" / "page.tsx",
 }
 
 ALLOWED_INTERNAL = set(ROUTES) | {
@@ -106,8 +102,18 @@ def test_navigation_and_footer_reach_every_public_route() -> None:
     assert 'redirect("/portfolios")' in (APP / "simulation" / "page.tsx").read_text(encoding="utf-8")
     assert 'redirect("/core/rebalances")' in (APP / "rankings" / "page.tsx").read_text(encoding="utf-8")
     assert 'href: "/rankings"' not in config
+    for retired in ["/evolution", "/lab/runs", "/research/experiments", "/tools/challenge"]:
+        assert f'href: "{retired}"' not in config, f"{retired} was merged and must not be linked"
     next_config = (WEB / "next.config.ts").read_text(encoding="utf-8")
-    for old, new in [("/dashboard", "/portfolios/core"), ("/research/performance", "/core/results"), ("/replay", "/core/rebalances")]:
+    for old, new in [
+        ("/dashboard", "/portfolios/core"),
+        ("/research/performance", "/core/results"),
+        ("/replay", "/core/rebalances"),
+        ("/evolution", "/about"),
+        ("/lab/runs", "/lab"),
+        ("/research/experiments", "/research"),
+        ("/tools/challenge", "/tools"),
+    ]:
         assert f'source: "{old}", destination: "{new}"' in next_config
     footer = (SRC / "components" / "site-footer.tsx").read_text(encoding="utf-8")
     assert 'href="/disclosures"' in footer

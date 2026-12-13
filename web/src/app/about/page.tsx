@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 
+import ModelHistory from "./model-history";
 import DataStatusStrip from "@/components/data-status-strip";
 import MetricCard from "@/components/metric-card";
-import { GITHUB_URL, MODEL_CARD_URL, RELEASE_NOTES_URL } from "@/lib/site-config";
+import { CONTACT_EMAIL, GITHUB_URL, ISSUES_URL, LINKEDIN_URL, MODEL_CARD_URL, RELEASE_NOTES_URL } from "@/lib/site-config";
 import { loadReleaseSnapshot } from "@/lib/site-data";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Why I built Salarium, how its stock model works, and what its results can and cannot tell you.",
+    "Why I built Salarium, how it changed from the 1.0 release to the research lab, and how to get in touch.",
   alternates: { canonical: "/about" },
 };
 
@@ -128,6 +129,17 @@ export default function AboutPage() {
           </p>
           <a href="/disclosures" className="button-secondary mt-7">Read full disclosures</a>
         </div>
+      </section>
+      <ModelHistory />
+
+      <section className="page-section hp-contact" id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Questions or corrections</h2>
+        <p>I&apos;m Niall Gillen, a finance student at Indiana University&apos;s Kelley School of Business. If a number here looks wrong, or you want to talk through the method, get in touch.</p>
+        <dl>
+          {CONTACT_EMAIL && <><dt>Email</dt><dd><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></dd></>}
+          <dt>LinkedIn</dt><dd><a href={LINKEDIN_URL} target="_blank" rel="noreferrer">linkedin.com/in/niallgillen</a></dd>
+          <dt>Errors</dt><dd><a href={ISSUES_URL} target="_blank" rel="noreferrer">Open an issue on GitHub</a></dd>
+        </dl>
       </section>
     </main>
   );

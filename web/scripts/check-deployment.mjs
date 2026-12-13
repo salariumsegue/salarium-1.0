@@ -8,7 +8,7 @@ if (!RAW_URL) {
 }
 
 const BASE_URL = /^https?:\/\//i.test(RAW_URL) ? RAW_URL.replace(/\/$/, "") : `https://${RAW_URL.replace(/\/$/, "")}`;
-const HTML_ROUTES = ["/", "/portfolios", "/portfolios/core", "/core", "/core/results", "/core/rebalances", "/lab", "/lab/discovery", "/lab/runs", "/lab/data", "/lab/forecasts", "/research", "/research/experiments", "/research/courtroom", "/research/ai-buildout", "/methodology", "/evolution", "/about", "/disclosures"];
+const HTML_ROUTES = ["/", "/portfolios", "/portfolios/core", "/core", "/core/results", "/core/rebalances", "/lab", "/lab/discovery", "/lab/data", "/lab/forecasts", "/research", "/research/courtroom", "/research/ai-buildout", "/methodology", "/about", "/disclosures"];
 const DATA_ROUTES = ["/data/paper_portfolios.json","/data/paper_account_registry.json","/data/lab_data_families.json","/data/paper_portfolio_ai.json","/data/ai_buildout_research.json","/api/evidence-bundle", "/data/decision_archive.json", "/data/release_snapshot.json", "/data/release_rankings_snapshot.json", "/data/candidate_funnel_snapshot.json", "/data/hypothetical_account_snapshot.json", "/data/crisis_diversifier_research.json", "/data/drawdown_budget_research.json"];
 const DISCOVERY_ROUTES = ["/manifest.webmanifest", "/robots.txt", "/sitemap.xml", "/opengraph-image", "/salarium-mark.svg", "/salarium-edge-glyph.svg", "/salarium-logo.svg", "/salarium-roman-bust.png"];
 

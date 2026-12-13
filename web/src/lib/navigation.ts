@@ -27,8 +27,8 @@ export function buildNavSections(): NavSection[] {
     return { href: group.href, label: `${group.label} (${count})`, note: group.summary };
   });
   return NAV_SECTIONS.map((section) =>
-    section.key === "portfolios"
-      ? { ...section, items: [...section.items, ...groupLinks] }
+    section.key === "performance"
+      ? { ...section, items: [...section.items.slice(0, 2), ...groupLinks, ...section.items.slice(2)] }
       : section,
   );
 }

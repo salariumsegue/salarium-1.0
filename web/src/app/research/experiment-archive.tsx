@@ -1,16 +1,10 @@
 import Link from "next/link";
-import type { Metadata } from "next";
 
-import { PageIntro, StatusBadge } from "@/components/ui";
+import { StatusBadge } from "@/components/ui";
 import { formatDateTime, percent } from "@/lib/format";
 import { loadCrisisDiversifierResearch, loadReleaseSnapshot } from "@/lib/site-data";
 
-export const metadata: Metadata = {
-  title: "Research experiments",
-  description: "See which portfolio ideas passed, which failed, and the results behind each decision.",
-  alternates: { canonical: "/research/experiments" },
-};
-
+// Formerly the /research/experiments page; old links redirect to /research.
 const gateLabels: Array<[string, string]> = [
   ["drawdown_gate", "Maximum drawdown"],
   ["expected_shortfall_gate", "Expected shortfall"],
@@ -23,7 +17,7 @@ const gateLabels: Array<[string, string]> = [
   ["cost_stress_gate", "25 bp cost stress"],
 ];
 
-export default function ExperimentsPage() {
+export default function ExperimentArchive() {
   const release = loadReleaseSnapshot();
   const crisis = loadCrisisDiversifierResearch();
   const comparator = crisis.overall.find((row) => row.policy === crisis.comparator && row.period === "overall");
@@ -37,9 +31,9 @@ export default function ExperimentsPage() {
   const stressWindows = [...new Map(crisis.stress_windows.map((row) => [row.window, row.window_label])).entries()];
 
   return (
-    <main id="main-content" className="site-main">
-      <section className="page-section">
-        <div className="research-panel"><Link className="research-link" href="/research/courtroom">Read why the oil sleeve failed ↗</Link><span className="mx-3">·</span><Link className="research-link" href="/portfolios/core">See the paper oil account ↗</Link></div><PageIntro eyebrow="Tests and decisions" title="What each test found" muted="And what we changed." description="Each entry links to the idea, the results, and the decision. A single strong metric does not justify a change to the released model." />
+    <section id="archive" className="page-section" aria-labelledby="archive-title">
+        <h2 id="archive-title">Experiment archive</h2>
+        <p className="research-lead">Every design test on Core, its result and the decision it led to. A single strong metric does not justify a change to the released model. <Link href="/research/courtroom">Why the oil sleeve failed</Link> · <Link href="/portfolios/core">The paper oil account</Link></p>
 
         <section className="crisis-research mt-12" aria-labelledby="crisis-title">
           <header className="crisis-research-header">
@@ -87,7 +81,6 @@ export default function ExperimentsPage() {
           <p className="roman-inscription">The 6 decisions behind release 1.0</p>
           <div className="mt-7 grid gap-4 lg:grid-cols-2">{release.research.decisions.map((item)=><article key={item.key} className="experiment-card"><div className="flex items-center justify-between gap-4"><span className="tabular-nums text-xs text-ink-3">EXP {item.step}</span><StatusBadge tone={item.status==="rejected"?"negative":"positive"}>{item.status==="rejected"?"REJECTED":"ACCEPTED"}</StatusBadge></div><h2>{item.title}</h2><dl><div><dt>Hypothesis</dt><dd>{item.question}</dd></div><div><dt>Result</dt><dd>{item.finding}</dd></div><div><dt>Decision</dt><dd>{item.decision}</dd></div><div><dt>Evaluation period</dt><dd>{release.research.period}</dd></div><div><dt>Source artifact</dt><dd>{item.source_report}</dd></div><div><dt>Commit / updated</dt><dd>{release.provenance.git_commit.slice(0,12)} · {formatDateTime(release.generated_at_utc)}</dd></div></dl></article>)}</div>
         </section>
-      </section>
-    </main>
+    </section>
   );
 }

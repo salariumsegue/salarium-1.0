@@ -6,7 +6,7 @@ import { GITHUB_URL } from "@/lib/site-config";
 import { pct, usd } from "@/lib/verdict";
 import { formatDate } from "@/lib/format";
 
-export const metadata = { title: "Research lab", description: "Dated forecasts, independent shadow accounts and the residual return experiment." };
+export const metadata = { title: "Forward validation", description: "Dated forecasts scored after the fact by an independent audit, shadow accounts and the residual return experiment. Exploratory: no result opens an account." };
 type Account = {nav:number;status:string;benchmark:number;rebalance:string|null};
 type Lab = {date:string; recorded_at:string; matched:number; eligible:number; grouped:number; forecasts:number; resolved:number; trials:number;
   accounts:Record<string,Account>; agents:Record<string,string>; latest_ic:Record<string,number>|null;
@@ -81,7 +81,7 @@ export default function LabPage(){
  const study:Study|null=fs.existsSync(studyFile) ? JSON.parse(fs.readFileSync(studyFile,"utf8")) : null;
  return <main id="main-content" className="site-main lab-report">
   <section className="page-section">
-    <div className="research-credit">Salarium 2.0 / Research lab</div>
+    <div className="research-credit">Salarium / Performance / Forward validation</div>
     <h1>Can financial statements improve stock rankings?</h1>
     <p className="research-lead">Three machine learning models study price movements. A fourth signal uses annual reports. Each day the lab records a prediction, measures past errors and adjusts how much each signal counts.</p>
     <p className="study-links"><Link href="/lab/discovery">Discovery engine: machine-generated fundamental ideas and why each was rejected</Link></p>

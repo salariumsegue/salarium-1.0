@@ -22,7 +22,7 @@ export default function DataPage() {
   return (
     <main id="main-content" className="site-main research-page">
       <section className="site-container">
-        <div className="research-credit">Salarium 2.0 <span aria-hidden="true">/</span> <Link href="/lab">Research lab</Link> <span aria-hidden="true">/</span> Data sources</div>
+        <div className="research-credit">Salarium <span aria-hidden="true">/</span> <Link href="/lab">Laboratory</Link> <span aria-hidden="true">/</span> Data sources</div>
         <h1>Data sources</h1>
         <p className="research-lead">
           Every source is free and public, and every number is dated by when it became known, not by the period it describes. A new family is used for ideas only once its history can be tested that way.

@@ -1,37 +1,27 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import report from "../../../public/data/continuous.json";
+import ai from "../../../public/data/ai_buildout_research.json";
+import ExperimentArchive from "./experiment-archive";
 
 export const metadata: Metadata = {
-  title: "Studies",
+  title: "Research",
   description:
-    "Finished Salarium research questions: the experiment log, the oil hedge decision and the AI build-out test, including what failed.",
+    "Completed Salarium studies, the oil hedge decision, the AI infrastructure test and the archive of every design experiment, including what failed.",
   alternates: { canonical: "/research" },
 };
 
 const destinations = [
   {
-    title: "Tests that passed and tests that failed",
-    description: "Each design question, the result, and the decision it led to.",
-    href: "/research/experiments",
-  },
-  {
-    title: "Why the oil hedge was rejected",
-    description: "The case for and against a 20% oil sleeve, the 9 tests it faced, and the one it failed.",
+    title: "Oil hedge (archived)",
+    description: "The case for and against a 20% oil sleeve, the 9 frozen tests it faced, and the recovery test it failed. Its paper account stays open as a visible control.",
     href: "/research/courtroom",
   },
   {
-    title: "The AI build-out test",
-    description: "A rules-based version of the AI-infrastructure thesis, tested on point-in-time data against SMH, with its gates.",
+    title: "AI infrastructure build-out (archived)",
+    description: `A rules-based version of the AI-infrastructure thesis, tested on point-in-time data against SMH. It passed ${ai.gates.filter((g) => g.passed).length} of ${ai.gates.length} frozen gates and was not promoted.`,
     href: "/research/ai-buildout",
   },
-];
-
-// Live work lives in other sections; these links point there.
-const elsewhere = [
-  { title: "Core model results", href: "/core/results", description: "The released model's return and risk against SPY, year by year." },
-  { title: "Research lab", href: "/lab", description: "Ideas being generated and tested every week for Salarium 2.0." },
-  { title: "Paper portfolios", href: "/portfolios", description: "Every paper account, including those opened for these studies." },
 ];
 
 const nextIdeas = [
@@ -49,7 +39,7 @@ export default function ResearchPage() {
   return (
     <main id="main-content" className="site-main research-index">
       <section className="page-section">
-        <h1>Finished studies</h1>
+        <h1>Completed studies</h1>
         <p className="research-lead">
           Every return on these pages is simulated or paper-tracked; no real money is involved. The backtest covers January 2021 through June 18, 2026 with {core.num_rebalances} out-of-sample rebalances. There is no live track record.
         </p>
@@ -58,14 +48,9 @@ export default function ResearchPage() {
             <li key={item.href}><Link href={item.href}>{item.title}</Link><span>{item.description}</span></li>
           ))}
         </ul>
-        <h2 style={{ marginTop: "3rem" }}>Elsewhere on the site</h2>
-        <ul className="hp-links">
-          {elsewhere.map((item) => (
-            <li key={item.href}><Link href={item.href}>{item.title}</Link><span>{item.description}</span></li>
-          ))}
-          <li><Link href="/disclosures">Disclosures</Link><span>What a historical return can and cannot tell you, and what these figures leave out.</span></li>
-        </ul>
       </section>
+
+      <ExperimentArchive />
 
       <section className="site-container rs-section">
         <h2>What I would test next</h2>

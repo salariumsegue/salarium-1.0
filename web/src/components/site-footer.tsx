@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { CONTACT_EMAIL, DATA_LINKS, GITHUB_URL, ISSUES_URL, LINKEDIN_URL, MODEL_CARD_URL, RELEASE_NOTES_URL, type NavSection } from "@/lib/site-config";
+import { CONTACT_EMAIL, DATA_LINKS, FOOTER_LINKS, GITHUB_URL, ISSUES_URL, LINKEDIN_URL, MODEL_CARD_URL, RELEASE_NOTES_URL, type NavSection } from "@/lib/site-config";
 import { formatDate } from "@/lib/format";
 
 export default function SiteFooter({ sections, commit, generatedAt }: { sections: NavSection[]; commit: string; generatedAt: string }) {
@@ -30,8 +30,13 @@ export default function SiteFooter({ sections, commit, generatedAt }: { sections
             {CONTACT_EMAIL && <li><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>}
             <li><a href={LINKEDIN_URL} target="_blank" rel="noreferrer">Niall Gillen on LinkedIn</a></li>
             <li><a href={ISSUES_URL} target="_blank" rel="noreferrer">Report an error on GitHub</a></li>
-            <li><Link href="/about">About Salarium</Link></li>
-            <li><Link href="/disclosures">Disclosures</Link></li>
+          </ul>
+        </div>
+        <div>
+          <h2>More</h2>
+          <ul>
+            {FOOTER_LINKS.filter((item) => item.href !== "/disclosures").map((item) => <li key={item.href}><Link href={item.href}>{item.label}</Link></li>)}
+            <li><Link href="/disclosures">Disclosures and limitations</Link></li>
           </ul>
         </div>
       </div>
