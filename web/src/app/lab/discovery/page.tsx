@@ -28,6 +28,7 @@ type Discovery = {
 };
 type Estimates = { snapshots: number; first: string | null; earliest_test: string | null;
   weeks: { date: string; tickers: number; upgrade_share_30d?: number | null }[] };
+type Accounts = { accounts: { id: string; name: string; created: string; nav: number; since: string | null; positions: number; pending: boolean }[] };
 type Universe = {
   last_snapshot: string; tickers_since_2010: number; unpriced_tickers: number; unpriced_examples: string[];
   removed_mapped_by_current_ticker: number;
@@ -98,6 +99,7 @@ export default function DiscoveryPage() {
   const d = read<Discovery>("public/data/discovery.json");
   const u = read<Universe>("public/data/universe_pit.json");
   const est = read<Estimates>("public/data/estimates_log.json");
+  const acc = read<Accounts>("public/data/discovery_accounts.json");
   if (!d) {
     return <main id="main-content" className="site-main lab-report"><section className="page-section">
       <h1>Discovery engine</h1><p>The first research generation has not been published.</p></section></main>;
@@ -195,6 +197,24 @@ export default function DiscoveryPage() {
             {" "}{d.inputs.tickers - d.inputs.cik_mapped} former members could not be matched to SEC filings by ticker.
           </p>
         </>}
+
+        <h2>Experimental paper accounts</h2>
+        <p>
+          An idea that survives every attack and then passes the sealed holdout gets its own $100,000 paper account automatically.
+          It holds the top 20 S&amp;P 500 members by its signal, rebalances monthly at the next close and pays 10 bps per dollar traded.
+          These accounts are separate from Core and the four governed accounts, and they never trade real money.
+        </p>
+        {acc && acc.accounts.length > 0 ? (
+          <div className="account-scroll" tabIndex={0} role="region" aria-label="Experimental paper accounts">
+            <table className="cmp-table">
+              <thead><tr><th>Idea</th><th>Created</th><th>Value</th><th>Positions</th></tr></thead>
+              <tbody>{acc.accounts.map((a) => (
+                <tr key={a.id}><th scope="row">{pretty(a.name)}</th><td>{formatDate(a.created.slice(0, 10))}</td>
+                  <td>${a.nav.toLocaleString("en-US", { maximumFractionDigits: 0 })}</td><td>{a.pending ? "First trade at next close" : a.positions}</td></tr>
+              ))}</tbody>
+            </table>
+          </div>
+        ) : <p>No idea has qualified yet.</p>}
 
         <h2>Earnings revisions, recorded going forward</h2>
         <p>

@@ -19,7 +19,7 @@ import pandas as pd
 
 from lab.discovery import adversary, generator
 from lab.discovery.panel import build_panel, load_inputs, members_on
-from lab.discovery.signals import METRICS, available_metrics, canonical, ic_series, metric_score, with_controls
+from lab.discovery.signals import METRICS, available_metrics, canonical, ic_series, metric_score, score, with_controls
 
 PROTOCOL = Path("lab/discovery/protocol.json")
 LEDGER = Path("discovery_ledger")
@@ -202,6 +202,23 @@ def main(argv=None):
             print(f"g{g} {h['id']} {h['name'][:48]:48s} t={res['t']} failed={','.join(res['failed']) or '-'}")
     summary = summarize(ledger, protocol)
     summary["inputs"] = inputs_status(a.inputs, inp)
+    # Approved rule: a full pass (every attack plus the holdout) becomes a new paper account.
+    from lab.discovery import accounts
+    added = accounts.promote(summary["hypotheses"])
+    for cfg in added:
+        print(f"::notice::New experimental paper account for {cfg['name']} ({cfg['hypothesis']})")
+    registry = json.loads((accounts.ROOT / "registry.json").read_text()) if (accounts.ROOT / "registry.json").exists() else {}
+    if registry:
+        pit = panels["pit"]
+        latest = pit.date.max()
+        scores = {}
+        for hid, cfg in registry.items():
+            s = score(pit, cfg["spec"], history if cfg["spec"]["kind"] == "timing" else None)
+            rows = pit.date == latest
+            scores[hid] = pd.Series(s[rows].to_numpy(), index=pit.ticker[rows].to_numpy())
+        print("queued rebalances:", accounts.plan(accounts.ROOT, scores, latest))
+    accounts.publish()
+    summary["new_accounts"] = [c["hypothesis"] for c in added]
     PUBLIC.parent.mkdir(parents=True, exist_ok=True)
     PUBLIC.write_text(json.dumps(summary, indent=1, default=float) + "\n")
     UNIVERSE.write_text(json.dumps(universe_audit(inp, panels["pit"], panels["survivor"]), indent=1) + "\n")

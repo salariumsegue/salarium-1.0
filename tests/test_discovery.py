@@ -207,3 +207,23 @@ def test_generator_skips_metrics_without_data():
     assert [h["spec"]["metric"] for h in without] == ["roa"]
     with_alt = generator.propose(gen0, results, 1, 10)
     assert with_alt[0]["spec"]["metric"] == "insider_buying"
+
+
+def test_only_full_passes_become_new_accounts_and_trades_wait_for_next_close(tmp_path):
+    from lab.discovery import accounts
+    hyps = [dict(id="a", name="A", spec={}, status="rejected"),
+            dict(id="b", name="B", spec={}, status="shadow candidate", holdout=dict(passed=True))]
+    added = accounts.promote(hyps, tmp_path)
+    assert [c["hypothesis"] for c in added] == ["b"] and accounts.promote(hyps, tmp_path) == []
+    scores = {"b": pd.Series({f"T{i}": float(i) for i in range(30)})}
+    assert accounts.plan(tmp_path, scores, pd.Timestamp("2026-12-11")) == ["b"]
+    assert accounts.plan(tmp_path, scores, pd.Timestamp("2026-12-18")) == []    # same month
+    closes = {f"T{i}": 10.0 for i in range(30)}
+    accounts.mark(tmp_path, closes, "2026-12-11")                                 # signal day: no trade
+    state = json.loads((tmp_path / "b.json").read_text())
+    assert state["positions"] == {} and state["pending"]
+    accounts.mark(tmp_path, closes, "2026-12-14")
+    state = json.loads((tmp_path / "b.json").read_text())
+    assert len(state["positions"]) == 20 and "T29" in state["positions"] and "T0" not in state["positions"]
+    assert abs(state["history"][-1]["nav"] - 99900.0) < 0.01                      # 10 bps on $100k traded
+    assert accounts.mark(tmp_path, closes, "2026-12-14") == {}                    # idempotent per day
