@@ -1,0 +1,103 @@
+{
+ "attacks": [
+  {
+   "detail": "Share of point-in-time members with a usable value",
+   "name": "coverage",
+   "passed": false,
+   "threshold": ">= 0.50",
+   "value": 0.3408
+  },
+  {
+   "detail": "Newey-West t of mean monthly rank IC (+0.0382) over 96 months",
+   "name": "signal",
+   "passed": true,
+   "threshold": ">= 2.0",
+   "value": 2.3249
+  },
+  {
+   "detail": "Bonferroni across all 28 hypotheses tried so far, floor 3.0",
+   "name": "multiple_testing",
+   "passed": false,
+   "threshold": ">= 3.12",
+   "value": 2.3249
+  },
+  {
+   "detail": "Share of 200 month-shuffled placebos at least as strong",
+   "name": "placebo",
+   "passed": false,
+   "threshold": "<= 0.05",
+   "value": 0.4627
+  },
+  {
+   "detail": "Weakest t with one year removed; largest single-year share 39%",
+   "name": "leave_one_year_out",
+   "passed": true,
+   "threshold": ">= 1.5 and no year > 50% of IC",
+   "value": 1.5535
+  },
+  {
+   "detail": "After removing size, 12-1 momentum, 1-month reversal, volatility and beta; kept 92%",
+   "name": "factor_controls",
+   "passed": true,
+   "threshold": "t >= 2.0 and >= 50% of IC kept",
+   "value": 2.7945
+  },
+  {
+   "detail": "IC with filings delayed 90 more days, as a share of the original",
+   "name": "filing_delay",
+   "passed": true,
+   "threshold": ">= 0.33",
+   "value": 0.9014
+  },
+  {
+   "detail": "Top-minus-bottom quintile, 25 bps per unit turnover; mean +0.0051 a month",
+   "name": "costs_25bps",
+   "passed": true,
+   "threshold": "t >= 1.0",
+   "value": 1.7321
+  },
+  {
+   "detail": "Top-minus-bottom quintile, 50 bps per unit turnover; mean +0.0048 a month",
+   "name": "costs_50bps",
+   "passed": true,
+   "threshold": "t >= 1.0",
+   "value": 1.6219
+  },
+  {
+   "detail": "IC on today's members minus IC on point-in-time members (+0.0416 vs +0.0382)",
+   "name": "survivorship",
+   "passed": true,
+   "threshold": "<= 0.01",
+   "value": 0.0035
+  },
+  {
+   "detail": "IC without removed members whose filings were matched by current ticker",
+   "name": "ticker_mapping",
+   "passed": true,
+   "threshold": "same sign",
+   "value": 0.0345
+  }
+ ],
+ "coverage": 0.341,
+ "evaluated": "2026-12-13T03:06:30+00:00",
+ "failed": [
+  "coverage",
+  "multiple_testing",
+  "placebo"
+ ],
+ "ic_by_year": {
+  "2012": -0.00458,
+  "2013": 0.02301,
+  "2014": 0.02074,
+  "2015": -0.03263,
+  "2016": 0.08452,
+  "2017": 0.12024,
+  "2018": 0.04561,
+  "2019": 0.04844
+ },
+ "ic_mean": 0.03817,
+ "inputs": "fc815eb74afc087e",
+ "months": 96,
+ "survived": false,
+ "t": 2.325
+}
