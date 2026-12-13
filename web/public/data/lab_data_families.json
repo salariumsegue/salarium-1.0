@@ -31,16 +31,16 @@
       "key": "insider",
       "name": "Insider buying",
       "source": "SEC insider transactions data sets (Forms 3, 4 and 5)",
-      "status": "in_preparation",
-      "used_by": "Discovery engine, once collected",
+      "status": "in_use",
+      "used_by": "Discovery engine",
       "detail": "Open-market purchases and sales by officers and directors, dated by the day the SEC received the filing."
     },
     {
       "key": "filing_language",
       "name": "Filing language",
       "source": "10-K annual reports from SEC EDGAR",
-      "status": "in_preparation",
-      "used_by": "Discovery engine, once collected",
+      "status": "in_use",
+      "used_by": "Discovery engine",
       "detail": "How much each annual report's wording changed from the year before. Only the similarity and length statistics are stored, not the filings."
     },
     {

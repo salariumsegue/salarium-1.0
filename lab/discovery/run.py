@@ -184,6 +184,9 @@ def main(argv=None):
     lag_history = pool_history(panels["lag"], ledger.registry)
     surv_history = pool_history(panels["survivor"], ledger.registry)
     start_gen = 1 + max((h["generation"] for h in ledger.registry), default=-1)
+    pending = [h for h in ledger.registry if h["id"] not in ledger.results]
+    if pending:   # registered by an interrupted run: evaluate before proposing anything new
+        evaluate(pending, ledger, panels, protocol, protocol_run, history, a.inputs)
     for g in range(start_gen, start_gen + a.generations):
         new = generator.propose(ledger.registry, ledger.results, g, protocol["budget_per_generation"],
                                 available_metrics(panels["pit"]))
@@ -191,15 +194,7 @@ def main(argv=None):
             print(f"generation {g}: nothing new to test")
             break
         ledger.register(new)
-        for h in new:
-            # Timing specs need settled pool ICs from the matching panel.
-            spec = h["spec"]
-            res = adversary.attack(spec, panels, protocol_run, len(ledger.registry),
-                                   ic_history=_histories(spec, history, lag_history, surv_history))
-            ledger.save_result(h["id"], dict(res, evaluated=now(), inputs=_inputs_digest(a.inputs)))
-            if res["survived"] and h["id"] not in {o["id"] for o in ledger.openings}:
-                ledger.log_opening(h["id"], adversary.holdout(spec, panels, protocol, history))
-            print(f"g{g} {h['id']} {h['name'][:48]:48s} t={res['t']} failed={','.join(res['failed']) or '-'}")
+        evaluate(new, ledger, panels, protocol, protocol_run, history, a.inputs)
     summary = summarize(ledger, protocol)
     summary["inputs"] = inputs_status(a.inputs, inp)
     # Approved rule: a full pass (every attack plus the holdout) becomes a new paper account.
@@ -288,6 +283,17 @@ def inputs_status(folder: Path, inp) -> dict:
                 priced=m.get("prices", {}).get("tickers"), prices_last=m.get("prices", {}).get("last"),
                 latest_filing=str(inp.facts.filed.max().date()) if len(inp.facts) else None,
                 cash_flow_companies=int(inp.facts[inp.facts.field == "cfo"].ticker.nunique()))
+
+
+def evaluate(items, ledger, panels, protocol, protocol_run, history, inputs):
+    for h in items:
+        spec = h["spec"]
+        res = adversary.attack(spec, panels, protocol_run, len(ledger.registry),
+                               ic_history=history if spec["kind"] == "timing" else None)
+        ledger.save_result(h["id"], dict(res, evaluated=now(), inputs=_inputs_digest(inputs)))
+        if res["survived"] and h["id"] not in {o["id"] for o in ledger.openings}:
+            ledger.log_opening(h["id"], adversary.holdout(spec, panels, protocol, history))
+        print(f"g{h['generation']} {h['id']} {h['name'][:48]:48s} t={res['t']} failed={','.join(res['failed']) or '-'}")
 
 
 def _histories(spec, pit_h, lag_h, surv_h):
