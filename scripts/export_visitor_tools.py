@@ -272,7 +272,7 @@ def main() -> int:
     parser.add_argument("--out", default="web/public/data/visitor")
     parser.add_argument("--estimators", type=int, default=100)
     parser.add_argument("--rebuild-walkforward", action="store_true")
-    parser.add_argument("--coverage", type=float, default=0.9, help="Share of the universe a session needs")
+    parser.add_argument("--coverage", type=float, default=0.8, help="Share of the universe a historical session needs")
     args = parser.parse_args()
 
     now = datetime.now(timezone.utc)
@@ -306,6 +306,9 @@ def main() -> int:
     sessions = session_calendar(stocks, expected, args.coverage)
     if len(sessions) < 300:
         raise RuntimeError(f"Only {len(sessions)} complete sessions; refusing to publish.")
+    latest_names = int(stocks.loc[stocks["date"].eq(sessions[-1]), "ticker"].nunique())
+    if args.provider == "yahoo" and latest_names < math.ceil(expected * 0.95):
+        raise RuntimeError(f"Latest close {sessions[-1].date()} covers {latest_names}/{expected} stocks; need 95%.")
     grid = weekly_grid(sessions)
     print(f"Sessions {sessions[0].date()}..{sessions[-1].date()}, grid {len(grid)} dates")
 

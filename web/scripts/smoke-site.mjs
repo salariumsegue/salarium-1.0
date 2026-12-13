@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import process from "node:process";
 import { spawn } from "node:child_process";
 
-const HTML_ROUTES = ["/", "/portfolios", "/portfolios/core", "/core", "/core/results", "/core/rebalances", "/lab", "/lab/discovery", "/lab/runs", "/lab/data", "/lab/forecasts", "/research", "/research/experiments", "/research/courtroom", "/research/ai-buildout", "/methodology", "/evolution", "/about", "/disclosures"];
+const HTML_ROUTES = ["/", "/portfolios", "/portfolios/core", "/core", "/core/results", "/core/rebalances", "/lab", "/lab/discovery", "/lab/runs", "/lab/data", "/lab/forecasts", "/research", "/research/experiments", "/research/courtroom", "/research/ai-buildout", "/methodology", "/evolution", "/about", "/disclosures", "/tools", "/tools/ticker", "/tools/strategy", "/tools/challenge"];
 const DATA_ROUTES = ["/data/paper_portfolios.json",
   "/data/paper_account_registry.json",
   "/data/lab_data_families.json",
@@ -18,6 +18,10 @@ const DATA_ROUTES = ["/data/paper_portfolios.json",
   "/data/hypothetical_account_snapshot.json",
   "/data/crisis_diversifier_research.json",
   "/data/drawdown_budget_research.json",
+  "/data/visitor/latest.json",
+  "/data/visitor/panel.json",
+  "/data/visitor/challenge.json",
+  "/api/challenge",
 ];
 const DISCOVERY_ROUTES = [
   "/manifest.webmanifest",

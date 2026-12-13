@@ -58,6 +58,17 @@ export const NAV_SECTIONS: NavSection[] = [
     ],
   },
   {
+    key: "tools",
+    label: "Try it",
+    href: "/tools",
+    summary: "Put the model to work: look up a stock, build your own strategy, or pick stocks against it.",
+    items: [
+      { href: "/tools/ticker", label: "Test a ticker", note: "Any stock's rank, signals and past forecasts" },
+      { href: "/tools/strategy", label: "Build a strategy", note: "Your settings against the Core control" },
+      { href: "/tools/challenge", label: "Forecast challenge", note: "Beat the model over 20 trading days" },
+    ],
+  },
+  {
     key: "portfolios",
     label: "Portfolios",
     href: "/portfolios",

@@ -1,0 +1,89 @@
+/* Visitor tools (/tools). Same lab-console language as the rest of the site:
+   black field, hairline rules, mono telemetry, one green accent, red for losses. */
+
+.vt-warning {
+  margin: 1.5rem 0 0; padding: 1rem 1.1rem; border: 1px solid #e0a84a; border-left-width: 4px;
+  color: var(--ink); background: rgba(224, 168, 74, 0.06); font-size: 0.95rem; line-height: 1.55;
+}
+.vt-warning strong { display: block; font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: #e0a84a; margin-bottom: 0.35rem; }
+
+.vt-panel { margin-top: 2rem; border-top: 1px solid var(--rule-strong); padding-top: 1.5rem; }
+.vt-label { display: block; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 0.5rem; }
+.vt-muted { color: var(--ink-3); }
+.vt-gain { color: var(--gain); }
+.vt-loss { color: var(--loss); }
+.vt-mono { font-family: var(--mono); font-feature-settings: "tnum"; }
+
+.vt-input {
+  width: 100%; background: #000; color: var(--ink); border: 1.5px solid var(--rule-strong); border-radius: 0;
+  padding: 0.85rem 1rem; font-family: var(--mono); font-size: 1.05rem; letter-spacing: 0.04em; text-transform: uppercase;
+}
+.vt-input:focus { outline: none; border-color: var(--gain); }
+.vt-input.vt-plain { text-transform: none; letter-spacing: 0; font-family: var(--sans); }
+
+.vt-suggest { list-style: none; margin: 0; padding: 0; border: 1px solid var(--rule-strong); border-top: 0; max-height: 18rem; overflow-y: auto; }
+.vt-suggest li + li { border-top: 1px solid var(--rule); }
+.vt-suggest button {
+  display: flex; width: 100%; gap: 1rem; align-items: baseline; background: transparent; border: 0; color: var(--ink-2);
+  padding: 0.6rem 1rem; text-align: left; cursor: pointer; font: inherit;
+}
+.vt-suggest button:hover, .vt-suggest button:focus-visible { background: #0b1013; color: var(--ink); outline: none; }
+.vt-suggest b { font-family: var(--mono); color: var(--ink); min-width: 4.5rem; font-weight: 500; }
+
+.vt-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+.vt-chip {
+  display: inline-flex; align-items: center; gap: 0.5rem; border: 1px solid var(--rule-strong); background: transparent;
+  color: var(--ink); padding: 0.35rem 0.6rem; font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.05em; cursor: pointer;
+}
+.vt-chip:hover { border-color: var(--ink); }
+.vt-chip[aria-pressed="true"] { border-color: var(--gain); color: var(--gain); }
+
+.vt-readout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--rule-strong); margin-top: 1.5rem; }
+@media (min-width: 760px) { .vt-readout { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.vt-readout div { padding: 1rem 1rem 0.75rem 0; border-bottom: 1px solid var(--rule); }
+.vt-readout dt { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
+.vt-readout dd { margin: 0.35rem 0 0; font-family: var(--wide); font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 600; line-height: 1; font-feature-settings: "tnum"; }
+.vt-readout dd small { display: block; margin-top: 0.4rem; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.05em; color: var(--ink-3); font-weight: 400; text-transform: uppercase; }
+
+.vt-table-wrap { overflow-x: auto; margin-top: 1rem; }
+.vt-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.vt-table th, .vt-table td { padding: 0.55rem 0.75rem 0.55rem 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.vt-table thead th { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); font-weight: 400; border-bottom-color: var(--ink-3); white-space: nowrap; }
+.vt-table td.n, .vt-table th.n { text-align: right; font-family: var(--mono); font-feature-settings: "tnum"; white-space: nowrap; }
+.vt-table tbody th { font-weight: 500; color: var(--ink); }
+
+.vt-bar { position: relative; height: 6px; background: var(--rule); min-width: 4rem; }
+.vt-bar i { position: absolute; inset: 0 auto 0 0; background: var(--gain); }
+
+.vt-chart { width: 100%; height: auto; display: block; margin-top: 1rem; border-bottom: 1px solid var(--rule); }
+.vt-chart text { font-family: var(--mono); font-size: 11px; fill: var(--ink-3); }
+.vt-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; margin-top: 0.75rem; font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.04em; color: var(--ink-2); text-transform: uppercase; }
+.vt-legend span::before { content: ""; display: inline-block; width: 0.9rem; height: 2px; margin-right: 0.45rem; vertical-align: middle; background: var(--c, var(--ink)); }
+
+.vt-controls { display: grid; gap: 1.5rem; margin-top: 1.5rem; }
+@media (min-width: 760px) { .vt-controls { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.vt-control output { display: block; font-family: var(--wide); font-size: 1.8rem; font-weight: 600; line-height: 1; margin-bottom: 0.6rem; font-feature-settings: "tnum"; }
+.vt-control input[type="range"] { width: 100%; accent-color: var(--gain); }
+.vt-control p { margin: 0.4rem 0 0; color: var(--ink-3); font-size: 0.82rem; }
+.vt-segment { display: inline-flex; border: 1px solid var(--rule-strong); }
+.vt-segment button { background: transparent; border: 0; color: var(--ink-2); padding: 0.5rem 0.8rem; font-family: var(--mono); font-size: 0.8rem; cursor: pointer; }
+.vt-segment button + button { border-left: 1px solid var(--rule-strong); }
+.vt-segment button[aria-pressed="true"] { background: var(--ink); color: #000; }
+
+.vt-form { display: grid; gap: 1.25rem; max-width: 40rem; }
+.vt-honey { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.vt-submit {
+  justify-self: start; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); padding: 0.9rem 1.6rem;
+  font-family: var(--wide); text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+}
+.vt-submit:hover:not(:disabled) { background: var(--ink); color: #000; }
+.vt-submit:disabled { opacity: 0.4; cursor: not-allowed; }
+.vt-status { font-size: 0.95rem; }
+
+.vt-tools { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--rule-strong); }
+.vt-tools li { display: grid; gap: 0.4rem; padding: 1.4rem 0; border-bottom: 1px solid var(--rule); }
+@media (min-width: 760px) { .vt-tools li { grid-template-columns: 4rem 1fr auto; align-items: baseline; gap: 1.5rem; } }
+.vt-tools .vt-index { font-family: var(--mono); color: var(--gain); font-size: 0.8rem; letter-spacing: 0.1em; }
+.vt-tools h2 { margin: 0; font-size: 1.4rem; }
+.vt-tools h2 a { text-decoration: none; }
+.vt-tools p { margin: 0.35rem 0 0; color: var(--ink-2); }
