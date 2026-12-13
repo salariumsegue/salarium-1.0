@@ -1,0 +1,360 @@
+{
+  "source": "https://raw.githubusercontent.com/kubowania/all_stocks_5yrs/0b9366f4892dab342c525d2f2d67fadcda60c736/all_stocks_5yr.csv",
+  "sha256": "d59b040daae1316efda6210d5115e0588507e630765dd85154ebdc2f25feed2f",
+  "symbols": 50,
+  "rows": 52136,
+  "files": [
+    {
+      "ticker": "ADS",
+      "first": "2013-12-23",
+      "last": "2018-02-07",
+      "rows": 1039,
+      "digest": "99f64280a10c625288e2977875ac8f9112580a4d2f252f5ba6dd9adfe4f7a4e0"
+    },
+    {
+      "ticker": "AET",
+      "first": "2013-02-08",
+      "last": "2018-02-07",
+      "rows": 1259,
+      "digest": "cc2ed63512be598d59c49d3abda77fb45243669b05c3d72b45336bb1b4211596"
+    },
+    {
+      "ticker": "AGN",
+      "first": "2013-02-08",
+      "last": "2018-02-07",
+      "rows": 1259,
+      "digest": "4905384a2f789bda649384519e1cf871d75f253b155661412810205d03294336"
+    },
+    {
+      "ticker": "ALXN",
+      "first": "2013-02-08",
+      "last": "2018-02-07",
+      "rows": 1259,
+      "digest": "980f626b17970c5a8dfe3d0ceb05351bc1272a545c6183e2173860a589c12bcc"
+    },
+    {
+      "ticker": "ANDV",
+      "first": "2013-02-08",
+      "last": "2018-02-07",
+      "rows": 1259,
+      "digest": "77c60a46702ce30233b408d6d7aa031a75faea6e4096c0c47ebaaceabff957b0"
+    },
+    {
+      "ticker": "ARNC",
+      "first": "2013-02-08",
+      "last": "2018-02-07",
+      "rows": 1259,
+      "digest": "00220f0c1db4efe9f5bc45185459db2f5299cac7e30d5f0349be5145d31d4516"
+    },
+    {
+      "ticker": "ATVI",
+      "first": "2015-08-31",
+      "last": "2018-02-07",
+      "rows": 615,
+      "digest": "9915b9f4804f2719c90bba7d6a5d48690844212fb816c15060c62ad2a456cd68"
+    },
+    {
+      "ticker": "BHGE",
+      "first": "2017-07-03",
+      "last": "2018-02-07",
+      "rows": 152,
+      "digest": "7874d43585d2e2886e6607c3e38f99ec6893b15385266345b0b08d29a814016d"
+    },
+    {
+      "ticker": "CA",
+      "first": "2013-02-08",
+      "last": "2018-02-07",
+      "rows": 1259,
+      "digest": "f960b75da4514f1c5edef561e5aea5bddd124637938e985ef3c304b1a10a8d5d"
+    },
+    {
+      "ticker": "CBS",
+      "first": "2013-02-08",
+      "last": "2018-02-07",
+      "rows": 1259,
+      "digest": "f4bbfc9432003b3332b46016db302b4e970f0cdacda6ef7d684a12fe9bf0b3bb"
+    },
+    {
+      "ticker": "CELG",
+      "first": "2013-02-08",
+      "last": "2018-02-07",
+      "rows": 1259,
+      "digest": "197d066c32c61c4fa22513acb8a2ea419615894cac28b2c7d703e763e0f7cfb9"
+    },
+    {
+      "ticker": "CERN",
+      "first": "2013-02-08",
+      "last": "2018-02-07",
+      "rows": 1259,
+      "digest": "c331da8ec03b851d97221a4fa8467f330f3364cd35fc78c88d8fabf0d233e26f"
+    },
+    {
+      "ticker": "CHK",
+      "first": "2013-02-08",
+      "last": "2018-02-07",
+      "rows": 1259,
+      "digest": "28f5144e6b5d1a4852ac8d9f7597481eee15b21d5b8f75805d9cc95cda3c8486"
+    },
+    {
+      "ticker": "CMA",
+      "first": "2013-02-08",
+      "last": "2018-02-07",
+      "rows": 1259,
+      "digest": "3a8e7109872580699eb28761665f324daca0d5cf37df23ecf7e0b9cb495a5fcd"
+    },
+    {
+      "ticker": "COG",
+      "first": "2013-02-08",
+      "last": "2018-02-07",
+      "rows": 1259,
+      "digest": "e804e3247d02d2c32802cd01759f4656c8404a531d4c2d81184954cf4d717261"
+    },
+    {
+      "ticker": "COL",
+      "first": "2013-02-08",
+      "last": "2018-02-07",
+      "rows": 1259,
+      "digest": "d2dc0ebab8a47195cdc2278b77dabb47e0d6f76cd2f4f43b59e0d36c1af63930"
+    },
+    {
+      "ticker": "CTL",
+      "first": "2013-02-08",
+      "last": "2018-02-07",
+      "rows": 1259,
+      "digest": "46dce98b3b99fca0b519b35334e600eb21393b9f0ef52d9f7b4972f96bf192e9"
+    },
+    {
+      "ticker": "CTXS",
+      "first": "2013-02-08",
+      "last": "2018-02-07",
+      "rows": 1259,
+      "digest": "c61f804aae9c4814bfe86bd22d654c51b1c6903d211e15c70cb931fbe87dbe27"
+    },
+    {
+      "ticker": "CXO",
+      "first": "2016-02-22",
+      "last": "2018-02-07",
+      "rows": 496,
+      "digest": "fbd994dd246237447d674b5c0f5514d678a308f3fadd27a06fbc9de26a6082b0"
+    },
+    {
+      "ticker": "DFS",
+      "first": "2013-02-08",
+      "last": "2018-02-07",
+      "rows": 1259,
+      "digest": "6b9fa49c9361e9e375caaa505cbc33279bf23df888e57af281ac20d1ebb0be60"
+    },
+    {
+      "ticker": "DISCA",
+      "first": "2013-02-08",
+      "last": "2018-02-07",
+      "rows": 1259,
+      "digest": "9fb0ebac200773c22850e3aa63eae8869d553b4d3f4bd77eebc07b4b4da89fd2"
+    },
+    {
+      "ticker": "DISCK",
+      "first": "2014-08-07",
+      "last": "2018-02-07",
+      "rows": 883,
+      "digest": "af8787e871d6e33449e4ec54bc43f3a65635f736e527453985813ba45dae7623"
+    },
+    {
+      "ticker": "DISH",
+      "first": "2017-03-13",
+      "last": "2018-02-07",
+      "rows": 230,
+      "digest": "f5970a577ed0caa3097bc8d59e559e92aa8e79f9fda0bb308b82f1230a53624a"
+    },
+    {
+      "ticker": "DRE",
+      "first": "2017-07-26",
+      "last": "2018-02-07",
+      "rows": 136,
+      "digest": "6989ccdfb27b9abe99031d6483877e876d2144e0b63b4bf4557bb05d06442183"
+    },
+    {
+      "ticker": "DWDP",
+      "first": "2017-09-01",
+      "last": "2018-02-07",
+      "rows": 109,
+      "digest": "767b481e40902147cd5afaea23f7b78f770f4a0c7e05ada6da2e0d60c6634fe4"
+    },
+    {
+      "ticker": "ESRX",
+      "first": "2013-02-08",
+      "last": "2018-02-07",
+      "rows": 1259,
+      "digest": "e5f3e4a476d5cacf6dd9593c83a3890eea04387bf87b98371f6cdd23c1621f2b"
+    },
+    {
+      "ticker": "ETFC",
+      "first": "2013-02-08",
+      "last": "2018-02-07",
+      "rows": 1259,
+      "digest": "fbbd61c7380261ee56da2b7960d2edc58b71b8a8bff060330fd1dcef7022c865"
+    },
+    {
+      "ticker": "EVHC",
+      "first": "2016-12-02",
+      "last": "2018-02-07",
+      "rows": 297,
+      "digest": "dc0850e6fb7d63f8e851acd01d531f4a117d7433230f2d48d692f1bd8a7c361f"
+    },
+    {
+      "ticker": "FBHS",
+      "first": "2016-06-24",
+      "last": "2018-02-07",
+      "rows": 409,
+      "digest": "a4600796152cd2efed9fe63e7b820db63291a08822f95f2369cefffa71faafc1"
+    },
+    {
+      "ticker": "FL",
+      "first": "2016-04-04",
+      "last": "2018-02-07",
+      "rows": 467,
+      "digest": "3633181eccf83dd60a8fa616533c530255071dac78f5e2d05eb422f1878596fb"
+    },
+    {
+      "ticker": "FLIR",
+      "first": "2013-02-08",
+      "last": "2018-02-07",
+      "rows": 1259,
+      "digest": "defbab95c11359210eda5ac8026ac380908eeafd5a9504beef13770ea9992373"
+    },
+    {
+      "ticker": "GGP",
+      "first": "2013-12-10",
+      "last": "2018-02-07",
+      "rows": 1048,
+      "digest": "f4ee23b62633a1e130f737ee20a1b69332da4d3dd49ebaa6bab44ab1847a15fc"
+    },
+    {
+      "ticker": "GPS",
+      "first": "2013-02-08",
+      "last": "2018-02-07",
+      "rows": 1259,
+      "digest": "cd0c17b1e6b0b3cfeb14efffb7841f5b1f2a7f0d2c3ce0311153d596c520cb9b"
+    },
+    {
+      "ticker": "HBI",
+      "first": "2015-03-23",
+      "last": "2018-02-07",
+      "rows": 727,
+      "digest": "f7ce75825e799d075a8c447e5f462c84da5882009eed1f50dd76d816bdf1dc63"
+    },
+    {
+      "ticker": "HCP",
+      "first": "2013-02-08",
+      "last": "2018-02-07",
+      "rows": 1259,
+      "digest": "bb2f23147f32cbdd83eccfecb78df4d11df9c9e0b6d1baf0bc4fb50e4c06d9bc"
+    },
+    {
+      "ticker": "HES",
+      "first": "2013-02-08",
+      "last": "2018-02-07",
+      "rows": 1259,
+      "digest": "68895868d52448032e6ebcb852559c262e9b12e197a84929e0fbb7498b3acb92"
+    },
+    {
+      "ticker": "HOLX",
+      "first": "2016-03-30",
+      "last": "2018-02-07",
+      "rows": 470,
+      "digest": "cde9828b1d3ee0dcbe9ff12a9933177eb84adacc38c96bcf10f9297c8676fa39"
+    },
+    {
+      "ticker": "HRS",
+      "first": "2013-02-08",
+      "last": "2018-02-07",
+      "rows": 1259,
+      "digest": "5fe5bfe8eb4f84b0fc9f40dde0cbb130ca82ac53fc3eb7308e4e70dbcb96196c"
+    },
+    {
+      "ticker": "IPG",
+      "first": "2013-02-08",
+      "last": "2018-02-07",
+      "rows": 1259,
+      "digest": "4462542998977fe1b3723dd44760c92bb93db07ecff87e0c7ef7cbad5ea7d27d"
+    },
+    {
+      "ticker": "JEC",
+      "first": "2013-02-08",
+      "last": "2018-02-07",
+      "rows": 1259,
+      "digest": "6f62b8a1d3c02424bad6b2b41797c3450baca6b6e908c62d8bb277224e2d13a4"
+    },
+    {
+      "ticker": "JNPR",
+      "first": "2013-02-08",
+      "last": "2018-02-07",
+      "rows": 1259,
+      "digest": "fd201c64f48a06c92c0327d0c5096d5fbc83fceb05ce28cb5e2ae92f6a5d96c8"
+    },
+    {
+      "ticker": "JWN",
+      "first": "2013-02-08",
+      "last": "2018-02-07",
+      "rows": 1259,
+      "digest": "81b561052f1fe7c6fbe53d0da3284d9d03b558aba4754bf6486f84d633639516"
+    },
+    {
+      "ticker": "K",
+      "first": "2013-02-08",
+      "last": "2018-02-07",
+      "rows": 1259,
+      "digest": "1f20a92fbe67dcae11c921a73cbaaed2b60b4f5311d1787ddbaec1d15c7ba517"
+    },
+    {
+      "ticker": "KORS",
+      "first": "2013-11-13",
+      "last": "2018-02-07",
+      "rows": 1066,
+      "digest": "bb69bac93996d93267d623eed08436646c391c448e85339504b56082a500f615"
+    },
+    {
+      "ticker": "KSU",
+      "first": "2013-05-24",
+      "last": "2018-02-07",
+      "rows": 1186,
+      "digest": "c9afdb0a7071c95b3cd13785cd598f33795264cd3ab24e8e3f50dd2c1b40db0a"
+    },
+    {
+      "ticker": "LLL",
+      "first": "2013-02-08",
+      "last": "2018-02-07",
+      "rows": 1259,
+      "digest": "dccacce03c5c5edc50edb51d2531326054537b48ddbce0cf5c36357983bd7f0c"
+    },
+    {
+      "ticker": "MON",
+      "first": "2013-02-08",
+      "last": "2018-02-07",
+      "rows": 1259,
+      "digest": "a92626ec63c5bfde5ddf103fadbd0ee3c783f286d7b4b982c84b9ba5eb12c0c2"
+    },
+    {
+      "ticker": "MRO",
+      "first": "2013-02-08",
+      "last": "2018-02-07",
+      "rows": 1259,
+      "digest": "4b4822590cffbfdf8d7f791fb252265400e6b3b844e8d3324244f06abcfe9fe4"
+    },
+    {
+      "ticker": "MYL",
+      "first": "2013-02-08",
+      "last": "2018-02-07",
+      "rows": 1259,
+      "digest": "5f52b9189af223529f5f0f03feef16aa3dd100c9963856e8950f91b329c67610"
+    },
+    {
+      "ticker": "NBL",
+      "first": "2013-02-08",
+      "last": "2018-02-07",
+      "rows": 1259,
+      "digest": "454a6f497d56c1e57b95d9716fd065c4c81124a3e05c8ace005c8e449d55ef55"
+    }
+  ],
+  "admitted": false,
+  "reason": "Ticker and membership match only. Corporate actions, identifiers and delisting proceeds remain unverified."
+}
