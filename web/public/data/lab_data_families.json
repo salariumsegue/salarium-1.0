@@ -25,7 +25,7 @@
       "source": "SEC companyfacts (XBRL), weekly bulk download",
       "status": "in_use",
       "used_by": "Discovery engine",
-      "detail": "Income statement, balance sheet and cash-flow facts, read 90 days after the period ends so no test uses a number before it was filed."
+      "detail": "Income statement, balance sheet and cash-flow facts. Each number counts from the day after its SEC filing date, and a stress test delays every filing 90 more days."
     },
     {
       "key": "insider",

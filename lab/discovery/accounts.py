@@ -20,6 +20,7 @@ import pandas as pd
 
 ROOT = Path("discovery_accounts")
 PUBLIC = Path("web/public/data/discovery_accounts.json")
+SITE_REGISTRY = Path("web/public/data/paper_account_registry.json")
 RULES = dict(positions=20, rebalance="monthly, next close", cost_bps=10, starting_capital=100000,
              universe="S&P 500 members on the signal date", paper_only=True)
 
@@ -56,6 +57,30 @@ def promote(hypotheses: list[dict], root: Path = ROOT) -> list[dict]:
     if added:
         _save(root / "registry.json", registry)
     return added
+
+
+def key(hid: str) -> str:
+    return f"discovery_{hid}"
+
+
+def list_on_site(added: list[dict], site: Path = SITE_REGISTRY) -> None:
+    """Append one site-registry entry per new account; existing entries are never changed."""
+    if not added or not site.exists():
+        return
+    reg = json.loads(site.read_text())
+    have = {a["key"] for a in reg["accounts"]}
+    for cfg in added:
+        k = key(cfg["hypothesis"])
+        if k in have:
+            continue
+        reg["accounts"].append(dict(
+            key=k, name=cfg["name"], group="discovery", source="discovery_accounts.json",
+            href="/portfolios#discovery",
+            role="Top 20 S&P 500 members by this idea's signal, equal weight, rebalanced monthly.",
+            note=f"Opened automatically on {cfg['created'][:10]} after passing every attack and the sealed holdout.",
+            origin="discovery", hypothesis_id=cfg["hypothesis"]))
+    reg["updated"] = _now()[:10]
+    site.write_text(json.dumps(reg, indent=2) + "\n")
 
 
 def plan(root: Path, scores: dict[str, pd.Series], signal_date: pd.Timestamp) -> list[str]:
@@ -124,12 +149,13 @@ def publish(root: Path = ROOT, public: Path = PUBLIC) -> dict:
     for hid, cfg in registry.items():
         state = _load(root / f"{hid}.json", {})
         hist = state.get("history", [])
-        accounts.append(dict(id=hid, name=cfg["name"], created=cfg["created"], holdout=cfg.get("holdout"),
+        accounts.append(dict(id=hid, key=key(hid), name=cfg["name"], created=cfg["created"], holdout=cfg.get("holdout"),
                              nav=hist[-1]["nav"] if hist else cfg["rules"]["starting_capital"],
                              since=hist[0]["date"] if hist else None, last=hist[-1]["date"] if hist else None,
                              positions=len(state.get("positions", {})), pending=bool(state.get("pending")),
                              history=hist[-260:]))
     data = dict(generated=_now(), rules=RULES, accounts=accounts,
+                portfolios=[dict(key=a["key"], name=a["name"]) for a in accounts],
                 note="Experimental paper accounts created automatically when an idea passes every gate and the "
                      "holdout. Separate from Core and the four governed accounts. No real orders.")
     _save(public, data)

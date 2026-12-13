@@ -205,6 +205,7 @@ def main(argv=None):
     # Approved rule: a full pass (every attack plus the holdout) becomes a new paper account.
     from lab.discovery import accounts
     added = accounts.promote(summary["hypotheses"])
+    accounts.list_on_site(added)
     for cfg in added:
         print(f"::notice::New experimental paper account for {cfg['name']} ({cfg['hypothesis']})")
     registry = json.loads((accounts.ROOT / "registry.json").read_text()) if (accounts.ROOT / "registry.json").exists() else {}
@@ -222,8 +223,34 @@ def main(argv=None):
     PUBLIC.parent.mkdir(parents=True, exist_ok=True)
     PUBLIC.write_text(json.dumps(summary, indent=1, default=float) + "\n")
     UNIVERSE.write_text(json.dumps(universe_audit(inp, panels["pit"], panels["survivor"]), indent=1) + "\n")
-    ESTIMATES.write_text(json.dumps(estimates_log(a.alt), indent=1) + "\n")
+    est = estimates_log(a.alt)
+    ESTIMATES.write_text(json.dumps(est, indent=1) + "\n")
+    update_families(available_metrics(panels["pit"]), est)
     print(f"trials={summary['trials']} critical_t={summary['critical_t']} openings={summary['holdout_openings']}")
+
+
+FAMILIES = Path("web/public/data/lab_data_families.json")
+
+
+def update_families(available: set[str], est: dict, path: Path = FAMILIES) -> None:
+    """Move a data family's public status forward once its data is actually loaded."""
+    if not path.exists():
+        return
+    doc = json.loads(path.read_text())
+    status = {"insider": "in_use" if "insider_buying" in available else None,
+              "filing_language": "in_use" if "filing_similarity" in available else None,
+              "estimate_revisions": "collecting" if est.get("snapshots") else None}
+    changed = False
+    for fam in doc["families"]:
+        new = status.get(fam["key"])
+        if new and fam["status"] != new:
+            fam["status"] = new
+            if new == "in_use":
+                fam["used_by"] = "Discovery engine"
+            changed = True
+    if changed:
+        doc["updated"] = now()[:10]
+        path.write_text(json.dumps(doc, indent=2) + "\n")
 
 
 def estimates_log(alt: Path) -> dict:

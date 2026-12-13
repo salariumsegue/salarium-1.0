@@ -227,3 +227,27 @@ def test_only_full_passes_become_new_accounts_and_trades_wait_for_next_close(tmp
     assert len(state["positions"]) == 20 and "T29" in state["positions"] and "T0" not in state["positions"]
     assert abs(state["history"][-1]["nav"] - 99900.0) < 0.01                      # 10 bps on $100k traded
     assert accounts.mark(tmp_path, closes, "2026-12-14") == {}                    # idempotent per day
+
+
+def test_new_account_is_listed_on_the_site_without_touching_others(tmp_path):
+    from lab.discovery import accounts
+    site = tmp_path / "registry.json"
+    site.write_text(json.dumps(dict(updated="x", accounts=[dict(key="core", name="Core")])))
+    cfg = dict(hypothesis="abc", name="Idea", created="2026-12-19T00:00:00+00:00")
+    accounts.list_on_site([cfg], site)
+    accounts.list_on_site([cfg], site)
+    reg = json.loads(site.read_text())
+    assert [a["key"] for a in reg["accounts"]] == ["core", "discovery_abc"]
+    assert reg["accounts"][0] == dict(key="core", name="Core")
+    assert reg["accounts"][1]["group"] == "discovery" and reg["accounts"][1]["hypothesis_id"] == "abc"
+
+
+def test_data_family_status_moves_forward_only_with_loaded_data(tmp_path):
+    path = tmp_path / "f.json"
+    path.write_text(json.dumps(dict(updated="x", families=[dict(key="insider", status="in_preparation", used_by="-"),
+                                                          dict(key="estimate_revisions", status="in_preparation")])))
+    run.update_families({"roa"}, {"snapshots": 0}, path)
+    assert json.loads(path.read_text())["updated"] == "x"
+    run.update_families({"insider_buying"}, {"snapshots": 2}, path)
+    fams = {f["key"]: f["status"] for f in json.loads(path.read_text())["families"]}
+    assert fams == {"insider": "in_use", "estimate_revisions": "collecting"}
