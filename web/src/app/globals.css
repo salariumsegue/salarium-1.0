@@ -3571,9 +3571,9 @@ details > summary, .site-main details > summary { font-family: var(--sans); font
 .salarium-logo img { display: block; width: 2.25rem; height: 2.25rem; }
 .salarium-wordmark { font-family: var(--sans); font-size: 1.3rem; font-weight: 600; letter-spacing: 0; line-height: 1; }
 .site-nav { display: none; align-items: center; gap: 1.6rem; }
-.site-nav a { color: var(--ink-2); font-size: 0.95rem; text-decoration: none; padding-block: 0.25rem; border-bottom: 1px solid transparent; }
-.site-nav a:hover { color: var(--ink); border-bottom-color: var(--ink-3); }
-.site-nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--ink); }
+.site-nav > a { color: var(--ink-2); font-size: 0.95rem; text-decoration: none; padding-block: 0.25rem; border-bottom: 1px solid transparent; }
+.site-nav > a:hover { color: var(--ink); border-bottom-color: var(--ink-3); }
+.site-nav > a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--ink); }
 .site-header-tools { display: flex; align-items: center; gap: 0.75rem; }
 .release-tag { display: none; color: var(--ink-3); font-size: 0.85rem; }
 .icon-button { display: inline-grid; place-items: center; width: 2.25rem; height: 2.25rem; border: 1px solid var(--rule-strong); border-radius: 0; background: transparent; color: var(--ink); }
@@ -3748,3 +3748,61 @@ details > summary, .site-main details > summary { font-family: var(--sans); font
 .lab-report h2 { margin:2.5rem 0 .9rem; }
 .lab-report .cmp-table { min-width:35rem; }
 @media(max-width:650px){ .lab-grid>div {grid-template-columns:1fr;} .chart-totals b { width:100%; } .account-chart-shell svg { max-width:100%; } }
+
+/* Header sections, December 2026. Five dropdowns and a plain About link.
+   Panels are ruled lists on white: no shadows beyond a hairline, no icons. */
+.site-footer h2 a { color: var(--ink); }
+.site-nav { gap: 0.25rem; }
+.nav-menu { position: relative; }
+.nav-trigger, .site-nav .nav-plain {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.5rem 0.7rem; border: 0; border-bottom: 1px solid transparent; background: transparent;
+  color: var(--ink-2); font: inherit; font-size: 0.95rem; cursor: pointer; text-decoration: none;
+}
+.nav-trigger svg { color: var(--ink-3); transition: transform var(--motion-fast); }
+.nav-trigger[aria-expanded="true"] svg { transform: rotate(180deg); }
+.nav-trigger:hover, .nav-trigger[aria-expanded="true"], .site-nav .nav-plain:hover { color: var(--ink); }
+.nav-trigger[data-active], .site-nav .nav-plain[aria-current="page"] { color: var(--ink); border-bottom-color: var(--ink); }
+.nav-panel {
+  position: absolute; top: 100%; left: 0; z-index: 60; width: 22rem;
+  margin-top: 0.6rem; padding: 1rem 1.1rem 0.6rem;
+  border: 1px solid var(--rule-strong); border-top: 2px solid var(--ink); background: var(--paper);
+}
+/* An invisible bridge so the pointer can travel from the trigger to the panel. */
+.nav-panel::before { content: ""; position: absolute; left: 0; right: 0; top: -0.75rem; height: 0.75rem; }
+.nav-panel[hidden] { display: none; }
+.nav-menu:last-of-type .nav-panel { left: auto; right: 0; }
+.nav-panel > p { margin: 0 0 0.6rem; color: var(--ink-3); font-size: 0.85rem; line-height: 1.45; }
+.nav-panel ul { list-style: none; margin: 0; padding: 0; }
+.nav-panel li + li { border-top: 1px solid var(--rule); }
+.nav-panel a { display: grid; gap: 0.1rem; padding: 0.55rem 0; color: var(--ink); text-decoration: none; }
+.nav-panel a span { font-weight: 500; }
+.nav-panel a small { color: var(--ink-3); font-size: 0.82rem; line-height: 1.4; }
+.nav-panel a:hover span, .nav-panel a:focus-visible span { color: var(--gain); text-decoration: underline; text-underline-offset: 0.2em; }
+.nav-panel a[aria-current="page"] span { color: var(--gain); }
+@media (min-width: 1024px) and (max-width: 1199px) { .release-tag { display: none; } .nav-trigger, .site-nav .nav-plain { padding-inline: 0.5rem; } }
+
+/* Section hub pages: a short status line and ruled lists of destinations. */
+.hub-status { display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem; margin: 1.25rem 0 0; padding: 0.75rem 0; border-block: 1px solid var(--rule); color: var(--ink-2); font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.hub-status b { color: var(--ink); font-weight: 600; }
+.hub-steps { margin: 1rem 0 0; padding-left: 1.25rem; display: grid; gap: 0.6rem; }
+.hub-steps li { padding-left: 0.25rem; }
+.hub-steps b { color: var(--ink); }
+.hub-empty { margin-top: 1rem; padding: 1rem 0; border-block: 1px solid var(--rule); color: var(--ink-2); }
+.status-word { white-space: nowrap; font-weight: 500; }
+.status-word[data-tone="good"] { color: var(--gain); }
+.status-word[data-tone="bad"] { color: var(--loss); }
+.status-word[data-tone="wait"] { color: var(--ink-3); }
+.history-list { list-style: none; margin: 1.25rem 0 0; padding: 0; }
+.history-list li { display: grid; gap: 0.2rem; padding: 1rem 0; border-top: 1px solid var(--rule); }
+@media (min-width: 760px) { .history-list li { grid-template-columns: 10rem 1fr; gap: 1.5rem; } }
+.history-list time { color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.history-list h3 { margin: 0 0 0.25rem; font-size: 1.05rem; }
+.history-list p { margin: 0; color: var(--ink-2); }
+.portfolio-index { min-width: 44rem; }
+.portfolio-index tbody th a { color: var(--ink); font-weight: 600; }
+.portfolio-index :is(th, td) small { display: block; margin-top: 0.15rem; color: var(--ink-3); font-size: 0.8rem; font-weight: 400; line-height: 1.4; }
+.portfolio-index td:last-child { text-align: left; max-width: 22rem; color: var(--ink-2); font-size: 0.88rem; line-height: 1.45; }
+.portfolio-index thead th:last-child { text-align: left; }
+.portfolio-index tbody th { max-width: 16rem; }
+.portfolio-index td, .portfolio-index tbody th { vertical-align: top; }

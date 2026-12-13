@@ -8,8 +8,8 @@ if (!RAW_URL) {
 }
 
 const BASE_URL = /^https?:\/\//i.test(RAW_URL) ? RAW_URL.replace(/\/$/, "") : `https://${RAW_URL.replace(/\/$/, "")}`;
-const HTML_ROUTES = ["/dashboard","/replay", "/research/courtroom", "/research/ai-buildout", "/", "/methodology", "/research", "/research/performance", "/research/experiments", "/lab/discovery", "/about", "/disclosures"];
-const DATA_ROUTES = ["/data/paper_portfolios.json","/data/paper_portfolio_ai.json","/data/ai_buildout_research.json","/api/evidence-bundle", "/data/decision_archive.json", "/data/release_snapshot.json", "/data/release_rankings_snapshot.json", "/data/candidate_funnel_snapshot.json", "/data/hypothetical_account_snapshot.json", "/data/crisis_diversifier_research.json", "/data/drawdown_budget_research.json"];
+const HTML_ROUTES = ["/", "/portfolios", "/portfolios/core", "/core", "/core/results", "/core/rebalances", "/lab", "/lab/discovery", "/lab/runs", "/lab/data", "/lab/forecasts", "/research", "/research/experiments", "/research/courtroom", "/research/ai-buildout", "/methodology", "/evolution", "/about", "/disclosures"];
+const DATA_ROUTES = ["/data/paper_portfolios.json","/data/paper_account_registry.json","/data/lab_data_families.json","/data/paper_portfolio_ai.json","/data/ai_buildout_research.json","/api/evidence-bundle", "/data/decision_archive.json", "/data/release_snapshot.json", "/data/release_rankings_snapshot.json", "/data/candidate_funnel_snapshot.json", "/data/hypothetical_account_snapshot.json", "/data/crisis_diversifier_research.json", "/data/drawdown_budget_research.json"];
 const DISCOVERY_ROUTES = ["/manifest.webmanifest", "/robots.txt", "/sitemap.xml", "/opengraph-image", "/salarium-mark.svg", "/salarium-edge-glyph.svg", "/salarium-logo.svg", "/salarium-roman-bust.png"];
 
 function internalLinks(html) {
@@ -41,17 +41,12 @@ function assertHeaders(route, response) {
 const discovered = new Set();
 
 try {
-  const legacyPortfolio = await fetch(`${BASE_URL}/portfolio`, { redirect: "manual" });
-  if (![307, 308].includes(legacyPortfolio.status) || !legacyPortfolio.headers.get("location")?.endsWith("/dashboard")) {
-    throw new Error(`/portfolio did not redirect to /dashboard (${legacyPortfolio.status})`);
-  }
-  const retiredSimulation = await fetch(`${BASE_URL}/simulation`, { redirect: "manual" });
-  if (![307, 308].includes(retiredSimulation.status) || !retiredSimulation.headers.get("location")?.endsWith("/dashboard")) {
-    throw new Error(`/simulation did not redirect to /dashboard (${retiredSimulation.status})`);
-  }
-  const retiredRankings = await fetch(`${BASE_URL}/rankings`, { redirect: "manual" });
-  if (![307, 308].includes(retiredRankings.status) || !retiredRankings.headers.get("location")?.endsWith("/research")) {
-    throw new Error(`/rankings did not redirect to /research (${retiredRankings.status})`);
+  const moved = [["/portfolio", "/portfolios"], ["/simulation", "/portfolios"], ["/rankings", "/core/rebalances"], ["/dashboard", "/portfolios/core"], ["/research/performance", "/core/results"], ["/replay", "/core/rebalances"]];
+  for (const [from, to] of moved) {
+    const response = await fetch(`${BASE_URL}${from}`, { redirect: "manual" });
+    if (![307, 308].includes(response.status) || !response.headers.get("location")?.endsWith(to)) {
+      throw new Error(`${from} did not redirect to ${to} (${response.status})`);
+    }
   }
 
   for (const route of HTML_ROUTES) {

@@ -253,7 +253,7 @@ export default function AiBuildoutPage() {
           {paper.status === "active_paper" && lastObservation ? (
             <p>
               This account uses 12–1 momentum for selection. The account started with $100,000 and was worth ${Math.round(lastObservation.nav).toLocaleString("en-US")} on {lastObservation.date}
-              {lastBenchmark ? `, against $${Math.round(lastBenchmark.nav).toLocaleString("en-US")} in SMH` : ""}. It is marked experimental and never feeds Core. <Link href="/dashboard">See all paper portfolios</Link>.
+              {lastBenchmark ? `, against $${Math.round(lastBenchmark.nav).toLocaleString("en-US")} in SMH` : ""}. It is marked experimental and never feeds Core. <Link href="/portfolios/core">See all paper portfolios</Link>.
             </p>
           ) : (
             <p>

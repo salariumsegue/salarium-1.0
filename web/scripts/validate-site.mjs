@@ -9,25 +9,33 @@ const SRC = path.join(ROOT, "src");
 const DATA = path.join(ROOT, "public", "data");
 
 const ROUTES = new Map([
+  ["/", "src/app/page.tsx"],
+  ["/portfolios", "src/app/portfolios/page.tsx"],
+  ["/portfolios/core", "src/app/portfolios/core/page.tsx"],
+  ["/core", "src/app/core/page.tsx"],
+  ["/core/results", "src/app/core/results/page.tsx"],
+  ["/core/rebalances", "src/app/core/rebalances/page.tsx"],
   ["/lab", "src/app/lab/page.tsx"],
   ["/lab/discovery", "src/app/lab/discovery/page.tsx"],
-  ["/dashboard", "src/app/dashboard/page.tsx"],
-  ["/replay", "src/app/replay/page.tsx"],
+  ["/lab/runs", "src/app/lab/runs/page.tsx"],
+  ["/lab/data", "src/app/lab/data/page.tsx"],
+  ["/lab/forecasts", "src/app/lab/forecasts/page.tsx"],
+  ["/research", "src/app/research/page.tsx"],
+  ["/research/experiments", "src/app/research/experiments/page.tsx"],
   ["/research/courtroom", "src/app/research/courtroom/page.tsx"],
   ["/research/ai-buildout", "src/app/research/ai-buildout/page.tsx"],
-  ["/", "src/app/page.tsx"],
   ["/methodology", "src/app/methodology/page.tsx"],
-  ["/research", "src/app/research/page.tsx"],
-  ["/research/performance", "src/app/research/performance/page.tsx"],
-  ["/research/experiments", "src/app/research/experiments/page.tsx"],
+  ["/evolution", "src/app/evolution/page.tsx"],
   ["/about", "src/app/about/page.tsx"],
   ["/disclosures", "src/app/disclosures/page.tsx"],
 ]);
-const PRIMARY_NAV_ROUTES = ["/dashboard", "/research", "/methodology"];
+const PRIMARY_NAV_ROUTES = ["/portfolios", "/core", "/lab", "/research", "/methodology", "/evolution", "/disclosures"];
 
 const ALLOWED_INTERNAL = new Set([
   ...ROUTES.keys(),
   "/data/challengers.json",
+  "/data/paper_account_registry.json",
+  "/data/lab_data_families.json",
   "/data/discovery.json",
   "/data/universe_pit.json",
   "/data/continuous.json",
@@ -141,14 +149,30 @@ for (const [route, relativePage] of ROUTES) {
   }
 }
 
-if (!read("src/app/portfolio/page.tsx").includes('redirect("/dashboard")')) {
-  errors.push("Legacy /portfolio URL must redirect to the four-account dashboard");
+if (!read("src/app/portfolio/page.tsx").includes('redirect("/portfolios")')) {
+  errors.push("Legacy /portfolio URL must redirect to the paper portfolios");
 }
-if (!read("src/app/simulation/page.tsx").includes('redirect("/dashboard")')) {
-  errors.push("Retired /simulation URL must redirect to the four-account dashboard");
+if (!read("src/app/simulation/page.tsx").includes('redirect("/portfolios")')) {
+  errors.push("Retired /simulation URL must redirect to the paper portfolios");
 }
-if (!read("src/app/rankings/page.tsx").includes('redirect("/research")')) {
-  errors.push("Retired /rankings URL must redirect to research");
+if (!read("src/app/rankings/page.tsx").includes('redirect("/core/rebalances")')) {
+  errors.push("Retired /rankings URL must redirect to past rebalances");
+}
+// Pages moved in the December 2026 restructure keep permanent redirects.
+const nextConfig = read("next.config.ts");
+for (const [from, to] of [["/dashboard", "/portfolios/core"], ["/research/performance", "/core/results"], ["/replay", "/core/rebalances"]]) {
+  if (!nextConfig.includes(`source: "${from}", destination: "${to}"`)) errors.push(`Moved URL ${from} must redirect to ${to}`);
+}
+// The account registry drives the Portfolios menu; every entry must resolve.
+const registry = JSON.parse(read("public/data/paper_account_registry.json"));
+const groupKeys = new Set(registry.groups.map((group) => group.key));
+for (const account of registry.accounts) {
+  if (!groupKeys.has(account.group)) errors.push(`Registry account ${account.key} has unknown group ${account.group}`);
+  const source = path.join(DATA, path.basename(account.source));
+  if (!fs.existsSync(source)) { errors.push(`Registry account ${account.key} source is missing: ${account.source}`); continue; }
+  const data = JSON.parse(fs.readFileSync(source, "utf8"));
+  const keys = [...(data.portfolios ?? []).map((item) => item.key), data.portfolio?.key].filter(Boolean);
+  if (!keys.includes(account.key)) errors.push(`Registry account ${account.key} not found in ${account.source}`);
 }
 
 for (const artifact of REQUIRED_ARTIFACTS) {

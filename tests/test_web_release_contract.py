@@ -14,22 +14,30 @@ SRC = WEB / "src"
 APP = SRC / "app"
 
 ROUTES = {
+    "/": APP / "page.tsx",
+    "/portfolios": APP / "portfolios" / "page.tsx",
+    "/portfolios/core": APP / "portfolios" / "core" / "page.tsx",
+    "/core": APP / "core" / "page.tsx",
+    "/core/results": APP / "core" / "results" / "page.tsx",
+    "/core/rebalances": APP / "core" / "rebalances" / "page.tsx",
     "/lab": APP / "lab" / "page.tsx",
     "/lab/discovery": APP / "lab" / "discovery" / "page.tsx",
-    "/dashboard": APP / "dashboard" / "page.tsx",
-    "/replay": APP / "replay" / "page.tsx",
+    "/lab/runs": APP / "lab" / "runs" / "page.tsx",
+    "/lab/data": APP / "lab" / "data" / "page.tsx",
+    "/lab/forecasts": APP / "lab" / "forecasts" / "page.tsx",
+    "/research": APP / "research" / "page.tsx",
+    "/research/experiments": APP / "research" / "experiments" / "page.tsx",
     "/research/courtroom": APP / "research" / "courtroom" / "page.tsx",
     "/research/ai-buildout": APP / "research" / "ai-buildout" / "page.tsx",
-    "/": APP / "page.tsx",
     "/methodology": APP / "methodology" / "page.tsx",
-    "/research": APP / "research" / "page.tsx",
-    "/research/performance": APP / "research" / "performance" / "page.tsx",
-    "/research/experiments": APP / "research" / "experiments" / "page.tsx",
+    "/evolution": APP / "evolution" / "page.tsx",
     "/about": APP / "about" / "page.tsx",
     "/disclosures": APP / "disclosures" / "page.tsx",
 }
 
 ALLOWED_INTERNAL = set(ROUTES) | {
+    "/data/paper_account_registry.json",
+    "/data/lab_data_families.json",
     "/data/challengers.json",
     "/data/discovery.json",
     "/data/universe_pit.json",
@@ -79,16 +87,38 @@ def test_all_public_routes_exist_and_identify_main_content() -> None:
 
 def test_navigation_and_footer_reach_every_public_route() -> None:
     config = (SRC / "lib" / "site-config.ts").read_text(encoding="utf-8")
-    for route in ["/dashboard", "/methodology", "/research/ai-buildout", "/research", "/research/performance", "/research/experiments", "/about"]:
-        assert f'href: "{route}"' in config
+    registry = json.loads((WEB / "public" / "data" / "paper_account_registry.json").read_text(encoding="utf-8"))
+    nav_hrefs = set(re.findall(r'href: "([^"]+)"', config)) | {group["href"].split("#", 1)[0] for group in registry["groups"]}
+    for route in ROUTES:
+        if route != "/":
+            assert route in nav_hrefs, f"{route} is not reachable from the header, menu or footer"
     assert 'href: "/portfolio"' not in config
     assert 'href: "/simulation"' not in config
-    assert 'redirect("/dashboard")' in (APP / "portfolio" / "page.tsx").read_text(encoding="utf-8")
-    assert 'redirect("/dashboard")' in (APP / "simulation" / "page.tsx").read_text(encoding="utf-8")
-    assert 'redirect("/research")' in (APP / "rankings" / "page.tsx").read_text(encoding="utf-8")
+    assert 'href: "/dashboard"' not in config
+    assert 'redirect("/portfolios")' in (APP / "portfolio" / "page.tsx").read_text(encoding="utf-8")
+    assert 'redirect("/portfolios")' in (APP / "simulation" / "page.tsx").read_text(encoding="utf-8")
+    assert 'redirect("/core/rebalances")' in (APP / "rankings" / "page.tsx").read_text(encoding="utf-8")
     assert 'href: "/rankings"' not in config
+    next_config = (WEB / "next.config.ts").read_text(encoding="utf-8")
+    for old, new in [("/dashboard", "/portfolios/core"), ("/research/performance", "/core/results"), ("/replay", "/core/rebalances")]:
+        assert f'source: "{old}", destination: "{new}"' in next_config
     footer = (SRC / "components" / "site-footer.tsx").read_text(encoding="utf-8")
     assert 'href="/disclosures"' in footer
+
+
+def test_paper_account_registry_matches_published_accounts() -> None:
+    registry = json.loads((WEB / "public" / "data" / "paper_account_registry.json").read_text(encoding="utf-8"))
+    groups = {group["key"] for group in registry["groups"]}
+    assert {"release", "thematic", "discovery"} <= groups
+    keys = [account["key"] for account in registry["accounts"]]
+    assert len(keys) == len(set(keys))
+    for account in registry["accounts"]:
+        assert account["group"] in groups
+        source = json.loads((WEB / "public" / "data" / Path(account["source"]).name).read_text(encoding="utf-8"))
+        published = [item["key"] for item in source.get("portfolios", [])] + ([source["portfolio"]["key"]] if "portfolio" in source else [])
+        assert account["key"] in published, f"{account['key']} is not in {account['source']}"
+    paper = json.loads((WEB / "public" / "data" / "paper_portfolios.json").read_text(encoding="utf-8"))
+    assert {item["key"] for item in paper["portfolios"]} <= set(keys), "Every release paper account must be listed"
 
 
 def test_no_placeholder_dead_or_legacy_release_markers() -> None:
