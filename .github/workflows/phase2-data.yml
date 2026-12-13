@@ -1,0 +1,57 @@
+name: Phase 2 research inputs
+
+# Fetches SEC company facts (one bulk archive request) and adjusted prices for
+# every S&P 500 member since 2010, then stores them on the data/phase2-inputs
+# branch so the research branch stays small. Weekly on Saturdays, or by hand.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 12 * * 6"
+  push:
+    branches: [research/phase2-discovery]
+    paths:
+      - .github/workflows/phase2-data.yml
+      - scripts/fetch_phase2_data.py
+
+permissions:
+  contents: write
+
+concurrency:
+  group: phase2-data
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Fetch SEC facts and prices
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || 'Salarium Research/2.0 (+https://github.com/salariumsegue/salarium-1.0/issues)' }}
+        run: python scripts/fetch_phase2_data.py 2>&1 | tee fetch.log
+      - name: Store inputs on the data branch
+        if: always()
+        run: |
+          set -eu
+          mkdir -p /tmp/inputs && cp -R data/phase2/inputs/. /tmp/inputs/ || true
+          cp fetch.log /tmp/inputs/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code origin refs/heads/data/phase2-inputs >/dev/null; then
+            git fetch --depth=1 origin data/phase2-inputs
+            git checkout -B data/phase2-inputs FETCH_HEAD
+          else
+            git checkout --orphan data/phase2-inputs
+            git rm -rqf .
+          fi
+          git rm -rqf --ignore-unmatch inputs
+          mkdir -p inputs && cp -R /tmp/inputs/. inputs/
+          git add -f inputs
+          git diff --cached --quiet || git commit -qm "Phase 2 inputs $(date -u +%F) [skip ci]"
+          git push origin HEAD:refs/heads/data/phase2-inputs
