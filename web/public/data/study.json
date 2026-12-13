@@ -1,0 +1,40 @@
+{
+  "coverage": 333,
+  "date": "2026-12-11",
+  "eligible": 496,
+  "filings": "Annual SEC filings, 0 from newer cache",
+  "forecasts": 1,
+  "hash": "9d9f420a8550748d4a9674f760392fa1ecac45442944185b571f390cae879e86",
+  "latest_filed": "2026-08-07",
+  "latest_loss": null,
+  "lock": "c7fcc3302ded0f234d5a8bb5d1653369b01b5c04bb68568ed7dc11e7f8383436",
+  "outcome_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "promotion_allowed": false,
+  "recorded_at": "2026-12-12T20:42:40.596158-05:00",
+  "settled": 0,
+  "test": true,
+  "validation": {
+    "alpha": 0.05,
+    "family_size": 5,
+    "hypotheses": [
+      "machine",
+      "quality",
+      "adaptive",
+      "adaptive_minus_equal",
+      "adaptive_minus_core"
+    ],
+    "method": "Two-sided Bonferroni, Bartlett HAC(3), t(35) reference",
+    "n": 0,
+    "promotion_allowed": false,
+    "required": 36,
+    "results": {},
+    "status": "collecting"
+  },
+  "weights": {
+    "expanding": 0.25,
+    "online": 0.25,
+    "quality": 0.25,
+    "rolling": 0.25
+  },
+  "window": 0
+}
