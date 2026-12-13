@@ -40,10 +40,10 @@ def load_text(folder: Path, cik: pd.DataFrame) -> pd.DataFrame | None:
 
 def insider_features(trades: pd.DataFrame, keys: pd.DataFrame, lag_days: int) -> pd.DataFrame:
     """Trailing 180-day open-market purchases and sales known on each date."""
-    covered = set(trades.ticker)
     known = trades.filed + pd.Timedelta(days=1 + lag_days)
     out = []
     for d, idx in keys.groupby("date").groups.items():
+        covered = set(trades.loc[known <= d, "ticker"])
         w = trades[(known <= d) & (known > d - pd.Timedelta(days=WINDOW_DAYS))]
         buys, sells = w[w.code == "P"], w[w.code == "S"]
         g = pd.DataFrame(dict(
