@@ -5,7 +5,7 @@ import latest from "../../../public/data/visitor/latest.json";
 import { formatDate } from "@/lib/format";
 
 export const metadata: Metadata = {
-  title: "Experimental tools",
+  title: "Try it",
   description: "Secondary sandboxes: look up any Liquid-500 stock's Core rank or build your own strategy against the frozen Core control.",
   alternates: { canonical: "/tools" },
 };
@@ -14,10 +14,10 @@ export default function ToolsPage() {
   return (
     <main id="main-content" className="site-main research-page">
       <section className="site-container">
-        <div className="research-credit">Salarium <span aria-hidden="true">/</span> Experimental tools</div>
+        <div className="research-credit">Salarium <span aria-hidden="true">/</span> Try it</div>
         <h1>Put the model to work yourself</h1>
         <p className="research-lead">
-          Two sandboxes built on the data the lab publishes. They are secondary to the research: useful for intuition, never evidence.
+          Two tools built on the data the lab publishes. Use them for intuition: what you find here is not evidence.
         </p>
         <p className="hub-status" role="status">
           <span><b>{latest.count}</b> stocks scored</span>

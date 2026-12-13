@@ -65,10 +65,7 @@ export default function DisclosuresPage() {
       <section className="page-section pb-12 pt-16 lg:pt-20">
         <div className="max-w-4xl">
           <p className="eyebrow text-loss">Research boundaries</p>
-          <h1 className="mt-5 text-5xl font-semibold tracking-tight text-balance sm:text-7xl">
-            Research limitations
-            <span className="block text-ink-3">and data disclosures.</span>
-          </h1>
+          <h1 className="mt-5 text-5xl font-semibold tracking-tight text-balance sm:text-7xl">Limits and disclosures</h1>
           <p className="mt-6 max-w-3xl text-base leading-7 text-ink-2">
             These notes explain how the data and historical tests were built, what costs they include, and what a real account could do differently.
           </p>

@@ -61,10 +61,10 @@ export default function ModelHistory() {
   ];
 
   return (
-    <section id="history" className="page-section research-page" aria-labelledby="history-title">
-      <div className="site-container">
+    <section id="history" className="site-container rs-section" aria-labelledby="history-title">
+      <div>
         <h2 id="history-title">Model history</h2>
-        <p className="research-lead">
+        <p style={{ marginBottom: "1.5rem" }}>
           What changed, when, and why. Mistakes stay in the record next to the improvements, and the frozen Core model is only ever replaced by a new numbered release.
         </p>
 

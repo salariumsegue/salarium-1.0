@@ -15,7 +15,7 @@ export default function StrategyPage() {
   return (
     <main id="main-content" className="site-main research-page">
       <section className="site-container">
-        <div className="research-credit"><Link href="/tools">Experimental tools</Link> <span aria-hidden="true">/</span> Build a strategy</div>
+        <div className="research-credit"><Link href="/tools">Try it</Link> <span aria-hidden="true">/</span> Build a strategy</div>
         <h1>Build a strategy</h1>
         <p className="research-lead">
           Take the model&apos;s weekly rankings since 2021 and decide what to do with them: how many stocks to hold, how often to trade and how much of the account to invest. The result is compared with Core&apos;s own rules on exactly the same data.
