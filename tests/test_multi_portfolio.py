@@ -156,6 +156,49 @@ def test_four_account_publisher_launch_and_noop(monkeypatch, tmp_path):
     ).read_bytes() == published
 
 
+    # Restate the entire price history by half. This must not halve prior NAV.
+    days = pd.bdate_range("2026-10-06", periods=11)
+    history = pd.DataFrame([
+        dict(ticker=a, date=d, adj_close=v/2, close=v/2)
+        for d in days for a,v in {**PRICES, "SPY":500}.items()
+    ])
+    from datetime import datetime
+    class Clock:
+        @staticmethod
+        def now(tz):
+            return datetime.fromisoformat(source["latest_signal_state"]["date"]).replace(hour=23, tzinfo=tz)
+    monkeypatch.setattr(runner, "datetime", Clock)
+    def publish(i):
+        source["latest_signal_state"]["date"] = str(days[i].date())
+        source["latest_signal_state"]["rankings"][0]["score"] = i
+        source_path.write_text(json.dumps(source))
+        runner.main()
+        return json.loads((tmp_path / "web/public/data/paper_portfolios.json").read_text())
+
+    planned = publish(9)
+    assert planned["benchmark"][-1]["nav"] == pytest.approx(payload["benchmark"][0]["nav"])
+    for old, new in zip(payload["portfolios"], planned["portfolios"]):
+        assert old["observations"][0] == new["observations"][0]
+        assert new["observations"][-1]["nav"] == pytest.approx(old["observations"][0]["nav"])
+        assert not new["observations"][-1]["rebalance"]
+        assert new["pending_order"]["as_of"] == str(days[9].date())
+    completed = publish(10)
+    assert len(anchors) == 8
+    for p in completed["portfolios"]:
+        obs = p["observations"][-1]
+        assert obs["rebalance"] and obs["rankings"][0]["score"] == 9
+        assert obs["decision_date"] == str(days[9].date())
+        assert "pending_order" not in p
+
+
+def test_expired_or_unpriced_order_cannot_execute():
+    from src.multi_portfolio import eligible_order
+    order = {"as_of":"2026-12-11", "weights":{"A":1.0}}
+    prior = {"pending_order":order, "observations":[{"date":order["as_of"]}]}
+    assert eligible_order(prior, "2026-12-14", PRICES) is None
+    assert eligible_order(prior, "2026-12-11", {}) is None
+
+
 def test_oil_policy_matches_existing_research_sleeve():
     from src.backtesting.crisis_diversifier import policy_target
 

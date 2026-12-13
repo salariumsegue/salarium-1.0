@@ -15,6 +15,34 @@ def validate_prices(prices, assets):
             raise ValueError(f"Missing or invalid close: {asset}")
 
 
+def rebase(account, prior_quotes):
+    """Preserve the last published dollars in today's adjusted-price vintage."""
+    if not account:
+        return account
+    positions = account["positions"]
+    validate_prices(prior_quotes, positions)
+    validate_prices(account["last_prices"], positions)
+    return {
+        **account,
+        "positions": {t: n * account["last_prices"][t] / prior_quotes[t] for t, n in positions.items()},
+        "last_prices": {t: prior_quotes[t] for t in positions},
+    }
+
+
+def eligible_order(account, previous_session, prices):
+    order = account.get("pending_order") if account else None
+    if not order or order["as_of"] != previous_session:
+        return None
+    if account["observations"][-1]["date"] != previous_session:
+        raise ValueError("Pending order does not match the last published close")
+    try:
+        validate_prices(prices, order["weights"])
+    except ValueError:
+        # Existing holdings still require valid marks in advance().
+        return None
+    return order
+
+
 def mark(account, prices):
     validate_prices(prices, account["positions"])
     values = {
@@ -90,6 +118,7 @@ def advance(
     starting_capital=100000,
     cost_bps=10,
     due=True,
+    committed_weights=None,
 ):
     if account and account["observations"][-1]["date"] >= date:
         return account
@@ -121,6 +150,10 @@ def advance(
         if due or not account
         else {a: v / nav for a, v in values.items()}
     )
+    if committed_weights is not None:
+        if not due or not account:
+            raise ValueError("Frozen weights require an existing account due for execution")
+        weights = committed_weights
     positions, cost, trades = (
         transact(nav, values, weights, prices, cost_bps)
         if due or not account
