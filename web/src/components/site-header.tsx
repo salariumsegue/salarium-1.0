@@ -60,8 +60,12 @@ export default function SiteHeader({ version, sections }: { version: string; sec
   }, [menu]);
 
   const isCurrent = (href: string) => (pathname === pathOf(href) && !href.includes("#") ? "page" : undefined);
-  const inSection = (section: NavSection) =>
-    section.items.some((item) => pathOf(item.href) === pathname) || pathname.startsWith(`${section.href}/`);
+  // One section is marked current: the one whose own address prefixes the
+  // page, or failing that the first whose menu links to it.
+  const activeKey =
+    sections.find((section) => pathname === section.href || pathname.startsWith(`${section.href}/`))?.key ??
+    sections.find((section) => section.items.some((item) => pathOf(item.href) === pathname))?.key;
+  const inSection = (section: NavSection) => section.key === activeKey;
   const close = () => {
     setMenu(null);
     setOpen(false);

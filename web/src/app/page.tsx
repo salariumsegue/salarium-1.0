@@ -45,30 +45,30 @@ export default function HomePage() {
 
   return (
     <main id="main-content" className="site-main hp">
-      <section className="site-container hp-intro" aria-labelledby="home-title">
+      <section className="site-container hp-intro hp-console" aria-labelledby="home-title">
         <div>
-          <div className="research-credit">Open research lab <span aria-hidden="true">/</span> Niall Gillen, Indiana University</div>
-          <h1 id="home-title">Testing stock ideas in public, failures included</h1>
-          <p>Every week Salarium proposes new ways to pick stocks, then attacks each one with tests built to kill it. Every idea is logged before its result is known. An idea that survives gets a paper account; the rest stay on the record.</p>
+          <div className="research-credit">Salarium 2.0 <span aria-hidden="true">/</span> open research lab</div>
+          <h1 id="home-title">Testing stock ideas in public</h1>
+          <p>Every week Salarium proposes new ways to pick stocks, then attacks each one with tests built to kill it. Every idea is logged before its result is known. Survivors get a paper account. Failures stay on the record.</p>
           <div className="hp-actions">
-            <Link className="button-primary" href="/lab">How the lab works</Link>
+            <Link className="button-primary" href="/lab">Enter the lab</Link>
             <Link className="button-secondary" href="/lab/discovery">Every idea tested</Link>
           </div>
         </div>
         <figure>
-          <Image src="/salarium-roman-bust.png" alt="Ink drawing of a Roman bust in profile, the Salarium emblem" width={240} height={240} priority />
+          <Image src="/salarium-roman-bust.png" alt="Ink drawing of a Roman bust in profile, the Salarium emblem" width={432} height={432} priority />
         </figure>
+        <dl className="hp-telemetry" aria-label="Lab status">
+          <div><dt className="live">Ideas tested</dt><dd>{discovery.trials}<small>{latestGeneration + 1} generations</small></dd></div>
+          <div><dt>Passed</dt><dd>{discovery.promoted}<small>holdout opened {discovery.holdout_openings}×</small></dd></div>
+          <div><dt>Bar to pass</dt><dd>t {discovery.critical_t.toFixed(2)}<small>best so far t {(best.t ?? 0).toFixed(2)}</small></dd></div>
+          <div><dt>Last run</dt><dd>{formatDate(discovery.generated.slice(0, 10)).replace(/, \d{4}$/, "")}<small>weekly, Saturdays</small></dd></div>
+        </dl>
       </section>
 
       <section className="site-container hp-section" aria-labelledby="record-title">
-        <h2 id="record-title">The record so far</h2>
-        <p className="hub-status" role="status">
-          <span><b>{discovery.trials}</b> ideas tested</span>
-          <span><b>{discovery.promoted}</b> passed</span>
-          <span>Bar to pass <b>t = {discovery.critical_t.toFixed(2)}</b></span>
-          <span>Best so far <b>t = {(best.t ?? 0).toFixed(2)}</b>, {pretty(best.name.toLowerCase())}</span>
-          <span>Last run {formatDate(discovery.generated.slice(0, 10))}</span>
-        </p>
+        <span className="hp-kicker">Live record</span>
+        <h2 id="record-title">Latest ideas and their fate</h2>
         <div className="account-scroll" role="region" aria-label="Latest ideas" tabIndex={0}>
           <table className="cmp-table portfolio-index">
             <caption>The most recent ideas, newest generation first. The bar rises with every idea tried, so a result has to beat chance across the whole search, not just once.</caption>
@@ -90,6 +90,7 @@ export default function HomePage() {
       <section className="site-container hp-section" aria-labelledby="method-title">
         <div className="hp-two">
           <div>
+            <span className="hp-kicker">Protocol</span>
             <h2 id="method-title">How an idea is tested</h2>
             <ol className="hp-steps">
               <li><b>Propose.</b> Up to {discovery.protocol.budget_per_generation} ideas a week from SEC financials, prices and index membership, each written down with its reason before any test runs.</li>
@@ -100,6 +101,7 @@ export default function HomePage() {
             <p className="hp-note" style={{ marginTop: "1rem" }}><Link href="/lab/runs">The weekly schedule</Link> · <Link href="/lab/data">Data sources, including insider buying and filing language</Link></p>
           </div>
           <div>
+            <span className="hp-kicker">Origin</span>
             <h2>Why a lab</h2>
             <p>The lab grew out of its first experiment. Salarium 1.0, the Core model, beat SPY in a backtest, but with a much deeper drawdown, and later tests found little evidence that its ranking added anything beyond momentum and volatility.</p>
             <p style={{ marginTop: "1rem" }}>So Core is frozen and kept running as the control. Every new idea has to do better than chance, and better than Core, in the open.</p>
