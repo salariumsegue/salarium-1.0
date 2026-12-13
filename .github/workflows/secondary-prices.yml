@@ -1,0 +1,58 @@
+name: Secondary price archive
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['scripts/audit_secondary_prices.py', '.github/workflows/secondary-prices.yml']
+  push:
+    branches: [main]
+    paths: ['scripts/audit_secondary_prices.py', '.github/workflows/secondary-prices.yml']
+permissions:
+  contents: read
+concurrency:
+  group: archive-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  compute:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: |
+          git fetch --depth=1 origin data/phase2-inputs
+          mkdir -p data/phase2
+          git archive FETCH_HEAD inputs/manifest.json | tar -x -C data/phase2
+          python -m scripts.audit_secondary_prices
+      - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        with:
+          name: archive-audit
+          path: web/public/data/archive-coverage.json
+  publish:
+    needs: compute
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: archive-audit
+          path: web/public/data
+      - run: |
+          git add web/public/data/archive-coverage.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publish secondary quote coverage only"
+          git push origin HEAD:main
