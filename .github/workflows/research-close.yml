@@ -18,6 +18,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   calculate:
+    outputs:
+      outcome: ${{ steps.close.outcome }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -29,15 +31,21 @@ jobs:
           python-version: "3.14"
           cache: pip
       - run: python -m pip install -r requirements.txt
-      - run: python -m lab.close
+      - id: close
+        run: python -m lab.close
+        continue-on-error: true
+      - name: Reject incomplete chart or failed dry run
+        if: steps.close.outcome != 'success' && (steps.close.outputs.chart_ready != 'true' || github.ref != 'refs/heads/main' || github.event_name == 'pull_request')
+        run: exit 1
       - name: Stage only derived research records
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: |
           mkdir -p /tmp/records
-          for file in web/public/data/continuation.json web/public/data/lab.json; do
-            if test -f "$file"; then cp "$file" /tmp/records/; fi
-          done
-          if test -d research_ledger; then cp -R research_ledger /tmp/records/; fi
+          cp web/public/data/continuation.json /tmp/records/
+          if test "${{ steps.close.outcome }}" = success; then
+            cp web/public/data/lab.json /tmp/records/
+            cp -R research_ledger /tmp/records/
+          fi
       - uses: actions/upload-artifact@v4
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
@@ -68,7 +76,14 @@ jobs:
           done
           if test -d /tmp/records/research_ledger; then
             mkdir -p research_ledger
-            cp -Rn /tmp/records/research_ledger/. research_ledger/
+            while IFS= read -r -d '' src; do
+              dest="${src#/tmp/records/}"
+              if test -e "$dest"; then
+                cmp "$src" "$dest"
+              else
+                install -D -m 644 "$src" "$dest"
+              fi
+            done < <(find /tmp/records/research_ledger -type f -name '*.json' -print0)
             git add -f research_ledger
           fi
           git diff --cached --quiet && exit 0
@@ -76,3 +91,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Publish dated research observations"
           git push origin HEAD:main
+      - name: Report ledger failure after publishing verified chart
+        if: needs.calculate.outputs.outcome != 'success'
+        run: exit 1
