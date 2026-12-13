@@ -36,14 +36,14 @@ def estimate(samples):
 
 def main():
     paths = defaultdict(dict)
-    with open("results/signal_aware_covariance/signal_aware_covariance_results.csv") as f:
+    with open("results/continuous/signal_aware_covariance_results.csv") as f:
         for row in csv.DictReader(f):
             if (row["exposure_policy"] == "legacy_risk_scaled"
                     and row["risk_anchor"] == "shrinkage_max_diversification"
                     and float(row["signal_blend"]) in (0, .25)):
                 paths[float(row["signal_blend"])][row["rebalance_date"]] = row
     dates = sorted(paths[0])
-    assert dates == sorted(paths[.25]) and len(dates) == 139
+    assert dates == sorted(paths[.25]) and len(dates) == 137
     print("Identical baskets", sum(set(paths[0][d]["holdings"].split(",")) ==
                                     set(paths[.25][d]["holdings"].split(",")) for d in dates))
     print("10d weight increment", estimate([float(paths[.25][d]["net_return"]) -
@@ -93,14 +93,21 @@ def main():
         for (start, rows), (end, _) in zip(selections, selections[1:]):
             a = calendar.index(start) + 1
             b = calendar.index(end) + 1
-            assert 0 < b - a <= 10
+            assert b - a == 10
             order = sorted(rows, key=lambda t: (-rows[t][field], t))
             keep = [t for t in order[:15] if t in held]
             basket = (keep + [t for t in order if t not in keep])[:10]
+            # Missing entry quote: leave that slot in cash. Never infer an exit.
+            missing = [t for t in basket if not prices[calendar[a]].get(t, 0) > 0]
+            if missing:
+                print("Unfilled", calendar[a], label, missing)
+                if set(missing) & held.keys():
+                    raise ValueError("Missing mark for existing holding")
+                basket = [t for t in basket if t not in missing]
             turnover = sum(abs((.1 if t in basket else 0) - held.get(t, 0))
                            for t in set(basket) | set(held))
             gross = {t: .1 * prices[calendar[b]][t] / prices[calendar[a]][t] for t in basket}
-            total = sum(gross.values())
+            total = sum(gross.values()) + .1 * len(missing)
             returns.append((1-.001*turnover)*total-1)
             held = {t: v/total for t, v in gross.items()}
         streams.append(returns)
