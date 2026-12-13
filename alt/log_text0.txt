@@ -1,0 +1,19 @@
+text shard 0: 1/172 issuers, 18 documents
+text shard 0: 11/172 issuers, 198 documents
+text shard 0: 21/172 issuers, 378 documents
+text shard 0: 31/172 issuers, 558 documents
+text shard 0: 41/172 issuers, 738 documents
+text shard 0: 51/172 issuers, 918 documents
+text shard 0: 61/172 issuers, 1092 documents
+text shard 0: 71/172 issuers, 1272 documents
+text shard 0: 81/172 issuers, 1451 documents
+text shard 0: 91/172 issuers, 1631 documents
+text shard 0: 101/172 issuers, 1811 documents
+text shard 0: 111/172 issuers, 1991 documents
+text shard 0: 121/172 issuers, 2170 documents
+text shard 0: 131/172 issuers, 2344 documents
+text shard 0: 141/172 issuers, 2484 documents
+text shard 0: 151/172 issuers, 2597 documents
+text shard 0: 161/172 issuers, 2686 documents
+text shard 0: 171/172 issuers, 2743 documents
+{"issuers": 172, "documents": 2743, "rows": 2743, "part": "text", "seconds": 2623, "http": {"200": 3143}, "finished": "2026-12-13T04:14:11+00:00"}

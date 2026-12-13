@@ -1,0 +1,11 @@
+{
+ "issuers": 149,
+ "documents": 2288,
+ "rows": 2288,
+ "part": "text",
+ "seconds": 1055,
+ "http": {
+  "200": 2621
+ },
+ "finished": "2026-12-13T03:47:51+00:00"
+}

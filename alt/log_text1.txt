@@ -1,0 +1,18 @@
+text shard 1: 1/170 issuers, 18 documents
+text shard 1: 11/170 issuers, 198 documents
+text shard 1: 21/170 issuers, 378 documents
+text shard 1: 31/170 issuers, 558 documents
+text shard 1: 41/170 issuers, 738 documents
+text shard 1: 51/170 issuers, 917 documents
+text shard 1: 61/170 issuers, 1097 documents
+text shard 1: 71/170 issuers, 1277 documents
+text shard 1: 81/170 issuers, 1456 documents
+text shard 1: 91/170 issuers, 1636 documents
+text shard 1: 101/170 issuers, 1812 documents
+text shard 1: 111/170 issuers, 1992 documents
+text shard 1: 121/170 issuers, 2172 documents
+text shard 1: 131/170 issuers, 2338 documents
+text shard 1: 141/170 issuers, 2511 documents
+text shard 1: 151/170 issuers, 2645 documents
+text shard 1: 161/170 issuers, 2727 documents
+{"issuers": 170, "documents": 2752, "rows": 2752, "part": "text", "seconds": 1398, "http": {"200": 3283}, "finished": "2026-12-13T03:53:42+00:00"}

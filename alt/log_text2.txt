@@ -1,0 +1,14 @@
+text shard 2: 1/126 issuers, 18 documents
+text shard 2: 11/126 issuers, 198 documents
+text shard 2: 21/126 issuers, 378 documents
+text shard 2: 31/126 issuers, 558 documents
+text shard 2: 41/126 issuers, 738 documents
+text shard 2: 51/126 issuers, 918 documents
+text shard 2: 61/126 issuers, 1098 documents
+text shard 2: 71/126 issuers, 1278 documents
+text shard 2: 81/126 issuers, 1458 documents
+text shard 2: 91/126 issuers, 1636 documents
+text shard 2: 101/126 issuers, 1809 documents
+text shard 2: 111/126 issuers, 1936 documents
+text shard 2: 121/126 issuers, 1995 documents
+{"issuers": 126, "documents": 2008, "rows": 2008, "part": "text", "seconds": 1062, "http": {"200": 2346}, "finished": "2026-12-13T03:48:07+00:00"}
