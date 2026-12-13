@@ -1,0 +1,16 @@
+{
+  "chain": {
+    "2026-12-11": {
+      "outcome": null,
+      "prediction": "9d9f420a8550748d4a9674f760392fa1ecac45442944185b571f390cae879e86",
+      "source": "808118e4d4dabfac32eec53f3f403d3cab163e72ca76bda6ca88d3bfb42cf56b"
+    }
+  },
+  "history": [],
+  "independent": 0,
+  "pending": 1,
+  "promotion": false,
+  "required": 36,
+  "through": "2026-12-11",
+  "trailing": {}
+}
