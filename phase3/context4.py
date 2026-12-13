@@ -42,7 +42,21 @@ def _summarize(observations):
     return dict(high=high, normal=normal, high_minus_normal=gap)
 
 
-def investigate(inp, sample):
+def slope(dates, rates):
+    """Use the previous published observation only. No interpolation over long gaps."""
+    r=rates.rename(columns=lambda s:s.strip().lower())
+    r["date"]=pd.to_datetime(r.date,format="mixed")
+    r=r[r.date<END].sort_values("date")
+    spread=pd.to_numeric(r["10 yr"],errors="coerce")-pd.to_numeric(r["2 yr"],errors="coerce")
+    delta=spread-spread.shift(63)
+    flags=delta.lt(0).astype("boolean").where(delta.notna())
+    history=pd.DataFrame(dict(date=r.date,flat=flags))
+    result=pd.merge_asof(pd.DataFrame(dict(date=dates)).sort_values("date"),history,
+                         on="date",allow_exact_matches=False,tolerance=pd.Timedelta(days=6))
+    return result.set_index("date").flat
+
+
+def investigate(inp, sample, rates=None):
     """No fitted thresholds or trading rules. Report all candidate interactions."""
     if not ((sample.date < sample.exit_date) & (sample.exit_date < END)).fillna(False).all():
         raise ValueError("Unsettled or sealed outcome in context analysis")
@@ -52,6 +66,8 @@ def investigate(inp, sample):
     p["stress"] = p.date.map(_stress(inp.prices.SPY))
     p["reporting_speed"] = _speed(inp.facts, p)
     names = ["reporting_speed", "cash_return"]
+    if rates is not None:
+        p["stress"]=p.date.map(slope(p.date.drop_duplicates(),rates))
     if "filing_similarity" in p:
         names.append("filing_similarity")
     if {"buyers", "sellers"} <= set(p.columns):
@@ -76,9 +92,11 @@ def investigate(inp, sample):
                                      float(np.corrcoef(score, outcome)[0, 1])))
         signals[name] = dict(**_summarize(observations), months_missing_exit=missing,
                              eligible_rows=len(panel))
-    return dict(regime="Prior 21-session SPY volatility above its preceding 252-session median",
-                scope="2015–2019 development only. Descriptive market proxy, no significance claim.",
+    return dict(regime=("Prior 21-session SPY volatility above its preceding 252-session median" if rates is None else
+                        "10Y minus 2Y Treasury spread narrowing over 63 observations. High denotes flattening."),
+                scope="2015–2019 development only. Descriptive comparison, no significance claim.",
                 method="Mean monthly sector and risk residual rank IC. Gap requires 12 months per state.",
                 reporting_speed="Negative days from fiscal year-end to first annual revenue disclosure",
                 unavailable=sorted({"filing_similarity", "insider_breadth"} - set(names)),
                 signals=signals, promotion=False)
+

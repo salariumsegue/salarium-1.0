@@ -172,6 +172,16 @@ if __name__=="__main__":
     inp=load_inputs(folder,membership,Path("data/phase2/alt"))
     sample,recovery,coverage=prepare(inp)
     context=investigate(inp,sample)
+    rates=Path("data/phase3/treasury.csv")
+    if not rates.exists():
+        from phase3.archive4 import bounded
+        bounded("https://home.treasury.gov/system/files/276/yield-curve-rates-2011-2020.csv",rates,1500000)
+        treasury=pd.read_csv(rates,encoding="utf-8-sig")
+        treasury.columns=treasury.columns.str.strip().str.lower()
+        treasury["date"]=pd.to_datetime(treasury.date,format="mixed")
+        treasury.loc[treasury.date<END,["date","2 yr","10 yr"]].sort_values("date").to_csv(rates,index=False)
+    macro=investigate(inp,sample,pd.read_csv(rates))
+    print("CURVE",macro,flush=True)
     generation=json.loads((folder/"manifest.json").read_text())["generated"][:10]
     search=discover(sample,int(generation.replace("-","")))
     directory=Path("research_search")
@@ -185,14 +195,15 @@ if __name__=="__main__":
     extra,_,wide=prepare(load_inputs(folder,membership),sensitivity=True)
     sensitivity=dict(coverage=wide,models=run(extra)["models"] if wide["proxy_rows"] else [])
     print("EXTENSION",coverage,wide,context,search["attempts"],flush=True)
-    files=[*sorted(Path("data/phase2/alt").glob("*.*")),Path("phase3/expand.py"),Path("phase3/context4.py"),Path("phase3/search4.py"),Path("lab/discovery/altdata.py"),FILE,Path("data/phase2/sp500_membership.csv"),Path(__file__),Path("phase3/recovery.py"),
+    files=[rates,*sorted(Path("data/phase2/alt").glob("*.*")),Path("phase3/expand.py"),Path("phase3/context4.py"),Path("phase3/search4.py"),Path("lab/discovery/altdata.py"),FILE,Path("data/phase2/sp500_membership.csv"),Path(__file__),Path("phase3/recovery.py"),
            Path("phase3/sectors.py"),Path("lab/discovery/panel.py"),folder/"prices.csv.gz",folder/"sec_facts.csv.gz",
            folder/"cik_map.csv",folder/"manifest.json"]
     hashes={str(file.relative_to(Path.cwd()) if file.is_absolute() else file):
             hashlib.sha256(file.read_bytes()).hexdigest() for file in files}
-    report=dict(generation=generation,search=lite,context=context,sensitivity=sensitivity,digests=hashes,**run(sample),recovery=recovery,coverage=coverage,
+    report=dict(generation=generation,search=lite,macro=macro,context=context,sensitivity=sensitivity,digests=hashes,**run(sample),recovery=recovery,coverage=coverage,
                 inputs=json.loads((folder/"manifest.json").read_text())["generated"],
                 status="Exploratory only",promotion=False)
     print("PHASE3",coverage,recovery["recovered"],recovery["missing"],report["models"])
     Path("web/public/data/intelligence.json").write_text(json.dumps(report,sort_keys=True,allow_nan=False)+"\n")
+
 

@@ -40,6 +40,7 @@ jobs:
           name: intelligence
           path: |
             research_search/*.json
+            data/phase3/treasury.csv
             web/public/data/intelligence.json
   publish:
     needs: compute
@@ -55,7 +56,7 @@ jobs:
         with:
           name: intelligence
       - run: |
-          git add -f research_search/*.json web/public/data/intelligence.json
+          git add -f data/phase3/treasury.csv research_search/*.json web/public/data/intelligence.json
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
