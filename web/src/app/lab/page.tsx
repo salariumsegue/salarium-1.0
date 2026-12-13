@@ -84,6 +84,7 @@ export default function LabPage(){
     <div className="research-credit">Salarium 2.0 / Research lab</div>
     <h1>Can financial statements improve stock rankings?</h1>
     <p className="research-lead">Three machine learning models study price movements. A fourth signal uses annual reports. Each day the lab records a prediction, measures past errors and adjusts how much each signal counts.</p>
+    <p className="study-links"><Link href="/lab/discovery">Discovery engine: machine-generated fundamental ideas and why each was rejected</Link></p>
     {study ? <StudyPanel s={study} latest={lab?.date}/> : <p>The first qualifying forecast is pending. <a href={GITHUB_URL+"/blob/main/lab/protocol-v2.md"}>Read the registered test</a></p>}
     {lab ? <>
       <h2>Separate paper accounts</h2>

@@ -1,0 +1,11 @@
+{
+  "source": "https://github.com/fja05680/sp500",
+  "license": "MIT, Copyright (c) 2019-2020 Farrell J. Aultman",
+  "source_commit": "a2430f2af0c79ddf0748e91de11bdeb1616ab5a7",
+  "source_sha256": "36326709d46d6cd25834de5df457b16f5f96fad3a06b9beac28f7b88aa0b0d54",
+  "first_snapshot": "1996-01-02",
+  "last_snapshot": "2026-08-18",
+  "snapshots": 2720,
+  "intervals": 1262,
+  "tickers": 1209
+}

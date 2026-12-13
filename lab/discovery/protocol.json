@@ -1,0 +1,12 @@
+{
+  "version": "discovery-1",
+  "registered": "2026-12-13",
+  "panel_start": "2010-01-01",
+  "discovery": ["2012-01-01", "2019-12-31"],
+  "holdout": ["2020-01-01", "2026-12-31"],
+  "lag_days": 90,
+  "budget_per_generation": 10,
+  "target": "Next-close entry, 21-session total return, S&P 500 members on each month-end",
+  "holdout_rule": "Opened only after every discovery attack passes. Pass: same sign and Newey-West t >= 2.0. Logged once per hypothesis.",
+  "promotion": "None. A holdout pass makes a shadow candidate only; it needs 12 months of forward paper evidence and human approval."
+}

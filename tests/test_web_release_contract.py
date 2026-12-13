@@ -15,6 +15,7 @@ APP = SRC / "app"
 
 ROUTES = {
     "/lab": APP / "lab" / "page.tsx",
+    "/lab/discovery": APP / "lab" / "discovery" / "page.tsx",
     "/dashboard": APP / "dashboard" / "page.tsx",
     "/replay": APP / "replay" / "page.tsx",
     "/research/courtroom": APP / "research" / "courtroom" / "page.tsx",
@@ -30,6 +31,8 @@ ROUTES = {
 
 ALLOWED_INTERNAL = set(ROUTES) | {
     "/data/challengers.json",
+    "/data/discovery.json",
+    "/data/universe_pit.json",
     "/data/continuous.json",
     "/data/paper_portfolios.json",
     "/data/paper_portfolio_ai.json",
