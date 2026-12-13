@@ -28,6 +28,10 @@ const ROUTES = new Map([
   ["/evolution", "src/app/evolution/page.tsx"],
   ["/about", "src/app/about/page.tsx"],
   ["/disclosures", "src/app/disclosures/page.tsx"],
+  ["/tools", "src/app/tools/page.tsx"],
+  ["/tools/ticker", "src/app/tools/ticker/page.tsx"],
+  ["/tools/strategy", "src/app/tools/strategy/page.tsx"],
+  ["/tools/challenge", "src/app/tools/challenge/page.tsx"],
 ]);
 const PRIMARY_NAV_ROUTES = ["/portfolios", "/core", "/lab", "/research", "/methodology", "/evolution", "/disclosures"];
 
@@ -45,6 +49,7 @@ const ALLOWED_INTERNAL = new Set([
   "/data/paper_portfolio_ai.json",
   "/data/ai_buildout_research.json",
   "/api/evidence-bundle",
+  "/api/challenge",
   "/data/decision_archive.json",
   "/data/release_snapshot.json",
   "/data/forward_paper_snapshot.json",
@@ -360,6 +365,25 @@ if (releaseRankingStatus.release_compatible !== true) errors.push("Release ranki
 if (releaseRankingStatus.live !== false) errors.push("Release ranking artifact must be labeled not live");
 if (release.data_status?.candidate_snapshot?.count !== candidateRows.length) errors.push("Release data-status candidate count is inconsistent");
 if (release.data_status?.candidate_snapshot?.live !== false) errors.push("Candidate artifact must be labeled not live");
+
+// Visitor tools data (scripts/export_visitor_tools.py).
+const VISITOR = path.join(DATA, "visitor");
+for (const name of ["latest.json", "tickers.json", "panel.json", "challenge.json"]) {
+  if (!fs.existsSync(path.join(VISITOR, name))) errors.push(`Missing visitor tools data: visitor/${name}`);
+}
+if (fs.existsSync(path.join(VISITOR, "latest.json"))) {
+  const latest = JSON.parse(fs.readFileSync(path.join(VISITOR, "latest.json"), "utf8"));
+  const ranks = latest.rows.map((row) => row.r);
+  if (latest.rows.length !== latest.count || ranks.some((value, index) => value !== index + 1)) errors.push("Visitor latest ranks are not 1..count");
+  if (latest.model?.sha256 !== forward.provenance?.model_sha256) errors.push("Visitor tools are not scored by the frozen forward model");
+  const index = JSON.parse(fs.readFileSync(path.join(VISITOR, "tickers.json"), "utf8"));
+  for (const [, , file] of index.tickers) {
+    if (!/^[A-Z0-9-]+\.json$/.test(file) || !fs.existsSync(path.join(VISITOR, "tickers", file))) errors.push(`Visitor ticker file missing or unsafe: ${file}`);
+  }
+  const panel = JSON.parse(fs.readFileSync(path.join(VISITOR, "panel.json"), "utf8"));
+  if (panel.dates.length !== panel.returns.length || panel.dates.length !== panel.top.length || panel.dates.length !== panel.spy.length) errors.push("Visitor panel arrays have different lengths");
+  if (panel.returns.some((row) => row.length !== panel.tickers.length)) errors.push("Visitor panel return rows do not match the ticker list");
+}
 
 const packageJson = JSON.parse(read("package.json"));
 for (const script of ["dev", "build", "start", "lint", "validate:site", "smoke", "release:check", "check:deployment"]) {

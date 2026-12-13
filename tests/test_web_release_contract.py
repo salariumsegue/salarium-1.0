@@ -33,6 +33,10 @@ ROUTES = {
     "/evolution": APP / "evolution" / "page.tsx",
     "/about": APP / "about" / "page.tsx",
     "/disclosures": APP / "disclosures" / "page.tsx",
+    "/tools": APP / "tools" / "page.tsx",
+    "/tools/ticker": APP / "tools" / "ticker" / "page.tsx",
+    "/tools/strategy": APP / "tools" / "strategy" / "page.tsx",
+    "/tools/challenge": APP / "tools" / "challenge" / "page.tsx",
 }
 
 ALLOWED_INTERNAL = set(ROUTES) | {
@@ -48,6 +52,7 @@ ALLOWED_INTERNAL = set(ROUTES) | {
     "/data/paper_portfolio_ai.json",
     "/data/ai_buildout_research.json",
     "/api/evidence-bundle",
+    "/api/challenge",
     "/data/decision_archive.json",
     "/data/release_snapshot.json",
     "/data/forward_paper_snapshot.json",
