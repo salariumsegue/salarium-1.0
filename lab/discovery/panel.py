@@ -50,6 +50,8 @@ class Inputs:
     facts: pd.DataFrame        # ticker, field, kind, end, filed, val
     membership: pd.DataFrame   # ticker, start, end
     cik: pd.DataFrame          # ticker, cik, method, removed flag
+    insider: pd.DataFrame | None = None   # Form 4 open-market trades
+    text: pd.DataFrame | None = None      # 10-K language change
 
 
 def _tag_priority():
@@ -280,13 +282,19 @@ def build_panel(inp: Inputs, start: str, end: str | None = None, lag_days: int =
              _asof(inst_fy, keys, lag_days, MAX_AGE_DAYS, ""),
              _quarter_features(facts, keys, lag_days)]
     panel = pd.concat(parts, axis=1)
+    if inp.insider is not None:
+        from lab.discovery.altdata import insider_features
+        panel = pd.concat([panel, insider_features(inp.insider, keys, lag_days)], axis=1)
+    if inp.text is not None:
+        from lab.discovery.altdata import text_features
+        panel = pd.concat([panel, text_features(inp.text, keys, lag_days)], axis=1)
     panel["shares"] = _shares(facts, keys, inp.split_after, lag_days)
     panel["market_cap"] = panel.price * panel.shares
     panel.loc[panel.market_cap <= 0, "market_cap"] = np.nan
     return panel
 
 
-def load_inputs(folder: Path, membership: Path) -> Inputs:
+def load_inputs(folder: Path, membership: Path, alt: Path | None = None) -> Inputs:
     prices = pd.read_csv(folder / "prices.csv.gz", parse_dates=["date"])
     prices = prices.drop_duplicates(["date", "ticker"])
     wide = {c: prices.pivot(index="date", columns="ticker", values=c).sort_index()
@@ -309,5 +317,11 @@ def load_inputs(folder: Path, membership: Path) -> Inputs:
     cik["removed"] = cik.ticker.isin(removed)
     raw = pd.read_csv(folder / "sec_facts.csv.gz", dtype={"fp": "string", "fy": "string"})
     facts = normalize_facts(raw, cik.replace({"cik": {"": None}}))
+    insider = text = None
+    if alt is not None and alt.exists():
+        from lab.discovery.altdata import load_insider, load_text
+        insider = load_insider(alt / "insider.csv.gz", cik)
+        text = load_text(alt, cik)
     return Inputs(prices=wide["adj_close"], closes=wide["close"], volume=wide["volume"],
-                  split_after=split_after, facts=facts, membership=members, cik=cik)
+                  split_after=split_after, facts=facts, membership=members, cik=cik,
+                  insider=insider, text=text)

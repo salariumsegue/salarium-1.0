@@ -1,0 +1,49 @@
+name: Discovery paper accounts
+
+# Marks the experimental accounts that the discovery engine creates for ideas
+# that pass every gate and the holdout. Separate from the governed forward
+# paper close: it touches only discovery_accounts/ and its public JSON.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "45 21 * * 1-5"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: discovery-accounts
+  cancel-in-progress: false
+
+jobs:
+  mark:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Skip when no account exists
+        id: any
+        run: test -f discovery_accounts/registry.json && echo run=true >> "$GITHUB_OUTPUT" || echo run=false >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        if: steps.any.outputs.run == 'true'
+        with:
+          python-version: "3.14"
+          cache: pip
+      - if: steps.any.outputs.run == 'true'
+        run: |
+          python -m pip install -q -r requirements.txt
+          python -m lab.discovery.accounts
+      - name: Publish only account files
+        if: steps.any.outputs.run == 'true'
+        run: |
+          set -eu
+          outside=$(git status --porcelain | awk '{print $2}' | grep -v -E '^(discovery_accounts/|web/public/data/discovery_accounts.json$)' || true)
+          if [ -n "$outside" ]; then echo "Unexpected changes: $outside"; exit 1; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add discovery_accounts web/public/data/discovery_accounts.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "Mark discovery paper accounts $(date -u +%F) [skip ci]"
+          git pull -q --rebase origin main
+          git push origin HEAD:main

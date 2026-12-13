@@ -105,6 +105,21 @@ METRICS: dict[str, Metric] = {m.name: m for m in [
     Metric("liquidity", "balance_sheet", +1, "Current assets over current liabilities.",
            lambda p: _ratio(p.current_assets, p.current_liabilities)),
     Metric("cash_to_assets", "balance_sheet", +1, "Cash over assets.", lambda p: _ratio(p.cash, p.assets)),
+    Metric("insider_buying", "insider", +1,
+           "Open-market purchases by officers and directors over the last 180 days, over market value.",
+           lambda p: p.buy_value / _pos(p.market_cap)),
+    Metric("insider_breadth", "insider", +1,
+           "Number of distinct insiders buying minus number selling over the last 180 days.",
+           lambda p: p.buyers - p.sellers),
+    Metric("insider_net", "insider", +1,
+           "Insider purchases minus sales over the last 180 days, over market value.",
+           lambda p: (p.buy_value - p.sell_value) / _pos(p.market_cap)),
+    Metric("filing_similarity", "language", +1,
+           "Similarity of the latest 10-K's wording to the previous year's; companies that change little have done better (Cohen, Malloy and Nguyen).",
+           lambda p: p.filing_similarity),
+    Metric("filing_length_change", "language", -1,
+           "Log change in the latest 10-K's length versus the previous year's.",
+           lambda p: p.filing_length_change),
     Metric("rnd_intensity", "investment", +1, "Research and development spending over assets.",
            lambda p: _ratio(p.rnd, p.assets)),
 ]}
@@ -146,6 +161,18 @@ def neutralize(score: pd.Series, panel: pd.DataFrame, controls: list[str]) -> pd
         beta, *_ = np.linalg.lstsq(A, y[ok].to_numpy(), rcond=None)
         out.loc[y[ok].index] = y[ok].to_numpy() - A @ beta
     return out
+
+
+def available_metrics(panel: pd.DataFrame) -> set[str]:
+    """Metrics whose inputs exist in this panel."""
+    ok = set()
+    for name, m in METRICS.items():
+        try:
+            m.fn(panel.head(200))
+            ok.add(name)
+        except (AttributeError, KeyError):
+            continue
+    return ok
 
 
 def metric_score(panel: pd.DataFrame, name: str, sign: int) -> pd.Series:

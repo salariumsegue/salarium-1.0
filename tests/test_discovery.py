@@ -182,3 +182,72 @@ def test_registered_study_code_is_untouched_and_workflow_agent_has_contact():
     flow = Path(".github/workflows/research-close.yml").read_text()
     assert "secrets.SEC_USER_AGENT || 'Salarium-1.0 research project ngillen@iu.edu'" in flow
     assert callable(study.lock)
+
+
+def test_alt_features_are_point_in_time_and_zero_only_when_covered():
+    from lab.discovery.altdata import insider_features, text_features
+    trades = pd.DataFrame(dict(ticker=["X", "X", "X"], code=["P", "S", "P"], owner=["a", "b", "c"],
+                               value=[100.0, 40.0, 7.0],
+                               filed=pd.to_datetime(["2020-01-10", "2020-02-01", "2020-03-31"])))
+    k = keys(("X", "2020-03-31"), ("X", "2020-04-01"), ("Y", "2020-04-01"))
+    f = insider_features(trades, k, 0)
+    assert f.buy_value.tolist()[0] == 100 and f.buy_value.tolist()[1] == 107
+    assert f.sellers.tolist()[1] == 1 and np.isnan(f.buy_value.tolist()[2])
+    assert insider_features(trades, k, 60).buy_value.tolist()[1] == 100  # the March 31 filing is not yet public
+    text = pd.DataFrame(dict(ticker=["X"], filed=pd.to_datetime(["2020-02-20"]), similarity=[0.9],
+                             words=[110.0], prev_words=[100.0]))
+    t = text_features(text, keys(("X", "2020-02-20"), ("X", "2020-02-21")), 0)
+    assert np.isnan(t.filing_similarity.iloc[0]) and t.filing_similarity.iloc[1] == 0.9
+
+
+def test_generator_skips_metrics_without_data():
+    gen0 = generator.propose([], {}, 0, 10)
+    results = {h["id"]: dict(t=0.1, failed=["signal"]) for h in gen0}
+    without = generator.propose(gen0, results, 1, 10, available={"roa", "accruals"})
+    assert [h["spec"]["metric"] for h in without] == ["roa"]
+    with_alt = generator.propose(gen0, results, 1, 10)
+    assert with_alt[0]["spec"]["metric"] == "insider_buying"
+
+
+def test_only_full_passes_become_new_accounts_and_trades_wait_for_next_close(tmp_path):
+    from lab.discovery import accounts
+    hyps = [dict(id="a", name="A", spec={}, status="rejected"),
+            dict(id="b", name="B", spec={}, status="shadow candidate", holdout=dict(passed=True))]
+    added = accounts.promote(hyps, tmp_path)
+    assert [c["hypothesis"] for c in added] == ["b"] and accounts.promote(hyps, tmp_path) == []
+    scores = {"b": pd.Series({f"T{i}": float(i) for i in range(30)})}
+    assert accounts.plan(tmp_path, scores, pd.Timestamp("2026-12-11")) == ["b"]
+    assert accounts.plan(tmp_path, scores, pd.Timestamp("2026-12-18")) == []    # same month
+    closes = {f"T{i}": 10.0 for i in range(30)}
+    accounts.mark(tmp_path, closes, "2026-12-11")                                 # signal day: no trade
+    state = json.loads((tmp_path / "b.json").read_text())
+    assert state["positions"] == {} and state["pending"]
+    accounts.mark(tmp_path, closes, "2026-12-14")
+    state = json.loads((tmp_path / "b.json").read_text())
+    assert len(state["positions"]) == 20 and "T29" in state["positions"] and "T0" not in state["positions"]
+    assert abs(state["history"][-1]["nav"] - 99900.0) < 0.01                      # 10 bps on $100k traded
+    assert accounts.mark(tmp_path, closes, "2026-12-14") == {}                    # idempotent per day
+
+
+def test_new_account_is_listed_on_the_site_without_touching_others(tmp_path):
+    from lab.discovery import accounts
+    site = tmp_path / "registry.json"
+    site.write_text(json.dumps(dict(updated="x", accounts=[dict(key="core", name="Core")])))
+    cfg = dict(hypothesis="abc", name="Idea", created="2026-12-19T00:00:00+00:00")
+    accounts.list_on_site([cfg], site)
+    accounts.list_on_site([cfg], site)
+    reg = json.loads(site.read_text())
+    assert [a["key"] for a in reg["accounts"]] == ["core", "discovery_abc"]
+    assert reg["accounts"][0] == dict(key="core", name="Core")
+    assert reg["accounts"][1]["group"] == "discovery" and reg["accounts"][1]["hypothesis_id"] == "abc"
+
+
+def test_data_family_status_moves_forward_only_with_loaded_data(tmp_path):
+    path = tmp_path / "f.json"
+    path.write_text(json.dumps(dict(updated="x", families=[dict(key="insider", status="in_preparation", used_by="-"),
+                                                          dict(key="estimate_revisions", status="in_preparation")])))
+    run.update_families({"roa"}, {"snapshots": 0}, path)
+    assert json.loads(path.read_text())["updated"] == "x"
+    run.update_families({"insider_buying"}, {"snapshots": 2}, path)
+    fams = {f["key"]: f["status"] for f in json.loads(path.read_text())["families"]}
+    assert fams == {"insider": "in_use", "estimate_revisions": "collecting"}

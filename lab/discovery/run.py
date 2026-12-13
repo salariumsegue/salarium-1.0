@@ -19,12 +19,13 @@ import pandas as pd
 
 from lab.discovery import adversary, generator
 from lab.discovery.panel import build_panel, load_inputs, members_on
-from lab.discovery.signals import METRICS, canonical, ic_series, metric_score, with_controls
+from lab.discovery.signals import METRICS, available_metrics, canonical, ic_series, metric_score, score, with_controls
 
 PROTOCOL = Path("lab/discovery/protocol.json")
 LEDGER = Path("discovery_ledger")
 PUBLIC = Path("web/public/data/discovery.json")
 UNIVERSE = Path("web/public/data/universe_pit.json")
+ESTIMATES = Path("web/public/data/estimates_log.json")
 MEMBERSHIP = Path("data/phase2/sp500_membership.csv")
 
 
@@ -166,11 +167,12 @@ def summarize(ledger: Ledger, protocol: dict) -> dict:
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--inputs", type=Path, default=Path("data/phase2/inputs"))
+    ap.add_argument("--alt", type=Path, default=Path("data/phase2/alt"))
     ap.add_argument("--generations", type=int, default=1)
     ap.add_argument("--ledger", type=Path, default=LEDGER)
     a = ap.parse_args(argv)
     protocol = json.loads(PROTOCOL.read_text())
-    inp = load_inputs(a.inputs, MEMBERSHIP)
+    inp = load_inputs(a.inputs, MEMBERSHIP, a.alt)
     start = protocol["panel_start"]
     panels = {"pit": with_controls(build_panel(inp, start)),
               "lag": with_controls(build_panel(inp, start, lag_days=protocol["lag_days"])),
@@ -182,27 +184,92 @@ def main(argv=None):
     lag_history = pool_history(panels["lag"], ledger.registry)
     surv_history = pool_history(panels["survivor"], ledger.registry)
     start_gen = 1 + max((h["generation"] for h in ledger.registry), default=-1)
+    pending = [h for h in ledger.registry if h["id"] not in ledger.results]
+    if pending:   # registered by an interrupted run: evaluate before proposing anything new
+        evaluate(pending, ledger, panels, protocol, protocol_run, history, a.inputs)
     for g in range(start_gen, start_gen + a.generations):
-        new = generator.propose(ledger.registry, ledger.results, g, protocol["budget_per_generation"])
+        new = generator.propose(ledger.registry, ledger.results, g, protocol["budget_per_generation"],
+                                available_metrics(panels["pit"]))
         if not new:
             print(f"generation {g}: nothing new to test")
             break
         ledger.register(new)
-        for h in new:
-            # Timing specs need settled pool ICs from the matching panel.
-            spec = h["spec"]
-            res = adversary.attack(spec, panels, protocol_run, len(ledger.registry),
-                                   ic_history=_histories(spec, history, lag_history, surv_history))
-            ledger.save_result(h["id"], dict(res, evaluated=now(), inputs=_inputs_digest(a.inputs)))
-            if res["survived"] and h["id"] not in {o["id"] for o in ledger.openings}:
-                ledger.log_opening(h["id"], adversary.holdout(spec, panels, protocol, history))
-            print(f"g{g} {h['id']} {h['name'][:48]:48s} t={res['t']} failed={','.join(res['failed']) or '-'}")
+        evaluate(new, ledger, panels, protocol, protocol_run, history, a.inputs)
     summary = summarize(ledger, protocol)
     summary["inputs"] = inputs_status(a.inputs, inp)
+    # Approved rule: a full pass (every attack plus the holdout) becomes a new paper account.
+    from lab.discovery import accounts
+    added = accounts.promote(summary["hypotheses"])
+    accounts.list_on_site(added)
+    for cfg in added:
+        print(f"::notice::New experimental paper account for {cfg['name']} ({cfg['hypothesis']})")
+    registry = json.loads((accounts.ROOT / "registry.json").read_text()) if (accounts.ROOT / "registry.json").exists() else {}
+    if registry:
+        pit = panels["pit"]
+        latest = pit.date.max()
+        scores = {}
+        for hid, cfg in registry.items():
+            s = score(pit, cfg["spec"], history if cfg["spec"]["kind"] == "timing" else None)
+            rows = pit.date == latest
+            scores[hid] = pd.Series(s[rows].to_numpy(), index=pit.ticker[rows].to_numpy())
+        print("queued rebalances:", accounts.plan(accounts.ROOT, scores, latest))
+    accounts.publish()
+    summary["new_accounts"] = [c["hypothesis"] for c in added]
     PUBLIC.parent.mkdir(parents=True, exist_ok=True)
     PUBLIC.write_text(json.dumps(summary, indent=1, default=float) + "\n")
     UNIVERSE.write_text(json.dumps(universe_audit(inp, panels["pit"], panels["survivor"]), indent=1) + "\n")
+    est = estimates_log(a.alt)
+    ESTIMATES.write_text(json.dumps(est, indent=1) + "\n")
+    update_families(available_metrics(panels["pit"]), est)
     print(f"trials={summary['trials']} critical_t={summary['critical_t']} openings={summary['holdout_openings']}")
+
+
+FAMILIES = Path("web/public/data/lab_data_families.json")
+
+
+def update_families(available: set[str], est: dict, path: Path = FAMILIES) -> None:
+    """Move a data family's public status forward once its data is actually loaded."""
+    if not path.exists():
+        return
+    doc = json.loads(path.read_text())
+    status = {"insider": "in_use" if "insider_buying" in available else None,
+              "filing_language": "in_use" if "filing_similarity" in available else None,
+              "estimate_revisions": "collecting" if est.get("snapshots") else None}
+    changed = False
+    for fam in doc["families"]:
+        new = status.get(fam["key"])
+        if new and fam["status"] != new:
+            fam["status"] = new
+            if new == "in_use":
+                fam["used_by"] = "Discovery engine"
+            changed = True
+    if changed:
+        doc["updated"] = now()[:10]
+        path.write_text(json.dumps(doc, indent=2) + "\n")
+
+
+def estimates_log(alt: Path) -> dict:
+    """Forward-only record of consensus EPS trends and revisions. No free history
+    exists, so nothing is tested on it until a year of weekly snapshots has settled."""
+    snaps = sorted((alt / "estimates").glob("*.csv")) if alt.exists() else []
+    weeks = []
+    for path in snaps:
+        try:
+            f = pd.read_csv(path)
+        except (pd.errors.EmptyDataError, OSError):
+            continue
+        if f.empty:
+            continue
+        row = dict(date=path.stem, tickers=int(f.ticker.nunique()))
+        rev = f[(f.get("kind") == "revisions") & (f.get("horizon") == "0q")] if "kind" in f else f.iloc[:0]
+        if len(rev) and {"upLast30days", "downLast30days"} <= set(rev.columns):
+            up, down = rev.upLast30days.fillna(0).sum(), rev.downLast30days.fillna(0).sum()
+            row["upgrade_share_30d"] = round(float(up / (up + down)), 4) if up + down else None
+        weeks.append(row)
+    first = weeks[0]["date"] if weeks else None
+    testable = str((pd.Timestamp(first) + pd.DateOffset(years=1)).date()) if first else None
+    return dict(source="Yahoo Finance consensus EPS trend and revisions, logged weekly",
+                snapshots=len(weeks), first=first, earliest_test=testable, weeks=weeks[-60:])
 
 
 def inputs_status(folder: Path, inp) -> dict:
@@ -216,6 +283,17 @@ def inputs_status(folder: Path, inp) -> dict:
                 priced=m.get("prices", {}).get("tickers"), prices_last=m.get("prices", {}).get("last"),
                 latest_filing=str(inp.facts.filed.max().date()) if len(inp.facts) else None,
                 cash_flow_companies=int(inp.facts[inp.facts.field == "cfo"].ticker.nunique()))
+
+
+def evaluate(items, ledger, panels, protocol, protocol_run, history, inputs):
+    for h in items:
+        spec = h["spec"]
+        res = adversary.attack(spec, panels, protocol_run, len(ledger.registry),
+                               ic_history=history if spec["kind"] == "timing" else None)
+        ledger.save_result(h["id"], dict(res, evaluated=now(), inputs=_inputs_digest(inputs)))
+        if res["survived"] and h["id"] not in {o["id"] for o in ledger.openings}:
+            ledger.log_opening(h["id"], adversary.holdout(spec, panels, protocol, history))
+        print(f"g{h['generation']} {h['id']} {h['name'][:48]:48s} t={res['t']} failed={','.join(res['failed']) or '-'}")
 
 
 def _histories(spec, pit_h, lag_h, surv_h):

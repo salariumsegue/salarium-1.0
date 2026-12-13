@@ -4,8 +4,12 @@ name: Weekly discovery generation
 # ledger and dashboard data. No step can trade, change Core or promote a strategy.
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "0 15 * * 6"
+  # Starts when the weekly alternative-data fetch finishes on main, so the
+  # chain is: inputs (Saturday 12:00 UTC) -> new data families -> this run.
+  workflow_run:
+    workflows: ["Phase 2 new data families"]
+    types: [completed]
+    branches: [main]
 
 permissions:
   contents: write
@@ -33,6 +37,11 @@ jobs:
           git archive FETCH_HEAD inputs | tar -x -C /tmp
           cp /tmp/inputs/* data/phase2/inputs/
           test "$(python -c 'import json;print(json.load(open("data/phase2/inputs/manifest.json"))["sec_status"])')" = updated
+          if git fetch --depth=1 origin data/phase2-alt; then
+            mkdir -p data/phase2/alt
+            git archive FETCH_HEAD alt | tar -x -C /tmp
+            cp -R /tmp/alt/. data/phase2/alt/
+          fi
       - name: Run one generation
         run: python -m lab.discovery.run --generations 1
       - name: Publish ledger and dashboard data
@@ -40,7 +49,8 @@ jobs:
           set -eu
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add discovery_ledger web/public/data/discovery.json web/public/data/universe_pit.json
+          for p in discovery_ledger discovery_accounts web/public/data/discovery.json web/public/data/universe_pit.json web/public/data/estimates_log.json web/public/data/discovery_accounts.json web/public/data/paper_account_registry.json web/public/data/lab_data_families.json; do if [ -e "$p" ]; then git add "$p"; fi; done
           git diff --cached --quiet && exit 0
           git commit -qm "Publish discovery generation $(date -u +%F) [skip ci]"
+          git pull -q --rebase origin main
           git push origin HEAD:main

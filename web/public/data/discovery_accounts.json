@@ -1,0 +1,14 @@
+{
+ "accounts": [],
+ "generated": "2026-12-13T04:30:12+00:00",
+ "note": "Experimental paper accounts created automatically when an idea passes every gate and the holdout. Separate from Core and the four governed accounts. No real orders.",
+ "portfolios": [],
+ "rules": {
+  "cost_bps": 10,
+  "paper_only": true,
+  "positions": 20,
+  "rebalance": "monthly, next close",
+  "starting_capital": 100000,
+  "universe": "S&P 500 members on the signal date"
+ }
+}

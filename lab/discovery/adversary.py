@@ -74,6 +74,8 @@ def long_short(score_: pd.Series, panel: pd.DataFrame, bps: float) -> pd.Series:
             continue
         q = g.s.rank(pct=True)
         long, short = g[q > 0.8], g[q <= 0.2]
+        if long.empty or short.empty:   # heavy ties (for example, most firms with no insider buying)
+            continue
         w = pd.concat([pd.Series(1 / len(long), index=long.ticker.values),
                        pd.Series(-1 / len(short), index=short.ticker.values)])
         turnover = w.sub(prev, fill_value=0).abs().sum()
