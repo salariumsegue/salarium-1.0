@@ -29,6 +29,8 @@ def main():
     p=enrichment(p,inp,0)
     ready=readiness(p)
     print("BREADTH",ready,"SEC",p.filter(regex="^sec_").notna().sum().sum())
+    print("AGENT_SUPPORT",{k:float((p["research_"+k].notna().groupby(p.date).sum()/
+          p.member_count.groupby(p.date).first()).mean()) for k in ("growth","margin_change","cash_change")})
     ideas=propose(reg,results,generation,config["budget_per_generation"],available_metrics(p))
     ids={spec_id(h["spec"]) for h in ideas}
     assert len(ids)==len(ideas)<=config["budget_per_generation"]

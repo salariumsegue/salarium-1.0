@@ -71,13 +71,101 @@ RULES={
     }
   }
 }
+# Separate vintage fitted only on FY2010–12 transitions known before July 2014.
+EARLY={
+  "growth": {
+    "terms": [
+      [
+        "operating_income",
+        "<=",
+        0.8027290999889374
+      ],
+      [
+        "capex",
+        "<=",
+        0.9339821040630341
+      ],
+      [
+        "rnd",
+        ">",
+        0.6578947603702545
+      ]
+    ],
+    "training": {
+      "years": 3,
+      "matches": 41,
+      "mean": 0.18651251612438835
+    }
+  },
+  "margin_change": {
+    "terms": [
+      [
+        "operating_income",
+        ">",
+        0.12102224677801132
+      ],
+      [
+        "net_income",
+        ">",
+        0.6159178614616394
+      ],
+      [
+        "buybacks",
+        "<=",
+        0.8050437569618225
+      ]
+    ],
+    "training": {
+      "years": 3,
+      "matches": 90,
+      "mean": -0.14088568142140648
+    }
+  },
+  "cash_change": {
+    "terms": [
+      [
+        "cfo",
+        "<=",
+        0.233447827398777
+      ],
+      [
+        "net_income",
+        ">",
+        0.25802139937877655
+      ]
+    ],
+    "training": {
+      "years": 3,
+      "matches": 60,
+      "mean": 0.2100924011613253
+    }
+  }
+}
+
+
+def path_score(p,sales,rule):
+    margins=[]
+    for field,op,cut in rule["terms"]:
+        rank=(p[field]/sales).groupby(p.date).rank(pct=True)
+        margins.append(rank-cut if op==">" else cut-rank)
+    return np.sign(rule["training"]["mean"])*pd.concat(margins,axis=1).min(axis=1,skipna=False)
+
+
+def vintage(p,sales,name,lag):
+    first=pd.Timestamp("2014-07-01")+pd.Timedelta(days=lag)
+    switch=pd.Timestamp("2016-07-01")+pd.Timedelta(days=lag)
+    old=path_score(p,sales,EARLY[name])
+    new=path_score(p,sales,RULES[name])
+    return new.where(p.date>=switch,old).where(p.date>=first)
+
+
 IDEAS={
     "industry_rd_productivity": ("innovation","Gross profit change per prior R&D dollar relative to industry peers."),
     "industry_rd_value": ("innovation","Industry-relative R&D productivity combined with gross profit yield."),
     "industry_gross_yield": ("valuation","Gross profit per market dollar relative to industry peers."),
-    "research_growth": ("agents","Avoid the learned weak sales growth path."),
-    "research_margin_change": ("agents","Favor the learned margin recovery path."),
-    "research_cash_change": ("agents","Avoid the learned cash conversion deterioration path."),
+    "research_growth": ("agents","Sales growth path using the training direction available at each date."),
+    "research_margin_change": ("agents","Operating margin path using the training direction available at each date."),
+    "research_cash_change": ("agents","Cash conversion path using the training direction available at each date."),
     "cash_backing": ("quality","Operating cash generation relative to gross profit."),
     "reinvestment_surplus": ("capital","Cash left after capital expenditure relative to revenue."),
     "operating_leverage": ("operations","Change in operating profit less prior margin times sales growth in dollars, scaled by prior sales."),
@@ -125,15 +213,8 @@ def enrichment(p,inp,lag):
     p["industry_rd_productivity"]=peers((p.gross_profit-p.prev_gross_profit)/pos(p.prev_rnd),p)
     p["industry_gross_yield"]=peers(p.gross_profit/cap,p)
     p["industry_rd_value"]=(p.industry_rd_productivity+p.industry_gross_yield)/2
-    for name,rule in RULES.items():
-        # Signed distance to the limiting branch avoids a sparse binary tie.
-        margins=[]
-        for field,op,cut in rule["terms"]:
-            rank=(p[field]/sales).groupby(p.date).rank(pct=True)
-            margins.append(rank-cut if op==">" else cut-rank)
-        value=pd.concat(margins,axis=1).min(axis=1,skipna=False)
-        p["research_"+name]=(np.sign(rule["training"]["mean"])*value).where(
-            p.date>=pd.Timestamp("2016-07-01")+pd.Timedelta(days=lag))
+    for name in RULES:
+        p["research_"+name]=vintage(p,sales,name,lag)
     p["cash_backing"]=p.cfo/pos(p.gross_profit)
     p["reinvestment_surplus"]=(p.cfo-p.capex)/sales
     p["operating_leverage"]=(p.operating_income-p.prev_operating_income*sales/prev)/prev
