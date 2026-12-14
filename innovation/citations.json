@@ -1,0 +1,137 @@
+{
+  "caveat": "A.9 patent totals cover 1977\u20132017. Five-year quality measures end in 2011. Neither measures quality of 2016 grants. Partial ranks adjust only approximately for historical scale.",
+  "issuers": {
+    "AAPL": {
+      "breakthroughs_k": 0.8,
+      "external_citations_k": 71.6,
+      "grants_per_billion": 260.44378331473905,
+      "patents_k": 17.6,
+      "permno": 14593
+    },
+    "GE": {
+      "breakthroughs_k": 1.5,
+      "external_citations_k": 102.4,
+      "grants_per_billion": 486.16900341038274,
+      "patents_k": 52.0,
+      "permno": 12060
+    },
+    "HON": {
+      "breakthroughs_k": 0.7,
+      "external_citations_k": 58.7,
+      "grants_per_billion": 441.8103448275862,
+      "patents_k": 20.2,
+      "permno": 10145
+    },
+    "IBM": {
+      "breakthroughs_k": 10.8,
+      "external_citations_k": 258.4,
+      "grants_per_billion": 1529.0642271774348,
+      "patents_k": 116.3,
+      "permno": 12490
+    },
+    "INTC": {
+      "breakthroughs_k": 3.2,
+      "external_citations_k": 110.6,
+      "grants_per_billion": 281.49736147757255,
+      "patents_k": 42.0,
+      "permno": 59328
+    },
+    "MSFT": {
+      "breakthroughs_k": 6.0,
+      "external_citations_k": 183.5,
+      "grants_per_billion": 212.35264818196913,
+      "patents_k": 41.0,
+      "permno": 10107
+    },
+    "MU": {
+      "breakthroughs_k": 1.8,
+      "external_citations_k": 67.8,
+      "grants_per_billion": 572.7272727272727,
+      "patents_k": 26.2,
+      "permno": 53613
+    },
+    "QCOM": {
+      "breakthroughs_k": 1.9,
+      "external_citations_k": 62.0,
+      "grants_per_billion": 567.9417122040073,
+      "patents_k": 25.2,
+      "permno": 77178
+    },
+    "TXN": {
+      "breakthroughs_k": 2.3,
+      "external_citations_k": 80.2,
+      "grants_per_billion": 692.96875,
+      "patents_k": 22.9,
+      "permno": 15579
+    }
+  },
+  "matched": 9,
+  "omit": {
+    "AAPL": {
+      "breakthroughs": 0.11904761904761905,
+      "breakthroughs_partial": 0.09607689228305226,
+      "citations": 0.0,
+      "citations_partial": -0.1079583792718826
+    },
+    "GE": {
+      "breakthroughs": 0.19047619047619052,
+      "breakthroughs_partial": -0.027196414661021087,
+      "citations": 0.04761904761904763,
+      "citations_partial": -0.18014417303072314
+    },
+    "HON": {
+      "breakthroughs": 0.2380952380952381,
+      "breakthroughs_partial": 0.1654094740867253,
+      "citations": -0.04761904761904763,
+      "citations_partial": -0.2673398366037021
+    },
+    "IBM": {
+      "breakthroughs": -0.09523809523809526,
+      "breakthroughs_partial": -0.08257228238447702,
+      "citations": -0.4285714285714286,
+      "citations_partial": -0.5201284426350327
+    },
+    "INTC": {
+      "breakthroughs": 0.4523809523809524,
+      "breakthroughs_partial": 0.3113888557172951,
+      "citations": 0.1666666666666667,
+      "citations_partial": -0.13528461722846694
+    },
+    "MSFT": {
+      "breakthroughs": 0.5714285714285715,
+      "breakthroughs_partial": 0.39388413909741665,
+      "citations": 0.2380952380952381,
+      "citations_partial": -0.16580913310701834
+    },
+    "MU": {
+      "breakthroughs": 0.2142857142857143,
+      "breakthroughs_partial": -0.04782496878556549,
+      "citations": 0.04761904761904763,
+      "citations_partial": -0.4032465175953577
+    },
+    "QCOM": {
+      "breakthroughs": 0.2142857142857143,
+      "breakthroughs_partial": -0.04782496878556549,
+      "citations": 0.04761904761904763,
+      "citations_partial": -0.4032465175953577
+    },
+    "TXN": {
+      "breakthroughs": 0.19047619047619052,
+      "breakthroughs_partial": -0.1084946812852332,
+      "citations": -0.07142857142857144,
+      "citations_partial": -0.603954397915037
+    }
+  },
+  "promotion": false,
+  "scope": "Cross-period, selected firms. No stock-return inference.",
+  "sources": [
+    "https://www2.census.gov/library/working-papers/2025/adrm/ces/CES-WP-25-21.pdf#page=64",
+    "https://ptacts.uspto.gov/ptacts/public-informations/petitions/1488494/download-documents?artifactId=kduCs86NnqS9v4Dl5U5ySxtEFFbexeUScWJo9pGEKwk3p4-l2frlan8#page=2"
+  ],
+  "spearman": {
+    "breakthroughs": 0.2333333333333333,
+    "breakthroughs_partial": 0.0819206467071969,
+    "citations": 0.0,
+    "citations_partial": -0.31373219136960123
+  }
+}

@@ -1,8 +1,9 @@
 """Restore issuer history under retired tickers without rewriting the source panel.
 
 Each change needs a reviewed corporate notice, the same SEC issuer on the
-current quote series, and adjacent index spells. No mergers, bankruptcies,
-ticker resemblance or interpolated/delisting proceeds. Alias columns retain
+current quote series, and adjacent index spells. When a surviving company changed names during a
+transaction, only its own continuing common shares qualify. Never splice in
+the acquired party or estimate any missing distributions. Alias columns retain
 lookback/exit dates outside membership. Eligibility still uses members_on.
 """
 import numpy as np
@@ -10,6 +11,15 @@ import pandas as pd
 
 # old: next symbol, effective boundary, current quote symbol, CIK, source.
 RENAMES = {
+    # Continuing shareholders only. No RTN -> RTX, LLL -> LHX or Physicians -> DOC.
+    "UTX": ("RTX","2020-04-03","RTX",101829,"https://www.sec.gov/Archives/edgar/data/101829/000010182921000056/rtx-20210930.htm"),
+    "HRS": ("LHX","2019-07-01","LHX",202058,"https://www.sec.gov/Archives/edgar/data/202058/000114036119012139/ex99_1.htm"),
+    "HCP": ("PEAK","2019-11-05","DOC",765880,"https://www.sec.gov/Archives/edgar/data/765880/000104746919006052/a2239989z424b5.htm"),
+    "PEAK": ("DOC","2024-03-04","DOC",765880,"https://www.sec.gov/Archives/edgar/data/765880/000110465924029661/tm247564d1_8k.htm"),
+    # HWM retained the legal issuer. Exclude predecessor AA and the 2020 ARNC spin-off.
+    # https://www.sec.gov/Archives/edgar/data/4281/000119312517062657/d293282d10k.htm
+    # https://www.sec.gov/Archives/edgar/data/4281/000110465920044246/tm2015195d1_ex99-1.htm
+    "ARNC": ("HWM","2020-04-01","HWM",4281,"https://www.sec.gov/Archives/edgar/data/4281/000110465920011945/tm206942d1_ex99-1.htm"),
     "FB": ("META","2022-06-09","META",1326801,"https://investor.atmeta.com/investor-news/press-release-details/2022/Meta-Platforms-Inc.-to-Change-Ticker-Symbol-to-META-on-June-9/default.aspx"),
     "FLT": ("CPAY","2024-03-25","CPAY",1175454,"https://investor.corpay.com/news-releases/news-release-details/fleetcor-announces-rebranding-corpay-0/"),
     "JEC": ("J","2019-12-10","J",52988,"https://invest.jacobs.com/news/investor-news/news-details/2019/Jacobs-Announces-New-NYSE-Stock-Ticker-Symbol-Launching-New-Global-Brand-That-Reflects-Transformation-11-24-2019/default.aspx"),
@@ -29,6 +39,16 @@ RENAMES = {
 }
 
 
+def healthpeak_quotes(closes):
+    """Verify reused DOC by split-basis-invariant year-end price ratio.
+    Issuer proxy statements cite HCP at $27.93 and PEAK at $34.47.
+    https://www.sec.gov/Archives/edgar/data/765880/000120677419000835/hcp_courtesy-pdf.pdf
+    https://www.sec.gov/Archives/edgar/data/765880/000120677420000799/peak_courtesy-pdf.pdf
+    """
+    a,b = closes.reindex(pd.to_datetime(["2018-12-31","2019-12-31"]))
+    return a>0 and b>0 and np.isclose(b/a,34.47/27.93,rtol=.001)
+
+
 def repair(inp):
     """Mutate a phase-3-only Inputs copy, pre-truncated to development dates."""
     idx = inp.prices.index
@@ -43,6 +63,15 @@ def repair(inp):
     gl = members.ticker.eq("GL") & members.start.eq(pd.Timestamp("2019-08-08"))
     if tmk.sum() == gl.sum() == 1:
         members.loc[tmk,"end"] = members.loc[gl,"start"] = pd.Timestamp("2019-08-09")
+    # Apply paired source-calendar corrections only when both exact rows match.
+    fixes = {}
+    for old, new, wrong, opened in [("HRS","LHX","2019-06-01","2019-07-01"),
+                                    ("ARNC","HWM","2020-04-06","2020-04-01")]:
+        left = members.ticker.eq(old) & members.end.eq(pd.Timestamp(wrong))
+        right = members.ticker.eq(new) & members.start.eq(pd.Timestamp(wrong))
+        if left.sum() == right.sum() == 1:
+            members.loc[left,"end"] = members.loc[right,"start"] = pd.Timestamp(opened)
+            fixes[old] = (left,right,opened)
     first = max(idx.min(), pd.Timestamp("2010-01-01"))
     masks = {}
     for r in members.itertuples():
@@ -66,6 +95,9 @@ def repair(inp):
             nxt, boundary, _, _, _ = RENAMES[cur]
             d = pd.Timestamp(boundary)
             spell = members.loc[members.ticker.eq(cur)]
+            if cur == "HRS":
+                # An unrelated earlier membership interval ended in 1999.
+                spell = spell[spell.start.eq(pd.Timestamp("2008-09-22"))]
             if len(spell)!=1 or spell.end.iloc[0]!=d or not (
                 (members.ticker==nxt) & (members.start==d)).any():
                 break
@@ -76,7 +108,8 @@ def repair(inp):
         # BHGE's index spell includes legacy Baker Hughes. The combined
         # issuer only began trading July 3, 2017. Exclude predecessor data.
         # https://www.sec.gov/Archives/edgar/data/1419828/000156459021007869/gs-424b2.htm
-        floor = pd.Timestamp("2017-07-03") if old == "BHGE" else idx.min()
+        floor = pd.Timestamp({"BHGE":"2017-07-03","ARNC":"2016-11-01",
+                              "HRS":"2008-09-22"}.get(old,idx.min()))
         count = observed(source, masks[old] & (idx >= floor))
         if cur != source:
             withheld[old] = "unverified membership transition"
@@ -85,11 +118,16 @@ def repair(inp):
         elif (any(source not in f or not idx.equals(f.index) for f in frames)
               or any(old in f and f[old].notna().any() for f in frames[:3])):
             withheld[old] = "missing source or existing symbol"
+        elif source=="DOC" and not healthpeak_quotes(inp.closes.DOC):
+            withheld[old] = "unverified recycled DOC price history"
         elif not count:
             withheld[old] = "no in-spell quotes"
         else:
             for frame in frames:
                 frame[old] = frame[source].where(idx >= floor)
+            if old in fixes:
+                left,right,opened = fixes[old]
+                inp.membership.loc[left,"end"] = inp.membership.loc[right,"start"] = opened
             if old == "TMK" and tmk.sum() == gl.sum() == 1:
                 inp.membership.loc[tmk,"end"] = "2019-08-09"
                 inp.membership.loc[gl,"start"] = "2019-08-09"
@@ -98,7 +136,7 @@ def repair(inp):
                 data = getattr(inp,key,None)
                 if data is not None and "ticker" in data and not (data.ticker==old).any():
                     extra = data.loc[data.ticker.eq(source)].assign(ticker=old)
-                    if old == "BHGE":
+                    if old in {"BHGE","ARNC"}:
                         if key != "facts" or not {"start","end","filed"} <= set(extra):
                             continue
                         extra = extra[(extra.end >= floor) & (extra.filed >= floor)
@@ -106,9 +144,10 @@ def repair(inp):
                     if not extra.empty:
                         setattr(inp,key,pd.concat([data,extra],ignore_index=True))
             restored[old] = dict(source=source,cik=cik,observations=count)
-            if old == "BHGE":
+            if old in {"BHGE","ARNC"}:
                 restored[old]["partial_since"] = str(floor.date())
     return dict(recovered=len(restored), candidates=len(candidates), symbols=sorted(restored),
                 missing=len(missing)-len(restored), before=len(missing), details=restored,
                 withheld=withheld, unresolved=sorted(set(missing)-restored.keys()),
                 through=str(idx.max().date()), verified_delisting_returns=False)
+
