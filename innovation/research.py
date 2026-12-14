@@ -90,7 +90,7 @@ def main():
         extra[k]=pd.to_datetime(extra[k])
     extra["kind"]="annual"
     plain=supplement[~supplement.tag.isin(EXTRA)].assign(unit="USD")
-    facts=normalize_facts(pd.concat([raw,plain],ignore_index=True),mapping)
+    facts=normalize_facts(pd.concat([raw,plain],ignore_index=True).drop(columns="ticker"),mapping)
     a=annual(pd.concat([facts,extra[facts.columns]],ignore_index=True))
     membership=Path("data/phase2/sp500_membership.csv")
     x=transitions(a,pd.read_csv(membership,keep_default_na=False))
