@@ -186,6 +186,7 @@ if __name__=="__main__":
     search=discover(sample,int(generation.replace("-","")))
     directory=Path("research_search")
     directory.mkdir(exist_ok=True)
+    generation+="-"+hashlib.sha256(Path("phase3/recovery.py").read_bytes()).hexdigest()[:10]
     journal=directory/(generation+".json")
     entry=json.dumps(search,sort_keys=True,allow_nan=False)+"\n"
     if journal.exists() and journal.read_text()!=entry:

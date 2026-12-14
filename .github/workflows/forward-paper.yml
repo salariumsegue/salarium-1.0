@@ -4,6 +4,8 @@ on:
   schedule:
     - cron: "30 18 * * 1-5"
       timezone: "America/New_York"
+    - cron: "45 21 * * 1-5"
+      timezone: "America/New_York"
   workflow_dispatch:
 
 permissions:
@@ -14,7 +16,28 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  calendar:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      due: ${{ steps.monitor.outputs.due }}
+      target: ${{ steps.monitor.outputs.target }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            scripts/paper_calendar.py
+            web/public/data/paper_portfolios.json
+      - id: monitor
+        run: python3 scripts/paper_calendar.py
   refresh:
+    needs: calendar
+    if: needs.calendar.outputs.due == 'true' || github.event_name == 'workflow_dispatch'
+    env:
+      EXPECTED_CLOSE: ${{ needs.calendar.outputs.target }}
     name: Governed paper refresh and release
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -23,6 +46,7 @@ jobs:
       - name: Check out the scheduled branch
         uses: actions/checkout@v4
         with:
+          ref: ${{ github.ref }}
           fetch-depth: 0
           persist-credentials: true
 
@@ -45,7 +69,7 @@ jobs:
           python -m pip install -r requirements.txt -r requirements-dev.txt
 
       - name: Score the latest eligible close
-        run: python scripts/run_forward_paper_snapshot.py --provider yahoo
+        run: python scripts/run_forward_paper_snapshot.py --provider yahoo --as-of "$EXPECTED_CLOSE"
 
       - name: Update the four independent paper accounts
         run: python scripts/run_paper_portfolios.py
@@ -56,7 +80,9 @@ jobs:
         run: python scripts/run_ai_paper_portfolio.py
 
       - name: Reconcile closing values and preserve prior observations
-        run: python scripts/check_paper_history.py
+        run: |
+          python scripts/check_paper_history.py
+          python scripts/paper_calendar.py "$EXPECTED_CLOSE"
 
       - name: Preserve any new rebalance decision
         run: python scripts/export_decision_archive.py --include-working
