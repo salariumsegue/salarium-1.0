@@ -220,7 +220,7 @@ def split_events(split_after: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows, columns=["ticker", "date", "ratio"])
 
 
-def price_features(inp: Inputs, dates: list[pd.Timestamp]) -> dict[pd.Timestamp, pd.DataFrame]:
+def price_features(inp: Inputs, dates: list[pd.Timestamp], *, labels=True) -> dict[pd.Timestamp, pd.DataFrame]:
     px = inp.prices
     rets = px.pct_change(fill_method=None)
     spy = rets.get("SPY")
@@ -242,7 +242,7 @@ def price_features(inp: Inputs, dates: list[pd.Timestamp]) -> dict[pd.Timestamp,
         dollar = (inp.closes.iloc[i - 62:i + 1] * inp.volume.iloc[i - 62:i + 1]).median()
         # Do not invent liquidation proceeds when the exit quote is missing.
         j0, j1 = i + 1, min(i + 22, len(px) - 1)
-        if j0 >= len(px) or j1 - j0 < 21:
+        if not labels or j0 >= len(px) or j1 - j0 < 21:
             fwd = pd.Series(np.nan, index=px.columns)
         else:
             start = px.iloc[j0]
@@ -255,11 +255,11 @@ def price_features(inp: Inputs, dates: list[pd.Timestamp]) -> dict[pd.Timestamp,
 
 
 def build_panel(inp: Inputs, start: str, end: str | None = None, lag_days: int = 0,
-                universe: str = "pit") -> pd.DataFrame:
+                universe: str = "pit", *, labels=True) -> pd.DataFrame:
     """One row per (date, ticker). universe='pit' uses members on each date; 'survivor'
     uses the last membership snapshot on every date, which reproduces survivorship bias."""
     dates = rebalance_dates(inp.prices.index, start, end)
-    pf = price_features(inp, dates)
+    pf = price_features(inp, dates, labels=labels)
     last = pd.to_datetime(inp.membership.start).max()
     survivors = members_on(inp.membership, last)
     rows = []
