@@ -1,0 +1,62 @@
+name: Innovation evidence
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['innovation/*.py', 'tests/test_innovation.py', '.github/workflows/innovation.yml']
+  push:
+    branches: [main]
+    paths: ['innovation/*.py', 'tests/test_innovation.py', '.github/workflows/innovation.yml']
+  schedule:
+    - cron: "15 22 * * 0"
+permissions:
+  contents: read
+concurrency:
+  group: innovation-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  compute:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: |
+          git fetch --depth=1 origin data/phase2-inputs
+          mkdir -p data/phase2
+          git archive FETCH_HEAD inputs | tar -x -C data/phase2
+          python -m phase3.track
+          python -m innovation.collect
+      - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        with:
+          name: innovation
+          path: |
+            innovation/disclosures.json
+  publish:
+    needs: compute
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: innovation
+          path: innovation
+      - run: |
+          git add -f innovation/disclosures.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Archive SEC supplement and innovation evidence"
+          git push origin HEAD:main
