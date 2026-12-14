@@ -177,6 +177,9 @@ def main(argv=None):
     panels = {"pit": with_controls(build_panel(inp, start)),
               "lag": with_controls(build_panel(inp, start, lag_days=protocol["lag_days"])),
               "survivor": with_controls(build_panel(inp, start, universe="survivor"))}
+    from lab.discovery.frontier import enrichment
+    for key in panels:
+        panels[key]=enrichment(panels[key],inp,protocol["lag_days"] if key=="lag" else 0)
     reused = sorted(inp.cik.ticker[(inp.cik.removed) & (inp.cik.cik != "")])
     protocol_run = dict(protocol, reused_tickers=reused)
     ledger = Ledger(a.ledger)
@@ -184,7 +187,7 @@ def main(argv=None):
     lag_history = pool_history(panels["lag"], ledger.registry)
     surv_history = pool_history(panels["survivor"], ledger.registry)
     start_gen = 1 + max((h["generation"] for h in ledger.registry), default=-1)
-    selection = panels["pit"].loc[panels["pit"].exit_date <= pd.Timestamp(protocol["discovery"][1])]
+    selection = panels["pit"].loc[(panels["pit"].date >= pd.Timestamp(protocol["discovery"][0])) & (panels["pit"].exit_date <= pd.Timestamp(protocol["discovery"][1]))]
     pending = [h for h in ledger.registry if h["id"] not in ledger.results]
     if pending:   # registered by an interrupted run: evaluate before proposing anything new
         evaluate(pending, ledger, panels, protocol, protocol_run, history, a.inputs)

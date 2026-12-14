@@ -123,6 +123,10 @@ METRICS: dict[str, Metric] = {m.name: m for m in [
     Metric("rnd_intensity", "investment", +1, "Research and development spending over assets.",
            lambda p: _ratio(p.rnd, p.assets)),
 ]}
+from lab.discovery.frontier import IDEAS, readiness
+for key,(family,description) in IDEAS.items():
+    METRICS[key]=Metric(key,family,1,description,lambda p,k=key:p[k])
+
 CONTROLS = ["size", "mom12_1", "rev1m", "vol60", "beta"]
 
 
@@ -165,8 +169,10 @@ def neutralize(score: pd.Series, panel: pd.DataFrame, controls: list[str]) -> pd
 
 def available_metrics(panel: pd.DataFrame) -> set[str]:
     """Metrics whose inputs exist in this panel."""
-    ok = set()
+    ok = {k for k,n in readiness(panel).items() if n>=12}
     for name, m in METRICS.items():
+        if name in IDEAS:
+            continue
         try:
             m.fn(panel.head(200))
             ok.add(name)

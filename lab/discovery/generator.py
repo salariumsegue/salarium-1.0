@@ -76,6 +76,12 @@ def propose(registry: list[dict], results: dict[str, dict], generation: int, bud
             add(spec, name, why)
         return new
 
+    if generation>=5 and available is not None:
+        from lab.discovery.frontier import IDEAS
+        for key,(family,why) in IDEAS.items():
+            add(dict(kind="single",metric=key,sign=1),None,why,
+                role="Innovation researcher" if family in ("agents","innovation") else "Fundamental Analyst",
+                reason="generation_5")
     # Quant Researcher: respond to the adversary's stated reasons, best evidence first.
     evaluated = [h for h in registry if h["id"] in results and results[h["id"]].get("t") is not None]
     evaluated.sort(key=lambda h: -results[h["id"]]["t"])
