@@ -838,6 +838,7 @@
     "data/phase2/inputs/cik_map.csv": "3d56fab70f4ada3b8058577fcbda7331eb8f84eaab61746f81a516442e3a62fd",
     "data/phase2/inputs/sec_facts.csv.gz": "0ce61107608fe9a898090d044903145f1300a2623fc88133d6a1dd62f1930ea6",
     "data/phase2/sp500_membership.csv": "33d0f8f43e6353b5e8406bde0d0c8073e9f8266fc0d12df32596860c3d440f7b",
+    "innovation/citations.py": "a5d24059348934f8e274a79ee5738e847e5a3ab2de40e8fa668ad1c569d1f88d",
     "innovation/collect.py": "ec2573a47cb8a085f0256cf57f8b8d5dff7700c7558395ad688e364001073251",
     "innovation/disclosures.json": "47166b694bbf81a06de2b3d9703fa9a45b0b5c525e6056b15d5563f41523fe95",
     "innovation/mechanisms.py": "760fdfcf9d263d4ecb96e36eb4fdb74b4957abe3f040284fec59210a1b8f3cb5",
