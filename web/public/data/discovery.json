@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T04:30:12+00:00",
+ "generated": "2026-12-19T16:49:21+00:00",
  "protocol": {
   "version": "discovery-1",
   "registered": "2026-12-13",
@@ -19,8 +19,8 @@
   "promotion": "None. A holdout pass makes a shadow candidate only; it needs 12 months of forward paper evidence and human approval."
  },
  "protocol_hash": "381035de10a53cf278a9e66b4994129673159be6606e75308b2284d2b95e9c53",
- "trials": 36,
- "critical_t": 3.197,
+ "trials": 46,
+ "critical_t": 3.267,
  "holdout_openings": 0,
  "generations": [
   {
@@ -62,20 +62,28 @@
    "best_t_to_date": 2.767,
    "survived": 0,
    "critical_t": 3.197
+  },
+  {
+   "generation": 5,
+   "tested": 10,
+   "best_t": 0.861,
+   "best_t_to_date": 2.767,
+   "survived": 0,
+   "critical_t": 3.267
   }
  ],
  "rejection_reasons": {
-  "multiple_testing": 36,
-  "placebo": 35,
-  "signal": 32,
-  "leave_one_year_out": 32,
-  "factor_controls": 32,
-  "costs_25bps": 31,
-  "costs_50bps": 31,
-  "survivorship": 8,
-  "ticker_mapping": 6,
-  "filing_delay": 6,
-  "coverage": 5
+  "multiple_testing": 46,
+  "placebo": 45,
+  "signal": 42,
+  "leave_one_year_out": 42,
+  "factor_controls": 42,
+  "costs_25bps": 41,
+  "costs_50bps": 41,
+  "coverage": 15,
+  "survivorship": 10,
+  "filing_delay": 9,
+  "ticker_mapping": 7
  },
  "promoted": 0,
  "hypotheses": [
@@ -4521,22 +4529,1242 @@
    ],
    "status": "rejected",
    "holdout": null
+  },
+  {
+   "id": "a5039b357b0b",
+   "name": "High industry rd productivity",
+   "generation": 5,
+   "parent": null,
+   "role": "Innovation researcher",
+   "rationale": "Gross profit change per prior R&D dollar relative to industry peers.",
+   "trigger": "generation_5",
+   "family": [
+    "innovation"
+   ],
+   "spec": {
+    "kind": "single",
+    "metric": "industry_rd_productivity",
+    "sign": 1
+   },
+   "ic": -0.01197,
+   "t": -0.893,
+   "months": 87,
+   "coverage": 0.131,
+   "ic_by_year": {
+    "2012": -0.06798,
+    "2013": -0.00369,
+    "2014": -0.02162,
+    "2015": -0.02183,
+    "2016": -0.03147,
+    "2017": 0.03235,
+    "2018": -0.03144,
+    "2019": 0.02311
+   },
+   "attacks": [
+    {
+     "name": "coverage",
+     "passed": false,
+     "value": 0.1314,
+     "threshold": ">= 0.50",
+     "detail": "Share of point-in-time members with a usable value"
+    },
+    {
+     "name": "signal",
+     "passed": false,
+     "value": -0.8934,
+     "threshold": ">= 2.0",
+     "detail": "Newey-West t of mean monthly rank IC (-0.0120) over 87 months"
+    },
+    {
+     "name": "multiple_testing",
+     "passed": false,
+     "value": -0.8934,
+     "threshold": ">= 3.27",
+     "detail": "Bonferroni across all 46 hypotheses tried so far, floor 3.0"
+    },
+    {
+     "name": "placebo",
+     "passed": false,
+     "value": 0.6567,
+     "threshold": "<= 0.05",
+     "detail": "Share of 200 month-shuffled placebos at least as strong"
+    },
+    {
+     "name": "leave_one_year_out",
+     "passed": false,
+     "value": 0.61,
+     "threshold": ">= 1.5 and no year > 50% of IC",
+     "detail": "Weakest t with one year removed; largest single-year share 36%"
+    },
+    {
+     "name": "factor_controls",
+     "passed": false,
+     "value": 0.1903,
+     "threshold": "t >= 2.0 and >= 50% of IC kept",
+     "detail": "After removing size, 12-1 momentum, 1-month reversal, volatility and beta; kept -22%"
+    },
+    {
+     "name": "filing_delay",
+     "passed": true,
+     "value": 0.3414,
+     "threshold": ">= 0.33",
+     "detail": "IC with filings delayed 90 more days, as a share of the original"
+    },
+    {
+     "name": "costs_25bps",
+     "passed": false,
+     "value": -1.8151,
+     "threshold": "t >= 1.0",
+     "detail": "Top-minus-bottom quintile, 25 bps per unit turnover; mean -0.0047 a month"
+    },
+    {
+     "name": "costs_50bps",
+     "passed": false,
+     "value": -2.2014,
+     "threshold": "t >= 1.0",
+     "detail": "Top-minus-bottom quintile, 50 bps per unit turnover; mean -0.0057 a month"
+    },
+    {
+     "name": "survivorship",
+     "passed": false,
+     "value": 0.0188,
+     "threshold": "<= 0.01",
+     "detail": "IC on today's members minus IC on point-in-time members (+0.0068 vs -0.0120)"
+    },
+    {
+     "name": "ticker_mapping",
+     "passed": true,
+     "value": -0.0009,
+     "threshold": "same sign",
+     "detail": "IC without removed members whose filings were matched by current ticker"
+    }
+   ],
+   "failed": [
+    "coverage",
+    "signal",
+    "multiple_testing",
+    "placebo",
+    "leave_one_year_out",
+    "factor_controls",
+    "costs_25bps",
+    "costs_50bps",
+    "survivorship"
+   ],
+   "status": "rejected",
+   "holdout": null
+  },
+  {
+   "id": "f4c49833fbd8",
+   "name": "High industry rd value",
+   "generation": 5,
+   "parent": null,
+   "role": "Innovation researcher",
+   "rationale": "Industry-relative R&D productivity combined with gross profit yield.",
+   "trigger": "generation_5",
+   "family": [
+    "innovation"
+   ],
+   "spec": {
+    "kind": "single",
+    "metric": "industry_rd_value",
+    "sign": 1
+   },
+   "ic": -0.0179,
+   "t": -1.166,
+   "months": 85,
+   "coverage": 0.124,
+   "ic_by_year": {
+    "2012": 0.00439,
+    "2013": 0.05205,
+    "2014": -0.02536,
+    "2015": -0.05166,
+    "2016": -0.00614,
+    "2017": -0.04052,
+    "2018": -0.02877,
+    "2019": -0.033
+   },
+   "attacks": [
+    {
+     "name": "coverage",
+     "passed": false,
+     "value": 0.124,
+     "threshold": ">= 0.50",
+     "detail": "Share of point-in-time members with a usable value"
+    },
+    {
+     "name": "signal",
+     "passed": false,
+     "value": -1.1656,
+     "threshold": ">= 2.0",
+     "detail": "Newey-West t of mean monthly rank IC (-0.0179) over 85 months"
+    },
+    {
+     "name": "multiple_testing",
+     "passed": false,
+     "value": -1.1656,
+     "threshold": ">= 3.27",
+     "detail": "Bonferroni across all 46 hypotheses tried so far, floor 3.0"
+    },
+    {
+     "name": "placebo",
+     "passed": false,
+     "value": 0.6517,
+     "threshold": "<= 0.05",
+     "detail": "Share of 200 month-shuffled placebos at least as strong"
+    },
+    {
+     "name": "leave_one_year_out",
+     "passed": false,
+     "value": 0.7268,
+     "threshold": ">= 1.5 and no year > 50% of IC",
+     "detail": "Weakest t with one year removed; largest single-year share 41%"
+    },
+    {
+     "name": "factor_controls",
+     "passed": false,
+     "value": -0.5674,
+     "threshold": "t >= 2.0 and >= 50% of IC kept",
+     "detail": "After removing size, 12-1 momentum, 1-month reversal, volatility and beta; kept 47%"
+    },
+    {
+     "name": "filing_delay",
+     "passed": false,
+     "value": -0.1579,
+     "threshold": ">= 0.33",
+     "detail": "IC with filings delayed 90 more days, as a share of the original"
+    },
+    {
+     "name": "costs_25bps",
+     "passed": false,
+     "value": -2.0387,
+     "threshold": "t >= 1.0",
+     "detail": "Top-minus-bottom quintile, 25 bps per unit turnover; mean -0.0056 a month"
+    },
+    {
+     "name": "costs_50bps",
+     "passed": false,
+     "value": -2.6326,
+     "threshold": "t >= 1.0",
+     "detail": "Top-minus-bottom quintile, 50 bps per unit turnover; mean -0.0073 a month"
+    },
+    {
+     "name": "survivorship",
+     "passed": true,
+     "value": 0.0069,
+     "threshold": "<= 0.01",
+     "detail": "IC on today's members minus IC on point-in-time members (-0.0110 vs -0.0179)"
+    },
+    {
+     "name": "ticker_mapping",
+     "passed": true,
+     "value": -0.0171,
+     "threshold": "same sign",
+     "detail": "IC without removed members whose filings were matched by current ticker"
+    }
+   ],
+   "failed": [
+    "coverage",
+    "signal",
+    "multiple_testing",
+    "placebo",
+    "leave_one_year_out",
+    "factor_controls",
+    "filing_delay",
+    "costs_25bps",
+    "costs_50bps"
+   ],
+   "status": "rejected",
+   "holdout": null
+  },
+  {
+   "id": "ea3db13a4a84",
+   "name": "High industry gross yield",
+   "generation": 5,
+   "parent": null,
+   "role": "Fundamental Analyst",
+   "rationale": "Gross profit per market dollar relative to industry peers.",
+   "trigger": "generation_5",
+   "family": [
+    "valuation"
+   ],
+   "spec": {
+    "kind": "single",
+    "metric": "industry_gross_yield",
+    "sign": 1
+   },
+   "ic": -0.01132,
+   "t": -0.694,
+   "months": 94,
+   "coverage": 0.199,
+   "ic_by_year": {
+    "2012": 0.02897,
+    "2013": 0.04818,
+    "2014": 0.02215,
+    "2015": -0.05898,
+    "2016": 0.03913,
+    "2017": -0.09562,
+    "2018": -0.03067,
+    "2019": -0.05022
+   },
+   "attacks": [
+    {
+     "name": "coverage",
+     "passed": false,
+     "value": 0.1987,
+     "threshold": ">= 0.50",
+     "detail": "Share of point-in-time members with a usable value"
+    },
+    {
+     "name": "signal",
+     "passed": false,
+     "value": -0.6939,
+     "threshold": ">= 2.0",
+     "detail": "Newey-West t of mean monthly rank IC (-0.0113) over 94 months"
+    },
+    {
+     "name": "multiple_testing",
+     "passed": false,
+     "value": -0.6939,
+     "threshold": ">= 3.27",
+     "detail": "Bonferroni across all 46 hypotheses tried so far, floor 3.0"
+    },
+    {
+     "name": "placebo",
+     "passed": false,
+     "value": 0.9254,
+     "threshold": "<= 0.05",
+     "detail": "Share of 200 month-shuffled placebos at least as strong"
+    },
+    {
+     "name": "leave_one_year_out",
+     "passed": false,
+     "value": -0.0647,
+     "threshold": ">= 1.5 and no year > 50% of IC",
+     "detail": "Weakest t with one year removed; largest single-year share 108%"
+    },
+    {
+     "name": "factor_controls",
+     "passed": false,
+     "value": -0.5461,
+     "threshold": "t >= 2.0 and >= 50% of IC kept",
+     "detail": "After removing size, 12-1 momentum, 1-month reversal, volatility and beta; kept 63%"
+    },
+    {
+     "name": "filing_delay",
+     "passed": false,
+     "value": -0.1278,
+     "threshold": ">= 0.33",
+     "detail": "IC with filings delayed 90 more days, as a share of the original"
+    },
+    {
+     "name": "costs_25bps",
+     "passed": false,
+     "value": -0.8359,
+     "threshold": "t >= 1.0",
+     "detail": "Top-minus-bottom quintile, 25 bps per unit turnover; mean -0.0027 a month"
+    },
+    {
+     "name": "costs_50bps",
+     "passed": false,
+     "value": -1.2053,
+     "threshold": "t >= 1.0",
+     "detail": "Top-minus-bottom quintile, 50 bps per unit turnover; mean -0.0039 a month"
+    },
+    {
+     "name": "survivorship",
+     "passed": true,
+     "value": -0.0062,
+     "threshold": "<= 0.01",
+     "detail": "IC on today's members minus IC on point-in-time members (-0.0175 vs -0.0113)"
+    },
+    {
+     "name": "ticker_mapping",
+     "passed": true,
+     "value": -0.0067,
+     "threshold": "same sign",
+     "detail": "IC without removed members whose filings were matched by current ticker"
+    }
+   ],
+   "failed": [
+    "coverage",
+    "signal",
+    "multiple_testing",
+    "placebo",
+    "leave_one_year_out",
+    "factor_controls",
+    "filing_delay",
+    "costs_25bps",
+    "costs_50bps"
+   ],
+   "status": "rejected",
+   "holdout": null
+  },
+  {
+   "id": "970891c5041a",
+   "name": "High research growth",
+   "generation": 5,
+   "parent": null,
+   "role": "Innovation researcher",
+   "rationale": "Sales growth path using the training direction available at each date.",
+   "trigger": "generation_5",
+   "family": [
+    "agents"
+   ],
+   "spec": {
+    "kind": "single",
+    "metric": "research_growth",
+    "sign": 1
+   },
+   "ic": 0.02082,
+   "t": 0.861,
+   "months": 64,
+   "coverage": 0.095,
+   "ic_by_year": {
+    "2014": -0.03979,
+    "2015": -0.09993,
+    "2016": 0.12152,
+    "2017": 0.07522,
+    "2018": -0.00263,
+    "2019": 0.0441
+   },
+   "attacks": [
+    {
+     "name": "coverage",
+     "passed": false,
+     "value": 0.095,
+     "threshold": ">= 0.50",
+     "detail": "Share of point-in-time members with a usable value"
+    },
+    {
+     "name": "signal",
+     "passed": false,
+     "value": 0.8611,
+     "threshold": ">= 2.0",
+     "detail": "Newey-West t of mean monthly rank IC (+0.0208) over 64 months"
+    },
+    {
+     "name": "multiple_testing",
+     "passed": false,
+     "value": 0.8611,
+     "threshold": ">= 3.27",
+     "detail": "Bonferroni across all 46 hypotheses tried so far, floor 3.0"
+    },
+    {
+     "name": "placebo",
+     "passed": false,
+     "value": 0.6567,
+     "threshold": "<= 0.05",
+     "detail": "Share of 200 month-shuffled placebos at least as strong"
+    },
+    {
+     "name": "leave_one_year_out",
+     "passed": false,
+     "value": -0.0956,
+     "threshold": ">= 1.5 and no year > 50% of IC",
+     "detail": "Weakest t with one year removed; largest single-year share 109%"
+    },
+    {
+     "name": "factor_controls",
+     "passed": false,
+     "value": 1.1914,
+     "threshold": "t >= 2.0 and >= 50% of IC kept",
+     "detail": "After removing size, 12-1 momentum, 1-month reversal, volatility and beta; kept 96%"
+    },
+    {
+     "name": "filing_delay",
+     "passed": true,
+     "value": 0.8122,
+     "threshold": ">= 0.33",
+     "detail": "IC with filings delayed 90 more days, as a share of the original"
+    },
+    {
+     "name": "costs_25bps",
+     "passed": false,
+     "value": 0.7318,
+     "threshold": "t >= 1.0",
+     "detail": "Top-minus-bottom quintile, 25 bps per unit turnover; mean +0.0033 a month"
+    },
+    {
+     "name": "costs_50bps",
+     "passed": false,
+     "value": 0.5865,
+     "threshold": "t >= 1.0",
+     "detail": "Top-minus-bottom quintile, 50 bps per unit turnover; mean +0.0027 a month"
+    },
+    {
+     "name": "survivorship",
+     "passed": true,
+     "value": -0.0013,
+     "threshold": "<= 0.01",
+     "detail": "IC on today's members minus IC on point-in-time members (+0.0195 vs +0.0208)"
+    },
+    {
+     "name": "ticker_mapping",
+     "passed": true,
+     "value": 0.0128,
+     "threshold": "same sign",
+     "detail": "IC without removed members whose filings were matched by current ticker"
+    }
+   ],
+   "failed": [
+    "coverage",
+    "signal",
+    "multiple_testing",
+    "placebo",
+    "leave_one_year_out",
+    "factor_controls",
+    "costs_25bps",
+    "costs_50bps"
+   ],
+   "status": "rejected",
+   "holdout": null
+  },
+  {
+   "id": "7e6d2d1ac690",
+   "name": "High research margin change",
+   "generation": 5,
+   "parent": null,
+   "role": "Innovation researcher",
+   "rationale": "Operating margin path using the training direction available at each date.",
+   "trigger": "generation_5",
+   "family": [
+    "agents"
+   ],
+   "spec": {
+    "kind": "single",
+    "metric": "research_margin_change",
+    "sign": 1
+   },
+   "ic": -0.00079,
+   "t": -0.054,
+   "months": 64,
+   "coverage": 0.262,
+   "ic_by_year": {
+    "2014": 0.06367,
+    "2015": 0.0245,
+    "2016": 0.01922,
+    "2017": -0.0153,
+    "2018": -0.01385,
+    "2019": -0.06076
+   },
+   "attacks": [
+    {
+     "name": "coverage",
+     "passed": false,
+     "value": 0.2617,
+     "threshold": ">= 0.50",
+     "detail": "Share of point-in-time members with a usable value"
+    },
+    {
+     "name": "signal",
+     "passed": false,
+     "value": -0.0545,
+     "threshold": ">= 2.0",
+     "detail": "Newey-West t of mean monthly rank IC (-0.0008) over 64 months"
+    },
+    {
+     "name": "multiple_testing",
+     "passed": false,
+     "value": -0.0545,
+     "threshold": ">= 3.27",
+     "detail": "Bonferroni across all 46 hypotheses tried so far, floor 3.0"
+    },
+    {
+     "name": "placebo",
+     "passed": false,
+     "value": 0.99,
+     "threshold": "<= 0.05",
+     "detail": "Share of 200 month-shuffled placebos at least as strong"
+    },
+    {
+     "name": "leave_one_year_out",
+     "passed": false,
+     "value": -0.6539,
+     "threshold": ">= 1.5 and no year > 50% of IC",
+     "detail": "Weakest t with one year removed; largest single-year share 1195%"
+    },
+    {
+     "name": "factor_controls",
+     "passed": false,
+     "value": 0.1204,
+     "threshold": "t >= 2.0 and >= 50% of IC kept",
+     "detail": "After removing size, 12-1 momentum, 1-month reversal, volatility and beta; kept -193%"
+    },
+    {
+     "name": "filing_delay",
+     "passed": true,
+     "value": 17.6124,
+     "threshold": ">= 0.33",
+     "detail": "IC with filings delayed 90 more days, as a share of the original"
+    },
+    {
+     "name": "costs_25bps",
+     "passed": false,
+     "value": 0.3647,
+     "threshold": "t >= 1.0",
+     "detail": "Top-minus-bottom quintile, 25 bps per unit turnover; mean +0.0010 a month"
+    },
+    {
+     "name": "costs_50bps",
+     "passed": false,
+     "value": 0.1251,
+     "threshold": "t >= 1.0",
+     "detail": "Top-minus-bottom quintile, 50 bps per unit turnover; mean +0.0004 a month"
+    },
+    {
+     "name": "survivorship",
+     "passed": false,
+     "value": 0.0174,
+     "threshold": "<= 0.01",
+     "detail": "IC on today's members minus IC on point-in-time members (+0.0166 vs -0.0008)"
+    },
+    {
+     "name": "ticker_mapping",
+     "passed": false,
+     "value": 0.0144,
+     "threshold": "same sign",
+     "detail": "IC without removed members whose filings were matched by current ticker"
+    }
+   ],
+   "failed": [
+    "coverage",
+    "signal",
+    "multiple_testing",
+    "placebo",
+    "leave_one_year_out",
+    "factor_controls",
+    "costs_25bps",
+    "costs_50bps",
+    "survivorship",
+    "ticker_mapping"
+   ],
+   "status": "rejected",
+   "holdout": null
+  },
+  {
+   "id": "20777fad0f4d",
+   "name": "High research cash change",
+   "generation": 5,
+   "parent": null,
+   "role": "Innovation researcher",
+   "rationale": "Cash conversion path using the training direction available at each date.",
+   "trigger": "generation_5",
+   "family": [
+    "agents"
+   ],
+   "spec": {
+    "kind": "single",
+    "metric": "research_cash_change",
+    "sign": 1
+   },
+   "ic": 0.0023,
+   "t": 0.144,
+   "months": 64,
+   "coverage": 0.339,
+   "ic_by_year": {
+    "2014": 0.08526,
+    "2015": 0.04836,
+    "2016": -0.01754,
+    "2017": 0.00727,
+    "2018": -0.04569,
+    "2019": -0.02733
+   },
+   "attacks": [
+    {
+     "name": "coverage",
+     "passed": false,
+     "value": 0.3387,
+     "threshold": ">= 0.50",
+     "detail": "Share of point-in-time members with a usable value"
+    },
+    {
+     "name": "signal",
+     "passed": false,
+     "value": 0.144,
+     "threshold": ">= 2.0",
+     "detail": "Newey-West t of mean monthly rank IC (+0.0023) over 64 months"
+    },
+    {
+     "name": "multiple_testing",
+     "passed": false,
+     "value": 0.144,
+     "threshold": ">= 3.27",
+     "detail": "Bonferroni across all 46 hypotheses tried so far, floor 3.0"
+    },
+    {
+     "name": "placebo",
+     "passed": false,
+     "value": 0.9005,
+     "threshold": "<= 0.05",
+     "detail": "Share of 200 month-shuffled placebos at least as strong"
+    },
+    {
+     "name": "leave_one_year_out",
+     "passed": false,
+     "value": -0.4538,
+     "threshold": ">= 1.5 and no year > 50% of IC",
+     "detail": "Weakest t with one year removed; largest single-year share 395%"
+    },
+    {
+     "name": "factor_controls",
+     "passed": false,
+     "value": -0.0187,
+     "threshold": "t >= 2.0 and >= 50% of IC kept",
+     "detail": "After removing size, 12-1 momentum, 1-month reversal, volatility and beta; kept -12%"
+    },
+    {
+     "name": "filing_delay",
+     "passed": true,
+     "value": 0.559,
+     "threshold": ">= 0.33",
+     "detail": "IC with filings delayed 90 more days, as a share of the original"
+    },
+    {
+     "name": "costs_25bps",
+     "passed": false,
+     "value": -0.0314,
+     "threshold": "t >= 1.0",
+     "detail": "Top-minus-bottom quintile, 25 bps per unit turnover; mean -0.0001 a month"
+    },
+    {
+     "name": "costs_50bps",
+     "passed": false,
+     "value": -0.2248,
+     "threshold": "t >= 1.0",
+     "detail": "Top-minus-bottom quintile, 50 bps per unit turnover; mean -0.0006 a month"
+    },
+    {
+     "name": "survivorship",
+     "passed": true,
+     "value": 0.0081,
+     "threshold": "<= 0.01",
+     "detail": "IC on today's members minus IC on point-in-time members (+0.0104 vs +0.0023)"
+    },
+    {
+     "name": "ticker_mapping",
+     "passed": true,
+     "value": 0.0123,
+     "threshold": "same sign",
+     "detail": "IC without removed members whose filings were matched by current ticker"
+    }
+   ],
+   "failed": [
+    "coverage",
+    "signal",
+    "multiple_testing",
+    "placebo",
+    "leave_one_year_out",
+    "factor_controls",
+    "costs_25bps",
+    "costs_50bps"
+   ],
+   "status": "rejected",
+   "holdout": null
+  },
+  {
+   "id": "efd69be19c2c",
+   "name": "High cash backing",
+   "generation": 5,
+   "parent": null,
+   "role": "Fundamental Analyst",
+   "rationale": "Operating cash generation relative to gross profit.",
+   "trigger": "generation_5",
+   "family": [
+    "quality"
+   ],
+   "spec": {
+    "kind": "single",
+    "metric": "cash_backing",
+    "sign": 1
+   },
+   "ic": -0.00036,
+   "t": -0.021,
+   "months": 94,
+   "coverage": 0.271,
+   "ic_by_year": {
+    "2012": -0.07507,
+    "2013": 0.0262,
+    "2014": -0.04522,
+    "2015": -0.06351,
+    "2016": 0.12328,
+    "2017": 0.04666,
+    "2018": -0.04218,
+    "2019": 0.03237
+   },
+   "attacks": [
+    {
+     "name": "coverage",
+     "passed": false,
+     "value": 0.2713,
+     "threshold": ">= 0.50",
+     "detail": "Share of point-in-time members with a usable value"
+    },
+    {
+     "name": "signal",
+     "passed": false,
+     "value": -0.0212,
+     "threshold": ">= 2.0",
+     "detail": "Newey-West t of mean monthly rank IC (-0.0004) over 94 months"
+    },
+    {
+     "name": "multiple_testing",
+     "passed": false,
+     "value": -0.0212,
+     "threshold": ">= 3.27",
+     "detail": "Bonferroni across all 46 hypotheses tried so far, floor 3.0"
+    },
+    {
+     "name": "placebo",
+     "passed": false,
+     "value": 0.995,
+     "threshold": "<= 0.05",
+     "detail": "Share of 200 month-shuffled placebos at least as strong"
+    },
+    {
+     "name": "leave_one_year_out",
+     "passed": false,
+     "value": -0.5681,
+     "threshold": ">= 1.5 and no year > 50% of IC",
+     "detail": "Weakest t with one year removed; largest single-year share 2632%"
+    },
+    {
+     "name": "factor_controls",
+     "passed": false,
+     "value": -0.6542,
+     "threshold": "t >= 2.0 and >= 50% of IC kept",
+     "detail": "After removing size, 12-1 momentum, 1-month reversal, volatility and beta; kept 2645%"
+    },
+    {
+     "name": "filing_delay",
+     "passed": true,
+     "value": 9.8231,
+     "threshold": ">= 0.33",
+     "detail": "IC with filings delayed 90 more days, as a share of the original"
+    },
+    {
+     "name": "costs_25bps",
+     "passed": false,
+     "value": 0.6751,
+     "threshold": "t >= 1.0",
+     "detail": "Top-minus-bottom quintile, 25 bps per unit turnover; mean +0.0024 a month"
+    },
+    {
+     "name": "costs_50bps",
+     "passed": false,
+     "value": 0.5255,
+     "threshold": "t >= 1.0",
+     "detail": "Top-minus-bottom quintile, 50 bps per unit turnover; mean +0.0019 a month"
+    },
+    {
+     "name": "survivorship",
+     "passed": true,
+     "value": -0.0132,
+     "threshold": "<= 0.01",
+     "detail": "IC on today's members minus IC on point-in-time members (-0.0135 vs -0.0004)"
+    },
+    {
+     "name": "ticker_mapping",
+     "passed": true,
+     "value": -0.0074,
+     "threshold": "same sign",
+     "detail": "IC without removed members whose filings were matched by current ticker"
+    }
+   ],
+   "failed": [
+    "coverage",
+    "signal",
+    "multiple_testing",
+    "placebo",
+    "leave_one_year_out",
+    "factor_controls",
+    "costs_25bps",
+    "costs_50bps"
+   ],
+   "status": "rejected",
+   "holdout": null
+  },
+  {
+   "id": "39118f9a8abd",
+   "name": "High reinvestment surplus",
+   "generation": 5,
+   "parent": null,
+   "role": "Fundamental Analyst",
+   "rationale": "Cash left after capital expenditure relative to revenue.",
+   "trigger": "generation_5",
+   "family": [
+    "capital"
+   ],
+   "spec": {
+    "kind": "single",
+    "metric": "reinvestment_surplus",
+    "sign": 1
+   },
+   "ic": 0.00738,
+   "t": 0.683,
+   "months": 94,
+   "coverage": 0.411,
+   "ic_by_year": {
+    "2012": -0.02214,
+    "2013": -0.00581,
+    "2014": -0.02918,
+    "2015": 0.01459,
+    "2016": 0.00833,
+    "2017": 0.05533,
+    "2018": -0.00762,
+    "2019": 0.05317
+   },
+   "attacks": [
+    {
+     "name": "coverage",
+     "passed": false,
+     "value": 0.4109,
+     "threshold": ">= 0.50",
+     "detail": "Share of point-in-time members with a usable value"
+    },
+    {
+     "name": "signal",
+     "passed": false,
+     "value": 0.6828,
+     "threshold": ">= 2.0",
+     "detail": "Newey-West t of mean monthly rank IC (+0.0074) over 94 months"
+    },
+    {
+     "name": "multiple_testing",
+     "passed": false,
+     "value": 0.6828,
+     "threshold": ">= 3.27",
+     "detail": "Bonferroni across all 46 hypotheses tried so far, floor 3.0"
+    },
+    {
+     "name": "placebo",
+     "passed": false,
+     "value": 0.8657,
+     "threshold": "<= 0.05",
+     "detail": "Share of 200 month-shuffled placebos at least as strong"
+    },
+    {
+     "name": "leave_one_year_out",
+     "passed": false,
+     "value": 0.0308,
+     "threshold": ">= 1.5 and no year > 50% of IC",
+     "detail": "Weakest t with one year removed; largest single-year share 96%"
+    },
+    {
+     "name": "factor_controls",
+     "passed": false,
+     "value": -0.0328,
+     "threshold": "t >= 2.0 and >= 50% of IC kept",
+     "detail": "After removing size, 12-1 momentum, 1-month reversal, volatility and beta; kept -4%"
+    },
+    {
+     "name": "filing_delay",
+     "passed": false,
+     "value": 0.0537,
+     "threshold": ">= 0.33",
+     "detail": "IC with filings delayed 90 more days, as a share of the original"
+    },
+    {
+     "name": "costs_25bps",
+     "passed": false,
+     "value": 0.5881,
+     "threshold": "t >= 1.0",
+     "detail": "Top-minus-bottom quintile, 25 bps per unit turnover; mean +0.0011 a month"
+    },
+    {
+     "name": "costs_50bps",
+     "passed": false,
+     "value": 0.3428,
+     "threshold": "t >= 1.0",
+     "detail": "Top-minus-bottom quintile, 50 bps per unit turnover; mean +0.0007 a month"
+    },
+    {
+     "name": "survivorship",
+     "passed": true,
+     "value": -0.0028,
+     "threshold": "<= 0.01",
+     "detail": "IC on today's members minus IC on point-in-time members (+0.0045 vs +0.0074)"
+    },
+    {
+     "name": "ticker_mapping",
+     "passed": true,
+     "value": 0.0057,
+     "threshold": "same sign",
+     "detail": "IC without removed members whose filings were matched by current ticker"
+    }
+   ],
+   "failed": [
+    "coverage",
+    "signal",
+    "multiple_testing",
+    "placebo",
+    "leave_one_year_out",
+    "factor_controls",
+    "filing_delay",
+    "costs_25bps",
+    "costs_50bps"
+   ],
+   "status": "rejected",
+   "holdout": null
+  },
+  {
+   "id": "5b6f66ac8e17",
+   "name": "High operating leverage",
+   "generation": 5,
+   "parent": null,
+   "role": "Fundamental Analyst",
+   "rationale": "Change in operating profit less prior margin times sales growth in dollars, scaled by prior sales.",
+   "trigger": "generation_5",
+   "family": [
+    "operations"
+   ],
+   "spec": {
+    "kind": "single",
+    "metric": "operating_leverage",
+    "sign": 1
+   },
+   "ic": -0.0139,
+   "t": -1.635,
+   "months": 94,
+   "coverage": 0.445,
+   "ic_by_year": {
+    "2012": -0.02143,
+    "2013": -0.04864,
+    "2014": -0.01241,
+    "2015": -0.02467,
+    "2016": -0.01524,
+    "2017": 0.00902,
+    "2018": -0.01376,
+    "2019": 0.02188
+   },
+   "attacks": [
+    {
+     "name": "coverage",
+     "passed": false,
+     "value": 0.4446,
+     "threshold": ">= 0.50",
+     "detail": "Share of point-in-time members with a usable value"
+    },
+    {
+     "name": "signal",
+     "passed": false,
+     "value": -1.635,
+     "threshold": ">= 2.0",
+     "detail": "Newey-West t of mean monthly rank IC (-0.0139) over 94 months"
+    },
+    {
+     "name": "multiple_testing",
+     "passed": false,
+     "value": -1.635,
+     "threshold": ">= 3.27",
+     "detail": "Bonferroni across all 46 hypotheses tried so far, floor 3.0"
+    },
+    {
+     "name": "placebo",
+     "passed": false,
+     "value": 0.2836,
+     "threshold": "<= 0.05",
+     "detail": "Share of 200 month-shuffled placebos at least as strong"
+    },
+    {
+     "name": "leave_one_year_out",
+     "passed": false,
+     "value": 1.0085,
+     "threshold": ">= 1.5 and no year > 50% of IC",
+     "detail": "Weakest t with one year removed; largest single-year share 45%"
+    },
+    {
+     "name": "factor_controls",
+     "passed": false,
+     "value": -1.6487,
+     "threshold": "t >= 2.0 and >= 50% of IC kept",
+     "detail": "After removing size, 12-1 momentum, 1-month reversal, volatility and beta; kept 100%"
+    },
+    {
+     "name": "filing_delay",
+     "passed": true,
+     "value": 0.6378,
+     "threshold": ">= 0.33",
+     "detail": "IC with filings delayed 90 more days, as a share of the original"
+    },
+    {
+     "name": "costs_25bps",
+     "passed": false,
+     "value": -3.0343,
+     "threshold": "t >= 1.0",
+     "detail": "Top-minus-bottom quintile, 25 bps per unit turnover; mean -0.0052 a month"
+    },
+    {
+     "name": "costs_50bps",
+     "passed": false,
+     "value": -3.5416,
+     "threshold": "t >= 1.0",
+     "detail": "Top-minus-bottom quintile, 50 bps per unit turnover; mean -0.0061 a month"
+    },
+    {
+     "name": "survivorship",
+     "passed": true,
+     "value": 0.0051,
+     "threshold": "<= 0.01",
+     "detail": "IC on today's members minus IC on point-in-time members (-0.0088 vs -0.0139)"
+    },
+    {
+     "name": "ticker_mapping",
+     "passed": true,
+     "value": -0.0145,
+     "threshold": "same sign",
+     "detail": "IC without removed members whose filings were matched by current ticker"
+    }
+   ],
+   "failed": [
+    "coverage",
+    "signal",
+    "multiple_testing",
+    "placebo",
+    "leave_one_year_out",
+    "factor_controls",
+    "costs_25bps",
+    "costs_50bps"
+   ],
+   "status": "rejected",
+   "holdout": null
+  },
+  {
+   "id": "3db64ab644b2",
+   "name": "High gross margin gain",
+   "generation": 5,
+   "parent": null,
+   "role": "Fundamental Analyst",
+   "rationale": "Improvement in gross margin versus the previous fiscal year.",
+   "trigger": "generation_5",
+   "family": [
+    "pricing"
+   ],
+   "spec": {
+    "kind": "single",
+    "metric": "gross_margin_gain",
+    "sign": 1
+   },
+   "ic": -0.02062,
+   "t": -1.727,
+   "months": 94,
+   "coverage": 0.221,
+   "ic_by_year": {
+    "2012": -0.06797,
+    "2013": -0.02134,
+    "2014": -0.01433,
+    "2015": -0.02502,
+    "2016": -0.02047,
+    "2017": 0.03991,
+    "2018": -0.04854,
+    "2019": -0.00449
+   },
+   "attacks": [
+    {
+     "name": "coverage",
+     "passed": false,
+     "value": 0.2212,
+     "threshold": ">= 0.50",
+     "detail": "Share of point-in-time members with a usable value"
+    },
+    {
+     "name": "signal",
+     "passed": false,
+     "value": -1.727,
+     "threshold": ">= 2.0",
+     "detail": "Newey-West t of mean monthly rank IC (-0.0206) over 94 months"
+    },
+    {
+     "name": "multiple_testing",
+     "passed": false,
+     "value": -1.727,
+     "threshold": ">= 3.27",
+     "detail": "Bonferroni across all 46 hypotheses tried so far, floor 3.0"
+    },
+    {
+     "name": "placebo",
+     "passed": false,
+     "value": 0.2338,
+     "threshold": "<= 0.05",
+     "detail": "Share of 200 month-shuffled placebos at least as strong"
+    },
+    {
+     "name": "leave_one_year_out",
+     "passed": false,
+     "value": 1.119,
+     "threshold": ">= 1.5 and no year > 50% of IC",
+     "detail": "Weakest t with one year removed; largest single-year share 42%"
+    },
+    {
+     "name": "factor_controls",
+     "passed": false,
+     "value": -1.7984,
+     "threshold": "t >= 2.0 and >= 50% of IC kept",
+     "detail": "After removing size, 12-1 momentum, 1-month reversal, volatility and beta; kept 98%"
+    },
+    {
+     "name": "filing_delay",
+     "passed": true,
+     "value": 0.8379,
+     "threshold": ">= 0.33",
+     "detail": "IC with filings delayed 90 more days, as a share of the original"
+    },
+    {
+     "name": "costs_25bps",
+     "passed": false,
+     "value": -2.8459,
+     "threshold": "t >= 1.0",
+     "detail": "Top-minus-bottom quintile, 25 bps per unit turnover; mean -0.0070 a month"
+    },
+    {
+     "name": "costs_50bps",
+     "passed": false,
+     "value": -3.2324,
+     "threshold": "t >= 1.0",
+     "detail": "Top-minus-bottom quintile, 50 bps per unit turnover; mean -0.0080 a month"
+    },
+    {
+     "name": "survivorship",
+     "passed": true,
+     "value": 0.0041,
+     "threshold": "<= 0.01",
+     "detail": "IC on today's members minus IC on point-in-time members (-0.0165 vs -0.0206)"
+    },
+    {
+     "name": "ticker_mapping",
+     "passed": true,
+     "value": -0.0266,
+     "threshold": "same sign",
+     "detail": "IC without removed members whose filings were matched by current ticker"
+    }
+   ],
+   "failed": [
+    "coverage",
+    "signal",
+    "multiple_testing",
+    "placebo",
+    "leave_one_year_out",
+    "factor_controls",
+    "costs_25bps",
+    "costs_50bps"
+   ],
+   "status": "rejected",
+   "holdout": null
   }
  ],
  "inputs": {
-  "fetched": "2026-12-13T02:51:10+00:00",
+  "fetched": "2026-12-19T16:31:04+00:00",
   "sec_status": "updated",
   "sec_http": 200,
-  "sec_bytes": 1431965201,
-  "sec_archive_modified": "Sat, 12 Dec 2026 05:52:13 GMT",
-  "companies": 617,
-  "fact_rows": 1672911,
+  "sec_bytes": 1432481847,
+  "sec_archive_modified": "Sat, 19 Dec 2026 05:55:36 GMT",
+  "companies": 615,
+  "fact_rows": 1664447,
   "tickers": 848,
-  "cik_mapped": 617,
-  "priced": 644,
-  "prices_last": "2026-12-11",
-  "latest_filing": "2026-12-11",
-  "cash_flow_companies": 616
+  "cik_mapped": 615,
+  "priced": 645,
+  "prices_last": "2026-12-18",
+  "latest_filing": "2026-12-18",
+  "cash_flow_companies": 613
  },
  "new_accounts": []
 }
