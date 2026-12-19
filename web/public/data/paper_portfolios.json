@@ -24,13 +24,17 @@
     {
       "date": "2026-12-17",
       "nav": 92206.99483385506
+    },
+    {
+      "date": "2026-12-18",
+      "nav": 93568.8656746198
     }
   ],
-  "benchmark_units": 128.2184177707478,
+  "benchmark_units": 128.63644508488827,
   "config_sha256": "abaeaa3750f19d80c5c40b37f42da5065cd1b1869e7fb17c2282101bdac8471a",
-  "generated_at": "2026-12-18T08:46:44.962918+00:00",
+  "generated_at": "2026-12-19T02:35:37.262738+00:00",
   "launch_date": "2026-10-06",
-  "market_data_sha256": "821cb51cc2d0c056b0b181ea695c8f2fcadd5fcf15e537b8b67aba49f69d2133",
+  "market_data_sha256": "5ce0ce4d5a53944b8d73bafe030ae3fda14e619c3c10410876984fd39bf2eb23",
   "message": "Four independent paper accounts. The earlier drawdown account remains a separate legacy record. USO uses ETF adjusted-close prices, not contract-level futures execution.",
   "paper_only": true,
   "policy_config": {
@@ -85,27 +89,27 @@
   "portfolios": [
     {
       "config_sha256": "abaeaa3750f19d80c5c40b37f42da5065cd1b1869e7fb17c2282101bdac8471a",
-      "days_underwater": 6,
+      "days_underwater": 7,
       "description": "Maximum-diversification equity weights with a 25% signal blend and a neutral 75% equity baseline.",
       "experimental": false,
       "high_water_mark": 100000,
       "key": "core",
       "last_prices": {
-        "AXTI": 38.560001373291016,
-        "BIL": 91.54000091552734,
-        "GLW": 111.98999786376953,
-        "HPE": 47.150001525878906,
-        "INTC": 58.59000015258789,
-        "IREN": 13.1899995803833,
-        "NVDA": 137.77000427246094,
-        "QBTS": 9.319999694824219,
-        "SMTC": 123.62000274658203,
-        "TER": 255.1999969482422,
-        "USAR": 4.949999809265137
+        "AXTI": 41.220001220703125,
+        "BIL": 91.56999969482422,
+        "GLW": 111.62000274658203,
+        "HPE": 48.31999969482422,
+        "INTC": 58.79999923706055,
+        "IREN": 14.180000305175781,
+        "NVDA": 141.22000122070312,
+        "QBTS": 10.420000076293945,
+        "SMTC": 125.22000122070312,
+        "TER": 245.47999572753906,
+        "USAR": 5.090000152587891
       },
       "last_rebalance_date": "2026-12-11",
       "launch_date": "2026-10-06",
-      "maximum_days_underwater": 6,
+      "maximum_days_underwater": 7,
       "maximum_drawdown": -0.23345217631261928,
       "name": "Core",
       "observations": [
@@ -1368,6 +1372,102 @@
           "return": -0.1657535239013136,
           "source_sha256": "e51b21f376b779c857b212145464b4148946e10b267e1852ed2840561f7c1f0f",
           "trades": []
+        },
+        {
+          "attribution": {
+            "cash": 6.590270341023823,
+            "cost": 0,
+            "equity": 1948.9546022358857,
+            "oil": 0.0
+          },
+          "cost": 0,
+          "date": "2026-12-18",
+          "drawdown": -0.1461980751755445,
+          "holdings": [
+            {
+              "price": 41.220001220703125,
+              "shares": 80.62836843971805,
+              "ticker": "AXTI",
+              "value": 3323.5014455084793,
+              "weight": 0.038925907155711814
+            },
+            {
+              "price": 91.56999969482422,
+              "shares": 219.68461702407794,
+              "ticker": "BIL",
+              "value": 20116.520313852394,
+              "weight": 0.23561109115546228
+            },
+            {
+              "price": 111.62000274658203,
+              "shares": 58.810432795614304,
+              "ticker": "GLW",
+              "value": 6564.420670174147,
+              "weight": 0.0768845850461606
+            },
+            {
+              "price": 48.31999969482422,
+              "shares": 226.64187065050947,
+              "ticker": "HPE",
+              "value": 10951.335120667009,
+              "weight": 0.12826552391432755
+            },
+            {
+              "price": 58.79999923706055,
+              "shares": 105.50642574282847,
+              "ticker": "INTC",
+              "value": 6203.777753183299,
+              "weight": 0.07266062037115711
+            },
+            {
+              "price": 14.180000305175781,
+              "shares": 108.11622579619421,
+              "ticker": "IREN",
+              "value": 1533.0881147844877,
+              "weight": 0.01795601614624722
+            },
+            {
+              "price": 141.22000122070312,
+              "shares": 80.66037565284333,
+              "ticker": "NVDA",
+              "value": 11390.858348156908,
+              "weight": 0.133413359901934
+            },
+            {
+              "price": 10.420000076293945,
+              "shares": 1007.1894233047287,
+              "ticker": "QBTS",
+              "value": 10494.913867677727,
+              "weight": 0.12291977287162378
+            },
+            {
+              "price": 125.22000122070312,
+              "shares": 9.456519429026674,
+              "ticker": "SMTC",
+              "value": 1184.1453744463229,
+              "weight": 0.013869087665617374
+            },
+            {
+              "price": 245.47999572753906,
+              "shares": 25.13301637034841,
+              "ticker": "TER",
+              "value": 6169.652751213297,
+              "weight": 0.0722609374824471
+            },
+            {
+              "price": 5.090000152587891,
+              "shares": 1463.2570725945318,
+              "ticker": "USAR",
+              "value": 7447.978722781477,
+              "weight": 0.08723309828931114
+            }
+          ],
+          "nav": 85380.19248244555,
+          "rebalance": false,
+          "recorded_at": "2026-12-19T02:35:37.262738+00:00",
+          "return": -0.1461980751755445,
+          "source_sha256": "e10cf0a3cc4f8861a300848d05cd017f1b5209088ef269c74f568936d1a710a5",
+          "trades": []
         }
       ],
       "positions": {
@@ -1378,7 +1478,7 @@
         "INTC": 105.50642574282847,
         "IREN": 108.11622579619421,
         "NVDA": 80.66037565284333,
-        "QBTS": 1007.1894233047288,
+        "QBTS": 1007.1894233047287,
         "SMTC": 9.456519429026674,
         "TER": 25.13301637034841,
         "USAR": 1463.2570725945318
@@ -1389,25 +1489,25 @@
     },
     {
       "config_sha256": "abaeaa3750f19d80c5c40b37f42da5065cd1b1869e7fb17c2282101bdac8471a",
-      "days_underwater": 6,
+      "days_underwater": 7,
       "description": "Minimum-variance equity weights at the same baseline exposure. No signal weighting blend.",
       "experimental": false,
       "high_water_mark": 100000,
       "key": "defensive",
       "last_prices": {
-        "AXTI": 38.560001373291016,
-        "BIL": 91.54000091552734,
-        "GLW": 111.98999786376953,
-        "HPE": 47.150001525878906,
-        "INTC": 58.59000015258789,
-        "NVDA": 137.77000427246094,
-        "QBTS": 9.319999694824219,
-        "TER": 255.1999969482422,
-        "USAR": 4.949999809265137
+        "AXTI": 41.220001220703125,
+        "BIL": 91.56999969482422,
+        "GLW": 111.62000274658203,
+        "HPE": 48.31999969482422,
+        "INTC": 58.79999923706055,
+        "NVDA": 141.22000122070312,
+        "QBTS": 10.420000076293945,
+        "TER": 245.47999572753906,
+        "USAR": 5.090000152587891
       },
       "last_rebalance_date": "2026-12-11",
       "launch_date": "2026-10-06",
-      "maximum_days_underwater": 6,
+      "maximum_days_underwater": 7,
       "maximum_drawdown": -0.21921951469339573,
       "name": "Defensive",
       "observations": [
@@ -2600,6 +2700,88 @@
           "return": -0.1515005579875578,
           "source_sha256": "e51b21f376b779c857b212145464b4148946e10b267e1852ed2840561f7c1f0f",
           "trades": []
+        },
+        {
+          "attribution": {
+            "cash": 6.737719147441164,
+            "cost": 0,
+            "equity": 1287.8154926176792,
+            "oil": 0.0
+          },
+          "cost": 0,
+          "date": "2026-12-18",
+          "drawdown": -0.13855502586990665,
+          "holdings": [
+            {
+              "price": 41.220001220703125,
+              "shares": 4.818019234560682e-14,
+              "ticker": "AXTI",
+              "value": 1.9859875872996247e-12,
+              "weight": 2.3054143293425328e-17
+            },
+            {
+              "price": 91.56999969482422,
+              "shares": 224.5997772363704,
+              "ticker": "BIL",
+              "value": 20566.601532992023,
+              "weight": 0.2387453888596964
+            },
+            {
+              "price": 111.62000274658203,
+              "shares": 108.93883382750198,
+              "ticker": "GLW",
+              "value": 12159.752931035215,
+              "weight": 0.1411553064467572
+            },
+            {
+              "price": 48.31999969482422,
+              "shares": 263.3765603200938,
+              "ticker": "HPE",
+              "value": 12726.355314290786,
+              "weight": 0.14773265497476665
+            },
+            {
+              "price": 58.79999923706055,
+              "shares": 30.962246876731644,
+              "ticker": "INTC",
+              "value": 1820.580092729501,
+              "weight": 0.021134026518269077
+            },
+            {
+              "price": 141.22000122070312,
+              "shares": 87.02805769130305,
+              "ticker": "NVDA",
+              "value": 12290.102413401239,
+              "weight": 0.14266845570504447
+            },
+            {
+              "price": 10.420000076293945,
+              "shares": 774.549297119389,
+              "ticker": "QBTS",
+              "value": 8070.803735077456,
+              "weight": 0.09368913833675258
+            },
+            {
+              "price": 245.47999572753906,
+              "shares": 39.33398024273721,
+              "ticker": "TER",
+              "value": 9655.705301934237,
+              "weight": 0.11208731366370542
+            },
+            {
+              "price": 5.090000152587891,
+              "shares": 1739.60625267309,
+              "ticker": "USAR",
+              "value": 8854.596091548878,
+              "weight": 0.10278771549500826
+            }
+          ],
+          "nav": 86144.49741300933,
+          "rebalance": false,
+          "recorded_at": "2026-12-19T02:35:37.262738+00:00",
+          "return": -0.13855502586990665,
+          "source_sha256": "e10cf0a3cc4f8861a300848d05cd017f1b5209088ef269c74f568936d1a710a5",
+          "trades": []
         }
       ],
       "positions": {
@@ -2611,7 +2793,7 @@
         "NVDA": 87.02805769130305,
         "QBTS": 774.549297119389,
         "TER": 39.33398024273721,
-        "USAR": 1739.6062526730902
+        "USAR": 1739.60625267309
       },
       "starting_capital": 100000,
       "status": "active_paper",
@@ -2619,27 +2801,27 @@
     },
     {
       "config_sha256": "abaeaa3750f19d80c5c40b37f42da5065cd1b1869e7fb17c2282101bdac8471a",
-      "days_underwater": 6,
+      "days_underwater": 7,
       "description": "Core equity weights with a 78% high-water-mark soft floor and a 3\u00d7 cushion controller.",
       "experimental": false,
       "high_water_mark": 100000,
       "key": "drawdown",
       "last_prices": {
-        "AXTI": 38.560001373291016,
-        "BIL": 91.54000091552734,
-        "GLW": 111.98999786376953,
-        "HPE": 47.150001525878906,
-        "INTC": 58.59000015258789,
-        "IREN": 13.1899995803833,
-        "NVDA": 137.77000427246094,
-        "QBTS": 9.319999694824219,
-        "SMTC": 123.62000274658203,
-        "TER": 255.1999969482422,
-        "USAR": 4.949999809265137
+        "AXTI": 41.220001220703125,
+        "BIL": 91.56999969482422,
+        "GLW": 111.62000274658203,
+        "HPE": 48.31999969482422,
+        "INTC": 58.79999923706055,
+        "IREN": 14.180000305175781,
+        "NVDA": 141.22000122070312,
+        "QBTS": 10.420000076293945,
+        "SMTC": 125.22000122070312,
+        "TER": 245.47999572753906,
+        "USAR": 5.090000152587891
       },
       "last_rebalance_date": "2026-12-11",
       "launch_date": "2026-10-06",
-      "maximum_days_underwater": 6,
+      "maximum_days_underwater": 7,
       "maximum_drawdown": -0.18126355003047934,
       "name": "Drawdown Control",
       "observations": [
@@ -3902,6 +4084,102 @@
           "return": -0.1648266013874483,
           "source_sha256": "e51b21f376b779c857b212145464b4148946e10b267e1852ed2840561f7c1f0f",
           "trades": []
+        },
+        {
+          "attribution": {
+            "cash": 22.3530971937284,
+            "cost": 0,
+            "equity": 471.20533814364336,
+            "oil": 0.0
+          },
+          "cost": 0,
+          "date": "2026-12-18",
+          "drawdown": -0.1598910170340746,
+          "holdings": [
+            {
+              "price": 41.220001220703125,
+              "shares": 19.493793016533946,
+              "ticker": "AXTI",
+              "value": 803.5341719376634,
+              "weight": 0.00956464206704304
+            },
+            {
+              "price": 91.56999969482422,
+              "shares": 745.1335593530948,
+              "ticker": "BIL",
+              "value": 68231.87980256618,
+              "weight": 0.8121789099514205
+            },
+            {
+              "price": 111.62000274658203,
+              "shares": 14.218797010479282,
+              "ticker": "GLW",
+              "value": 1587.1021613627897,
+              "weight": 0.018891622319757558
+            },
+            {
+              "price": 48.31999969482422,
+              "shares": 54.79597070904764,
+              "ticker": "HPE",
+              "value": 2647.7412879387784,
+              "weight": 0.03151664059811833
+            },
+            {
+              "price": 58.79999923706055,
+              "shares": 25.508644973793782,
+              "ticker": "INTC",
+              "value": 1499.9083049975227,
+              "weight": 0.01785373487737553
+            },
+            {
+              "price": 14.180000305175781,
+              "shares": 26.139625149126097,
+              "ticker": "IREN",
+              "value": 370.6598925917886,
+              "weight": 0.004412045343012628
+            },
+            {
+              "price": 141.22000122070312,
+              "shares": 19.50153150857805,
+              "ticker": "NVDA",
+              "value": 2754.0063034469727,
+              "weight": 0.032781536196937376
+            },
+            {
+              "price": 10.420000076293945,
+              "shares": 243.51158936105634,
+              "ticker": "QBTS",
+              "value": 2537.390779720667,
+              "weight": 0.030203114490725342
+            },
+            {
+              "price": 125.22000122070312,
+              "shares": 2.2863346483825038,
+              "ticker": "SMTC",
+              "value": 286.29482746139297,
+              "weight": 0.003407829618136639
+            },
+            {
+              "price": 245.47999572753906,
+              "shares": 6.07649427224903,
+              "ticker": "TER",
+              "value": 1491.6577879901074,
+              "weight": 0.01775552717843762
+            },
+            {
+              "price": 5.090000152587891,
+              "shares": 353.7766056182017,
+              "ticker": "USAR",
+              "value": 1800.7229765786726,
+              "weight": 0.021434397359035375
+            }
+          ],
+          "nav": 84010.89829659254,
+          "rebalance": false,
+          "recorded_at": "2026-12-19T02:35:37.262738+00:00",
+          "return": -0.1598910170340746,
+          "source_sha256": "e10cf0a3cc4f8861a300848d05cd017f1b5209088ef269c74f568936d1a710a5",
+          "trades": []
         }
       ],
       "positions": {
@@ -3923,28 +4201,28 @@
     },
     {
       "config_sha256": "abaeaa3750f19d80c5c40b37f42da5065cd1b1869e7fb17c2282101bdac8471a",
-      "days_underwater": 6,
+      "days_underwater": 7,
       "description": "The tested strategic sleeve: 20% USO, 80% of Core equity exposure, and the residual in BIL. Experimental; not promoted.",
       "experimental": true,
       "high_water_mark": 100000,
       "key": "oil",
       "last_prices": {
-        "AXTI": 38.560001373291016,
-        "BIL": 91.54000091552734,
-        "GLW": 111.98999786376953,
-        "HPE": 47.150001525878906,
-        "INTC": 58.59000015258789,
-        "IREN": 13.1899995803833,
-        "NVDA": 137.77000427246094,
-        "QBTS": 9.319999694824219,
-        "SMTC": 123.62000274658203,
-        "TER": 255.1999969482422,
-        "USAR": 4.949999809265137,
-        "USO": 136.02000427246094
+        "AXTI": 41.220001220703125,
+        "BIL": 91.56999969482422,
+        "GLW": 111.62000274658203,
+        "HPE": 48.31999969482422,
+        "INTC": 58.79999923706055,
+        "IREN": 14.180000305175781,
+        "NVDA": 141.22000122070312,
+        "QBTS": 10.420000076293945,
+        "SMTC": 125.22000122070312,
+        "TER": 245.47999572753906,
+        "USAR": 5.090000152587891,
+        "USO": 136.6199951171875
       },
       "last_rebalance_date": "2026-12-11",
       "launch_date": "2026-10-06",
-      "maximum_days_underwater": 6,
+      "maximum_days_underwater": 7,
       "maximum_drawdown": -0.2116245643290019,
       "name": "Oil Diversifier",
       "observations": [
@@ -5257,6 +5535,109 @@
           "return": -0.14533706214735542,
           "source_sha256": "e51b21f376b779c857b212145464b4148946e10b267e1852ed2840561f7c1f0f",
           "trades": []
+        },
+        {
+          "attribution": {
+            "cash": 5.382529186127883,
+            "cost": 0,
+            "equity": 1591.786753218869,
+            "oil": 76.44413794082078
+          },
+          "cost": 0,
+          "date": "2026-12-18",
+          "drawdown": -0.12860092794389744,
+          "holdings": [
+            {
+              "price": 41.220001220703125,
+              "shares": 65.85231316766192,
+              "ticker": "AXTI",
+              "value": 2714.432429157149,
+              "weight": 0.03115027908799962
+            },
+            {
+              "price": 91.56999969482422,
+              "shares": 179.42494035710934,
+              "ticker": "BIL",
+              "value": 16429.941733744356,
+              "weight": 0.18854669761097198
+            },
+            {
+              "price": 111.62000274658203,
+              "shares": 48.03275959723824,
+              "ticker": "GLW",
+              "value": 5361.4167581696465,
+              "weight": 0.06152653738222556
+            },
+            {
+              "price": 48.31999969482422,
+              "shares": 185.10719901445978,
+              "ticker": "HPE",
+              "value": 8944.379799888462,
+              "weight": 0.1026438986076015
+            },
+            {
+              "price": 58.79999923706055,
+              "shares": 86.17118668861538,
+              "ticker": "INTC",
+              "value": 5066.865711547186,
+              "weight": 0.05814632897865847
+            },
+            {
+              "price": 14.180000305175781,
+              "shares": 88.30271153210411,
+              "ticker": "IREN",
+              "value": 1252.1324764730853,
+              "weight": 0.01436921975965187
+            },
+            {
+              "price": 141.22000122070312,
+              "shares": 65.87845469902535,
+              "ticker": "NVDA",
+              "value": 9303.355453014396,
+              "weight": 0.10676343080171911
+            },
+            {
+              "price": 10.420000076293945,
+              "shares": 822.6106345213767,
+              "ticker": "QBTS",
+              "value": 8571.602874472956,
+              "weight": 0.09836598579624259
+            },
+            {
+              "price": 125.22000122070312,
+              "shares": 7.723505894602493,
+              "ticker": "SMTC",
+              "value": 967.1374175502319,
+              "weight": 0.01109867394359545
+            },
+            {
+              "price": 245.47999572753906,
+              "shares": 20.527108471822434,
+              "ticker": "TER",
+              "value": 5038.994499961702,
+              "weight": 0.05782648457579813
+            },
+            {
+              "price": 5.090000152587891,
+              "shares": 1195.0987580920012,
+              "ticker": "USAR",
+              "value": 6083.052861045884,
+              "weight": 0.06980788775334207
+            },
+            {
+              "price": 136.6199951171875,
+              "shares": 127.40884067265915,
+              "ticker": "USO",
+              "value": 17406.595190585213,
+              "weight": 0.19975457570219374
+            }
+          ],
+          "nav": 87139.90720561026,
+          "rebalance": false,
+          "recorded_at": "2026-12-19T02:35:37.262738+00:00",
+          "return": -0.12860092794389744,
+          "source_sha256": "e10cf0a3cc4f8861a300848d05cd017f1b5209088ef269c74f568936d1a710a5",
+          "trades": []
         }
       ],
       "positions": {
@@ -5280,8 +5661,8 @@
   ],
   "provider": "yahoo_research_feed",
   "schema_version": "1.0",
-  "signal_date": "2026-12-17",
-  "source_sha256": "e51b21f376b779c857b212145464b4148946e10b267e1852ed2840561f7c1f0f",
+  "signal_date": "2026-12-18",
+  "source_sha256": "e10cf0a3cc4f8861a300848d05cd017f1b5209088ef269c74f568936d1a710a5",
   "starting_capital": 100000,
   "status": "active_paper",
   "transaction_cost_bps": 10
