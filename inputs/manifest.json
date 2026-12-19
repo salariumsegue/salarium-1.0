@@ -1,14 +1,15 @@
 {
-  "generated": "2026-12-13T02:51:10+00:00",
+  "generated": "2026-12-19T16:31:04+00:00",
   "membership_since": "2010-01-01",
   "tickers": 848,
-  "cik_mapped": 617,
+  "cik_mapped": 615,
   "cik_unmapped": [
     "AABA",
     "ABC",
     "ABMD",
     "ACS",
     "ADS",
+    "AES",
     "AET",
     "AGN",
     "AKS",
@@ -203,6 +204,7 @@
     "SWN",
     "SWY",
     "SYMC",
+    "TECH",
     "TEG",
     "TGNA",
     "TIE",
@@ -234,22 +236,22 @@
   ],
   "sec_download": {
     "http": 200,
-    "bytes": 1431965201,
-    "seconds": 10.7,
-    "sha256": "81279ea28b4f397dae415679ebc7d4e1ef4060b4137621266ec316ef62ddab82",
-    "last_modified": "Sat, 12 Dec 2026 05:52:13 GMT"
+    "bytes": 1432481847,
+    "seconds": 95.6,
+    "sha256": "0426204eb0a7bd30df5ce8972755398e71dfcc99d90d79cc3aee4cb0beaa8b51",
+    "last_modified": "Sat, 19 Dec 2026 05:55:36 GMT"
   },
   "sec_extract": {
-    "companies_found": 617,
-    "fact_rows": 1672911
+    "companies_found": 615,
+    "fact_rows": 1664447
   },
   "sec_status": "updated",
   "splits": 1771,
   "prices": {
-    "rows": 2575202,
-    "tickers": 644,
+    "rows": 2578375,
+    "tickers": 645,
     "first": "2009-01-02",
-    "last": "2026-12-11",
+    "last": "2026-12-18",
     "missing": [
       "AABA",
       "ABC",
@@ -366,7 +368,6 @@
       "LLL",
       "LLTC",
       "LM",
-      "LO",
       "LSI",
       "LVLT",
       "LXK",

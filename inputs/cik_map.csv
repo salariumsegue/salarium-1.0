@@ -21,7 +21,7 @@ ADSK,769397,"Autodesk, Inc.",sec-current-ticker,"AUTODESK, INC."
 ADT,1703056,ADT Inc.,sec-current-ticker,ADT Inc.
 AEE,1002910,AMEREN CORP,sec-current-ticker,AMEREN CORP
 AEP,4904,AMERICAN ELECTRIC POWER CO INC,sec-current-ticker,"American Electric Power Company, Inc."
-AES,874761,AES CORP,sec-current-ticker,THE AES CORPORATION
+AES,,,unmapped,
 AET,,,unmapped,
 AFL,4977,AFLAC INC,sec-current-ticker,Aflac Incorporated
 AGN,,,unmapped,
@@ -82,9 +82,9 @@ AXON,1069183,"AXON ENTERPRISE, INC.",sec-current-ticker,"Axon Enterprise, Inc."
 AXP,4962,AMERICAN EXPRESS CO,sec-current-ticker,AMERICAN EXPRESS CO
 AYE,,,unmapped,
 AYI,1144215,ACUITY INC. (DE),sec-current-ticker,ACUITY INC.
-AZO,866787,AUTOZONE INC,sec-current-ticker,"AutoZone, Inc."
+AZO,866787,AUTOZONE INC,sec-current-ticker,AUTOZONE INC
 BA,12927,BOEING CO,sec-current-ticker,THE BOEING COMPANY
-BAC,70858,BANK OF AMERICA CORP /DE/,sec-current-ticker,BofA Finance LLC
+BAC,70858,BANK OF AMERICA CORP /DE/,sec-current-ticker,BANK OF AMERICA CORP /DE/
 BALL,9389,BALL Corp,sec-current-ticker,BALL CORPORATION
 BAX,10456,BAXTER INTERNATIONAL INC,sec-current-ticker,BAXTER INTERNATIONAL INC.
 BBBY,,,unmapped,
@@ -93,7 +93,7 @@ BBWI,701985,"Bath & Body Works, Inc.",sec-current-ticker,"BATH & BODY WORKS, INC
 BBY,764478,BEST BUY CO INC,sec-current-ticker,"BEST BUY CO., INC."
 BCR,,,unmapped,
 BDK,,,unmapped,
-BDX,10795,BECTON DICKINSON & CO,sec-current-ticker,BECTON DICKINSON & CO
+BDX,10795,BECTON DICKINSON & CO,sec-current-ticker,"Becton, Dickinson and Company"
 BEAM,1745999,Beam Therapeutics Inc.,sec-current-ticker,Beam Therapeutics Inc.
 BEN,38777,FRANKLIN TEMPLETON INC,sec-current-ticker,"FRANKLIN TEMPLETON, INC."
 BF.B,14693,BROWN FORMAN CORP,sec-current-ticker,Brown-Forman Corporation
@@ -114,7 +114,7 @@ BMC,,,unmapped,
 BMS,,,unmapped,
 BMY,14272,BRISTOL MYERS SQUIBB CO,sec-current-ticker,BRISTOL-MYERS SQUIBB COMPANY
 BNI,,,unmapped,
-BNY,1390777,Bank of New York Mellon Corp,sec-current-ticker,THE BANK OF NEW YORK MELLON CORPORATION
+BNY,1390777,Bank of New York Mellon Corp,sec-current-ticker,Bank of New York Mellon Corp
 BR,1383312,"BROADRIDGE FINANCIAL SOLUTIONS, INC.",sec-current-ticker,"BROADRIDGE FINANCIAL SOLUTIONS, INC."
 BRCM,,,unmapped,
 BRK.B,1067983,BERKSHIRE HATHAWAY INC,sec-current-ticker,BERKSHIRE HATHAWAY INC
@@ -164,7 +164,7 @@ CL,21665,COLGATE PALMOLIVE CO,sec-current-ticker,COLGATE-PALMOLIVE COMPANY
 CLF,764065,CLEVELAND-CLIFFS INC.,sec-current-ticker,CLEVELAND-CLIFFS INC.
 CLX,21076,CLOROX CO /DE/,sec-current-ticker,THE CLOROX COMPANY
 CMA,,,unmapped,
-CMCSA,1166691,COMCAST CORP,sec-current-ticker,COMCAST CORPORATION
+CMCSA,1166691,COMCAST CORP,sec-current-ticker,COMCAST CORP
 CMCSK,,,unmapped,
 CME,1156375,CME GROUP INC.,sec-current-ticker,CME GROUP INC.
 CMG,1058090,CHIPOTLE MEXICAN GRILL INC,sec-current-ticker,"CHIPOTLE MEXICAN GRILL, INC."
@@ -273,7 +273,7 @@ EP,887396,EMPIRE PETROLEUM CORP,sec-current-ticker,EMPIRE PETROLEUM CORPORATION
 EPAM,1352010,"EPAM Systems, Inc.",sec-current-ticker,"EPAM SYSTEMS, INC."
 EQIX,1101239,EQUINIX INC,sec-current-ticker,EQUINIX INC
 EQR,,,unmapped,
-EQT,33213,EQT Corp,sec-current-ticker,EQT CORPORATION
+EQT,33213,EQT Corp,sec-current-ticker,EQT Corp
 ERIE,922621,ERIE INDEMNITY CO,sec-current-ticker,ERIE INDEMNITY COMPANY
 ES,72741,EVERSOURCE ENERGY,sec-current-ticker,EVERSOURCE ENERGY
 ESRX,,,unmapped,
@@ -385,7 +385,7 @@ HP,46765,"Helmerich & Payne, Inc.",sec-current-ticker,"HELMERICH & PAYNE, INC.
 HPE,1645590,Hewlett Packard Enterprise Co,sec-current-ticker,HEWLETT PACKARD ENTERPRISE COMPANY
 HPQ,47217,HP INC,sec-current-ticker,HP Inc.
 HRB,12659,H&R BLOCK INC,sec-current-ticker,H&R BLOCK INC
-HRL,48465,HORMEL FOODS CORP /DE/,sec-current-ticker,HORMEL FOODS CORPORATION
+HRL,48465,HORMEL FOODS CORP /DE/,sec-current-ticker,Hormel Foods Corporation
 HRS,,,unmapped,
 HSH,,,unmapped,
 HSIC,1000228,HENRY SCHEIN INC,sec-current-ticker,"HENRY SCHEIN, INC."
@@ -397,7 +397,7 @@ HUM,49071,HUMANA INC,sec-current-ticker,HUMANA INC
 HWM,4281,Howmet Aerospace Inc.,sec-current-ticker,HOWMET AEROSPACE INC.
 IBKR,1381197,"Interactive Brokers Group, Inc.",sec-current-ticker,"INTERACTIVE BROKERS GROUP, INC."
 IBM,51143,INTERNATIONAL BUSINESS MACHINES CORP,sec-current-ticker,INTERNATIONAL BUSINESS MACHINES CORP
-ICE,1571949,"Intercontinental Exchange, Inc.",sec-current-ticker,"INTERCONTINENTAL EXCHANGE, INC."
+ICE,1571949,"Intercontinental Exchange, Inc.",sec-current-ticker,"Intercontinental Exchange, Inc."
 IDXX,874716,IDEXX LABORATORIES INC /DE,sec-current-ticker,IDEXX LABORATORIES INC /DE
 IEX,832101,IDEX CORP /DE/,sec-current-ticker,IDEX CORP
 IFF,51253,INTERNATIONAL FLAVORS & FRAGRANCES INC,sec-current-ticker,INTERNATIONAL FLAVORS & FRAGRANCES INC
@@ -441,7 +441,7 @@ KEYS,1601046,"Keysight Technologies, Inc.",sec-current-ticker,"KEYSIGHT TECHNOLO
 KG,2055116,Kestrel Group Ltd,sec-current-ticker,Kestrel Group Ltd
 KHC,1637459,Kraft Heinz Co,sec-current-ticker,Kraft Heinz Co
 KIM,879101,KIMCO REALTY CORP,sec-current-ticker,Kimco Realty Corporation
-KKR,1404912,KKR & Co. Inc.,sec-current-ticker,KKR & CO. INC.
+KKR,1404912,KKR & Co. Inc.,sec-current-ticker,KKR & Co. Inc.
 KLAC,319201,KLA CORP,sec-current-ticker,KLA CORP
 KMB,55785,KIMBERLY CLARK CORP,sec-current-ticker,KIMBERLY-CLARK CORPORATION
 KMI,1506307,"KINDER MORGAN, INC.",sec-current-ticker,"KINDER MORGAN, INC."
@@ -509,7 +509,7 @@ MHS,,,unmapped,
 MI,1958713,NFT Ltd,sec-current-ticker,NFT Ltd
 MIL,,,unmapped,
 MJN,,,unmapped,
-MKC,63754,MCCORMICK & CO INC,sec-current-ticker,"McCORMICK & COMPANY, INCORPORATED"
+MKC,63754,MCCORMICK & CO INC,sec-current-ticker,MCCORMICK & CO INC
 MKTX,1278021,MARKETAXESS HOLDINGS INC,sec-current-ticker,MARKETAXESS HOLDINGS INC.
 MLM,916076,MARTIN MARIETTA MATERIALS INC,sec-current-ticker,"MARTIN MARIETTA MATERIALS, INC."
 MMC,,,unmapped,
@@ -536,7 +536,7 @@ MSI,68505,"Motorola Solutions, Inc.",sec-current-ticker,"MOTOROLA SOLUTIONS, IN
 MTB,36270,M&T BANK CORP,sec-current-ticker,M&T BANK CORPORATION
 MTCH,891103,"Match Group, Inc.",sec-current-ticker,"Match Group, Inc."
 MTD,1037646,METTLER TOLEDO INTERNATIONAL INC/,sec-current-ticker,Mettler-Toledo International Inc.
-MU,723125,MICRON TECHNOLOGY INC,sec-current-ticker,"Micron Technology, Inc."
+MU,723125,MICRON TECHNOLOGY INC,sec-current-ticker,MICRON TECHNOLOGY INC
 MUR,717423,MURPHY OIL CORP,sec-current-ticker,MURPHY OIL CORPORATION
 MWV,,,unmapped,
 MWW,,,unmapped,
@@ -585,11 +585,11 @@ OI,812074,"O-I Glass, Inc. /DE/",sec-current-ticker,"O-I GLASS, INC."
 OKE,1039684,ONEOK INC /NEW/,sec-current-ticker,"ONEOK, Inc."
 OMC,29989,OMNICOM GROUP INC.,sec-current-ticker,OMNICOM GROUP INC.
 ON,1097864,ON SEMICONDUCTOR CORP,sec-current-ticker,ON SEMICONDUCTOR CORP
-ORCL,1341439,ORACLE CORP,sec-current-ticker,ORACLE CORP
+ORCL,1341439,ORACLE CORP,sec-current-ticker,Oracle Corporation
 ORLY,898173,O REILLY AUTOMOTIVE INC,sec-current-ticker,O Reilly Automotive Inc
 OTIS,1781335,Otis Worldwide Corp,sec-current-ticker,Otis Worldwide Corporation
 OXY,797468,OCCIDENTAL PETROLEUM CORP /DE/,sec-current-ticker,OCCIDENTAL PETROLEUM CORPORATION
-PANW,1327567,Palo Alto Networks Inc,sec-current-ticker,"PALO ALTO NETWORKS, INC"
+PANW,1327567,Palo Alto Networks Inc,sec-current-ticker,Palo Alto Networks Inc
 PARA,1826011,"Parabolic Technologies, Inc.",sec-current-ticker,"Parabolic Technologies, Inc."
 PAYC,1590955,"Paycom Software, Inc.",sec-current-ticker,"Paycom Software, Inc."
 PAYX,723531,PAYCHEX INC,sec-current-ticker,"Paychex, Inc."
@@ -691,7 +691,7 @@ SJM,91419,J M SMUCKER Co,sec-current-ticker,The J. M. Smucker Company
 SLB,87347,SLB LIMITED/NV,sec-current-ticker,SLB LIMITED/NV
 SLG,1040971,SL GREEN REALTY CORP,sec-current-ticker,SL GREEN REALTY CORP
 SLM,1032033,SLM Corp,sec-current-ticker,SLM Corp
-SMCI,1375365,"Super Micro Computer, Inc.",sec-current-ticker,"Super Micro Computer, Inc."
+SMCI,1375365,"Super Micro Computer, Inc.",sec-current-ticker,"SUPER MICRO COMPUTER, INC."
 SNA,91440,Snap-on Inc,sec-current-ticker,Snap-on Inc
 SNDK,2023554,Sandisk Corp,sec-current-ticker,Sandisk Corporation
 SNI,,,unmapped,
@@ -723,14 +723,14 @@ SWY,,,unmapped,
 SYF,1601712,Synchrony Financial,sec-current-ticker,SYNCHRONY FINANCIAL
 SYK,310764,STRYKER CORP,sec-current-ticker,STRYKER CORP
 SYMC,,,unmapped,
-SYY,96021,SYSCO CORP,sec-current-ticker,Sysco Corporation
+SYY,2134688,Sysco Holdings Corp,sec-current-ticker,Sysco Holdings Corp
 T,732717,AT&T INC.,sec-current-ticker,AT&T INC.
 TAP,24545,MOLSON COORS BEVERAGE CO,sec-current-ticker,Molson Coors Beverage Company
 TDC,816761,TERADATA CORP /DE/,sec-current-ticker,TERADATA CORPORATION
 TDG,1260221,TransDigm Group INC,sec-current-ticker,TransDigm Group Incorporated
 TDY,1094285,TELEDYNE TECHNOLOGIES INC,sec-current-ticker,TELEDYNE TECHNOLOGIES INC
 TE,1992243,T1 Energy Inc.,sec-current-ticker,T1 Energy Inc.
-TECH,842023,BIO-TECHNE Corp,sec-current-ticker,BIO-TECHNE Corp
+TECH,,,unmapped,
 TEG,,,unmapped,
 TEL,1385157,TE Connectivity plc,sec-current-ticker,TE CONNECTIVITY PLC
 TER,97210,"TERADYNE, INC",sec-current-ticker,"TERADYNE, INC."
@@ -780,7 +780,7 @@ UNP,100885,UNION PACIFIC CORP,sec-current-ticker,UNION PACIFIC CORP
 UPS,1090727,UNITED PARCEL SERVICE INC,sec-current-ticker,"United Parcel Service, Inc."
 URBN,912615,URBAN OUTFITTERS INC,sec-current-ticker,"Urban Outfitters, Inc."
 URI,1067701,"UNITED RENTALS, INC.",sec-current-ticker,"United Rentals, Inc."
-USB,36104,US BANCORP DE,sec-current-ticker,US BANCORP \DE\
+USB,36104,US BANCORP \DE\,sec-current-ticker,US BANCORP \DE\
 UTX,,,unmapped,
 V,1403161,VISA INC.,sec-current-ticker,VISA INC.
 VAR,,,unmapped,
