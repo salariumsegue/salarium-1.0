@@ -1,63 +1,63 @@
 {
   "annual_member_states": {
     "buybacks": {
-      "explicit_zero": 104,
+      "explicit_zero": 103,
       "negative": 6,
-      "positive": 1655,
-      "unreported": 1038
+      "positive": 1647,
+      "unreported": 1031
     },
     "capex": {
       "explicit_zero": 2,
       "negative": 2,
-      "positive": 1608,
-      "unreported": 1191
+      "positive": 1601,
+      "unreported": 1182
     },
     "cfo": {
       "explicit_zero": 0,
       "negative": 48,
-      "positive": 2270,
-      "unreported": 485
+      "positive": 2261,
+      "unreported": 478
     },
     "dividends": {
       "explicit_zero": 12,
       "negative": 2,
       "positive": 748,
-      "unreported": 2041
+      "unreported": 2025
     },
     "gross_profit": {
       "explicit_zero": 0,
       "negative": 1,
-      "positive": 877,
-      "unreported": 1925
+      "positive": 868,
+      "unreported": 1918
     },
     "net_income": {
       "explicit_zero": 0,
-      "negative": 112,
-      "positive": 1906,
-      "unreported": 785
+      "negative": 109,
+      "positive": 1900,
+      "unreported": 778
     },
     "operating_income": {
       "explicit_zero": 0,
       "negative": 59,
-      "positive": 1681,
-      "unreported": 1063
+      "positive": 1679,
+      "unreported": 1049
     },
     "rnd": {
       "explicit_zero": 2,
       "negative": 0,
       "positive": 891,
-      "unreported": 1910
+      "unreported": 1894
     }
   },
   "forward_audit": {
     "independent": 0,
-    "pending": 1,
+    "pending": 5,
     "settled": 0,
-    "through": "2026-12-11"
+    "through": "2026-12-18"
   },
   "innovation": {
     "2010": {
-      "eligible": 305,
+      "eligible": 303,
       "median_incremental_gross_profit_per_rd": 1.2918144306903088,
       "observed": 80,
       "positive": 84,
@@ -65,7 +65,7 @@
       "usable_efficiency": 50
     },
     "2011": {
-      "eligible": 326,
+      "eligible": 324,
       "median_incremental_gross_profit_per_rd": 0.5931236509404872,
       "observed": 103,
       "positive": 103,
@@ -73,7 +73,7 @@
       "usable_efficiency": 63
     },
     "2012": {
-      "eligible": 335,
+      "eligible": 333,
       "median_incremental_gross_profit_per_rd": 0.35696188106898746,
       "observed": 112,
       "positive": 113,
@@ -81,7 +81,7 @@
       "usable_efficiency": 66
     },
     "2013": {
-      "eligible": 338,
+      "eligible": 336,
       "median_incremental_gross_profit_per_rd": 0.3647450110864745,
       "observed": 107,
       "positive": 112,
@@ -89,7 +89,7 @@
       "usable_efficiency": 63
     },
     "2014": {
-      "eligible": 345,
+      "eligible": 343,
       "median_incremental_gross_profit_per_rd": 0.11405835543766578,
       "observed": 111,
       "positive": 111,
@@ -97,7 +97,7 @@
       "usable_efficiency": 65
     },
     "2015": {
-      "eligible": 371,
+      "eligible": 369,
       "median_incremental_gross_profit_per_rd": 0.12467018469656992,
       "observed": 110,
       "positive": 117,
@@ -105,7 +105,7 @@
       "usable_efficiency": 63
     },
     "2016": {
-      "eligible": 386,
+      "eligible": 384,
       "median_incremental_gross_profit_per_rd": 0.7367491166077739,
       "observed": 118,
       "positive": 122,
@@ -113,7 +113,7 @@
       "usable_efficiency": 75
     },
     "2017": {
-      "eligible": 397,
+      "eligible": 395,
       "median_incremental_gross_profit_per_rd": 0.7269581629443221,
       "observed": 129,
       "positive": 129,
@@ -123,10 +123,10 @@
   },
   "mechanisms": [
     {
-      "hypothesis": "If rnd revenue share rank <= 0.559 and net_income revenue share rank <= 0.603 and gross_profit revenue share rank <= 0.303, next-year growth should rank lower than peers.",
+      "hypothesis": "If rnd revenue share rank <= 0.559 and net_income revenue share rank <= 0.602 and gross_profit revenue share rank <= 0.263, next-year growth should rank lower than peers.",
       "later": {
-        "matches": 28,
-        "mean": -0.18996866724984743,
+        "matches": 26,
+        "mean": -0.19637787341836702,
         "years": 2
       },
       "status": "same direction",
@@ -140,57 +140,57 @@
         [
           "net_income",
           "<=",
-          0.6034546792507172
+          0.6017348766326904
         ],
         [
           "gross_profit",
           "<=",
-          0.30299805104732513
+          0.2629787176847458
+        ]
+      ],
+      "training": {
+        "matches": 56,
+        "mean": -0.021733231443455583,
+        "years": 4
+      }
+    },
+    {
+      "hypothesis": "If rnd revenue share rank <= 0.559 and net_income revenue share rank <= 0.602 and gross_profit revenue share rank > 0.263, next-year growth should rank lower than peers.",
+      "later": {
+        "matches": 30,
+        "mean": -0.11707658192561937,
+        "years": 2
+      },
+      "status": "same direction",
+      "target": "growth",
+      "terms": [
+        [
+          "rnd",
+          "<=",
+          0.5590412020683289
+        ],
+        [
+          "net_income",
+          "<=",
+          0.6017348766326904
+        ],
+        [
+          "gross_profit",
+          ">",
+          0.2629787176847458
         ]
       ],
       "training": {
         "matches": 57,
-        "mean": -0.008649380871999693,
+        "mean": -0.13304954264790664,
         "years": 4
       }
     },
     {
-      "hypothesis": "If rnd revenue share rank <= 0.559 and net_income revenue share rank <= 0.603 and gross_profit revenue share rank > 0.303, next-year growth should rank lower than peers.",
-      "later": {
-        "matches": 28,
-        "mean": -0.11785205297476598,
-        "years": 2
-      },
-      "status": "same direction",
-      "target": "growth",
-      "terms": [
-        [
-          "rnd",
-          "<=",
-          0.5590412020683289
-        ],
-        [
-          "net_income",
-          "<=",
-          0.6034546792507172
-        ],
-        [
-          "gross_profit",
-          ">",
-          0.30299805104732513
-        ]
-      ],
-      "training": {
-        "matches": 56,
-        "mean": -0.1502677198867048,
-        "years": 4
-      }
-    },
-    {
-      "hypothesis": "If rnd revenue share rank <= 0.559 and net_income revenue share rank > 0.603, next-year growth should rank lower than peers.",
+      "hypothesis": "If rnd revenue share rank <= 0.559 and net_income revenue share rank > 0.602, next-year growth should rank lower than peers.",
       "later": {
         "matches": 34,
-        "mean": -0.04833810961192056,
+        "mean": -0.048410306821809634,
         "years": 2
       },
       "status": "same direction",
@@ -204,20 +204,20 @@
         [
           "net_income",
           ">",
-          0.6034546792507172
+          0.6017348766326904
         ]
       ],
       "training": {
         "matches": 68,
-        "mean": -0.00045819003096222446,
+        "mean": -0.0006362296141432022,
         "years": 5
       }
     },
     {
-      "hypothesis": "If rnd revenue share rank > 0.559 and operating_income revenue share rank <= 0.893 and capex revenue share rank <= 0.867, next-year growth should rank higher than peers.",
+      "hypothesis": "If rnd revenue share rank > 0.559 and operating_income revenue share rank <= 0.893 and capex revenue share rank <= 0.870, next-year growth should rank higher than peers.",
       "later": {
         "matches": 54,
-        "mean": 0.1891566799792034,
+        "mean": 0.18951922081774755,
         "years": 2
       },
       "status": "same direction",
@@ -231,25 +231,25 @@
         [
           "operating_income",
           "<=",
-          0.8929401934146881
+          0.892619401216507
         ],
         [
           "capex",
           "<=",
-          0.8671957850456238
+          0.8701219856739044
         ]
       ],
       "training": {
         "matches": 111,
-        "mean": 0.1366192357993799,
+        "mean": 0.13644009926567052,
         "years": 5
       }
     },
     {
-      "hypothesis": "If operating_income revenue share rank <= 0.377 and net_income revenue share rank <= 0.088, next-year margin_change should rank higher than peers.",
+      "hypothesis": "If operating_income revenue share rank <= 0.377 and net_income revenue share rank <= 0.086, next-year margin_change should rank higher than peers.",
       "later": {
         "matches": 28,
-        "mean": 0.25165629328654526,
+        "mean": 0.2516562932865454,
         "years": 2
       },
       "status": "same direction",
@@ -258,25 +258,25 @@
         [
           "operating_income",
           "<=",
-          0.37705133855342865
+          0.3769948482513428
         ],
         [
           "net_income",
           "<=",
-          0.08829435333609581
+          0.08590717613697052
         ]
       ],
       "training": {
         "matches": 71,
-        "mean": 0.20908040406485506,
+        "mean": 0.20866532295504783,
         "years": 5
       }
     },
     {
-      "hypothesis": "If operating_income revenue share rank <= 0.377 and net_income revenue share rank > 0.088 and capex revenue share rank <= 0.255, next-year margin_change should rank lower than peers.",
+      "hypothesis": "If operating_income revenue share rank <= 0.377 and net_income revenue share rank > 0.086 and capex revenue share rank <= 0.256, next-year margin_change should rank lower than peers.",
       "later": {
         "matches": 37,
-        "mean": -0.010294892979701237,
+        "mean": -0.010294892979701376,
         "years": 2
       },
       "status": "same direction",
@@ -285,27 +285,27 @@
         [
           "operating_income",
           "<=",
-          0.37705133855342865
+          0.3769948482513428
         ],
         [
           "net_income",
           ">",
-          0.08829435333609581
+          0.08590717613697052
         ],
         [
           "capex",
           "<=",
-          0.2545883059501648
+          0.2559318244457245
         ]
       ],
       "training": {
         "matches": 56,
-        "mean": -0.08316230280584078,
+        "mean": -0.08342907871871785,
         "years": 4
       }
     },
     {
-      "hypothesis": "If operating_income revenue share rank <= 0.377 and net_income revenue share rank > 0.088 and capex revenue share rank > 0.255, next-year margin_change should rank higher than peers.",
+      "hypothesis": "If operating_income revenue share rank <= 0.377 and net_income revenue share rank > 0.086 and capex revenue share rank > 0.256, next-year margin_change should rank higher than peers.",
       "later": {
         "matches": 57,
         "mean": 0.016455692776649544,
@@ -317,30 +317,30 @@
         [
           "operating_income",
           "<=",
-          0.37705133855342865
+          0.3769948482513428
         ],
         [
           "net_income",
           ">",
-          0.08829435333609581
+          0.08590717613697052
         ],
         [
           "capex",
           ">",
-          0.2545883059501648
+          0.2559318244457245
         ]
       ],
       "training": {
         "matches": 107,
-        "mean": 0.11418141828692407,
+        "mean": 0.11435058052081533,
         "years": 5
       }
     },
     {
-      "hypothesis": "If operating_income revenue share rank > 0.377 and capex revenue share rank <= 0.594 and cfo revenue share rank <= 0.379, next-year margin_change should rank lower than peers.",
+      "hypothesis": "If operating_income revenue share rank > 0.377 and capex revenue share rank <= 0.597 and cfo revenue share rank <= 0.385, next-year margin_change should rank lower than peers.",
       "later": {
         "matches": 33,
-        "mean": -0.06529532612090758,
+        "mean": -0.06529532612090755,
         "years": 2
       },
       "status": "same direction",
@@ -349,30 +349,30 @@
         [
           "operating_income",
           ">",
-          0.37705133855342865
+          0.3769948482513428
         ],
         [
           "capex",
           "<=",
-          0.5943109095096588
+          0.5973983705043793
         ],
         [
           "cfo",
           "<=",
-          0.3788740187883377
+          0.38544848561286926
         ]
       ],
       "training": {
-        "matches": 60,
-        "mean": -0.08740802735562753,
+        "matches": 63,
+        "mean": -0.08315063613286287,
         "years": 4
       }
     },
     {
-      "hypothesis": "If operating_income revenue share rank > 0.377 and capex revenue share rank <= 0.594 and cfo revenue share rank > 0.379, next-year margin_change should rank higher than peers.",
+      "hypothesis": "If operating_income revenue share rank > 0.377 and capex revenue share rank <= 0.597 and cfo revenue share rank > 0.385, next-year margin_change should rank higher than peers.",
       "later": {
         "matches": 81,
-        "mean": 0.030617013016111305,
+        "mean": 0.03061701301611136,
         "years": 2
       },
       "status": "same direction",
@@ -381,30 +381,30 @@
         [
           "operating_income",
           ">",
-          0.37705133855342865
+          0.3769948482513428
         ],
         [
           "capex",
           "<=",
-          0.5943109095096588
+          0.5973983705043793
         ],
         [
           "cfo",
           ">",
-          0.3788740187883377
+          0.38544848561286926
         ]
       ],
       "training": {
-        "matches": 164,
-        "mean": 0.024880133262974946,
+        "matches": 161,
+        "mean": 0.026592640488780406,
         "years": 5
       }
     },
     {
-      "hypothesis": "If operating_income revenue share rank > 0.377 and capex revenue share rank > 0.594 and buybacks revenue share rank <= 0.843, next-year margin_change should rank lower than peers.",
+      "hypothesis": "If operating_income revenue share rank > 0.377 and capex revenue share rank > 0.597 and buybacks revenue share rank <= 0.843, next-year margin_change should rank lower than peers.",
       "later": {
         "matches": 66,
-        "mean": -0.05993768560055596,
+        "mean": -0.05993768560055607,
         "years": 2
       },
       "status": "same direction",
@@ -413,62 +413,62 @@
         [
           "operating_income",
           ">",
-          0.37705133855342865
+          0.3769948482513428
         ],
         [
           "capex",
           ">",
-          0.5943109095096588
+          0.5973983705043793
         ],
         [
           "buybacks",
           "<=",
-          0.8433268368244171
+          0.8425012230873108
         ]
       ],
       "training": {
         "matches": 125,
-        "mean": -0.16444982424697224,
+        "mean": -0.1643765320114446,
         "years": 5
       }
     },
     {
-      "hypothesis": "If cfo revenue share rank <= 0.871 and cfo revenue share rank <= 0.264 and net_income revenue share rank <= 0.379, next-year cash_change should rank higher than peers.",
+      "hypothesis": "If cfo revenue share rank <= 0.870 and cfo revenue share rank <= 0.232 and operating_income revenue share rank <= 0.228, next-year cash_change should rank higher than peers.",
       "later": {
-        "matches": 115,
-        "mean": -0.01688900435679147,
+        "matches": 65,
+        "mean": 0.037717820017797665,
         "years": 2
       },
-      "status": "contradicted",
+      "status": "same direction",
       "target": "cash_change",
       "terms": [
         [
           "cfo",
           "<=",
-          0.870791882276535
+          0.8703327476978302
         ],
         [
           "cfo",
           "<=",
-          0.2636927664279938
+          0.2318568378686905
         ],
         [
-          "net_income",
+          "operating_income",
           "<=",
-          0.3788376599550247
+          0.22772593796253204
         ]
       ],
       "training": {
-        "matches": 236,
-        "mean": 0.06677232590771276,
+        "matches": 145,
+        "mean": 0.039890591350991524,
         "years": 5
       }
     },
     {
-      "hypothesis": "If cfo revenue share rank <= 0.871 and cfo revenue share rank <= 0.264 and net_income revenue share rank > 0.379, next-year cash_change should rank higher than peers.",
+      "hypothesis": "If cfo revenue share rank <= 0.870 and cfo revenue share rank <= 0.232 and operating_income revenue share rank > 0.228, next-year cash_change should rank higher than peers.",
       "later": {
         "matches": 40,
-        "mean": 0.16089003803685836,
+        "mean": 0.08731439875648742,
         "years": 2
       },
       "status": "same direction",
@@ -477,30 +477,30 @@
         [
           "cfo",
           "<=",
-          0.870791882276535
+          0.8703327476978302
         ],
         [
           "cfo",
           "<=",
-          0.2636927664279938
+          0.2318568378686905
         ],
         [
-          "net_income",
+          "operating_income",
           ">",
-          0.3788376599550247
+          0.22772593796253204
         ]
       ],
       "training": {
-        "matches": 69,
-        "mean": 0.18442335886873207,
+        "matches": 65,
+        "mean": 0.19882488643333932,
         "years": 5
       }
     },
     {
-      "hypothesis": "If cfo revenue share rank <= 0.871 and cfo revenue share rank > 0.264 and operating_income revenue share rank <= 0.809, next-year cash_change should rank lower than peers.",
+      "hypothesis": "If cfo revenue share rank <= 0.870 and cfo revenue share rank > 0.232 and operating_income revenue share rank <= 0.809, next-year cash_change should rank lower than peers.",
       "later": {
-        "matches": 259,
-        "mean": -0.05267099528395955,
+        "matches": 274,
+        "mean": -0.06254458195281837,
         "years": 2
       },
       "status": "same direction",
@@ -509,12 +509,12 @@
         [
           "cfo",
           "<=",
-          0.870791882276535
+          0.8703327476978302
         ],
         [
           "cfo",
           ">",
-          0.2636927664279938
+          0.2318568378686905
         ],
         [
           "operating_income",
@@ -523,16 +523,16 @@
         ]
       ],
       "training": {
-        "matches": 518,
-        "mean": -0.05746089528580116,
+        "matches": 548,
+        "mean": -0.054381068129895585,
         "years": 5
       }
     },
     {
-      "hypothesis": "If cfo revenue share rank <= 0.871 and cfo revenue share rank > 0.264 and operating_income revenue share rank > 0.809, next-year cash_change should rank higher than peers.",
+      "hypothesis": "If cfo revenue share rank <= 0.870 and cfo revenue share rank > 0.232 and operating_income revenue share rank > 0.809, next-year cash_change should rank higher than peers.",
       "later": {
         "matches": 45,
-        "mean": 0.10551501764805163,
+        "mean": 0.10567843755201423,
         "years": 2
       },
       "status": "same direction",
@@ -541,12 +541,12 @@
         [
           "cfo",
           "<=",
-          0.870791882276535
+          0.8703327476978302
         ],
         [
           "cfo",
           ">",
-          0.2636927664279938
+          0.2318568378686905
         ],
         [
           "operating_income",
@@ -556,15 +556,15 @@
       ],
       "training": {
         "matches": 105,
-        "mean": 0.093223854038976,
+        "mean": 0.09337687527049623,
         "years": 5
       }
     },
     {
-      "hypothesis": "If cfo revenue share rank > 0.871 and operating_income revenue share rank <= 0.904, next-year cash_change should rank lower than peers.",
+      "hypothesis": "If cfo revenue share rank > 0.870 and operating_income revenue share rank <= 0.904, next-year cash_change should rank lower than peers.",
       "later": {
         "matches": 42,
-        "mean": -0.07197471508188336,
+        "mean": -0.0718688538583605,
         "years": 2
       },
       "status": "same direction",
@@ -573,7 +573,7 @@
         [
           "cfo",
           ">",
-          0.870791882276535
+          0.8703327476978302
         ],
         [
           "operating_income",
@@ -583,15 +583,15 @@
       ],
       "training": {
         "matches": 54,
-        "mean": -0.21213511326379,
+        "mean": -0.21222802096442525,
         "years": 4
       }
     },
     {
-      "hypothesis": "If cfo revenue share rank > 0.871 and operating_income revenue share rank > 0.904, next-year cash_change should rank lower than peers.",
+      "hypothesis": "If cfo revenue share rank > 0.870 and operating_income revenue share rank > 0.904, next-year cash_change should rank lower than peers.",
       "later": {
         "matches": 27,
-        "mean": 0.03922712010175672,
+        "mean": 0.039136474224838846,
         "years": 2
       },
       "status": "contradicted",
@@ -600,7 +600,7 @@
         [
           "cfo",
           ">",
-          0.870791882276535
+          0.8703327476978302
         ],
         [
           "operating_income",
@@ -610,7 +610,7 @@
       ],
       "training": {
         "matches": 60,
-        "mean": -0.027075466950592736,
+        "mean": -0.02716317810250675,
         "years": 4
       }
     }
@@ -835,8 +835,8 @@
   },
   "promotion": false,
   "provenance": {
-    "data/phase2/inputs/cik_map.csv": "3d56fab70f4ada3b8058577fcbda7331eb8f84eaab61746f81a516442e3a62fd",
-    "data/phase2/inputs/sec_facts.csv.gz": "0ce61107608fe9a898090d044903145f1300a2623fc88133d6a1dd62f1930ea6",
+    "data/phase2/inputs/cik_map.csv": "c2d9005a0a2c2abe6811a86b332a1c1acd367e7a6c1b7711142fbf87bd521520",
+    "data/phase2/inputs/sec_facts.csv.gz": "b81f48023627aee3b5e067f71817031edfe8be84b522b3e792f521db0b77babe",
     "data/phase2/sp500_membership.csv": "33d0f8f43e6353b5e8406bde0d0c8073e9f8266fc0d12df32596860c3d440f7b",
     "innovation/citations.py": "a5d24059348934f8e274a79ee5738e847e5a3ab2de40e8fa668ad1c569d1f88d",
     "innovation/collect.py": "ec2573a47cb8a085f0256cf57f8b8d5dff7700c7558395ad688e364001073251",
