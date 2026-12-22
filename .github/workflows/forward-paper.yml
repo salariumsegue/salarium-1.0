@@ -84,6 +84,13 @@ jobs:
           python scripts/check_paper_history.py
           python scripts/paper_calendar.py "$EXPECTED_CLOSE"
 
+      - name: Verify experimental AI close independently
+        run: |
+          if ! python -m scripts.check_ai_paper_close "$EXPECTED_CLOSE"; then
+            echo "::warning::Experimental AI close unverified; retaining prior published marks"
+            git restore -- reports/shadow/paper_ai_state.json web/public/data/paper_portfolio_ai.json
+          fi
+
       - name: Preserve any new rebalance decision
         run: python scripts/export_decision_archive.py --include-working
 
