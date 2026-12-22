@@ -11,15 +11,15 @@
     "feature_rows": 496,
     "market_coverage": 0.992,
     "market_names_on_signal_date": 496,
-    "market_rows": 63122,
+    "market_rows": 62625,
     "maximum_stale_calendar_days": 4,
     "missing_history_symbols": [
       "WBD"
     ],
     "passed": true,
     "provider": "yahoo_research_feed",
-    "requested_as_of": "2026-12-18",
-    "signal_date": "2026-12-18"
+    "requested_as_of": "2026-12-21",
+    "signal_date": "2026-12-21"
   },
   "disclosures": [
     "This is an append-only forward paper feed, not live investment performance.",
@@ -39,14 +39,14 @@
       "exposure_cap": 0.0,
       "soft_floor_value": 78000.0
     },
-    "current_drawdown": -0.30080068170365604,
+    "current_drawdown": -0.3007243085808301,
     "high_water_mark": 100000.0,
     "holdings": [
       {
         "base_weight": 0.025,
         "company_name": "AXT Inc - Common Stock",
         "paper_weight": 0.0,
-        "rank": 69,
+        "rank": 52,
         "reference_price": 33.65999984741211,
         "ticker": "AXTI"
       },
@@ -62,7 +62,7 @@
         "base_weight": 0.09148913610254783,
         "company_name": "Teradyne, Inc. - Common Stock",
         "paper_weight": 0.0,
-        "rank": 43,
+        "rank": 32,
         "reference_price": 225.77000427246094,
         "ticker": "TER"
       },
@@ -70,7 +70,7 @@
         "base_weight": 0.15686912029484432,
         "company_name": "Hewlett Packard Enterprise Company Common Stock",
         "paper_weight": 0.0,
-        "rank": 70,
+        "rank": 16,
         "reference_price": 42.13999938964844,
         "ticker": "HPE"
       },
@@ -78,7 +78,7 @@
         "base_weight": 0.10042869420469139,
         "company_name": "Corning Incorporated Common Stock",
         "paper_weight": 0.0,
-        "rank": 14,
+        "rank": 38,
         "reference_price": 101.87999725341797,
         "ticker": "GLW"
       },
@@ -94,7 +94,7 @@
         "base_weight": 0.16,
         "company_name": "USA Rare Earth, Inc. - Common Stock",
         "paper_weight": 0.0,
-        "rank": 142,
+        "rank": 103,
         "reference_price": 6.380000114440918,
         "ticker": "USAR"
       },
@@ -102,7 +102,7 @@
         "base_weight": 0.10372027164131134,
         "company_name": "Intel Corporation - Common Stock",
         "paper_weight": 0.0,
-        "rank": 12,
+        "rank": 33,
         "reference_price": 54.650001525878906,
         "ticker": "INTC"
       },
@@ -110,7 +110,7 @@
         "base_weight": 0.15249277775660516,
         "company_name": "D-Wave Quantum Inc. Common Shares",
         "paper_weight": 0.0,
-        "rank": 97,
+        "rank": 36,
         "reference_price": 8.640000343322754,
         "ticker": "QBTS"
       },
@@ -118,12 +118,12 @@
         "base_weight": 0.025,
         "company_name": "Semtech Corporation - Common Stock",
         "paper_weight": 0.0,
-        "rank": 95,
+        "rank": 73,
         "reference_price": 104.19999694824219,
         "ticker": "SMTC"
       }
     ],
-    "indicative_nav": 69919.9318296344,
+    "indicative_nav": 69927.56914191699,
     "last_completed_nav": 69874.1196070637,
     "last_rebalance_date": "2026-12-11",
     "portfolio_diagnostics": {
@@ -135,12 +135,12 @@
     },
     "rebalance_due": false,
     "rebalance_performed": false,
-    "sessions_since_rebalance": 5,
-    "sessions_until_next_rebalance": 5,
+    "sessions_since_rebalance": 6,
+    "sessions_until_next_rebalance": 4,
     "shadow_equity_exposure": 0.0,
     "status": "active_forward_paper"
   },
-  "generated_at_utc": "2026-12-19T02:35:35.391846+00:00",
+  "generated_at_utc": "2026-12-22T04:04:53.845052+00:00",
   "governance": {
     "append_only_ledger": true,
     "automatic_model_retraining": false,
@@ -154,7 +154,7 @@
   },
   "latest_signal_state": {
     "count": 25,
-    "date": "2026-12-18",
+    "date": "2026-12-21",
     "rankings": [
       {
         "company_name": "T1 Energy Inc. Common Stock",
@@ -162,10 +162,10 @@
         "rank": 1,
         "regime_is_confident": false,
         "risk_state": "neutral",
-        "score": 0.10461609386685847,
+        "score": 0.12137057796370554,
         "score_percentile": 1.0,
         "ticker": "TE",
-        "volatility_20d": 0.10345101437127226
+        "volatility_20d": 0.1038703922779089
       },
       {
         "company_name": "IREN Limited - Ordinary Shares",
@@ -173,10 +173,10 @@
         "rank": 2,
         "regime_is_confident": false,
         "risk_state": "neutral",
-        "score": 0.09767171486322603,
+        "score": 0.09794978280828587,
         "score_percentile": 0.9979838709677419,
         "ticker": "IREN",
-        "volatility_20d": 0.09598673558149803
+        "volatility_20d": 0.08682834703292196
       },
       {
         "company_name": "Applied Optoelectronics, Inc. - Common Stock",
@@ -184,21 +184,21 @@
         "rank": 3,
         "regime_is_confident": false,
         "risk_state": "neutral",
-        "score": 0.07861131383119138,
+        "score": 0.09126512617789255,
         "score_percentile": 0.9959677419354839,
         "ticker": "AAOI",
-        "volatility_20d": 0.08107988066352076
+        "volatility_20d": 0.07182102238785422
       },
       {
-        "company_name": "Roblox Corporation Class A Common Stock",
+        "company_name": "Applied Digital Corporation - Common Stock",
         "model_configuration": "governed_technical_hardened_horizon_20d",
         "rank": 4,
         "regime_is_confident": false,
         "risk_state": "neutral",
-        "score": 0.06676513453248979,
+        "score": 0.08902294452128626,
         "score_percentile": 0.9939516129032258,
-        "ticker": "RBLX",
-        "volatility_20d": 0.03367209877431244
+        "ticker": "APLD",
+        "volatility_20d": 0.082289659321324
       },
       {
         "company_name": "NVIDIA Corporation - Common Stock",
@@ -206,230 +206,230 @@
         "rank": 5,
         "regime_is_confident": false,
         "risk_state": "neutral",
-        "score": 0.057681257532087624,
+        "score": 0.06584235378628547,
         "score_percentile": 0.9919354838709677,
         "ticker": "NVDA",
-        "volatility_20d": 0.09077148342081207
+        "volatility_20d": 0.08440775489924042
       },
       {
-        "company_name": "AST SpaceMobile, Inc. - Class A Common Stock",
+        "company_name": "Credo Technology Group Holding Ltd - Ordinary Shares",
         "model_configuration": "governed_technical_hardened_horizon_20d",
         "rank": 6,
         "regime_is_confident": false,
         "risk_state": "neutral",
-        "score": 0.05074385090033328,
+        "score": 0.06211048114944437,
         "score_percentile": 0.9899193548387096,
-        "ticker": "ASTS",
-        "volatility_20d": 0.06519849020092117
-      },
-      {
-        "company_name": "Coinbase Global, Inc. - Class A Common Stock",
-        "model_configuration": "governed_technical_hardened_horizon_20d",
-        "rank": 7,
-        "regime_is_confident": false,
-        "risk_state": "neutral",
-        "score": 0.04914598296211792,
-        "score_percentile": 0.9879032258064516,
-        "ticker": "COIN",
-        "volatility_20d": 0.05585459232408508
-      },
-      {
-        "company_name": "STMicroelectronics N.V. Common Stock",
-        "model_configuration": "governed_technical_hardened_horizon_20d",
-        "rank": 8,
-        "regime_is_confident": false,
-        "risk_state": "neutral",
-        "score": 0.04876750650935338,
-        "score_percentile": 0.9858870967741935,
-        "ticker": "STM",
-        "volatility_20d": 0.05751394759952286
+        "ticker": "CRDO",
+        "volatility_20d": 0.0866595830381575
       },
       {
         "company_name": "CleanSpark, Inc. - Common Stock",
         "model_configuration": "governed_technical_hardened_horizon_20d",
+        "rank": 7,
+        "regime_is_confident": false,
+        "risk_state": "neutral",
+        "score": 0.061030013779938566,
+        "score_percentile": 0.9879032258064516,
+        "ticker": "CLSK",
+        "volatility_20d": 0.07781803378184188
+      },
+      {
+        "company_name": "Roblox Corporation Class A Common Stock",
+        "model_configuration": "governed_technical_hardened_horizon_20d",
+        "rank": 8,
+        "regime_is_confident": false,
+        "risk_state": "neutral",
+        "score": 0.06068811546104274,
+        "score_percentile": 0.9858870967741935,
+        "ticker": "RBLX",
+        "volatility_20d": 0.03635803236771256
+      },
+      {
+        "company_name": "NuScale Power Corporation Class A Common Stock",
+        "model_configuration": "governed_technical_hardened_horizon_20d",
         "rank": 9,
         "regime_is_confident": false,
         "risk_state": "neutral",
-        "score": 0.04683880744800951,
+        "score": 0.05641731371904207,
         "score_percentile": 0.9838709677419355,
-        "ticker": "CLSK",
-        "volatility_20d": 0.08491310748186072
+        "ticker": "SMR",
+        "volatility_20d": 0.061724357218866634
       },
       {
-        "company_name": "Vertiv Holdings, LLC Class A Common Stock",
+        "company_name": "POET Technologies Inc. - Common Shares",
         "model_configuration": "governed_technical_hardened_horizon_20d",
         "rank": 10,
         "regime_is_confident": false,
         "risk_state": "neutral",
-        "score": 0.04656670522943531,
+        "score": 0.047644204869023224,
         "score_percentile": 0.9818548387096774,
-        "ticker": "VRT",
-        "volatility_20d": 0.0599416048358857
+        "ticker": "POET",
+        "volatility_20d": 0.07011975336746977
       },
       {
-        "company_name": "Dell Technologies Inc. Class C Common Stock",
+        "company_name": "Marvell Technology, Inc. - Common Stock",
         "model_configuration": "governed_technical_hardened_horizon_20d",
         "rank": 11,
         "regime_is_confident": false,
         "risk_state": "neutral",
-        "score": 0.04622272017335946,
+        "score": 0.04725530147617582,
         "score_percentile": 0.9798387096774194,
-        "ticker": "DELL",
-        "volatility_20d": 0.07800533572476587
+        "ticker": "MRVL",
+        "volatility_20d": 0.06254383670436485
       },
       {
-        "company_name": "Intel Corporation - Common Stock",
+        "company_name": "Analog Devices, Inc. - Common Stock",
         "model_configuration": "governed_technical_hardened_horizon_20d",
         "rank": 12,
         "regime_is_confident": false,
         "risk_state": "neutral",
-        "score": 0.04601266000891333,
+        "score": 0.04721092881475625,
         "score_percentile": 0.9778225806451613,
-        "ticker": "INTC",
-        "volatility_20d": 0.0640193877437008
+        "ticker": "ADI",
+        "volatility_20d": 0.05923894320970357
       },
       {
-        "company_name": "Joby Aviation, Inc. Common Stock",
+        "company_name": "Coinbase Global, Inc. - Class A Common Stock",
         "model_configuration": "governed_technical_hardened_horizon_20d",
         "rank": 13,
         "regime_is_confident": false,
         "risk_state": "neutral",
-        "score": 0.04588697579530794,
+        "score": 0.04688692416543888,
         "score_percentile": 0.9758064516129032,
-        "ticker": "JOBY",
-        "volatility_20d": 0.059020422695857284
+        "ticker": "COIN",
+        "volatility_20d": 0.054816709610270714
       },
       {
-        "company_name": "Corning Incorporated Common Stock",
+        "company_name": "Seagate Technology Holdings PLC - Ordinary Shares (Ireland)",
         "model_configuration": "governed_technical_hardened_horizon_20d",
         "rank": 14,
         "regime_is_confident": false,
         "risk_state": "neutral",
-        "score": 0.04497189736382326,
+        "score": 0.04666567739919497,
         "score_percentile": 0.9737903225806451,
-        "ticker": "GLW",
-        "volatility_20d": 0.06029265530030699
+        "ticker": "STX",
+        "volatility_20d": 0.06572036289797459
       },
       {
-        "company_name": "Oracle Corporation Common Stock",
+        "company_name": "Lumentum Holdings Inc. - Common Stock",
         "model_configuration": "governed_technical_hardened_horizon_20d",
         "rank": 15,
         "regime_is_confident": false,
         "risk_state": "neutral",
-        "score": 0.04489377358165378,
+        "score": 0.046460672196735046,
         "score_percentile": 0.9717741935483871,
-        "ticker": "ORCL",
-        "volatility_20d": 0.05412435057731712
+        "ticker": "LITE",
+        "volatility_20d": 0.06526221840690757
       },
       {
-        "company_name": "Amkor Technology, Inc. - Common Stock",
+        "company_name": "Hewlett Packard Enterprise Company Common Stock",
         "model_configuration": "governed_technical_hardened_horizon_20d",
         "rank": 16,
         "regime_is_confident": false,
         "risk_state": "neutral",
-        "score": 0.044439654857974124,
+        "score": 0.046296876358137444,
         "score_percentile": 0.969758064516129,
-        "ticker": "AMKR",
-        "volatility_20d": 0.06662652537870889
+        "ticker": "HPE",
+        "volatility_20d": 0.06715127682650932
       },
       {
-        "company_name": "MasTec, Inc. Common Stock",
+        "company_name": "MongoDB, Inc. - Class A Common Stock",
         "model_configuration": "governed_technical_hardened_horizon_20d",
         "rank": 17,
         "regime_is_confident": false,
         "risk_state": "neutral",
-        "score": 0.044414301165444973,
+        "score": 0.046248236020885604,
         "score_percentile": 0.967741935483871,
-        "ticker": "MTZ",
-        "volatility_20d": 0.06225085811161411
+        "ticker": "MDB",
+        "volatility_20d": 0.05496496665634184
       },
       {
-        "company_name": "Ciena Corporation Common Stock",
+        "company_name": "Celestica, Inc. Common Stock",
         "model_configuration": "governed_technical_hardened_horizon_20d",
         "rank": 18,
         "regime_is_confident": false,
         "risk_state": "neutral",
-        "score": 0.04418498298554757,
+        "score": 0.04581895481041354,
         "score_percentile": 0.9657258064516129,
-        "ticker": "CIEN",
-        "volatility_20d": 0.07064888908794507
+        "ticker": "CLS",
+        "volatility_20d": 0.057295771876357884
       },
       {
-        "company_name": "Ondas Inc - Common Stock",
+        "company_name": "Joby Aviation, Inc. Common Stock",
         "model_configuration": "governed_technical_hardened_horizon_20d",
         "rank": 19,
         "regime_is_confident": false,
         "risk_state": "neutral",
-        "score": 0.044044656070260625,
+        "score": 0.04557494013697224,
         "score_percentile": 0.9637096774193549,
-        "ticker": "ONDS",
-        "volatility_20d": 0.059608031650337845
-      },
-      {
-        "company_name": "Advanced Energy Industries, Inc. - Common Stock",
-        "model_configuration": "governed_technical_hardened_horizon_20d",
-        "rank": 20,
-        "regime_is_confident": false,
-        "risk_state": "neutral",
-        "score": 0.04402426115132463,
-        "score_percentile": 0.9616935483870968,
-        "ticker": "AEIS",
-        "volatility_20d": 0.05457125142073091
-      },
-      {
-        "company_name": "Super Micro Computer, Inc. - Common Stock",
-        "model_configuration": "governed_technical_hardened_horizon_20d",
-        "rank": 21,
-        "regime_is_confident": false,
-        "risk_state": "neutral",
-        "score": 0.04392392162274306,
-        "score_percentile": 0.9596774193548387,
-        "ticker": "SMCI",
-        "volatility_20d": 0.06349238727079372
-      },
-      {
-        "company_name": "Tempus AI, Inc. - Class A Common Stock",
-        "model_configuration": "governed_technical_hardened_horizon_20d",
-        "rank": 22,
-        "regime_is_confident": false,
-        "risk_state": "neutral",
-        "score": 0.04380246380018914,
-        "score_percentile": 0.9566532258064516,
-        "ticker": "TEM",
-        "volatility_20d": 0.05468211703164032
+        "ticker": "JOBY",
+        "volatility_20d": 0.05565790550170992
       },
       {
         "company_name": "Vishay Intertechnology, Inc. Common Stock",
         "model_configuration": "governed_technical_hardened_horizon_20d",
-        "rank": 23,
+        "rank": 20,
         "regime_is_confident": false,
         "risk_state": "neutral",
-        "score": 0.04380246380018914,
-        "score_percentile": 0.9566532258064516,
+        "score": 0.04530439657095883,
+        "score_percentile": 0.9616935483870968,
         "ticker": "VSH",
-        "volatility_20d": 0.06235917899628563
+        "volatility_20d": 0.05656318938917689
+      },
+      {
+        "company_name": "Flex Ltd. - Ordinary Shares",
+        "model_configuration": "governed_technical_hardened_horizon_20d",
+        "rank": 21,
+        "regime_is_confident": false,
+        "risk_state": "neutral",
+        "score": 0.04426353101274223,
+        "score_percentile": 0.9596774193548387,
+        "ticker": "FLEX",
+        "volatility_20d": 0.059773767360016924
       },
       {
         "company_name": "Lam Research Corporation - Common Stock",
         "model_configuration": "governed_technical_hardened_horizon_20d",
+        "rank": 22,
+        "regime_is_confident": false,
+        "risk_state": "neutral",
+        "score": 0.0442087662659412,
+        "score_percentile": 0.9576612903225806,
+        "ticker": "LRCX",
+        "volatility_20d": 0.058565266157827145
+      },
+      {
+        "company_name": "Ondas Inc - Common Stock",
+        "model_configuration": "governed_technical_hardened_horizon_20d",
+        "rank": 23,
+        "regime_is_confident": false,
+        "risk_state": "neutral",
+        "score": 0.044167673680211406,
+        "score_percentile": 0.9556451612903226,
+        "ticker": "ONDS",
+        "volatility_20d": 0.056271065604670364
+      },
+      {
+        "company_name": "Super Micro Computer, Inc. - Common Stock",
+        "model_configuration": "governed_technical_hardened_horizon_20d",
         "rank": 24,
         "regime_is_confident": false,
         "risk_state": "neutral",
-        "score": 0.04362828311051506,
+        "score": 0.04411952310113865,
         "score_percentile": 0.9536290322580645,
-        "ticker": "LRCX",
-        "volatility_20d": 0.06263952277964405
+        "ticker": "SMCI",
+        "volatility_20d": 0.059140317896339674
       },
       {
-        "company_name": "NXP Semiconductors N.V. - Common Stock",
+        "company_name": "MasTec, Inc. Common Stock",
         "model_configuration": "governed_technical_hardened_horizon_20d",
         "rank": 25,
         "regime_is_confident": false,
         "risk_state": "neutral",
-        "score": 0.04362706335734079,
+        "score": 0.04410029801757105,
         "score_percentile": 0.9516129032258065,
-        "ticker": "NXPI",
-        "volatility_20d": 0.05017338633911415
+        "ticker": "MTZ",
+        "volatility_20d": 0.05440331585103062
       }
     ],
     "universe_count": 496
@@ -448,14 +448,14 @@
     "config_path": "configs/forward_paper.json",
     "config_sha256": "abe74a41b4bc98b27541fae679c83bdf01a1d3a6f5df6472dbb1479cbc9db15a",
     "git_branch": "main",
-    "git_commit": "6411d256e897d3a6895cfec976be45d796bbd0e3",
+    "git_commit": "b10b3c3d499a35975bededd08ae9cb38b6d50e33",
     "git_dirty": false,
     "ledger_path": "reports/shadow/drawdown_budget_shadow_ledger.csv",
-    "market_data_sha256": "f78bd9e85779ede3a05053fb95a396f8108abb57b5d3d87f7fed84ef5042c7c3",
+    "market_data_sha256": "6e3ed8f24ac7a69bf669693465c0eb0a409f4aff22d4ea8f1e876907086898ca",
     "model_manifest": "artifacts/models/salarium_20d_forward_model_manifest.json",
     "model_sha256": "a48dc2ed5e9540f34714b802ee63ce37c690c5c24d063a93f7f7a7329734f0ad",
     "source_path": "web/public/data/forward_paper_snapshot.json",
-    "source_snapshot_sha256": "0694870c31fb2cbe345b84ee943a05e5fa26d8215c34f37624636bd1ee35c8ec",
+    "source_snapshot_sha256": "004176c9e0085c05ee77a512d093227522af890f8b7a62798608e262258d5431",
     "state_path": "reports/shadow/drawdown_budget_shadow_state.json",
     "universe_manifest": "configs/universe_snapshots/2026-07-10_liquid_500_manifest.json",
     "universe_snapshot_sha256": "2276a83186b3a2828c47a1a95806059080d4320192e8b98f87b4c1ce61220e4b"
