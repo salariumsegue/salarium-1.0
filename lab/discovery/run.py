@@ -164,6 +164,22 @@ def summarize(ledger: Ledger, protocol: dict) -> dict:
                 promoted=0, hypotheses=items)
 
 
+def data_ready(ideas, window, history):
+    """Pre-screen support only: no candidate returns, IC, or ledger writes."""
+    from lab.discovery.adversary import signal_coverage
+
+    # Timed weights use only historical observations settled before each signal.
+    window = window.drop(columns=["fwd"], errors="ignore")
+    ready, deferred = [], {}
+    for idea in ideas:
+        coverage = signal_coverage(score(window, idea["spec"], history), window)
+        if coverage >= 0.5:
+            ready.append(idea)
+        else:
+            deferred[idea["id"]] = round(coverage, 6)
+    return ready, deferred
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--inputs", type=Path, default=Path("data/phase2/inputs"))
@@ -196,6 +212,10 @@ def main(argv=None):
                                 available_metrics(selection))
         if not new:
             print(f"generation {g}: nothing new to test")
+            break
+        new, deferred = data_ready(new, selection, history)
+        print(f"generation {g}: support-only deferrals (not registered): {deferred}")
+        if not new:
             break
         ledger.register(new)
         evaluate(new, ledger, panels, protocol, protocol_run, history, a.inputs)

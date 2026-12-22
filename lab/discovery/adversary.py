@@ -86,6 +86,17 @@ def long_short(score_: pd.Series, panel: pd.DataFrame, bps: float) -> pd.Series:
     return pd.Series(out, dtype=float)
 
 
+def signal_coverage(signal: pd.Series, window: pd.DataFrame) -> float:
+    """Use point-in-time membership, not just surviving rows, as denominator."""
+    if window.empty:
+        return 0.0
+    valid = signal.notna()
+    if "member_count" in window:
+        counts = window.groupby("date").member_count.first()
+        return float((valid.groupby(window.date).sum() / counts).mean())
+    return float(valid.groupby(window.date).mean().mean())
+
+
 def attack(spec: dict, panels: dict[str, pd.DataFrame], protocol: dict, trials: int,
            ic_history: dict | None = None) -> dict:
     """Run every discovery-window attack. Returns metrics, attacks and the verdict."""
@@ -97,9 +108,7 @@ def attack(spec: dict, panels: dict[str, pd.DataFrame], protocol: dict, trials: 
     s = score(window, spec, ic_history)
     ic = ic_series(s, window)
     mean, t = float(ic.mean()) if len(ic) else float("nan"), nw_t(ic)
-    coverage = float(s.notna().groupby(window.date).mean().mean()) if len(s) else 0.0
-    if "member_count" in window and len(window):
-        coverage = float((s.notna().groupby(window.date).sum() / window.groupby("date").member_count.first()).mean())
+    coverage = signal_coverage(s, window)
     attacks = []
     attacks.append(_attack("coverage", coverage >= 0.5, coverage, ">= 0.50",
                            "Share of point-in-time members with a usable value"))
