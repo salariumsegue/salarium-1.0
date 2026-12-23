@@ -1,0 +1,38 @@
+{
+  "method": "Nasdaq daily close for nasdaq_checked. Otherwise Yahoo daily Close, split-normalized (same vendor).",
+  "sessions": {
+    "2026-12-22": {
+      "last_comparison": "2026-12-23",
+      "matched": 23,
+      "mismatches": {},
+      "nasdaq_checked": [
+        "AEHR",
+        "AMD",
+        "AXTI",
+        "BIL",
+        "DELL",
+        "GLW",
+        "HNGE",
+        "HPE",
+        "INTC",
+        "IREN",
+        "MU",
+        "MXL",
+        "NVDA",
+        "PENG",
+        "QBTS",
+        "RNG",
+        "SMH",
+        "SMTC",
+        "SNDK",
+        "SPY",
+        "TER",
+        "USAR",
+        "USO"
+      ],
+      "pending": [],
+      "reference_sha256": "67ae4484a7b36dd4752c7d8f140de33b61b20e96dc06949f7732a4c7c8d2ff7f",
+      "source_sha256": "b387394be09201ad52bb2c37fd5ed4570c5d2ac39a756ada7390da28cd80068b"
+    }
+  }
+}
