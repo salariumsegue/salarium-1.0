@@ -1,8 +1,11 @@
 """One bounded refetch for delayed Yahoo daily bars on governed runs."""
 from datetime import date, timedelta
+from concurrent.futures import ThreadPoolExecutor
+from math import isfinite
 from tempfile import TemporaryDirectory
 
 import pandas as pd
+import yfinance as yf
 
 from src.data_sources.yahoo_market_data import YahooMarketDataProvider
 
@@ -23,7 +26,7 @@ def _recent_bars(provider, request):
                 row = raw.loc[raw.index == target]
                 counts = row.notna().sum().groupby(level=0).sum().to_dict()
                 print("Target daily field counts in first delayed batch", counts)
-        return raw
+        return confirm_closes(raw, pd.Timestamp(request.end_date) - pd.Timedelta(days=1))
 
     with TemporaryDirectory() as scratch:
         recent = YahooMarketDataProvider(
@@ -68,3 +71,56 @@ def fetch_close(provider, request, target):
     print(f"Yahoo {target}: recovered {len(repaired)}/{len(delayed)} delayed series")
     return pd.concat([frame[~frame.ticker.isin(repaired)], fresh[fresh.ticker.isin(repaired)]],
                      ignore_index=True).sort_values(["ticker", "date"]).reset_index(drop=True)
+
+
+def verified_pair(day, meta, weekly, low, high):
+    """Latest US regular close only. Never substitute a prior or intraday trade."""
+    stamp = pd.Timestamp(meta["regularMarketTime"], unit="s", tz="America/New_York")
+    if stamp.date() != day.date() or stamp.hour != 16 or stamp.minute >= 5:
+        return None
+    if meta.get("currency") != "USD" or meta.get("exchangeTimezoneName") != "America/New_York":
+        return None
+    if weekly.empty or weekly.index[-1].date() != day.date() - timedelta(days=day.weekday()):
+        return None
+    close = float(weekly.Close.iloc[-1])
+    adj = float(weekly["Adj Close"].iloc[-1])
+    quote = float(meta["regularMarketPrice"])
+    if not all(isfinite(v) and v > 0 for v in (low, high, quote, close, adj)):
+        return None
+    # Same-provider cross-check. Reject any unexplained adjustment or disagreement.
+    if adj != close or abs(quote - close) > 0.0001 + 1e-7 * close or not low <= close <= high:
+        return None
+    return close, adj
+
+
+def confirm_closes(raw, day):
+    """Only fill a missing pair on an existing daily bar. No new rows or volume."""
+    if not isinstance(raw.columns, pd.MultiIndex) or raw.empty or raw.index.max() != day:
+        return raw
+    fields = ("Open", "High", "Low", "Volume", "Close", "Adj Close")
+    def lookup(symbol):
+        try:
+            if not all((k, symbol) in raw.columns for k in fields):
+                return None
+            op, hi, lo, vol, close, adj = [raw.at[day, (k, symbol)] for k in fields]
+            if not (pd.isna(close) and pd.isna(adj) and vol > 0 and 0 < lo <= op <= hi):
+                return None
+            ticker = yf.Ticker(symbol)
+            weekly = ticker.history(period="3mo", interval="1wk", auto_adjust=False,
+                                    actions=False, timeout=8)
+            return verified_pair(day, ticker.history_metadata, weekly, lo, hi)
+        except Exception as exc:
+            print(f"Close unavailable for {symbol}: {type(exc).__name__}")
+            return None
+
+    names = list(raw.columns.get_level_values(1).unique())
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        pairs = list(pool.map(lookup, names))
+    matched = []
+    for symbol, pair in zip(names, pairs):
+        if pair:
+            raw.at[day, ("Close", symbol)], raw.at[day, ("Adj Close", symbol)] = pair
+            matched.append(symbol)
+    if matched:
+        print(f"Yahoo regular-session and weekly fields agreed for {day.date()}:", ",".join(matched))
+    return raw

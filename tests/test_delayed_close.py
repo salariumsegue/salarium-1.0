@@ -63,3 +63,30 @@ def test_rolling_query_uses_independent_cache_and_excludes_next_session(tmp_path
     result = fetch_close(provider, request, DAY)
     assert result.date.tolist() == list(pd.to_datetime([PREV, DAY]))
     assert provider.fetch(request).date.max() == pd.Timestamp(PREV)
+
+
+def test_only_matching_published_closes_can_complete_daily_pair():
+    from src.data_sources.paper_close import confirm_closes, verified_pair
+
+    day = pd.Timestamp(DAY)
+    ts = int(pd.Timestamp(DAY + " 16:00:01", tz="America/New_York").timestamp())
+    meta = dict(regularMarketTime=ts, regularMarketPrice=123.,
+                currency="USD", exchangeTimezoneName="America/New_York")
+    weekly = pd.DataFrame({"Close": [123.], "Adj Close": [123.]}, index=[pd.Timestamp(PREV)])
+    assert verified_pair(day, meta, weekly, 120, 125) == (123., 123.)
+    for change in (dict(regularMarketTime=ts-86400), dict(regularMarketTime=ts-61),
+                   dict(currency="EUR"), dict(regularMarketPrice=122.)):
+        assert verified_pair(day, meta | change, weekly, 120, 125) is None
+    assert verified_pair(day, meta, weekly, 120, 122) is None
+    assert verified_pair(day, meta, weekly.shift(7, freq="D"), 120, 125) is None
+    assert verified_pair(day, meta, weekly.assign(**{"Adj Close":[122.]}), 120, 125) is None
+    raw = pd.DataFrame([[121.,125.,120.,1000.,float("nan"),float("nan")]], index=[day],
+                       columns=pd.MultiIndex.from_product([["Open","High","Low","Volume","Close","Adj Close"],["ABC"]]))
+    with patch("src.data_sources.paper_close.yf.Ticker") as ticker:
+        ticker.return_value.history.return_value = weekly
+        ticker.return_value.history_metadata = meta
+        fixed = confirm_closes(raw.copy(), day)
+        assert fixed.iloc[0].tolist() == [121.,125.,120.,1000.,123.,123.]
+        raw.at[day, ("Close","ABC")] = 124.
+        pd.testing.assert_frame_equal(confirm_closes(raw.copy(), day), raw)
+        ticker.assert_called_once()
