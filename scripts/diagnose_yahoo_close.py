@@ -20,9 +20,13 @@ def report(target):
             if isinstance(when, (float, int)):
                 when = pd.Timestamp(when, unit="s", tz=ZoneInfo("America/New_York"))
             print(symbol, "regular market time", when)
+            print(symbol, "regular price", meta.get("regularMarketPrice"))
+            for interval in ("1wk", "1mo"):
+                bars = ticker.history(period="3mo", interval=interval, auto_adjust=False, actions=False)
+                print(symbol, interval, bars.index.max(), bars[["Close", "Adj Close"]].tail(1).to_dict("records"))
             hourly = ticker.history(start=str(target), end=str(target + timedelta(days=1)),
                                     interval="1h", auto_adjust=False, actions=False)
-            print(symbol, "intraday through", hourly.index.max(), "rows", len(hourly))
+            print(symbol, "intraday through", hourly.index.max(), "rows", len(hourly), "last", hourly.Close.tail(1).tolist())
         except Exception as exc:
             print(symbol, "diagnostic unavailable", type(exc).__name__)
 
