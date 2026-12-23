@@ -32,16 +32,13 @@ def quote(name):
 
 
 if __name__ == "__main__":
-    verified = json.loads(Path("close_audit/observations/2026-12-22.json").read_text())["closes"]
-    names = sorted(set(pd.read_csv("configs/universe_snapshots/2026-07-10_liquid_500.csv").yahoo_symbol) | set(verified))
-    raw = yf.download(["SPY","AXTI","BIL"],start="2026-12-18",end="2026-12-24",actions=True,
-                      keepna=True,auto_adjust=False,progress=False,threads=False)
-    print("Daily series",raw["SPY"] if "SPY" in raw else raw.xs("SPY",axis=1,level=1).to_dict("index"))
-    with ThreadPoolExecutor(max_workers=5) as pool:
-        refs = {k:v for k,v in zip(names,pool.map(quote,names)) if v}
-    for name,value in verified.items():
-        if name not in refs or abs(value-refs[name]) > 0.0001 + 1e-7*value:
-            print("Check",name,value,refs.get(name))
-    print("Reference pairs",len(refs))
-    for i in range(0,len(refs),30):
-        print("PREV",json.dumps(dict(list(refs.items())[i:i+30])))
+    for name in ("SPY","AXTI","MSFT"):
+        try:
+            resp=requests.get(f"https://api.nasdaq.com/api/quote/{name}/historical",
+                params=dict(assetclass="etf" if name=="SPY" else "stocks",fromdate="2026-12-22",todate="2026-12-22",limit=10),
+                impersonate="chrome",timeout=10)
+            print("Nasdaq",name,resp.status_code,resp.text[:520])
+        except Exception as exc:
+            print("Nasdaq",type(exc).__name__)
+        daily=yf.Ticker(name).history(start="2026-12-22",end="2026-12-23",interval="1h",auto_adjust=False)
+        print("Hourly",name,daily.index.size,daily.Volume.sum(),daily.High.max(),daily.Low.min())
