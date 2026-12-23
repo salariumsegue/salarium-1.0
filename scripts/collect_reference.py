@@ -44,14 +44,10 @@ def historical(name):
 if __name__ == "__main__":
     seed=json.loads(Path("close_audit/observations/2026-12-22.json").read_text())["closes"]
     names=sorted(set(pd.read_csv("configs/universe_snapshots/2026-07-10_liquid_500.csv").yahoo_symbol)|set(seed))
-    probe=["SPY","AXTI","MSFT"]
-    bars={t:historical(t) for t in probe}
-    if all(bars.values()):
-        with ThreadPoolExecutor(max_workers=3) as pool:
-            for i in range(0,len(names),15):
-                chunk=[k for k in names[i:i+15] if k not in probe]
-                bars.update({k:v for k,v in zip(chunk,pool.map(historical,chunk)) if v})
-                if i==0 and len(bars)<9:
-                    break
-                print("BARS",json.dumps({k:bars[k] for k in names[i:i+15] if k in bars}),flush=True)
-    print("Historical count",len(bars))
+    raw=yf.download(names, start="2026-12-23", end="2026-12-24", progress=False,
+                     auto_adjust=False, threads=6, actions=True)
+    for i in range(0,len(names),40):
+        print("NEXT",json.dumps({name:float(raw["Close"][name].iloc[-1])
+            for name in names[i:i+40] if name in raw["Close"] and isfinite(raw["Close"][name].iloc[-1])}))
+    for symbol in ("BRK.B","BRK-B","AWK"):
+        print("EXTRA",symbol,historical(symbol))
