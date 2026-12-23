@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-22",
+  "source": [
+    "reports/shadow/paper_portfolios_state.json",
+    "reports/shadow/paper_ai_state.json"
+  ],
+  "commit": "a9c92885627d9062ae802a1903a817394d789b98",
+  "release_job": 158339168527,
+  "scope": "Published account and benchmark marks only. Prior screening prices unavailable. Recovered pairs had matching raw and adjusted close.",
+  "closes": {
+    "AXTI": 34.58000183105469,
+    "BIL": 91.27999877929688,
+    "GLW": 106.98999786376953,
+    "HPE": 48.529998779296875,
+    "INTC": 56.869998931884766,
+    "IREN": 12.34000015258789,
+    "NVDA": 134.92999267578125,
+    "QBTS": 9.380000114440918,
+    "SMTC": 117.23999786376953,
+    "TER": 223.9199981689453,
+    "USAR": 5.579999923706055,
+    "USO": 142.58999633789062,
+    "SPY": 728.7000122070312,
+    "AEHR": 52.060001373291016,
+    "AMD": 475.6400146484375,
+    "DELL": 348.7200012207031,
+    "HNGE": 131.50999450683594,
+    "MU": 773.9149780273438,
+    "MXL": 48.470001220703125,
+    "PENG": 39.279998779296875,
+    "RNG": 71.66999816894531,
+    "SNDK": 86.33999633789062,
+    "SMH": 443.8500061035156
+  }
+}

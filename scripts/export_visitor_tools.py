@@ -20,8 +20,8 @@ Two kinds of forecast feed these files, and they are kept apart:
 ``frozen``
     Scores from the frozen Core model for every session after its training
     end. They go into an append-only ledger: rows already written are never
-    changed. Sessions scored more than four calendar days after their close
-    are marked ``backfill``; the nightly run records new sessions as ``live``.
+    changed. Only the latest eligible session is marked live on a Yahoo run.
+    Earlier newly recovered sessions are marked backfill.
 
 This script reads the frozen model and never writes to it, to the paper
 accounts, to Core's configuration or to any study ledger.
@@ -49,6 +49,8 @@ if str(ROOT) not in sys.path:
 
 from src.backtesting.walkforward_rank_backtest import split_train_test_by_year  # noqa: E402
 from src.data_sources.market_data import CsvMarketDataProvider, MarketDataRequest  # noqa: E402
+from scripts.paper_calendar import expected as expected_session  # noqa: E402
+from src.data_sources.paper_close import fetch_close, require_session  # noqa: E402
 from src.data_sources.yahoo_market_data import YahooMarketDataProvider  # noqa: E402
 from src.features.liquid500_features import (  # noqa: E402
     add_cross_sectional_relative_strength,
@@ -286,7 +288,8 @@ def main() -> int:
     symbols = tuple(sorted(set(universe["yahoo_symbol"].astype(str).str.upper()) | {BENCHMARK}))
     expected = len(universe)
 
-    end = (now + timedelta(days=1)).date().isoformat()
+    target = expected_session(now) if args.provider == "yahoo" else None
+    end = ((pd.Timestamp(target) if target else now) + timedelta(days=1)).date().isoformat()
     request = MarketDataRequest.create(symbols, args.start, end)
     if args.provider == "csv":
         if not args.market_data:
@@ -300,10 +303,12 @@ def main() -> int:
             retry_delay_seconds=2.0,
             optional_symbols=frozenset(symbols) - {BENCHMARK},
         )
-    raw = provider.fetch(request)
+    raw = fetch_close(provider, request, target) if target else provider.fetch(request)
     history = normalize_history(raw, symbol_to_ticker)
     stocks = history.loc[history["ticker"].ne(BENCHMARK)].copy()
     sessions = session_calendar(stocks, expected, args.coverage)
+    if target:
+        require_session(history, sessions, target, {BENCHMARK})
     if len(sessions) < 300:
         raise RuntimeError(f"Only {len(sessions)} complete sessions; refusing to publish.")
     latest_names = int(stocks.loc[stocks["date"].eq(sessions[-1]), "ticker"].nunique())
@@ -353,9 +358,15 @@ def main() -> int:
 
     ledger_path = state / "frozen_forecasts.csv.gz"
     ledger = load_csv_gz(ledger_path)
+    prior = len(ledger)
     ledger = append_frozen_ledger(
         ledger, panel=panel, sessions=sessions, bundle=bundle, training_end=training_end, now=now
     )
+    if target:
+        if ledger.date.max() != pd.Timestamp(target):
+            raise RuntimeError("Frozen ledger does not end at the expected close")
+        # Only newly appended rows before the latest session are retrospective.
+        ledger.loc[(ledger.index >= prior) & ledger.date.lt(pd.Timestamp(target)), "mode"] = "backfill"
     write_csv_gz(ledger, ledger_path)
 
     # One table of grid forecasts: walk-forward up to the training end, frozen after.
