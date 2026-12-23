@@ -47,3 +47,38 @@ def test_long_fetch_preserves_window_and_journals_target(tmp_path, monkeypatch):
     journal.write_text(journal.read_text() + journal.read_text().replace("123.0","121.0"))
     with pytest.raises(ValueError, match="Inconsistent"):
         archive(journal, records, target)
+
+
+def test_reference_requires_next_day_and_preserves_native_bars(tmp_path):
+    from src.data_sources.restore_session import DAY, NEXT, restore_session
+
+    source = tmp_path / "reference.json"
+    source.write_text(json.dumps({"bars": {"ABC":[10.,12.,8.,11.,100,12.]}}))
+    frame = pd.DataFrame(dict(date=[DAY-pd.Timedelta(days=1), NEXT], ticker=["ABC","ABC"],
+                              close=[10.,12.], adj_close=[9.,10.8]))
+    assert restore_session(frame.iloc[:1], source).equals(frame.iloc[:1])
+    restored = restore_session(frame, source)
+    assert len(restored) == 3
+    assert restored.loc[1, "adj_close"] == pytest.approx(9.9)
+    assert restored.loc[1, "volume"] == 100
+    restored.loc[1, "close"] = 11.1
+    assert restore_session(restored, source).equals(restored)
+    frame.loc[1, ["close","adj_close"]] = [6.,5.4]
+    split = restore_session(frame, source)
+    assert split.loc[1, "close"] == 5.5 and split.loc[1, "volume"] == 200
+
+
+def test_incident_closes_independently_match_the_published_books(tmp_path):
+    from datetime import date
+    from pathlib import Path
+    from shutil import copy
+    from scripts.reconcile_closes import reconcile
+    root = Path(__file__).resolve().parents[1] / "close_audit"
+    (tmp_path / "observations").mkdir()
+    for path in ["observations/2026-12-22.json","reference-2026-12-22.json"]:
+        copy(root/path, tmp_path/path)
+    vendor = Mock()
+    result = reconcile(tmp_path, date(2026,12,23), vendor)["2026-12-22"]
+    assert result["matched"] == 23 and len(result["nasdaq_checked"]) == 23
+    assert not result["pending"] and not result["mismatches"]
+    vendor.assert_not_called()

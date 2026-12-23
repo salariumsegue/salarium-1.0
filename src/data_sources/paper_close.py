@@ -40,6 +40,11 @@ def _recent_bars(provider, request):
 
 
 def fetch_close(provider, request, target):
+    from src.data_sources.restore_session import restore_session
+    return restore_session(_fetch_close(provider, request, target))
+
+
+def _fetch_close(provider, request, target):
     day = date.fromisoformat(target)
     if request.end_date != (day + timedelta(days=1)).isoformat():
         raise ValueError("Paper request end must immediately follow EXPECTED_CLOSE")

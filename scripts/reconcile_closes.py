@@ -1,8 +1,9 @@
-"""Verify recovered prices against later Yahoo daily Close, never mark accounts.
+"""Verify recovered prices against subsequent daily closes, never mark accounts.
 
 Run from the repo root. Freeze the first available comparison, including
 discrepancies. On future runs only pending names need another vendor request.
-This checks the same provider for revisions and is not independent verification.
+The Dec 22 incident has separately sourced Nasdaq closes. Other days use
+Yahoo daily prices from the same provider as the recovered pairs.
 """
 from collections import defaultdict
 from datetime import datetime, timedelta
@@ -63,6 +64,28 @@ def reconcile(root, today, download=yf.download):
                                            mismatches={}, pending=sorted(closes)))
         if row["source_sha256"] != digest:
             raise ValueError(f"Recovered evidence changed for {day}")
+        reference = root / f"reference-{day}.json"
+        if day == "2026-12-22" and reference.exists():
+            data = reference.read_bytes()
+            ref = json.loads(data)
+            if ref["date"] != day or ref["provider"] != "Nasdaq":
+                raise ValueError("Incorrect exchange reference")
+            if row.setdefault("reference_sha256", sha256(data).hexdigest()) != sha256(data).hexdigest():
+                raise ValueError("Exchange reference changed")
+            for name in list(row["pending"]):
+                if name not in ref["bars"]:
+                    continue
+                price = ref["bars"][name][3]
+                if not isfinite(price) or price <= 0:
+                    raise ValueError("Invalid exchange close")
+                if abs(price - closes[name]) <= 0.0001 + 1e-7 * closes[name]:
+                    row["matched"] += 1
+                else:
+                    row["mismatches"][name] = dict(recovered=closes[name], daily_close=price,
+                                                    difference_on_original_basis=price-closes[name])
+                row["pending"].remove(name)
+                row.setdefault("nasdaq_checked", []).append(name)
+                row["last_comparison"] = today.isoformat()
         for name in row["pending"]:
             waiting[name][day] = closes[name]
 
@@ -102,7 +125,7 @@ def reconcile(root, today, download=yf.download):
         print(f"{prefix}{day} daily close review: {row['matched']} matched, "
               f"{differences} mismatched, {pending} pending")
     if results:
-        output = dict(method="First available Yahoo daily Close, split-normalized. Same provider.",
+        output = dict(method="Nasdaq daily close for nasdaq_checked. Otherwise Yahoo daily Close, split-normalized (same vendor).",
                       sessions=results)
         temp = report.with_suffix(".tmp")
         temp.write_text(json.dumps(output, sort_keys=True, indent=2, allow_nan=False) + "\n")
