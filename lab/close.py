@@ -8,6 +8,8 @@ from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
 
+from scripts.paper_calendar import expected, session
+from src.data_sources.paper_close import require_session
 from scripts.run_forward_paper_snapshot import (
     build_daily_returns, build_latest_features, construct_base_weights,
     load_canonical_snapshot, load_market_history, load_verified_model,
@@ -29,7 +31,7 @@ def get_feed(now):
     required = {"BIL", "SPY"}
     optional = frozenset(symbols) - required
     symbols.update({t: t for t in required})
-    cutoff = pd.Timestamp(now.date()) - pd.Timedelta(days=int(now.hour < 17))
+    cutoff = pd.Timestamp(expected(now))
     old = read(OUTPUT) if OUTPUT.exists() else None
     base = read(PUBLIC / "continuous.json")["points"][-1]
     last = pd.Timestamp(old["points"][-1]["date"] if old else base["date"])
@@ -37,12 +39,16 @@ def get_feed(now):
     raw = load_market_history(provider_name="yahoo", csv_path=None,
                               cache_directory=Path("data/cache/lab"),
                               symbols=tuple(sorted(symbols)), optional_symbols=optional,
+                              target_close=str(cutoff.date()),
                               start_date=str(start.date()), end_date=str((cutoff + pd.Timedelta(days=1)).date()))
     history = normalize_history(raw, symbols)
     calendar = pd.DatetimeIndex(history.loc[history.ticker.eq("SPY"), "date"]).sort_values()
     calendar = calendar[calendar <= cutoff]
-    if last not in calendar or (cutoff - calendar[-1]).days > 4:
-        raise ValueError("Stale or incomplete SPY calendar")
+    require_session(history, calendar, cutoff, required)
+    # A missing intermediate session changes the forecast horizon and execution.
+    due = [d for d in pd.date_range(last, cutoff) if session(d.date())]
+    if last > cutoff or list(calendar[calendar >= last]) != due:
+        raise ValueError(f"Incomplete SPY calendar from {last.date()} to {cutoff.date()}")
     counts = history[~history.ticker.isin(required)].groupby("date").ticker.nunique()
     if (counts.reindex(calendar[calendar >= last], fill_value=0) < 475).any():
         raise ValueError("Coverage below 95%")
@@ -136,6 +142,9 @@ def main():
             print("ledger_ready=true", file=output)
     from lab.study import study
     study(feed[4], datetime.now(ZoneInfo("America/New_York")))
+    for filename in ("lab.json", "study.json"):
+        if read(PUBLIC / filename)["date"] != result["points"][-1]["date"]:
+            raise RuntimeError(f"{filename} did not advance to the expected session")
     from lab.sensitivity import review
     review()
 

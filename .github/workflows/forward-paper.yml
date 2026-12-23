@@ -71,6 +71,9 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt -r requirements-dev.txt
 
+      - name: Collect fallback evidence in runner scratch
+        run: echo "CLOSE_JOURNAL=$RUNNER_TEMP/paper-recovery.jsonl" >> "$GITHUB_ENV"
+
       - name: Score the latest eligible close
         run: python scripts/run_forward_paper_snapshot.py --provider yahoo --as-of "$EXPECTED_CLOSE"
 
@@ -142,8 +145,12 @@ jobs:
             web/public/data/paper_portfolio_ai.json \
             web/public/data/decision_archive.json \
             web/public/data/forward_paper_snapshot.json
+          python scripts/archive_closes.py "$CLOSE_JOURNAL" "$EXPECTED_CLOSE"
+          evidence="close_audit/observations/$EXPECTED_CLOSE.json"
+          if test -f "$evidence"; then git add -- "$evidence"; fi
           git diff --cached --check
           git commit -m "Refresh forward paper snapshot ${signal_date}"
+          git pull --rebase origin "$TARGET_BRANCH"
           git push origin "HEAD:${TARGET_BRANCH}"
 
       - name: Record a no-change close

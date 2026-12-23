@@ -2,6 +2,8 @@ name: Daily research close
 on:
   workflow_dispatch:
   schedule:
+    - cron: "35 7 * * 2-6"
+      timezone: America/New_York
     - cron: "15 19 * * 1-5"
       timezone: America/New_York
     - cron: "15 22 * * 1-5"
@@ -106,6 +108,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Publish dated research observations"
+          git pull --rebase origin main
           git push origin HEAD:main
       - name: Report research failure after publishing verified outputs
         if: needs.calculate.outputs.outcome != 'success'

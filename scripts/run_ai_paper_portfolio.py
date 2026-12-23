@@ -88,7 +88,8 @@ def main() -> int:
     history = download_prices(symbols, start, end)
     history["date"] = pd.to_datetime(history["date"])
     history = history.loc[history["date"].le(pd.Timestamp(date))]
-    adjusted, raw_close, dollar_volume = wide_panels(history)
+    from src.data_sources.restore_session import restore_session
+    adjusted, raw_close, dollar_volume = wide_panels(restore_session(history))
     if adjusted.index[-1] != pd.Timestamp(date):
         raise ValueError(f"Prices do not reach the signal date {date}")
     position = len(adjusted.index) - 1

@@ -1,6 +1,8 @@
 """One bounded refetch for delayed Yahoo daily bars on governed runs."""
 from datetime import date, timedelta
 from concurrent.futures import ThreadPoolExecutor
+import os
+import json
 from math import isfinite
 from tempfile import TemporaryDirectory
 
@@ -38,10 +40,29 @@ def _recent_bars(provider, request):
 
 
 def fetch_close(provider, request, target):
+    from src.data_sources.restore_session import restore_session
+    return restore_session(_fetch_close(provider, request, target))
+
+
+def _fetch_close(provider, request, target):
     day = date.fromisoformat(target)
     if request.end_date != (day + timedelta(days=1)).isoformat():
         raise ValueError("Paper request end must immediately follow EXPECTED_CLOSE")
     close = pd.Timestamp(day)
+    if (day - date.fromisoformat(request.start_date)).days > 365:
+        # A one-year retry cannot replace the long research / visitor series.
+        # Check the original daily responses in memory, without a second download
+        # or writing recovered values to the shared raw cache.
+        def checked(**kwargs):
+            return confirm_closes(provider.downloader(**kwargs), close)
+        with TemporaryDirectory() as scratch:
+            verified = YahooMarketDataProvider(
+                scratch, downloader=checked, optional_symbols=provider.optional_symbols,
+                batch_size=provider.batch_size, retries=provider.retries,
+                retry_delay_seconds=provider.retry_delay_seconds,
+            )
+            frame = verified.fetch(request)
+            return frame[frame.date.between(pd.Timestamp(request.start_date), close)]
     frame = provider.fetch(request)
     frame = frame[frame.date.between(pd.Timestamp(request.start_date), close)]
     current = set(frame.loc[frame.date == close, "ticker"])
@@ -122,5 +143,26 @@ def confirm_closes(raw, day):
             raw.at[day, ("Close", symbol)], raw.at[day, ("Adj Close", symbol)] = pair
             matched.append(symbol)
     if matched:
+        journal = os.environ.get("CLOSE_JOURNAL")
+        if journal:
+            with open(journal, "a", encoding="utf-8") as out:
+                print(json.dumps({"date": str(day.date()), "closes": {
+                    t: float(raw.at[day, ("Close", t)]) for t in matched
+                }}, allow_nan=False), file=out)
         print(f"Yahoo regular-session and weekly fields agreed for {day.date()}:", ",".join(matched))
     return raw
+
+
+def require_session(history, sessions, target, required):
+    """Require the exact exchange close and complete benchmark/cash quotes."""
+    day = pd.Timestamp(target)
+    if not len(sessions) or sessions[-1] != day:
+        latest = sessions[-1] if len(sessions) else "none"
+        raise ValueError(f"Stale feed. Expected {day.date()}, latest eligible session {latest}")
+    marks = history.loc[history.date == day].set_index("ticker")
+    for symbol in sorted(required):
+        if symbol not in marks.index or not all(
+            isfinite(marks.at[symbol, col]) and marks.at[symbol, col] > 0
+            for col in ("close", "adj_close")
+        ):
+            raise ValueError(f"Missing {symbol} close on {day.date()}")

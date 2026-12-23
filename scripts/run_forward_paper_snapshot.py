@@ -106,6 +106,7 @@ def load_market_history(
     start_date: str,
     end_date: str,
     optional_symbols: frozenset[str] = frozenset(),
+    target_close: str | None = None,
 ) -> pd.DataFrame:
     request = MarketDataRequest.create(symbols, start_date, end_date)
     if provider_name == "csv":
@@ -122,9 +123,10 @@ def load_market_history(
         )
     else:
         raise ValueError(f"Unsupported provider: {provider_name}")
-    if provider_name == "yahoo" and os.environ.get("EXPECTED_CLOSE"):
+    target_close = target_close or os.environ.get("EXPECTED_CLOSE")
+    if provider_name == "yahoo" and target_close:
         from src.data_sources.paper_close import fetch_close
-        return fetch_close(provider, request, os.environ["EXPECTED_CLOSE"])
+        return fetch_close(provider, request, target_close)
     return provider.fetch(request)
 
 
