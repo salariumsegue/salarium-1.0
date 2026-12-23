@@ -27,6 +27,7 @@ jobs:
           EXPECTED_CLOSE: ${{ steps.monitor.outputs.target }}
         run: |
           python -m pip install -r requirements.txt
+          python scripts/diagnose_yahoo_close.py "$EXPECTED_CLOSE"
           python scripts/run_forward_paper_snapshot.py --provider yahoo --as-of "$EXPECTED_CLOSE"
           python scripts/run_paper_portfolios.py
           python scripts/check_paper_history.py

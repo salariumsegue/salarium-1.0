@@ -17,7 +17,12 @@ def _recent_bars(provider, request):
         kwargs.pop("end")
         raw = provider.downloader(period="1y", **kwargs)
         if "AAPL" in kwargs["tickers"]:
+            target = pd.Timestamp(request.end_date) - pd.Timedelta(days=1)
             print("Yahoo rolling daily response through", raw.index.max())
+            if isinstance(raw.columns, pd.MultiIndex):
+                row = raw.loc[raw.index == target]
+                counts = row.notna().sum().groupby(level=0).sum().to_dict()
+                print("Target daily field counts in first delayed batch", counts)
         return raw
 
     with TemporaryDirectory() as scratch:
