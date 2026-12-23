@@ -27,12 +27,16 @@
     {
       "date": "2026-12-21",
       "nav": 109288.85672398732
+    },
+    {
+      "date": "2026-12-22",
+      "nav": 104109.7600208415
     }
   ],
   "benchmark_ticker": "SMH",
   "benchmark_units": 234.56068173751652,
   "config_sha256": "8616ec23910e4c8864c234db3561c827ff539526079ef6b786bf82b93d33d0ca",
-  "generated_at": "2026-12-22T04:04:58.318208+00:00",
+  "generated_at": "2026-12-23T05:52:50.350160+00:00",
   "launch_date": "2026-12-11",
   "message": "Experimental paper account testing an AI-infrastructure thesis. It does not feed Core or any other account.",
   "paper_only": true,
@@ -58,28 +62,28 @@
   },
   "portfolio": {
     "config_sha256": "8616ec23910e4c8864c234db3561c827ff539526079ef6b786bf82b93d33d0ca",
-    "days_underwater": 2,
+    "days_underwater": 3,
     "description": "Top 10 of a point-in-time AI infrastructure universe (SEC industry codes for semis, equipment, memory, networking, servers, power and compute hosting), ranked by 12-1 momentum, maximum-diversification weights with a 25% signal blend, 15% stock and 40% bucket caps, 75% baseline equity and the 78% high-water-mark controller. Experimental; a test of a public thesis, not part of Core.",
     "experimental": true,
     "high_water_mark": 109362.85627683537,
     "key": "ai_buildout",
     "last_prices": {
-      "AEHR": 57.81999969482422,
-      "AMD": 504.94000244140625,
-      "AXTI": 40.70000076293945,
-      "BIL": 91.58000183105469,
-      "DELL": 355.67999267578125,
-      "HNGE": 133.0500030517578,
-      "MU": 800.0,
-      "MXL": 52.84000015258789,
-      "PENG": 42.0,
-      "RNG": 69.93000030517578,
-      "SNDK": 91.8499984741211
+      "AEHR": 52.060001373291016,
+      "AMD": 475.6400146484375,
+      "AXTI": 34.58000183105469,
+      "BIL": 91.27999877929688,
+      "DELL": 348.7200012207031,
+      "HNGE": 131.50999450683594,
+      "MU": 773.9149780273438,
+      "MXL": 48.470001220703125,
+      "PENG": 39.279998779296875,
+      "RNG": 71.66999816894531,
+      "SNDK": 86.33999633789062
     },
     "last_rebalance_date": "2026-12-11",
     "launch_date": "2026-12-11",
     "maximum_days_underwater": 3,
-    "maximum_drawdown": -0.007991457847991157,
+    "maximum_drawdown": -0.03247230016425129,
     "name": "AI Compute Build-out",
     "observations": [
       {
@@ -925,12 +929,108 @@
         "return": 0.0900345563568854,
         "source_sha256": "0ee3232b7f2da655c70f87cd836e231bce3ce2474ef5446c3fb57a2e7de2cb5e",
         "trades": []
+      },
+      {
+        "attribution": {
+          "cash": -111.3530063167306,
+          "cost": 0,
+          "equity": -3080.509848377713,
+          "oil": 0.0
+        },
+        "cost": 0,
+        "date": "2026-12-22",
+        "drawdown": -0.03247230016425129,
+        "holdings": [
+          {
+            "price": 52.060001373291016,
+            "shares": 95.38713682135662,
+            "ticker": "AEHR",
+            "value": 4965.854473914123,
+            "weight": 0.0469311003019519
+          },
+          {
+            "price": 475.6400146484375,
+            "shares": 20.307242637577257,
+            "ticker": "AMD",
+            "value": 9658.937185606621,
+            "weight": 0.09128430006340062
+          },
+          {
+            "price": 34.58000183105469,
+            "shares": 62.40722027075259,
+            "ticker": "AXTI",
+            "value": 2158.041791233658,
+            "weight": 0.0203951356795121
+          },
+          {
+            "price": 91.27999877929688,
+            "shares": 371.1729119563225,
+            "ticker": "BIL",
+            "value": 33880.662950281185,
+            "weight": 0.32019802424112864
+          },
+          {
+            "price": 348.7200012207031,
+            "shares": 29.428478729999473,
+            "ticker": "DELL",
+            "value": 10262.299138648852,
+            "weight": 0.09698652925383586
+          },
+          {
+            "price": 131.50999450683594,
+            "shares": 78.19797950619912,
+            "ticker": "HNGE",
+            "value": 10283.815855305915,
+            "weight": 0.09718987858533677
+          },
+          {
+            "price": 773.9149780273438,
+            "shares": 11.0999139272326,
+            "ticker": "MU",
+            "value": 8590.389643099625,
+            "weight": 0.08118571337338976
+          },
+          {
+            "price": 48.470001220703125,
+            "shares": 60.27284592187741,
+            "ticker": "MXL",
+            "value": 2921.4249154086497,
+            "weight": 0.02760968660074264
+          },
+          {
+            "price": 39.279998779296875,
+            "shares": 105.74962619946798,
+            "ticker": "PENG",
+            "value": 4153.845188026203,
+            "weight": 0.0392569951822171
+          },
+          {
+            "price": 71.66999816894531,
+            "shares": 129.896938113614,
+            "ticker": "RNG",
+            "value": 9309.713316754318,
+            "weight": 0.08798386898894249
+          },
+          {
+            "price": 86.33999633789062,
+            "shares": 111.49651066744705,
+            "ticker": "SNDK",
+            "value": 9626.608322714961,
+            "weight": 0.09097876772954215
+          }
+        ],
+        "nav": 105811.5927809941,
+        "rebalance": false,
+        "recorded_at": "2026-12-23T05:52:50.350160+00:00",
+        "return": 0.058115927809941015,
+        "source_sha256": "e1455ac0c124914a5a353e9710414fe9da07a30193b05c0503f8bd1195956c5a",
+        "trades": []
       }
     ],
     "positions": {
       "AEHR": 95.38713682135662,
       "AMD": 20.307242637577257,
-      "AXTI": 62.40722027075258,
+      "AXTI": 62.40722027075259,
       "BIL": 371.1729119563225,
       "DELL": 29.428478729999473,
       "HNGE": 78.19797950619912,
@@ -938,14 +1038,14 @@
       "MXL": 60.27284592187741,
       "PENG": 105.74962619946798,
       "RNG": 129.896938113614,
-      "SNDK": 111.49651066744704
+      "SNDK": 111.49651066744705
     },
     "starting_capital": 100000,
     "status": "active_paper",
     "total_costs": 99.90009990008548
   },
   "schema_version": "1.0",
-  "signal_date": "2026-12-21",
+  "signal_date": "2026-12-22",
   "starting_capital": 100000,
   "status": "active_paper",
   "transaction_cost_bps": 10,
