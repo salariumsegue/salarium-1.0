@@ -1,8 +1,32 @@
 """One bounded refetch for delayed Yahoo daily bars on governed runs."""
 from datetime import date, timedelta
+from tempfile import TemporaryDirectory
+
 import pandas as pd
 
+from src.data_sources.yahoo_market_data import YahooMarketDataProvider
+
 from src.data_sources.market_data import MarketDataRequest
+
+
+def _recent_bars(provider, request):
+    # Yahoo's rolling range query is served separately from start/end requests.
+    # Never write its results into the date-keyed cache.
+    def rolling(**kwargs):
+        kwargs.pop("start")
+        kwargs.pop("end")
+        raw = provider.downloader(period="1y", **kwargs)
+        if "AAPL" in kwargs["tickers"]:
+            print("Yahoo rolling daily response through", raw.index.max())
+        return raw
+
+    with TemporaryDirectory() as scratch:
+        recent = YahooMarketDataProvider(
+            scratch, downloader=rolling, optional_symbols=provider.optional_symbols,
+            batch_size=provider.batch_size, retries=provider.retries,
+            retry_delay_seconds=provider.retry_delay_seconds,
+        )
+        return recent.fetch(request)
 
 
 def fetch_close(provider, request, target):
@@ -20,14 +44,13 @@ def fetch_close(provider, request, target):
     if not delayed:
         return frame
 
-    # Vary both boundaries to avoid replaying an incomplete cached response.
+    # Both governed requests have 180-day lookbacks.
     # Keep a whole adjusted series per name, never splice single adjusted bars.
     retry = MarketDataRequest.create(
-        delayed, pd.Timestamp(request.start_date) - pd.Timedelta(days=7),
-        day + timedelta(days=2),
+        delayed, request.start_date, request.end_date,
     )
     try:
-        fresh = provider.fetch(retry)
+        fresh = _recent_bars(provider, retry)
     except RuntimeError as exc:
         print(f"Yahoo retry unavailable: {exc}")
         return frame  # Caller still requires exact date, coverage and held prices.
