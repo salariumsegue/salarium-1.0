@@ -6,6 +6,9 @@ on:
       timezone: "America/New_York"
     - cron: "45 21 * * 1-5"
       timezone: "America/New_York"
+    # Last chance for a delayed US close before the next session opens.
+    - cron: "15 7 * * 2-6"
+      timezone: "America/New_York"
   workflow_dispatch:
 
 permissions:

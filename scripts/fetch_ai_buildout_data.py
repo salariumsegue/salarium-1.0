@@ -172,6 +172,9 @@ def download_prices(tickers: list[str], start: str, end: str, batch_size: int = 
                     tickers=batch, start=start, end=end, auto_adjust=False, actions=False,
                     progress=False, threads=True, group_by="column",
                 )
+                if os.environ.get("EXPECTED_CLOSE") and pd.Timestamp(end) == pd.Timestamp(os.environ["EXPECTED_CLOSE"]) + pd.Timedelta(days=1):
+                    from src.data_sources.paper_close import confirm_closes
+                    raw = confirm_closes(raw, pd.Timestamp(os.environ["EXPECTED_CLOSE"]))
                 normalized = reshape_yahoo_download(raw=raw, requested_tickers=tuple(batch))
                 frames.append(drop_unusable_yahoo_rows(normalized))
                 break

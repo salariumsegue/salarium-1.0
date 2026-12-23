@@ -1,4 +1,4 @@
-"""Generation 5 inputs. No forward-return columns used."""
+"""Discovery inputs. No forward-return columns used."""
 from pathlib import Path
 import pandas as pd
 import numpy as np
@@ -174,7 +174,12 @@ IDEAS={
     "liquid_buffer": ("funding","Cash remaining after current liabilities relative to total assets."),
     "industry_cash_yield": ("valuation","Operating cash yield relative to industry peers."),
     "industry_capital_efficiency": ("capital","Industry-relative operating income per dollar of assets."),
-    "common_distribution": ("capital","Reported common dividends plus common buybacks per market dollar.")
+    "common_distribution": ("capital","Reported common dividends plus common buybacks per market dollar."),
+    "debt_service_buffer": ("funding", "Greater operating cash flow per dollar of liabilities may reduce refinancing pressure."),
+    "lottery_avoidance": ("attention", "Avoid large single-day winners over the last month if demand for lottery payoffs inflates prices."),
+    "stress_resilience": ("downside", "Stocks preserving value on the weakest market days may face less forced selling."),
+    "liquidity_recovery": ("liquidity", "Falling absolute price moves per dollar traded may signal declining execution costs."),
+    "volume_pressure": ("flows", "Heavy trading on down days relative to up days may reflect temporary liquidation pressure.")
 }
 
 
@@ -194,8 +199,40 @@ def industry(p,mapping,lag):
     return (m.sic.where(m.sic.between(100,9899))//100).to_numpy()
 
 
+def trailing_mechanisms(p, inp):
+    """Fixed windows ending at the signal close. Missing days never become zero returns."""
+    prices = inp.prices
+    returns = prices.pct_change(fill_method=None).replace([np.inf, -np.inf], np.nan)
+    dollars = inp.closes * inp.volume
+    dollars = dollars.where(dollars > 0).replace([np.inf, -np.inf], np.nan)
+    rows = []
+    for date, group in p.groupby("date"):
+        i = prices.index.get_loc(date) + 1
+        r = returns.iloc[max(0, i - 126):i]
+        month = r.tail(21)
+        value = dollars.reindex(index=month.index, columns=month.columns).where(month.notna())
+        # Demand for highly skewed outcomes, independent of the sign of monthly momentum.
+        out = pd.DataFrame({"lottery_avoidance": -month.max().where(month.count() == 21)})
+        out["stress_resilience"] = np.nan
+        if "SPY" in r and r.SPY.count() == 126:
+            worst = r.loc[r.SPY.nsmallest(25).index]
+            out["stress_resilience"] = worst.mean().where(worst.count() == 25)
+        impact = r.tail(84).abs() / dollars.reindex(index=r.tail(84).index, columns=r.columns)
+        old, recent = impact.iloc[:-21], impact.tail(21)
+        ratio = old.median() / recent.median().where(recent.median() > 0)
+        out["liquidity_recovery"] = ratio.where((old.count() >= 60) & (recent.count() >= 20))
+        pressure = -(np.sign(month) * value).sum() / value.sum().where(value.sum() > 0)
+        out["volume_pressure"] = pressure.where(value.count() == 21)
+        selected = out.reindex(group.ticker)
+        selected.index = group.index
+        rows.append(selected)
+    return pd.concat(rows).reindex(p.index)
+
+
 def enrichment(p,inp,lag):
     p=p.copy()
+    p=p.join(trailing_mechanisms(p,inp))
+    p["debt_service_buffer"]=p.cfo/p.liabilities.where(p.liabilities>0)
     p["industry"]=industry(p,inp.cik,lag)
     extra=pd.read_json(CACHE,orient="split",convert_dates=False)
     extra=extra[extra.tag.isin(EXTRA)].copy()

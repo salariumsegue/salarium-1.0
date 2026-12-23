@@ -2,8 +2,8 @@
 import json
 from pathlib import Path
 import pandas as pd
-from lab.discovery.run import PROTOCOL, MEMBERSHIP, LEDGER
-from lab.discovery.panel import load_inputs, build_panel
+from lab.discovery.run import PROTOCOL, MEMBERSHIP, LEDGER, data_ready
+from lab.discovery.panel import load_discovery_inputs, build_panel
 from lab.discovery.frontier import enrichment, readiness
 from lab.discovery.signals import available_metrics, with_controls, spec_id
 from lab.discovery.generator import propose
@@ -15,7 +15,7 @@ def main():
     reg=[json.loads(line) for line in (LEDGER/"registry.jsonl").read_text().splitlines() if line]
     results={h["id"]:json.loads((LEDGER/"results"/(h["id"]+".json")).read_text()) for h in reg}
     generation=max(h["generation"] for h in reg)+1
-    inp=load_inputs(Path("data/phase2/inputs"),MEMBERSHIP,Path("data/phase2/alt"))
+    inp=load_discovery_inputs(Path("data/phase2/inputs"),MEMBERSHIP,Path("data/phase2/alt"))
     for attr in ("prices","closes","volume","split_after"):
         setattr(inp,attr,getattr(inp,attr).loc[:end].copy())
     inp.facts=inp.facts[inp.facts.filed<=pd.Timestamp(end)].copy()
@@ -37,7 +37,12 @@ def main():
     assert ids.isdisjoint(h["id"] for h in reg)
     if generation==5:
         assert ideas and any(h["spec"].get("metric","").startswith("research_") for h in ideas)
-    print("REHEARSAL",generation,len(ideas),[(h["id"],h["name"]) for h in ideas])
+    # Mirror the production coverage gate without labels, a ledger write or a holdout read.
+    ready, deferred = data_ready(ideas, p, {})
+    print("DEFERRED", [(h["name"], deferred[h["id"]]) for h in ideas if h["id"] in deferred])
+    print("REHEARSAL",generation,len(ready),[(h["id"],h["name"]) for h in ready])
+    if generation >= 6 and not ready:
+        raise SystemExit("No supported proposals. No trial should be registered.")
 
 
 if __name__=="__main__":

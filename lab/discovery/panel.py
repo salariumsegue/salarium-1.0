@@ -328,3 +328,62 @@ def load_inputs(folder: Path, membership: Path, alt: Path | None = None) -> Inpu
     return Inputs(prices=wide["adj_close"], closes=wide["close"], volume=wide["volume"],
                   split_after=split_after, facts=facts, membership=members, cik=cik,
                   insider=insider, text=text)
+
+
+def restore_discovery_history(inp: Inputs) -> dict:
+    """Apply the reviewed phase-3 issuer links solely to discovery-era observations.
+
+    Keep the raw loader shared with other studies unchanged. Never infer a CIK for
+    an entire ticker history, propagate a current SIC, or fabricate an exit quote.
+    """
+    from phase3.recovery import repair
+
+    cutoff = pd.Timestamp("2020-01-01")
+    dev = inp.prices.index[inp.prices.index < cutoff]
+    if dev.empty:
+        return {}
+    # The reviewer may only inspect development observations, including for
+    # recycled symbols. Its CIK checks and partial-history floors remain binding.
+    def dated(frame):
+        return None if frame is None else frame.loc[frame.filed < cutoff].copy()
+
+    columns = ("prices", "closes", "volume", "split_after")
+    subset = Inputs(**{key: getattr(inp, key).loc[dev].copy() for key in columns},
+                    membership=inp.membership.copy(), cik=inp.cik,
+                    facts=dated(inp.facts), insider=dated(inp.insider), text=dated(inp.text))
+    audit = repair(subset)
+    restored = audit["symbols"]
+    if not restored:
+        return audit
+    for key in columns:
+        target = getattr(inp, key)
+        for symbol in restored:
+            target.loc[dev, symbol] = getattr(subset, key)[symbol]
+            if key == "split_after":
+                # Closes are on today's split basis. Retain mechanical split
+                # factors after the cutoff, never prices, volume or labels.
+                source = audit["details"][symbol]["source"]
+                later = target.index >= cutoff
+                target.loc[later, symbol] = target.loc[later, source]
+    for key in ("facts", "insider", "text"):
+        full = getattr(inp, key)
+        if full is None:
+            continue
+        recovered = getattr(subset, key)
+        additions = recovered[recovered.ticker.isin(restored) & ~recovered.ticker.isin(
+            full.loc[full.filed < cutoff, "ticker"])]
+        if not additions.empty:
+            setattr(inp, key, pd.concat([full, additions], ignore_index=True))
+    # Apply only paired development-era corrections (e.g. HRS to LHX).
+    for col in ("start", "end"):
+        revised = subset.membership[col]
+        changed = revised.ne(inp.membership[col]) & revised.lt("2020-01-01")
+        inp.membership.loc[changed, col] = revised[changed]
+    return audit
+
+
+def load_discovery_inputs(folder: Path, membership: Path, alt: Path | None = None) -> Inputs:
+    inp = load_inputs(folder, membership, alt)
+    audit = restore_discovery_history(inp)
+    print("Development issuer aliases", audit.get("details", {}))
+    return inp

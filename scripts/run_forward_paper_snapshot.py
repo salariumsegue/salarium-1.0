@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import math
+import os
 import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
@@ -121,6 +122,9 @@ def load_market_history(
         )
     else:
         raise ValueError(f"Unsupported provider: {provider_name}")
+    if provider_name == "yahoo" and os.environ.get("EXPECTED_CLOSE"):
+        from src.data_sources.paper_close import fetch_close
+        return fetch_close(provider, request, os.environ["EXPECTED_CLOSE"])
     return provider.fetch(request)
 
 
@@ -462,6 +466,14 @@ def main() -> int:
         minimum_coverage=float(provider_config["minimum_universe_coverage"]),
         maximum_stale_calendar_days=int(provider_config["maximum_stale_calendar_days"]),
     )
+    target = os.environ.get("EXPECTED_CLOSE")
+    if target and signal_date != pd.Timestamp(target):
+        count = universe_history.loc[universe_history.date == pd.Timestamp(target), "ticker"].nunique()
+        raise RuntimeError(
+            f"Stale paper screen before scoring: {target} has {count}/{expected_count} "
+            f"names, requires {provider_config['minimum_universe_coverage']:.0%}. "
+            f"Latest eligible close {signal_date.date()}. No marks written."
+        )
     history = history.loc[history["date"].le(signal_date)].copy()
     universe_history = universe_history.loc[
         universe_history["date"].le(signal_date)
