@@ -1,0 +1,33 @@
+name: Paper close preview
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/close-preview.yml'
+      - '.github/workflows/forward-paper.yml'
+      - 'src/data_sources/paper_close.py'
+      - 'scripts/run_forward_paper_snapshot.py'
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+      - id: monitor
+        run: python scripts/paper_calendar.py
+      - if: steps.monitor.outputs.due == 'true'
+        env:
+          EXPECTED_CLOSE: ${{ steps.monitor.outputs.target }}
+        run: |
+          python -m pip install -r requirements.txt
+          python scripts/run_forward_paper_snapshot.py --provider yahoo --as-of "$EXPECTED_CLOSE"
+          python scripts/run_paper_portfolios.py
+          python scripts/check_paper_history.py
+          python scripts/paper_calendar.py "$EXPECTED_CLOSE"

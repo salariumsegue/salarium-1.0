@@ -18,7 +18,7 @@ import numpy as np
 import pandas as pd
 
 from lab.discovery import adversary, generator
-from lab.discovery.panel import build_panel, load_inputs, members_on
+from lab.discovery.panel import build_panel, load_discovery_inputs, members_on
 from lab.discovery.signals import METRICS, available_metrics, canonical, ic_series, metric_score, score, with_controls
 
 PROTOCOL = Path("lab/discovery/protocol.json")
@@ -188,7 +188,7 @@ def main(argv=None):
     ap.add_argument("--ledger", type=Path, default=LEDGER)
     a = ap.parse_args(argv)
     protocol = json.loads(PROTOCOL.read_text())
-    inp = load_inputs(a.inputs, MEMBERSHIP, a.alt)
+    inp = load_discovery_inputs(a.inputs, MEMBERSHIP, a.alt)
     start = protocol["panel_start"]
     panels = {"pit": with_controls(build_panel(inp, start)),
               "lag": with_controls(build_panel(inp, start, lag_days=protocol["lag_days"])),
@@ -314,7 +314,7 @@ def evaluate(items, ledger, panels, protocol, protocol_run, history, inputs):
         spec = h["spec"]
         res = adversary.attack(spec, panels, protocol_run, len(ledger.registry),
                                ic_history=history if spec["kind"] == "timing" else None)
-        ledger.save_result(h["id"], dict(res, screen_revision="settled-exits-v1", evaluated=now(), inputs=_inputs_digest(inputs)))
+        ledger.save_result(h["id"], dict(res, screen_revision="settled-exits-reviewed-aliases-v2", evaluated=now(), inputs=_inputs_digest(inputs)))
         if res["survived"] and h["id"] not in {o["id"] for o in ledger.openings}:
             ledger.log_opening(h["id"], adversary.holdout(spec, panels, protocol, history))
         print(f"g{h['generation']} {h['id']} {h['name'][:48]:48s} t={res['t']} failed={','.join(res['failed']) or '-'}")

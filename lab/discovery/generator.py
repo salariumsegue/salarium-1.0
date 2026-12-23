@@ -81,7 +81,7 @@ def propose(registry: list[dict], results: dict[str, dict], generation: int, bud
         for key,(family,why) in IDEAS.items():
             add(dict(kind="single",metric=key,sign=1),None,why,
                 role="Innovation researcher" if family in ("agents","innovation") else "Fundamental Analyst",
-                reason="generation_5")
+                reason=f"generation_{generation}")
     # Quant Researcher: respond to the adversary's stated reasons, best evidence first.
     evaluated = [h for h in registry if h["id"] in results and results[h["id"]].get("t") is not None]
     evaluated.sort(key=lambda h: -results[h["id"]]["t"])
