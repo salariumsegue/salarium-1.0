@@ -74,7 +74,7 @@ def reconcile(root, today, download=yf.download):
                            end=(today + timedelta(days=1)).isoformat(), interval="1d",
                            actions=True, auto_adjust=False, repair=False, keepna=True,
                            multi_level_index=True, group_by="ticker", ignore_tz=True,
-                           progress=False, threads=False, timeout=10)
+                           progress=False, threads=4 if len(batch)>25 else False, timeout=10)
         except Exception as error:
             print(f"::warning::Daily close batch pending ({type(error).__name__})")
             continue
@@ -84,20 +84,6 @@ def reconcile(root, today, download=yf.download):
             if name not in raw.columns.get_level_values(0):
                 continue
             bars = raw[name].dropna(how="all")
-            if name in ("AXTI", "SPY", "BIL", "GLW"):
-                print("Daily", name, bars.tail(3).to_dict("records"))
-                try:
-                    from curl_cffi import requests
-                    start = int(pd.Timestamp("2026-12-23", tz="America/New_York").timestamp())
-                    for interval in ("1d", "1h"):
-                        resp = requests.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{name}",
-                            params=dict(period1=start, period2=start+86400, interval=interval, events="div,splits,capitalGains"),
-                            impersonate="chrome", timeout=8)
-                        quote = resp.json()["chart"]["result"][0]
-                        print(name, interval, "prior", quote["meta"].get("chartPreviousClose"),
-                              quote["meta"].get("previousClose"), quote.get("events"), quote["timestamp"][:2])
-                except Exception as exc:
-                    print("Diagnostic", type(exc).__name__)
             for day, recovered in waiting[name].items():
                 verdict = compare(bars, day, recovered)
                 if verdict is None:
