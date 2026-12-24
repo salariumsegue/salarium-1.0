@@ -65,7 +65,9 @@ def test_rolling_query_uses_independent_cache_and_excludes_next_session(tmp_path
     assert provider.fetch(request).date.max() == pd.Timestamp(PREV)
 
 
-def test_only_matching_published_closes_can_complete_daily_pair():
+def test_only_matching_published_closes_can_complete_daily_pair(monkeypatch):
+    # Fixture prices must never enter a journal inherited from production.
+    monkeypatch.delenv("CLOSE_JOURNAL", raising=False)
     from src.data_sources.paper_close import confirm_closes, verified_pair
 
     day = pd.Timestamp(DAY)

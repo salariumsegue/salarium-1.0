@@ -1,6 +1,6 @@
 from datetime import datetime
 import pytest
-from scripts.paper_calendar import expected, inspect
+from scripts.paper_calendar import expected, inspect, require_contiguous_advance
 
 
 def test_target_tracks_exchange_date():
@@ -22,3 +22,12 @@ def test_gap_is_disclosed_without_synthetic_marks():
     book["portfolios"][0]["observations"].pop()
     with pytest.raises(ValueError):
         inspect(book, "2026-12-14")
+
+
+def test_no_new_session_can_be_skipped():
+    require_contiguous_advance("2026-12-22", "2026-12-23")
+    require_contiguous_advance("2026-12-23", "2026-12-24")
+    require_contiguous_advance("2026-12-24", "2026-12-28")
+    require_contiguous_advance("2026-12-28", "2026-12-28")
+    with pytest.raises(ValueError, match="Unpublished session 2026-12-23"):
+        require_contiguous_advance("2026-12-22", "2026-12-24")

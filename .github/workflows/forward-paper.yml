@@ -9,6 +9,13 @@ on:
     # Last chance for a delayed US close before the next session opens.
     - cron: "15 7 * * 2-6"
       timezone: "America/New_York"
+  # Run the governed close once when its workflow/calendar repair is merged,
+  # rather than waiting for the next scheduled session.
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/forward-paper.yml'
+      - 'scripts/paper_calendar.py'
   workflow_dispatch:
 
 permissions:
@@ -38,7 +45,7 @@ jobs:
         run: python3 scripts/paper_calendar.py
   refresh:
     needs: calendar
-    if: needs.calendar.outputs.due == 'true' || github.event_name == 'workflow_dispatch'
+    if: needs.calendar.outputs.due == 'true'
     env:
       EXPECTED_CLOSE: ${{ needs.calendar.outputs.target }}
     name: Governed paper refresh and release
@@ -71,16 +78,21 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt -r requirements-dev.txt
 
-      - name: Collect fallback evidence in runner scratch
-        run: echo "CLOSE_JOURNAL=$RUNNER_TEMP/paper-recovery.jsonl" >> "$GITHUB_ENV"
-
+      # Only actual market-data retrieval steps may write the evidence journal.
+      # In particular, the governance tests exercise synthetic fallback examples.
       - name: Score the latest eligible close
+        env:
+          CLOSE_JOURNAL: ${{ runner.temp }}/paper-recovery.jsonl
         run: python scripts/run_forward_paper_snapshot.py --provider yahoo --as-of "$EXPECTED_CLOSE"
 
       - name: Update the four independent paper accounts
+        env:
+          CLOSE_JOURNAL: ${{ runner.temp }}/paper-recovery.jsonl
         run: python scripts/run_paper_portfolios.py
 
       - name: Update the experimental AI Compute Build-out account
+        env:
+          CLOSE_JOURNAL: ${{ runner.temp }}/paper-recovery.jsonl
         # Experimental: a failure here must never block the four governed accounts.
         continue-on-error: true
         run: python scripts/run_ai_paper_portfolio.py
@@ -145,7 +157,7 @@ jobs:
             web/public/data/paper_portfolio_ai.json \
             web/public/data/decision_archive.json \
             web/public/data/forward_paper_snapshot.json
-          python scripts/archive_closes.py "$CLOSE_JOURNAL" "$EXPECTED_CLOSE"
+          python scripts/archive_closes.py "$RUNNER_TEMP/paper-recovery.jsonl" "$EXPECTED_CLOSE"
           evidence="close_audit/observations/$EXPECTED_CLOSE.json"
           if test -f "$evidence"; then git add -- "$evidence"; fi
           git diff --cached --check

@@ -53,6 +53,22 @@ def inspect(book, target):
     return sorted(planned - set(dates))
 
 
+def next_session(last):
+    day = date.fromisoformat(last) + timedelta(days=1)
+    while not session(day):
+        day += timedelta(days=1)
+    return day.isoformat()
+
+
+def require_contiguous_advance(last, target):
+    """Do not strand a new missing observation by releasing a later date."""
+    if last < target and next_session(last) != target:
+        raise ValueError(
+            f"Unpublished session {next_session(last)} precedes {target}; "
+            "review date-ordered recovery before advancing"
+        )
+
+
 def main():
     preflight = len(sys.argv) == 1
     target = expected(datetime.now(ZoneInfo("UTC"))) if preflight else date.fromisoformat(sys.argv[1]).isoformat()
@@ -62,6 +78,7 @@ def main():
     if gaps:
         print("::warning::Paper observations incomplete. Historical returns span gaps. Missing:", ",".join(gaps))
     if preflight:
+        require_contiguous_advance(book["signal_date"], target)
         if "GITHUB_OUTPUT" in os.environ:
             with open(os.environ["GITHUB_OUTPUT"], "a") as out:
                 print("target=" + target, file=out)

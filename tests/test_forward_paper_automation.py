@@ -62,3 +62,17 @@ def test_scheduled_workflow_preserves_paper_only_release_contract() -> None:
     assert "npm run check" in workflow
     assert "git push origin \"HEAD:${TARGET_BRANCH}\"" in workflow
     assert "vercel" not in workflow.lower()
+
+
+def test_production_fallback_journal_is_scoped_to_market_data_steps():
+    workflow = (ROOT / ".github" / "workflows" / "forward-paper.yml").read_text()
+    assert "CLOSE_JOURNAL=" not in workflow
+    steps = workflow.split("      - name: ")
+    writers = [step.splitlines()[0] for step in steps if "CLOSE_JOURNAL:" in step]
+    assert writers == [
+        "Score the latest eligible close",
+        "Update the four independent paper accounts",
+        "Update the experimental AI Compute Build-out account",
+    ]
+    assert 'python scripts/archive_closes.py "$RUNNER_TEMP/paper-recovery.jsonl" "$EXPECTED_CLOSE"' in workflow
+    assert "if: needs.calendar.outputs.due == 'true'" in workflow
