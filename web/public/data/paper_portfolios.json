@@ -40,13 +40,17 @@
     {
       "date": "2026-12-23",
       "nav": 94475.75104219916
+    },
+    {
+      "date": "2026-12-24",
+      "nav": 95220.55323275627
     }
   ],
   "benchmark_units": 128.63644508488827,
   "config_sha256": "abaeaa3750f19d80c5c40b37f42da5065cd1b1869e7fb17c2282101bdac8471a",
-  "generated_at": "2026-12-24T19:19:35.633100+00:00",
+  "generated_at": "2026-12-25T03:19:52.583243+00:00",
   "launch_date": "2026-10-06",
-  "market_data_sha256": "cb1a1593a4fefa44a7daa27ef8eb26580dbe30383527f24b27806c26a1095161",
+  "market_data_sha256": "050e4f4ac8e1f3cd1e043ae204dc01b6c5f614675075411cb30323982bac2dde",
   "message": "Four independent paper accounts. The earlier drawdown account remains a separate legacy record. USO uses ETF adjusted-close prices, not contract-level futures execution.",
   "paper_only": true,
   "policy_config": {
@@ -101,27 +105,27 @@
   "portfolios": [
     {
       "config_sha256": "abaeaa3750f19d80c5c40b37f42da5065cd1b1869e7fb17c2282101bdac8471a",
-      "days_underwater": 10,
+      "days_underwater": 11,
       "description": "Maximum-diversification equity weights with a 25% signal blend and a neutral 75% equity baseline.",
       "experimental": false,
       "high_water_mark": 100000,
       "key": "core",
       "last_prices": {
-        "AXTI": 36.599998474121094,
-        "BIL": 91.27999877929688,
-        "GLW": 109.0999984741211,
-        "HPE": 49.95000076293945,
-        "INTC": 58.0,
-        "IREN": 12.649999618530273,
-        "NVDA": 140.80999755859375,
-        "QBTS": 8.96500015258789,
-        "SMTC": 116.4800033569336,
-        "TER": 226.38999938964844,
-        "USAR": 5.820000171661377
+        "AXTI": 35.209999084472656,
+        "BIL": 91.31999969482422,
+        "GLW": 107.11000061035156,
+        "HPE": 50.91999816894531,
+        "INTC": 57.06999969482422,
+        "IREN": 13.739999771118164,
+        "NVDA": 141.8300018310547,
+        "QBTS": 9.180000305175781,
+        "SMTC": 112.11000061035156,
+        "TER": 220.35000610351562,
+        "USAR": 6.09499979019165
       },
       "last_rebalance_date": "2026-12-11",
       "launch_date": "2026-10-06",
-      "maximum_days_underwater": 10,
+      "maximum_days_underwater": 11,
       "maximum_drawdown": -0.23345217631261928,
       "name": "Core",
       "observations": [
@@ -1768,12 +1772,414 @@
           "return": -0.16077411594383617,
           "source_sha256": "5f414e408a23aca55e9a0c09431c7cf1a791213e77301809a166051af76184cf",
           "trades": []
+        },
+        {
+          "attribution": {
+            "cash": 8.787585808237004,
+            "cost": 0,
+            "equity": 518.5483807890885,
+            "oil": 0.0
+          },
+          "cost": 0,
+          "date": "2026-12-24",
+          "drawdown": -0.15550075627786297,
+          "holdings": [
+            {
+              "price": 35.209999084472656,
+              "shares": 80.62836843971805,
+              "ticker": "AXTI",
+              "value": 2838.9247789449964,
+              "weight": 0.03361666455060887
+            },
+            {
+              "price": 91.31999969482422,
+              "shares": 219.68461702407794,
+              "ticker": "BIL",
+              "value": 20061.59915959637,
+              "weight": 0.2375561530543795
+            },
+            {
+              "price": 107.11000061035156,
+              "shares": 58.8104327956143,
+              "ticker": "GLW",
+              "value": 6299.185492633287,
+              "weight": 0.07459077719086613
+            },
+            {
+              "price": 50.91999816894531,
+              "shares": 226.64187065050947,
+              "ticker": "HPE",
+              "value": 11540.603638530283,
+              "weight": 0.13665617493823892
+            },
+            {
+              "price": 57.06999969482422,
+              "shares": 105.50642574282847,
+              "ticker": "INTC",
+              "value": 6021.251684945215,
+              "weight": 0.07129966935679541
+            },
+            {
+              "price": 13.739999771118164,
+              "shares": 108.11622579619423,
+              "ticker": "IREN",
+              "value": 1485.5169176938684,
+              "weight": 0.017590506193308604
+            },
+            {
+              "price": 141.8300018310547,
+              "shares": 80.66037565284333,
+              "ticker": "NVDA",
+              "value": 11440.061226536329,
+              "weight": 0.13546561837183144
+            },
+            {
+              "price": 9.180000305175781,
+              "shares": 1007.1894233047285,
+              "ticker": "QBTS",
+              "value": 9245.999213307226,
+              "weight": 0.10948499104102702
+            },
+            {
+              "price": 112.11000061035156,
+              "shares": 9.456519429026674,
+              "ticker": "SMTC",
+              "value": 1060.1703989599819,
+              "weight": 0.01255383479430097
+            },
+            {
+              "price": 220.35000610351562,
+              "shares": 25.13301637034841,
+              "ticker": "TER",
+              "value": 5538.060310606031,
+              "weight": 0.06557803753851793
+            },
+            {
+              "price": 6.09499979019165,
+              "shares": 1463.2570725945318,
+              "ticker": "USAR",
+              "value": 8918.551550460119,
+              "weight": 0.10560757297012527
+            }
+          ],
+          "nav": 84449.9243722137,
+          "rebalance": false,
+          "recorded_at": "2026-12-25T03:19:52.583243+00:00",
+          "return": -0.15550075627786297,
+          "source_sha256": "00cb7c5733555b4699212134e33f9512e29fb400f7c89a33d913ddbe06c92bd8",
+          "trades": []
         }
       ],
+      "pending_order": {
+        "as_of": "2026-12-24",
+        "base": {
+          "AAOI": 0.08749459362430206,
+          "APLD": 0.0204280885722668,
+          "AXTI": 0.023106245103529363,
+          "COIN": 0.15186700548720772,
+          "FORM": 0.15164808133496263,
+          "IREN": 0.04438582287338706,
+          "POET": 0.0255084521208098,
+          "SMR": 0.16351101994264786,
+          "TE": 0.18,
+          "TER": 0.15205069094088672
+        },
+        "rankings": [
+          {
+            "company_name": "T1 Energy Inc. Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 1,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.12387819253530315,
+            "score_percentile": 1.0,
+            "ticker": "TE",
+            "volatility_20d": 0.09996649558231298
+          },
+          {
+            "company_name": "IREN Limited - Ordinary Shares",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 2,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.06876252440508802,
+            "score_percentile": 0.9979838709677419,
+            "ticker": "IREN",
+            "volatility_20d": 0.06874818550561398
+          },
+          {
+            "company_name": "NuScale Power Corporation Class A Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 3,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.06856002634184848,
+            "score_percentile": 0.9959677419354839,
+            "ticker": "SMR",
+            "volatility_20d": 0.06490315029202999
+          },
+          {
+            "company_name": "Applied Optoelectronics, Inc. - Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 4,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.06821301161727233,
+            "score_percentile": 0.9939516129032258,
+            "ticker": "AAOI",
+            "volatility_20d": 0.06186857435651234
+          },
+          {
+            "company_name": "POET Technologies Inc. - Common Shares",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 5,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.06530129547824956,
+            "score_percentile": 0.9919354838709677,
+            "ticker": "POET",
+            "volatility_20d": 0.058873646559485855
+          },
+          {
+            "company_name": "AXT Inc - Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 6,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.062146570813496685,
+            "score_percentile": 0.9899193548387096,
+            "ticker": "AXTI",
+            "volatility_20d": 0.07625298133371296
+          },
+          {
+            "company_name": "Applied Digital Corporation - Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 7,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.0577510573570246,
+            "score_percentile": 0.9879032258064516,
+            "ticker": "APLD",
+            "volatility_20d": 0.06703215537386303
+          },
+          {
+            "company_name": "Teradyne, Inc. - Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 8,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.04980372716490539,
+            "score_percentile": 0.9858870967741935,
+            "ticker": "TER",
+            "volatility_20d": 0.05485659212688497
+          },
+          {
+            "company_name": "Coinbase Global, Inc. - Class A Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 9,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.0492420151453455,
+            "score_percentile": 0.9838709677419355,
+            "ticker": "COIN",
+            "volatility_20d": 0.05150046264167734
+          },
+          {
+            "company_name": "FormFactor, Inc. - Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 10,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.0485470927989208,
+            "score_percentile": 0.9818548387096774,
+            "ticker": "FORM",
+            "volatility_20d": 0.05117827640301731
+          },
+          {
+            "company_name": "Lam Research Corporation - Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 11,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.04849634094054897,
+            "score_percentile": 0.9798387096774194,
+            "ticker": "LRCX",
+            "volatility_20d": 0.04625895181994221
+          },
+          {
+            "company_name": "CleanSpark, Inc. - Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 12,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.048088211069627115,
+            "score_percentile": 0.9778225806451613,
+            "ticker": "CLSK",
+            "volatility_20d": 0.07337022583616495
+          },
+          {
+            "company_name": "BlackBerry Limited Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 13,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.04694945806844305,
+            "score_percentile": 0.9758064516129032,
+            "ticker": "BB",
+            "volatility_20d": 0.03897366236142865
+          },
+          {
+            "company_name": "MaxLinear, Inc - Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 14,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.04663862179910819,
+            "score_percentile": 0.9737903225806451,
+            "ticker": "MXL",
+            "volatility_20d": 0.06528774630174149
+          },
+          {
+            "company_name": "Navitas Semiconductor Corporation - Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 15,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.04493422634352512,
+            "score_percentile": 0.9717741935483871,
+            "ticker": "NVTS",
+            "volatility_20d": 0.06001524645945292
+          },
+          {
+            "company_name": "Fortinet, Inc. - Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 16,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.044711889791840355,
+            "score_percentile": 0.969758064516129,
+            "ticker": "FTNT",
+            "volatility_20d": 0.04319363957599163
+          },
+          {
+            "company_name": "Redwire Corporation Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 17,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.04439950673375713,
+            "score_percentile": 0.967741935483871,
+            "ticker": "RDW",
+            "volatility_20d": 0.05281906650844575
+          },
+          {
+            "company_name": "Ondas Inc - Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 18,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.04411192113097916,
+            "score_percentile": 0.9657258064516129,
+            "ticker": "ONDS",
+            "volatility_20d": 0.061559165679264206
+          },
+          {
+            "company_name": "AST SpaceMobile, Inc. - Class A Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 19,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.044094418301126106,
+            "score_percentile": 0.9637096774193549,
+            "ticker": "ASTS",
+            "volatility_20d": 0.0663707207252186
+          },
+          {
+            "company_name": "Amkor Technology, Inc. - Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 20,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.044043697801697014,
+            "score_percentile": 0.9616935483870968,
+            "ticker": "AMKR",
+            "volatility_20d": 0.04932351201522041
+          },
+          {
+            "company_name": "MP Materials Corp. Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 21,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.04355997130788313,
+            "score_percentile": 0.9596774193548387,
+            "ticker": "MP",
+            "volatility_20d": 0.05017329694754023
+          },
+          {
+            "company_name": "Oklo Inc. Class A common stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 22,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.04340867398681656,
+            "score_percentile": 0.9576612903225806,
+            "ticker": "OKLO",
+            "volatility_20d": 0.055258471660632934
+          },
+          {
+            "company_name": "Onto Innovation Inc. Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 23,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.04333616857837987,
+            "score_percentile": 0.9556451612903226,
+            "ticker": "ONTO",
+            "volatility_20d": 0.05030656762073918
+          },
+          {
+            "company_name": "Applied Materials, Inc. - Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 24,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.043315167306286144,
+            "score_percentile": 0.9536290322580645,
+            "ticker": "AMAT",
+            "volatility_20d": 0.044446890184275306
+          },
+          {
+            "company_name": "Intuitive Machines, Inc. - Class A Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 25,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.042936066638593576,
+            "score_percentile": 0.9516129032258065,
+            "ticker": "LUNR",
+            "volatility_20d": 0.06299266172428211
+          }
+        ],
+        "source": "00cb7c5733555b4699212134e33f9512e29fb400f7c89a33d913ddbe06c92bd8",
+        "weights": {
+          "AAOI": 0.06562094521822655,
+          "APLD": 0.0153210664292001,
+          "AXTI": 0.017329683827647022,
+          "BIL": 0.25,
+          "COIN": 0.11390025411540579,
+          "FORM": 0.11373606100122197,
+          "IREN": 0.0332893671550403,
+          "POET": 0.019131339090607352,
+          "SMR": 0.1226332649569859,
+          "TE": 0.135,
+          "TER": 0.11403801820566503
+        }
+      },
       "positions": {
         "AXTI": 80.62836843971805,
         "BIL": 219.68461702407794,
-        "GLW": 58.810432795614304,
+        "GLW": 58.8104327956143,
         "HPE": 226.64187065050947,
         "INTC": 105.50642574282847,
         "IREN": 108.11622579619423,
@@ -1789,25 +2195,25 @@
     },
     {
       "config_sha256": "abaeaa3750f19d80c5c40b37f42da5065cd1b1869e7fb17c2282101bdac8471a",
-      "days_underwater": 10,
+      "days_underwater": 11,
       "description": "Minimum-variance equity weights at the same baseline exposure. No signal weighting blend.",
       "experimental": false,
       "high_water_mark": 100000,
       "key": "defensive",
       "last_prices": {
-        "AXTI": 36.599998474121094,
-        "BIL": 91.27999877929688,
-        "GLW": 109.0999984741211,
-        "HPE": 49.95000076293945,
-        "INTC": 58.0,
-        "NVDA": 140.80999755859375,
-        "QBTS": 8.96500015258789,
-        "TER": 226.38999938964844,
-        "USAR": 5.820000171661377
+        "AXTI": 35.209999084472656,
+        "BIL": 91.31999969482422,
+        "GLW": 107.11000061035156,
+        "HPE": 50.91999816894531,
+        "INTC": 57.06999969482422,
+        "NVDA": 141.8300018310547,
+        "QBTS": 9.180000305175781,
+        "TER": 220.35000610351562,
+        "USAR": 6.09499979019165
       },
       "last_rebalance_date": "2026-12-11",
       "launch_date": "2026-10-06",
-      "maximum_days_underwater": 10,
+      "maximum_days_underwater": 11,
       "maximum_drawdown": -0.21921951469339573,
       "name": "Defensive",
       "observations": [
@@ -3328,8 +3734,396 @@
           "return": -0.14434252685671245,
           "source_sha256": "5f414e408a23aca55e9a0c09431c7cf1a791213e77301809a166051af76184cf",
           "trades": []
+        },
+        {
+          "attribution": {
+            "cash": 8.984196716692276,
+            "cost": 0,
+            "equity": 506.0029217022585,
+            "oil": 0.0
+          },
+          "cost": 0,
+          "date": "2026-12-24",
+          "drawdown": -0.13919265567252292,
+          "holdings": [
+            {
+              "price": 35.209999084472656,
+              "shares": 4.8180192345606835e-14,
+              "ticker": "AXTI",
+              "value": 1.6964245283785331e-12,
+              "weight": 1.9707365876436598e-17
+            },
+            {
+              "price": 91.31999969482422,
+              "shares": 224.59977723637041,
+              "ticker": "BIL",
+              "value": 20510.451588682932,
+              "weight": 0.23826994186146416
+            },
+            {
+              "price": 107.11000061035156,
+              "shares": 108.93883382750198,
+              "ticker": "GLW",
+              "value": 11668.438557754725,
+              "weight": 0.13555226537792758
+            },
+            {
+              "price": 50.91999816894531,
+              "shares": 263.3765603200938,
+              "ticker": "HPE",
+              "value": 13411.133969242292,
+              "weight": 0.15579716016154588
+            },
+            {
+              "price": 57.06999969482422,
+              "shares": 30.962246876731644,
+              "ticker": "INTC",
+              "value": 1767.015419806147,
+              "weight": 0.02052742035079479
+            },
+            {
+              "price": 141.8300018310547,
+              "shares": 87.02805769130305,
+              "ticker": "NVDA",
+              "value": 12343.189581710643,
+              "weight": 0.14339084887053336
+            },
+            {
+              "price": 9.180000305175781,
+              "shares": 774.549297119389,
+              "ticker": "QBTS",
+              "value": 7110.362783929679,
+              "weight": 0.08260109338965727
+            },
+            {
+              "price": 220.35000610351562,
+              "shares": 39.33398024273721,
+              "ticker": "TER",
+              "value": 8667.242786562707,
+              "weight": 0.1006873703352771
+            },
+            {
+              "price": 6.09499979019165,
+              "shares": 1739.6062526730905,
+              "ticker": "USAR",
+              "value": 10602.89974505857,
+              "weight": 0.12317389965279975
+            }
+          ],
+          "nav": 86080.7344327477,
+          "rebalance": false,
+          "recorded_at": "2026-12-25T03:19:52.583243+00:00",
+          "return": -0.13919265567252292,
+          "source_sha256": "00cb7c5733555b4699212134e33f9512e29fb400f7c89a33d913ddbe06c92bd8",
+          "trades": []
         }
       ],
+      "pending_order": {
+        "as_of": "2026-12-24",
+        "base": {
+          "AAOI": 0.0,
+          "APLD": 7.97785373939606e-18,
+          "AXTI": 0.0,
+          "COIN": 0.18,
+          "FORM": 0.18,
+          "IREN": 5.982267267201316e-18,
+          "POET": 0.10000000000000009,
+          "SMR": 0.18,
+          "TE": 0.18,
+          "TER": 0.18
+        },
+        "rankings": [
+          {
+            "company_name": "T1 Energy Inc. Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 1,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.12387819253530315,
+            "score_percentile": 1.0,
+            "ticker": "TE",
+            "volatility_20d": 0.09996649558231298
+          },
+          {
+            "company_name": "IREN Limited - Ordinary Shares",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 2,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.06876252440508802,
+            "score_percentile": 0.9979838709677419,
+            "ticker": "IREN",
+            "volatility_20d": 0.06874818550561398
+          },
+          {
+            "company_name": "NuScale Power Corporation Class A Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 3,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.06856002634184848,
+            "score_percentile": 0.9959677419354839,
+            "ticker": "SMR",
+            "volatility_20d": 0.06490315029202999
+          },
+          {
+            "company_name": "Applied Optoelectronics, Inc. - Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 4,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.06821301161727233,
+            "score_percentile": 0.9939516129032258,
+            "ticker": "AAOI",
+            "volatility_20d": 0.06186857435651234
+          },
+          {
+            "company_name": "POET Technologies Inc. - Common Shares",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 5,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.06530129547824956,
+            "score_percentile": 0.9919354838709677,
+            "ticker": "POET",
+            "volatility_20d": 0.058873646559485855
+          },
+          {
+            "company_name": "AXT Inc - Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 6,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.062146570813496685,
+            "score_percentile": 0.9899193548387096,
+            "ticker": "AXTI",
+            "volatility_20d": 0.07625298133371296
+          },
+          {
+            "company_name": "Applied Digital Corporation - Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 7,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.0577510573570246,
+            "score_percentile": 0.9879032258064516,
+            "ticker": "APLD",
+            "volatility_20d": 0.06703215537386303
+          },
+          {
+            "company_name": "Teradyne, Inc. - Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 8,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.04980372716490539,
+            "score_percentile": 0.9858870967741935,
+            "ticker": "TER",
+            "volatility_20d": 0.05485659212688497
+          },
+          {
+            "company_name": "Coinbase Global, Inc. - Class A Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 9,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.0492420151453455,
+            "score_percentile": 0.9838709677419355,
+            "ticker": "COIN",
+            "volatility_20d": 0.05150046264167734
+          },
+          {
+            "company_name": "FormFactor, Inc. - Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 10,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.0485470927989208,
+            "score_percentile": 0.9818548387096774,
+            "ticker": "FORM",
+            "volatility_20d": 0.05117827640301731
+          },
+          {
+            "company_name": "Lam Research Corporation - Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 11,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.04849634094054897,
+            "score_percentile": 0.9798387096774194,
+            "ticker": "LRCX",
+            "volatility_20d": 0.04625895181994221
+          },
+          {
+            "company_name": "CleanSpark, Inc. - Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 12,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.048088211069627115,
+            "score_percentile": 0.9778225806451613,
+            "ticker": "CLSK",
+            "volatility_20d": 0.07337022583616495
+          },
+          {
+            "company_name": "BlackBerry Limited Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 13,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.04694945806844305,
+            "score_percentile": 0.9758064516129032,
+            "ticker": "BB",
+            "volatility_20d": 0.03897366236142865
+          },
+          {
+            "company_name": "MaxLinear, Inc - Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 14,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.04663862179910819,
+            "score_percentile": 0.9737903225806451,
+            "ticker": "MXL",
+            "volatility_20d": 0.06528774630174149
+          },
+          {
+            "company_name": "Navitas Semiconductor Corporation - Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 15,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.04493422634352512,
+            "score_percentile": 0.9717741935483871,
+            "ticker": "NVTS",
+            "volatility_20d": 0.06001524645945292
+          },
+          {
+            "company_name": "Fortinet, Inc. - Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 16,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.044711889791840355,
+            "score_percentile": 0.969758064516129,
+            "ticker": "FTNT",
+            "volatility_20d": 0.04319363957599163
+          },
+          {
+            "company_name": "Redwire Corporation Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 17,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.04439950673375713,
+            "score_percentile": 0.967741935483871,
+            "ticker": "RDW",
+            "volatility_20d": 0.05281906650844575
+          },
+          {
+            "company_name": "Ondas Inc - Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 18,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.04411192113097916,
+            "score_percentile": 0.9657258064516129,
+            "ticker": "ONDS",
+            "volatility_20d": 0.061559165679264206
+          },
+          {
+            "company_name": "AST SpaceMobile, Inc. - Class A Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 19,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.044094418301126106,
+            "score_percentile": 0.9637096774193549,
+            "ticker": "ASTS",
+            "volatility_20d": 0.0663707207252186
+          },
+          {
+            "company_name": "Amkor Technology, Inc. - Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 20,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.044043697801697014,
+            "score_percentile": 0.9616935483870968,
+            "ticker": "AMKR",
+            "volatility_20d": 0.04932351201522041
+          },
+          {
+            "company_name": "MP Materials Corp. Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 21,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.04355997130788313,
+            "score_percentile": 0.9596774193548387,
+            "ticker": "MP",
+            "volatility_20d": 0.05017329694754023
+          },
+          {
+            "company_name": "Oklo Inc. Class A common stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 22,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.04340867398681656,
+            "score_percentile": 0.9576612903225806,
+            "ticker": "OKLO",
+            "volatility_20d": 0.055258471660632934
+          },
+          {
+            "company_name": "Onto Innovation Inc. Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 23,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.04333616857837987,
+            "score_percentile": 0.9556451612903226,
+            "ticker": "ONTO",
+            "volatility_20d": 0.05030656762073918
+          },
+          {
+            "company_name": "Applied Materials, Inc. - Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 24,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.043315167306286144,
+            "score_percentile": 0.9536290322580645,
+            "ticker": "AMAT",
+            "volatility_20d": 0.044446890184275306
+          },
+          {
+            "company_name": "Intuitive Machines, Inc. - Class A Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 25,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.042936066638593576,
+            "score_percentile": 0.9516129032258065,
+            "ticker": "LUNR",
+            "volatility_20d": 0.06299266172428211
+          }
+        ],
+        "source": "00cb7c5733555b4699212134e33f9512e29fb400f7c89a33d913ddbe06c92bd8",
+        "weights": {
+          "AAOI": 0.0,
+          "APLD": 5.983390304547045e-18,
+          "AXTI": 0.0,
+          "BIL": 0.25,
+          "COIN": 0.135,
+          "FORM": 0.135,
+          "IREN": 4.486700450400987e-18,
+          "POET": 0.07500000000000007,
+          "SMR": 0.135,
+          "TE": 0.135,
+          "TER": 0.135
+        }
+      },
       "positions": {
         "AXTI": 4.8180192345606835e-14,
         "BIL": 224.59977723637041,
@@ -3347,27 +4141,27 @@
     },
     {
       "config_sha256": "abaeaa3750f19d80c5c40b37f42da5065cd1b1869e7fb17c2282101bdac8471a",
-      "days_underwater": 10,
+      "days_underwater": 11,
       "description": "Core equity weights with a 78% high-water-mark soft floor and a 3\u00d7 cushion controller.",
       "experimental": false,
       "high_water_mark": 100000,
       "key": "drawdown",
       "last_prices": {
-        "AXTI": 36.599998474121094,
-        "BIL": 91.27999877929688,
-        "GLW": 109.0999984741211,
-        "HPE": 49.95000076293945,
-        "INTC": 58.0,
-        "IREN": 12.649999618530273,
-        "NVDA": 140.80999755859375,
-        "QBTS": 8.96500015258789,
-        "SMTC": 116.4800033569336,
-        "TER": 226.38999938964844,
-        "USAR": 5.820000171661377
+        "AXTI": 35.209999084472656,
+        "BIL": 91.31999969482422,
+        "GLW": 107.11000061035156,
+        "HPE": 50.91999816894531,
+        "INTC": 57.06999969482422,
+        "IREN": 13.739999771118164,
+        "NVDA": 141.8300018310547,
+        "QBTS": 9.180000305175781,
+        "SMTC": 112.11000061035156,
+        "TER": 220.35000610351562,
+        "USAR": 6.09499979019165
       },
       "last_rebalance_date": "2026-12-11",
       "launch_date": "2026-10-06",
-      "maximum_days_underwater": 10,
+      "maximum_days_underwater": 11,
       "maximum_drawdown": -0.18126355003047934,
       "name": "Drawdown Control",
       "observations": [
@@ -5014,12 +5808,414 @@
           "return": -0.16542197902238787,
           "source_sha256": "5f414e408a23aca55e9a0c09431c7cf1a791213e77301809a166051af76184cf",
           "trades": []
+        },
+        {
+          "attribution": {
+            "cash": 29.806024564272125,
+            "cost": 0,
+            "equity": 125.37119378421926,
+            "oil": 0.0
+          },
+          "cost": 0,
+          "date": "2026-12-24",
+          "drawdown": -0.16387020683890285,
+          "holdings": [
+            {
+              "price": 35.209999084472656,
+              "shares": 19.493793016533946,
+              "ticker": "AXTI",
+              "value": 686.3764342650597,
+              "weight": 0.008208969945564606
+            },
+            {
+              "price": 91.31999969482422,
+              "shares": 745.1335593530948,
+              "ticker": "BIL",
+              "value": 68045.5964127279,
+              "weight": 0.8138161918076462
+            },
+            {
+              "price": 107.11000061035156,
+              "shares": 14.218797010479284,
+              "ticker": "GLW",
+              "value": 1522.975356470901,
+              "weight": 0.018214580665916653
+            },
+            {
+              "price": 50.91999816894531,
+              "shares": 54.79597070904763,
+              "ticker": "HPE",
+              "value": 2790.210728170286,
+              "weight": 0.03337054547023773
+            },
+            {
+              "price": 57.06999969482422,
+              "shares": 25.508644973793782,
+              "ticker": "INTC",
+              "value": 1455.7783608697905,
+              "weight": 0.01741091362581438
+            },
+            {
+              "price": 13.739999771118164,
+              "shares": 26.139625149126097,
+              "ticker": "IREN",
+              "value": 359.15844356610717,
+              "weight": 0.004295486735477539
+            },
+            {
+              "price": 141.8300018310547,
+              "shares": 19.50153150857805,
+              "ticker": "NVDA",
+              "value": 2765.9022495699955,
+              "weight": 0.033079819331794685
+            },
+            {
+              "price": 9.180000305175781,
+              "shares": 243.51158936105634,
+              "ticker": "QBTS",
+              "value": 2235.436464648337,
+              "weight": 0.026735519807241637
+            },
+            {
+              "price": 112.11000061035156,
+              "shares": 2.2863346483825038,
+              "ticker": "SMTC",
+              "value": 256.32097882563045,
+              "weight": 0.003065564472431675
+            },
+            {
+              "price": 220.35000610351562,
+              "shares": 6.07649427224903,
+              "ticker": "TER",
+              "value": 1338.9555499780515,
+              "weight": 0.01601372850159969
+            },
+            {
+              "price": 6.09499979019165,
+              "shares": 353.7766056182017,
+              "ticker": "USAR",
+              "value": 2156.2683370176537,
+              "weight": 0.025788679636275146
+            }
+          ],
+          "nav": 83612.97931610972,
+          "rebalance": false,
+          "recorded_at": "2026-12-25T03:19:52.583243+00:00",
+          "return": -0.16387020683890285,
+          "source_sha256": "00cb7c5733555b4699212134e33f9512e29fb400f7c89a33d913ddbe06c92bd8",
+          "trades": []
         }
       ],
+      "pending_order": {
+        "as_of": "2026-12-24",
+        "base": {
+          "AAOI": 0.08749459362430206,
+          "APLD": 0.0204280885722668,
+          "AXTI": 0.023106245103529363,
+          "COIN": 0.15186700548720772,
+          "FORM": 0.15164808133496263,
+          "IREN": 0.04438582287338706,
+          "POET": 0.0255084521208098,
+          "SMR": 0.16351101994264786,
+          "TE": 0.18,
+          "TER": 0.15205069094088672
+        },
+        "rankings": [
+          {
+            "company_name": "T1 Energy Inc. Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 1,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.12387819253530315,
+            "score_percentile": 1.0,
+            "ticker": "TE",
+            "volatility_20d": 0.09996649558231298
+          },
+          {
+            "company_name": "IREN Limited - Ordinary Shares",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 2,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.06876252440508802,
+            "score_percentile": 0.9979838709677419,
+            "ticker": "IREN",
+            "volatility_20d": 0.06874818550561398
+          },
+          {
+            "company_name": "NuScale Power Corporation Class A Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 3,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.06856002634184848,
+            "score_percentile": 0.9959677419354839,
+            "ticker": "SMR",
+            "volatility_20d": 0.06490315029202999
+          },
+          {
+            "company_name": "Applied Optoelectronics, Inc. - Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 4,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.06821301161727233,
+            "score_percentile": 0.9939516129032258,
+            "ticker": "AAOI",
+            "volatility_20d": 0.06186857435651234
+          },
+          {
+            "company_name": "POET Technologies Inc. - Common Shares",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 5,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.06530129547824956,
+            "score_percentile": 0.9919354838709677,
+            "ticker": "POET",
+            "volatility_20d": 0.058873646559485855
+          },
+          {
+            "company_name": "AXT Inc - Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 6,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.062146570813496685,
+            "score_percentile": 0.9899193548387096,
+            "ticker": "AXTI",
+            "volatility_20d": 0.07625298133371296
+          },
+          {
+            "company_name": "Applied Digital Corporation - Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 7,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.0577510573570246,
+            "score_percentile": 0.9879032258064516,
+            "ticker": "APLD",
+            "volatility_20d": 0.06703215537386303
+          },
+          {
+            "company_name": "Teradyne, Inc. - Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 8,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.04980372716490539,
+            "score_percentile": 0.9858870967741935,
+            "ticker": "TER",
+            "volatility_20d": 0.05485659212688497
+          },
+          {
+            "company_name": "Coinbase Global, Inc. - Class A Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 9,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.0492420151453455,
+            "score_percentile": 0.9838709677419355,
+            "ticker": "COIN",
+            "volatility_20d": 0.05150046264167734
+          },
+          {
+            "company_name": "FormFactor, Inc. - Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 10,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.0485470927989208,
+            "score_percentile": 0.9818548387096774,
+            "ticker": "FORM",
+            "volatility_20d": 0.05117827640301731
+          },
+          {
+            "company_name": "Lam Research Corporation - Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 11,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.04849634094054897,
+            "score_percentile": 0.9798387096774194,
+            "ticker": "LRCX",
+            "volatility_20d": 0.04625895181994221
+          },
+          {
+            "company_name": "CleanSpark, Inc. - Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 12,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.048088211069627115,
+            "score_percentile": 0.9778225806451613,
+            "ticker": "CLSK",
+            "volatility_20d": 0.07337022583616495
+          },
+          {
+            "company_name": "BlackBerry Limited Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 13,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.04694945806844305,
+            "score_percentile": 0.9758064516129032,
+            "ticker": "BB",
+            "volatility_20d": 0.03897366236142865
+          },
+          {
+            "company_name": "MaxLinear, Inc - Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 14,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.04663862179910819,
+            "score_percentile": 0.9737903225806451,
+            "ticker": "MXL",
+            "volatility_20d": 0.06528774630174149
+          },
+          {
+            "company_name": "Navitas Semiconductor Corporation - Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 15,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.04493422634352512,
+            "score_percentile": 0.9717741935483871,
+            "ticker": "NVTS",
+            "volatility_20d": 0.06001524645945292
+          },
+          {
+            "company_name": "Fortinet, Inc. - Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 16,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.044711889791840355,
+            "score_percentile": 0.969758064516129,
+            "ticker": "FTNT",
+            "volatility_20d": 0.04319363957599163
+          },
+          {
+            "company_name": "Redwire Corporation Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 17,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.04439950673375713,
+            "score_percentile": 0.967741935483871,
+            "ticker": "RDW",
+            "volatility_20d": 0.05281906650844575
+          },
+          {
+            "company_name": "Ondas Inc - Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 18,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.04411192113097916,
+            "score_percentile": 0.9657258064516129,
+            "ticker": "ONDS",
+            "volatility_20d": 0.061559165679264206
+          },
+          {
+            "company_name": "AST SpaceMobile, Inc. - Class A Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 19,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.044094418301126106,
+            "score_percentile": 0.9637096774193549,
+            "ticker": "ASTS",
+            "volatility_20d": 0.0663707207252186
+          },
+          {
+            "company_name": "Amkor Technology, Inc. - Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 20,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.044043697801697014,
+            "score_percentile": 0.9616935483870968,
+            "ticker": "AMKR",
+            "volatility_20d": 0.04932351201522041
+          },
+          {
+            "company_name": "MP Materials Corp. Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 21,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.04355997130788313,
+            "score_percentile": 0.9596774193548387,
+            "ticker": "MP",
+            "volatility_20d": 0.05017329694754023
+          },
+          {
+            "company_name": "Oklo Inc. Class A common stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 22,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.04340867398681656,
+            "score_percentile": 0.9576612903225806,
+            "ticker": "OKLO",
+            "volatility_20d": 0.055258471660632934
+          },
+          {
+            "company_name": "Onto Innovation Inc. Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 23,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.04333616857837987,
+            "score_percentile": 0.9556451612903226,
+            "ticker": "ONTO",
+            "volatility_20d": 0.05030656762073918
+          },
+          {
+            "company_name": "Applied Materials, Inc. - Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 24,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.043315167306286144,
+            "score_percentile": 0.9536290322580645,
+            "ticker": "AMAT",
+            "volatility_20d": 0.044446890184275306
+          },
+          {
+            "company_name": "Intuitive Machines, Inc. - Class A Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 25,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.042936066638593576,
+            "score_percentile": 0.9516129032258065,
+            "ticker": "LUNR",
+            "volatility_20d": 0.06299266172428211
+          }
+        ],
+        "source": "00cb7c5733555b4699212134e33f9512e29fb400f7c89a33d913ddbe06c92bd8",
+        "weights": {
+          "AAOI": 0.01762066182672233,
+          "APLD": 0.004114042086347431,
+          "AXTI": 0.0046533998752302606,
+          "BIL": 0.7986085642915872,
+          "COIN": 0.03058471427180616,
+          "FORM": 0.030540624822474275,
+          "IREN": 0.008938924593570726,
+          "POET": 0.005137183795309192,
+          "SMR": 0.03292971906039676,
+          "TE": 0.036250458427514294,
+          "TER": 0.030621706949041323
+        }
+      },
       "positions": {
         "AXTI": 19.493793016533946,
         "BIL": 745.1335593530948,
-        "GLW": 14.218797010479282,
+        "GLW": 14.218797010479284,
         "HPE": 54.79597070904763,
         "INTC": 25.508644973793782,
         "IREN": 26.139625149126097,
@@ -5035,28 +6231,28 @@
     },
     {
       "config_sha256": "abaeaa3750f19d80c5c40b37f42da5065cd1b1869e7fb17c2282101bdac8471a",
-      "days_underwater": 10,
+      "days_underwater": 11,
       "description": "The tested strategic sleeve: 20% USO, 80% of Core equity exposure, and the residual in BIL. Experimental; not promoted.",
       "experimental": true,
       "high_water_mark": 100000,
       "key": "oil",
       "last_prices": {
-        "AXTI": 36.599998474121094,
-        "BIL": 91.27999877929688,
-        "GLW": 109.0999984741211,
-        "HPE": 49.95000076293945,
-        "INTC": 58.0,
-        "IREN": 12.649999618530273,
-        "NVDA": 140.80999755859375,
-        "QBTS": 8.96500015258789,
-        "SMTC": 116.4800033569336,
-        "TER": 226.38999938964844,
-        "USAR": 5.820000171661377,
-        "USO": 137.47000122070312
+        "AXTI": 35.209999084472656,
+        "BIL": 91.31999969482422,
+        "GLW": 107.11000061035156,
+        "HPE": 50.91999816894531,
+        "INTC": 57.06999969482422,
+        "IREN": 13.739999771118164,
+        "NVDA": 141.8300018310547,
+        "QBTS": 9.180000305175781,
+        "SMTC": 112.11000061035156,
+        "TER": 220.35000610351562,
+        "USAR": 6.09499979019165,
+        "USO": 136.02000427246094
       },
       "last_rebalance_date": "2026-12-11",
       "launch_date": "2026-10-06",
-      "maximum_days_underwater": 10,
+      "maximum_days_underwater": 11,
       "maximum_drawdown": -0.2116245643290019,
       "name": "Oil Diversifier",
       "observations": [
@@ -6781,14 +7977,424 @@
           "return": -0.13942276239550966,
           "source_sha256": "5f414e408a23aca55e9a0c09431c7cf1a791213e77301809a166051af76184cf",
           "trades": []
+        },
+        {
+          "attribution": {
+            "cash": 7.17716188272342,
+            "cost": 0,
+            "equity": 423.51855835750416,
+            "oil": -184.74243015443088
+          },
+          "cost": 0,
+          "date": "2026-12-24",
+          "drawdown": -0.13696322949465178,
+          "holdings": [
+            {
+              "price": 35.209999084472656,
+              "shares": 65.85231316766192,
+              "ticker": "AXTI",
+              "value": 2318.659886343783,
+              "weight": 0.026866293135877625
+            },
+            {
+              "price": 91.31999969482422,
+              "shares": 179.4249403571093,
+              "ticker": "BIL",
+              "value": 16385.085498655077,
+              "weight": 0.18985385163903093
+            },
+            {
+              "price": 107.11000061035156,
+              "shares": 48.032759597238226,
+              "ticker": "GLW",
+              "value": 5144.788909777056,
+              "weight": 0.05961262701199327
+            },
+            {
+              "price": 50.91999816894531,
+              "shares": 185.10719901445978,
+              "ticker": "HPE",
+              "value": 9425.658234874887,
+              "weight": 0.10921502486337546
+            },
+            {
+              "price": 57.06999969482422,
+              "shares": 86.17118668861539,
+              "ticker": "INTC",
+              "value": 4917.789598021921,
+              "weight": 0.05698238784359473
+            },
+            {
+              "price": 13.739999771118164,
+              "shares": 88.30271153210413,
+              "ticker": "IREN",
+              "value": 1213.279236240224,
+              "weight": 0.014058256585403568
+            },
+            {
+              "price": 141.8300018310547,
+              "shares": 65.87845469902535,
+              "ticker": "NVDA",
+              "value": 9343.54135058982,
+              "weight": 0.10826353719689998
+            },
+            {
+              "price": 9.180000305175781,
+              "shares": 822.6106345213767,
+              "ticker": "QBTS",
+              "value": 7551.565875947082,
+              "weight": 0.08749993203099896
+            },
+            {
+              "price": 112.11000061035156,
+              "shares": 7.723505894602493,
+              "ticker": "SMTC",
+              "value": 865.8822505579394,
+              "weight": 0.010032970554092671
+            },
+            {
+              "price": 220.35000610351562,
+              "shares": 20.527108471822434,
+              "ticker": "TER",
+              "value": 4523.148477053601,
+              "weight": 0.05240968440319277
+            },
+            {
+              "price": 6.09499979019165,
+              "shares": 1195.0987580920012,
+              "ticker": "USAR",
+              "value": 7284.126679829049,
+              "weight": 0.08440111625329537
+            },
+            {
+              "price": 136.02000427246094,
+              "shares": 127.40884067265915,
+              "ticker": "USO",
+              "value": 17330.151052644393,
+              "weight": 0.20080431848224475
+            }
+          ],
+          "nav": 86303.67705053482,
+          "rebalance": false,
+          "recorded_at": "2026-12-25T03:19:52.583243+00:00",
+          "return": -0.13696322949465178,
+          "source_sha256": "00cb7c5733555b4699212134e33f9512e29fb400f7c89a33d913ddbe06c92bd8",
+          "trades": []
         }
       ],
+      "pending_order": {
+        "as_of": "2026-12-24",
+        "base": {
+          "AAOI": 0.08749459362430206,
+          "APLD": 0.0204280885722668,
+          "AXTI": 0.023106245103529363,
+          "COIN": 0.15186700548720772,
+          "FORM": 0.15164808133496263,
+          "IREN": 0.04438582287338706,
+          "POET": 0.0255084521208098,
+          "SMR": 0.16351101994264786,
+          "TE": 0.18,
+          "TER": 0.15205069094088672
+        },
+        "rankings": [
+          {
+            "company_name": "T1 Energy Inc. Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 1,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.12387819253530315,
+            "score_percentile": 1.0,
+            "ticker": "TE",
+            "volatility_20d": 0.09996649558231298
+          },
+          {
+            "company_name": "IREN Limited - Ordinary Shares",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 2,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.06876252440508802,
+            "score_percentile": 0.9979838709677419,
+            "ticker": "IREN",
+            "volatility_20d": 0.06874818550561398
+          },
+          {
+            "company_name": "NuScale Power Corporation Class A Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 3,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.06856002634184848,
+            "score_percentile": 0.9959677419354839,
+            "ticker": "SMR",
+            "volatility_20d": 0.06490315029202999
+          },
+          {
+            "company_name": "Applied Optoelectronics, Inc. - Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 4,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.06821301161727233,
+            "score_percentile": 0.9939516129032258,
+            "ticker": "AAOI",
+            "volatility_20d": 0.06186857435651234
+          },
+          {
+            "company_name": "POET Technologies Inc. - Common Shares",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 5,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.06530129547824956,
+            "score_percentile": 0.9919354838709677,
+            "ticker": "POET",
+            "volatility_20d": 0.058873646559485855
+          },
+          {
+            "company_name": "AXT Inc - Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 6,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.062146570813496685,
+            "score_percentile": 0.9899193548387096,
+            "ticker": "AXTI",
+            "volatility_20d": 0.07625298133371296
+          },
+          {
+            "company_name": "Applied Digital Corporation - Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 7,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.0577510573570246,
+            "score_percentile": 0.9879032258064516,
+            "ticker": "APLD",
+            "volatility_20d": 0.06703215537386303
+          },
+          {
+            "company_name": "Teradyne, Inc. - Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 8,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.04980372716490539,
+            "score_percentile": 0.9858870967741935,
+            "ticker": "TER",
+            "volatility_20d": 0.05485659212688497
+          },
+          {
+            "company_name": "Coinbase Global, Inc. - Class A Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 9,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.0492420151453455,
+            "score_percentile": 0.9838709677419355,
+            "ticker": "COIN",
+            "volatility_20d": 0.05150046264167734
+          },
+          {
+            "company_name": "FormFactor, Inc. - Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 10,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.0485470927989208,
+            "score_percentile": 0.9818548387096774,
+            "ticker": "FORM",
+            "volatility_20d": 0.05117827640301731
+          },
+          {
+            "company_name": "Lam Research Corporation - Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 11,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.04849634094054897,
+            "score_percentile": 0.9798387096774194,
+            "ticker": "LRCX",
+            "volatility_20d": 0.04625895181994221
+          },
+          {
+            "company_name": "CleanSpark, Inc. - Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 12,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.048088211069627115,
+            "score_percentile": 0.9778225806451613,
+            "ticker": "CLSK",
+            "volatility_20d": 0.07337022583616495
+          },
+          {
+            "company_name": "BlackBerry Limited Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 13,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.04694945806844305,
+            "score_percentile": 0.9758064516129032,
+            "ticker": "BB",
+            "volatility_20d": 0.03897366236142865
+          },
+          {
+            "company_name": "MaxLinear, Inc - Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 14,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.04663862179910819,
+            "score_percentile": 0.9737903225806451,
+            "ticker": "MXL",
+            "volatility_20d": 0.06528774630174149
+          },
+          {
+            "company_name": "Navitas Semiconductor Corporation - Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 15,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.04493422634352512,
+            "score_percentile": 0.9717741935483871,
+            "ticker": "NVTS",
+            "volatility_20d": 0.06001524645945292
+          },
+          {
+            "company_name": "Fortinet, Inc. - Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 16,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.044711889791840355,
+            "score_percentile": 0.969758064516129,
+            "ticker": "FTNT",
+            "volatility_20d": 0.04319363957599163
+          },
+          {
+            "company_name": "Redwire Corporation Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 17,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.04439950673375713,
+            "score_percentile": 0.967741935483871,
+            "ticker": "RDW",
+            "volatility_20d": 0.05281906650844575
+          },
+          {
+            "company_name": "Ondas Inc - Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 18,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.04411192113097916,
+            "score_percentile": 0.9657258064516129,
+            "ticker": "ONDS",
+            "volatility_20d": 0.061559165679264206
+          },
+          {
+            "company_name": "AST SpaceMobile, Inc. - Class A Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 19,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.044094418301126106,
+            "score_percentile": 0.9637096774193549,
+            "ticker": "ASTS",
+            "volatility_20d": 0.0663707207252186
+          },
+          {
+            "company_name": "Amkor Technology, Inc. - Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 20,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.044043697801697014,
+            "score_percentile": 0.9616935483870968,
+            "ticker": "AMKR",
+            "volatility_20d": 0.04932351201522041
+          },
+          {
+            "company_name": "MP Materials Corp. Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 21,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.04355997130788313,
+            "score_percentile": 0.9596774193548387,
+            "ticker": "MP",
+            "volatility_20d": 0.05017329694754023
+          },
+          {
+            "company_name": "Oklo Inc. Class A common stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 22,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.04340867398681656,
+            "score_percentile": 0.9576612903225806,
+            "ticker": "OKLO",
+            "volatility_20d": 0.055258471660632934
+          },
+          {
+            "company_name": "Onto Innovation Inc. Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 23,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.04333616857837987,
+            "score_percentile": 0.9556451612903226,
+            "ticker": "ONTO",
+            "volatility_20d": 0.05030656762073918
+          },
+          {
+            "company_name": "Applied Materials, Inc. - Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 24,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.043315167306286144,
+            "score_percentile": 0.9536290322580645,
+            "ticker": "AMAT",
+            "volatility_20d": 0.044446890184275306
+          },
+          {
+            "company_name": "Intuitive Machines, Inc. - Class A Common Stock",
+            "model_configuration": "governed_technical_hardened_horizon_20d",
+            "rank": 25,
+            "regime_is_confident": false,
+            "risk_state": "neutral",
+            "score": 0.042936066638593576,
+            "score_percentile": 0.9516129032258065,
+            "ticker": "LUNR",
+            "volatility_20d": 0.06299266172428211
+          }
+        ],
+        "source": "00cb7c5733555b4699212134e33f9512e29fb400f7c89a33d913ddbe06c92bd8",
+        "weights": {
+          "AAOI": 0.052496756174581244,
+          "APLD": 0.012256853143360082,
+          "AXTI": 0.01386374706211762,
+          "BIL": 0.1999999999999999,
+          "COIN": 0.09112020329232465,
+          "FORM": 0.09098884880097759,
+          "IREN": 0.026631493724032243,
+          "POET": 0.015305071272485883,
+          "SMR": 0.09810661196558873,
+          "TE": 0.10800000000000001,
+          "TER": 0.09123041456453204,
+          "USO": 0.2
+        }
+      },
       "positions": {
         "AXTI": 65.85231316766192,
         "BIL": 179.4249403571093,
         "GLW": 48.032759597238226,
         "HPE": 185.10719901445978,
-        "INTC": 86.17118668861538,
+        "INTC": 86.17118668861539,
         "IREN": 88.30271153210413,
         "NVDA": 65.87845469902535,
         "QBTS": 822.6106345213767,
@@ -6804,8 +8410,8 @@
   ],
   "provider": "yahoo_research_feed",
   "schema_version": "1.0",
-  "signal_date": "2026-12-23",
-  "source_sha256": "5f414e408a23aca55e9a0c09431c7cf1a791213e77301809a166051af76184cf",
+  "signal_date": "2026-12-24",
+  "source_sha256": "00cb7c5733555b4699212134e33f9512e29fb400f7c89a33d913ddbe06c92bd8",
   "starting_capital": 100000,
   "status": "active_paper",
   "transaction_cost_bps": 10
