@@ -105,6 +105,15 @@ def finite(value: Any, digits: int = 6) -> float | None:
 
 def write_json(payload: Any, path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
+    # Preserve the original publication time when an export is identical.
+    if path.is_file() and isinstance(payload, dict) and "generated_at_utc" in payload:
+        try:
+            old = json.loads(path.read_bytes())
+        except json.JSONDecodeError:
+            old = None
+        if isinstance(old, dict) and old.get("generated_at_utc"):
+            if old == dict(payload, generated_at_utc=old["generated_at_utc"]):
+                return
     temporary = path.with_suffix(path.suffix + ".tmp")
     temporary.write_text(json.dumps(payload, separators=(",", ":")) + "\n", encoding="utf-8")
     temporary.replace(path)
@@ -367,7 +376,8 @@ def main() -> int:
             raise RuntimeError("Frozen ledger does not end at the expected close")
         # Only newly appended rows before the latest session are retrospective.
         ledger.loc[(ledger.index >= prior) & ledger.date.lt(pd.Timestamp(target)), "mode"] = "backfill"
-    write_csv_gz(ledger, ledger_path)
+    if len(ledger) > prior:
+        write_csv_gz(ledger, ledger_path)
 
     # One table of grid forecasts: walk-forward up to the training end, frozen after.
     wf = walkforward.loc[walkforward["date"].le(training_end), ["date", "ticker", "score"]].assign(segment="w")
@@ -531,7 +541,7 @@ def write_challenge(out: Path, *, ledger, history, sessions, names, now) -> None
         "model_top10": top10,
     }
     write_json(payload, out / "challenge.json")
-    digest = hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
+    digest = hashlib.sha256((out / "challenge.json").read_bytes()).hexdigest()
     print("Challenge data sha256", digest[:12])
 
 

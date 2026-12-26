@@ -40,6 +40,11 @@ def main():
     if generation >= 7:
         ideas, diagnostics = generate(reg, results, generation, config["budget_per_generation"], p)
         print("DESKS",json.dumps(diagnostics["allocated"]))
+        print("BUDGET",diagnostics["selected"],"of",diagnostics["budget"])
+        print("SCREENED",json.dumps(diagnostics["rejected"]))
+        print("NEAR_DUPLICATES",json.dumps(diagnostics["matches"]))
+        print("ALTERNATIVE_SUPPORT",json.dumps({k:v for k,v in diagnostics["support"].items()
+                                                if k.startswith(("insider_", "filing_"))}))
         print("CANDIDATES", json.dumps(diagnostics["candidates"]))
     else:
         ideas=propose(reg,results,generation,config["budget_per_generation"],available_metrics(p))
