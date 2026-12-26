@@ -66,3 +66,61 @@ jobs:
         env:
           NEXT_TELEMETRY_DISABLED: "1"
         run: npm run check
+      - name: Check mobile and desktop layouts and use both tools
+        if: github.event_name == 'pull_request'
+        working-directory: web
+        run: |
+          set -eu
+          npm install --ignore-scripts --no-audit --no-fund --prefix "$RUNNER_TEMP/qa" playwright-core@1.56.1
+          npm start -- --hostname 127.0.0.1 --port 3439 > "$RUNNER_TEMP/qa/server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          curl --retry 10 --retry-connrefused -sf http://127.0.0.1:3439/ >/dev/null
+          cd "$RUNNER_TEMP/qa"
+          node - <<'JS'
+          const {chromium}=require("playwright-core"), assert=require("node:assert");
+          (async()=>{
+            const b=await chromium.launch({channel:"chrome",headless:true});
+            try {
+              const p=await b.newPage({baseURL:"http://127.0.0.1:3439"});
+              p.setDefaultTimeout(10000);
+              const errors=[];
+              p.on("pageerror",e=>errors.push(e.message));
+              async function check(path,w) {
+                await p.setViewportSize({width:w,height:w<700?868:940});
+                await p.goto(path,{waitUntil:"networkidle"});
+                await p.evaluate(()=>document.fonts.ready);
+                const scroll=await p.evaluate(()=>document.documentElement.scrollWidth);
+                console.log("LAYOUT",path,w,scroll);
+                if(scroll>w+1)errors.push(path+" scroll "+scroll+" for "+w);
+                assert(await p.locator(".try-nav").isVisible());
+              }
+              for(const w of [1360,390,320,768,1024]) {
+                await check("/",w);
+                if(w===1360||w===390) {
+                  const data=(await p.screenshot({type:"jpeg",quality:78})).toString("base64");
+                  for(let i=0;i<data.length;i+=3000)console.log("VIEW",w,data.slice(i,i+3000));
+                }
+              }
+              for(const url of ["/tools","/lab/data","/lab/discovery","/research","/lab","/tools/strategy","/tools/ticker","/"])await check(url,390);
+              const query=p.getByRole("combobox").first();
+              await query.fill("NVDA");
+              await p.getByRole("option").first().waitFor();
+              await query.press("Enter");
+              await p.locator("#snapshot-title").filter({hasText:"NVDA"}).waitFor();
+              await query.fill("Apple");
+              await p.getByRole("option").filter({hasText:"AAPL"}).first().click();
+              await p.locator("#snapshot-title").filter({hasText:"AAPL"}).waitFor();
+              console.log("TICKER PASSED");
+              await p.locator(".try-nav").click();
+              await p.locator(".tool-open").click();
+              await p.locator(".vt-chart").waitFor();
+              await p.locator("#holdings").press("End");
+              await p.locator('output[for="holdings"]').filter({hasText:"50 stocks"}).waitFor();
+              await p.getByRole("button",{name:/Reset to Core/}).click();
+              assert.equal(await p.locator("#holdings").inputValue(),"10");
+              console.log("STRATEGY PASSED");
+              assert.deepEqual(errors,[]);
+            } finally {await b.close()}
+          })().catch(e=>{console.error(e);process.exitCode=1})
+          JS

@@ -52,7 +52,7 @@ export default function HomePage() {
       <ToolLaunch />
 
       <section className="site-container hp-section" id="status" aria-labelledby="status-title">
-        <span className="hp-kicker">Research status</span>
+        <span className="hp-kicker">Signal testing</span>
         <h2 id="status-title">Discovery results</h2>
         <dl className="hp-telemetry" aria-label="Research status">
           <div><dt >Hypotheses tested</dt><dd>{discovery.trials}<small>{discovery.generations.length} generations, last {formatDate(discovery.generated.slice(0, 10)).replace(/, \d{4}$/, "")}</small></dd></div>
@@ -82,8 +82,8 @@ export default function HomePage() {
       </section>
 
       <section className="site-container hp-section" id="findings" aria-labelledby="findings-title">
-        <span className="hp-kicker">Latest findings</span>
-        <h2 id="findings-title">What held up and what did not</h2>
+        <span className="hp-kicker">Selected studies</span>
+        <h2 id="findings-title">Research findings</h2>
         <ul className="hp-links">
           <li>
             <Link href="/lab/discovery">{latest ? `Generation ${latest.generation} · ${latest.survived} of ${latest.tested} signals passed` : "No generation yet"}</Link>

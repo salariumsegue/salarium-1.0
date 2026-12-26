@@ -64,13 +64,13 @@ export default function StrategyBuilder({ publishedCagr, publishedDrawdown }: { 
               <button key={option.sessions} type="button" aria-pressed={every === option.sessions} onClick={() => setEvery(option.sessions)}>{option.label}</button>
             ))}
           </div>
-          <p>Trading more often costs more and chases noise.</p>
+          <p>More frequent trades can increase turnover and costs.</p>
         </div>
         <div className="vt-control">
           <label className="vt-label" htmlFor="exposure">Exposure</label>
           <output htmlFor="exposure">{Math.round(exposure * 100)}% invested</output>
           <input id="exposure" type="range" min={0.25} max={1.5} step={0.05} value={exposure} onChange={(e) => setExposure(Number(e.target.value))} />
-          <p>Above 100% is leverage; below is cash.</p>
+          <p>Exposure above 100% uses leverage. Uninvested capital stays in cash.</p>
         </div>
       </div>
       <div className="vt-chips">
@@ -94,8 +94,8 @@ export default function StrategyBuilder({ publishedCagr, publishedDrawdown }: { 
                   <th scope="col" className="n">Per year</th>
                   <th scope="col" className="n">Volatility</th>
                   <th scope="col" className="n">Sharpe</th>
-                  <th scope="col" className="n">Worst fall</th>
-                  <th scope="col" className="n">Since model froze</th>
+                  <th scope="col" className="n">Max drawdown</th>
+                  <th scope="col" className="n">Since training ended</th>
                 </tr>
               </thead>
               <tbody>

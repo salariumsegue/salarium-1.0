@@ -45,16 +45,17 @@ export default function SymbolSearch({ index, onChoose }: Props) {
     else router.push("/tools/ticker?t=" + encodeURIComponent(ticker));
   }
 
+  function search() {
+    if (matches[active]) select(matches[active][0]);
+    else if (!q && !onChoose) router.push("/tools/ticker");
+    else { input.current?.focus(); setOpen(true); load(); }
+  }
+
   const showing = open && matches.length > 0;
   return (
     <form role="search" className="symbol-search" action="/tools/ticker"
       onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}
-      onSubmit={(e) => {
-        e.preventDefault();
-        if (matches[active]) select(matches[active][0]);
-        else if (!q && !onChoose) router.push("/tools/ticker");
-        else { input.current?.focus(); setOpen(true); load(); }
-      }}>
+      onSubmit={(e) => { e.preventDefault(); search(); }}>
       <label className="sr-only" htmlFor={id}>Stock symbol or company name</label>
       <input id={id} ref={input} type="text" name="t" autoComplete="off" spellCheck={false}
         placeholder="Ticker or company" value={query} role="combobox" aria-autocomplete="list"
@@ -68,7 +69,7 @@ export default function SymbolSearch({ index, onChoose }: Props) {
           setOpen(true);
           setActive((i) => (i + (e.key === "ArrowDown" ? 1 : -1) + matches.length) % matches.length);
         }} />
-      <button type="submit" disabled={Boolean(q && !data && !failure)}>Look up <span aria-hidden="true">→</span></button>
+      <button type="button" onClick={search} disabled={Boolean(q && !data && !failure)}>Look up <span aria-hidden="true">→</span></button>
       <ul id={id + "-list"} role="listbox" hidden={!showing} aria-label="Matching stocks">
         {matches.map(([ticker, name], i) => (
           <li key={ticker} id={id + "-" + i} role="option" aria-selected={active === i}

@@ -82,9 +82,9 @@ export default function LabPage(){
  return <main id="main-content" className="site-main lab-report">
   <section className="page-section">
     <div className="research-credit">Salarium / Performance / Forward validation</div>
-    <h1>Can financial statements improve stock rankings?</h1>
+    <h1>Forward forecast study</h1>
     <p className="research-lead">Three machine learning models study price movements. A fourth signal uses annual reports. Each day the lab records a prediction, measures past errors and adjusts how much each signal counts.</p>
-    <p className="study-links"><Link href="/lab/discovery">Discovery engine: machine-generated fundamental ideas and why each was rejected</Link></p>
+    <p className="study-links"><Link href="/lab/discovery">Historical signal tests and results</Link></p>
     {study ? <StudyPanel s={study} latest={lab?.date}/> : <p>The first qualifying forecast is pending. <a href={GITHUB_URL+"/blob/main/lab/protocol-v2.md"}>Read the registered test</a></p>}
     {lab ? <>
       <h2>Separate paper accounts</h2>
@@ -97,7 +97,7 @@ export default function LabPage(){
        <tbody>{Object.entries(lab.accounts).map(([key,a])=><tr key={key}><th scope="row">{names[key]??key}</th><td>{usd(a.nav)}</td><td>{a.status}</td><td>{lab.latest_ic?.[key]?.toFixed(3)??"Pending"}</td></tr>)}</tbody>
       </table></div>
       <p className="hp-note">Recorded {new Date(lab.recorded_at).toISOString().slice(0,16).replace("T"," ")} UTC. The frozen score here uses the same 20-stock construction as its challengers. The original <Link href="/portfolios/core">ten-stock accounts</Link> remain independent. IC measures the rank correlation with subsequent residual returns.</p>
-      <h2>What the agents found</h2>
+      <h2>Findings by model</h2>
       <p>These are rule-based analyses. The weekly search changes one input at a time, records the parent and evaluates the change on development data. Its highest-ranked variant gets a separate paper score. No agent can place orders or change Core.</p>
       <dl className="lab-grid">{Object.entries(lab.agents).map(([name,line])=><div key={name}><dt>{name}</dt><dd>{line}</dd></div>)}</dl>
       <h2>Latest generation</h2>
@@ -114,7 +114,7 @@ export default function LabPage(){
       <tbody>{Object.entries(results.models).map(([key,row])=><tr key={key}><th scope="row">{names[key]}</th><td>{pct(row[10].annual)}</td><td>{row[10].sharpe.toFixed(2)}</td><td>{pct(row[10].drawdown)}</td><td>{pct(row[50].annual)}</td><td>{row[10].ic.mean.toFixed(4)}</td></tr>)}</tbody>
     </table></div>
     <p className="hp-note">The replay uses a fixed, survivor-biased universe without historical industry caps. One missing FISV entry stayed in cash. Drawdowns use rebalance marks. Returns are simulations. No variant qualifies for promotion.</p>
-    <h2>How the models learn</h2>
+    <h2>Forecast weighting</h2>
     <p>We remove linear exposure to market beta, long and short momentum, and volatility from each 20-session return cross-section. Ridge regressions learn from residuals using reversal, RSI, volatility and trend features. Monthly models use all history or three years. The online model discounts older data each day. The ensemble averages the three ranks.</p>
     <p><a href={GITHUB_URL+"/tree/main/research_ledger"}>Dated records</a> · <a href="/data/challengers.json">Replay data</a> · <a href={GITHUB_URL+"/tree/main/lab"}>Model code</a></p>
   </section></main>;

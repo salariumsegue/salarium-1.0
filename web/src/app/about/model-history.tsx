@@ -83,9 +83,9 @@ export default function ModelHistory() {
         <section className="rs-section" aria-labelledby="rules-title">
           <h2 id="rules-title">What does not change</h2>
           <ul className="hp-links">
-            <li><b>Core stays frozen</b><span>Research results never edit the released model. A change ships only as a new numbered release.</span></li>
-            <li><b>Ideas are logged first</b><span>Every lab idea is recorded before its result is known, and failures stay published.</span></li>
-            <li><b>Paper before promotion</b><span>Only the weekly discovery engine can open a paper account, for an idea that passes every attack and the sealed holdout. It then needs 12 months of record plus a human decision. The exploratory models and symbolic search cannot open accounts.</span></li>
+            <li><b>Model versions</b><span>Research results never edit the released model. A change ships only as a new numbered release.</span></li>
+            <li><b>Research record</b><span>Every lab idea is recorded before its result is known, and failures stay published.</span></li>
+            <li><b>Paper evaluation</b><span>Only the weekly discovery engine can open a paper account, for an idea that passes all historical tests and the sealed holdout. It then needs 12 months of record plus a human decision. The exploratory models and symbolic search cannot open accounts.</span></li>
           </ul>
           <p className="hp-note" style={{ marginTop: "1rem" }}>
             <a href={RELEASE_NOTES_URL} target="_blank" rel="noreferrer">Release notes</a> · <a href={`${GITHUB_URL}/commits/main`} target="_blank" rel="noreferrer">Full change history on GitHub</a>

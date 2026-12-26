@@ -52,7 +52,7 @@ export const NAV_SECTIONS: NavSection[] = [
     items: [
       { href: "/", label: "Salarium", note: "The open quantitative research lab" },
       { href: "/#status", label: "Research status", note: "Hypotheses tested, survivors and thresholds" },
-      { href: "/#findings", label: "Latest findings", note: "What held up and what was rejected" },
+      { href: "/#findings", label: "Latest findings", note: "Selected research results" },
       { href: "/#integrity", label: "Research integrity", note: "Independent validation and known limits" },
     ],
   },
@@ -76,7 +76,7 @@ export const NAV_SECTIONS: NavSection[] = [
       { href: "/core/results", label: "Core backtest", note: "Return, risk and drawdown against SPY" },
       { href: "/portfolios", label: "Paper portfolios", note: "Every account, its value and its status" },
       { href: "/lab/forecasts", label: "Forward validation", note: "Dated forecasts scored after the fact" },
-      { href: "/core", label: "Core model", note: "The frozen control every idea is measured against" },
+      { href: "/core", label: "Core model", note: "Portfolio rules and model inputs" },
       { href: "/core/rebalances", label: "Past rebalances", note: "What Core ranked and held on each date" },
     ],
   },
@@ -119,6 +119,8 @@ export const ABOUT_LINK: NavItem = { href: "/about", label: "About" };
 // Secondary pages, reached from the footer and the mobile menu.
 export const FOOTER_LINKS: NavItem[] = [
   { href: "/about", label: "About, history and contact" },
+  { href: "/research/courtroom", label: "Oil hedge study" },
+  { href: "/research/ai-buildout", label: "AI infrastructure study" },
   { href: "/disclosures", label: "Disclosures" },
 ];
 

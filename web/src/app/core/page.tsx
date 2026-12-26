@@ -54,9 +54,9 @@ export default function CorePage() {
             </table>
           </div>
           <div>
-            <h2>Performance attribution</h2>
-            <p>Core earned {pct(v.salarium.annualReturn)} a year against {pct(v.spy.annualReturn)} for SPY, but its worst drop was {(v.salarium.maxDrawdown / v.spy.maxDrawdown).toFixed(1)} times as deep, and its Sharpe ratio was {v.salarium.sharpe >= v.spy.sharpe ? "higher" : "lower"}. Separate tests found little evidence that the score itself added return, either in how stocks were sized or in how they were ranked once momentum and volatility were accounted for.</p>
-            <p style={{ marginTop: "1rem" }}>That is why the verdict on the site is &ldquo;not proven&rdquo;, and why the paper accounts and the research lab exist.</p>
+            <h2>Comparison with SPY</h2>
+            <p>In the backtest, Core returned {pct(v.salarium.annualReturn)} a year against {pct(v.spy.annualReturn)} for SPY, and its maximum drawdown was {(v.salarium.maxDrawdown / v.spy.maxDrawdown).toFixed(1)} times as deep, and its Sharpe ratio was {v.salarium.sharpe >= v.spy.sharpe ? "higher" : "lower"}. Separate tests found little evidence that the score itself added return, either in how stocks were sized or in how they were ranked once momentum and volatility were accounted for.</p>
+            <p style={{ marginTop: "1rem" }}>The paper accounts track whether the historical results persist as new prices arrive.</p>
           </div>
         </div>
 

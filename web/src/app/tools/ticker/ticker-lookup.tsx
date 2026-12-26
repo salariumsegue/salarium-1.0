@@ -92,14 +92,14 @@ function Snapshot({ latest, row }: { latest: LatestData; row: LatestData["rows"]
     return values.filter((v) => v < value).length / Math.max(1, values.length - 1);
   });
   const maxImportance = Math.max(...latest.features.map((f) => f.importance ?? 0), 0.0001);
-  const verdict = row.r <= 10 ? "Inside the model's top 10" : row.r <= 50 ? "Top 10% of the universe" : row.r > latest.count - 50 ? "Bottom 10% of the universe" : percentile >= 0.5 ? "Upper half" : "Lower half";
+  const verdict = row.r <= 10 ? "Top 10" : row.r <= latest.count * .1 ? "Top 10%" : row.r > latest.count * .9 ? "Bottom 10%" : percentile >= 0.5 ? "Upper half" : "Lower half";
 
   return (
     <section aria-labelledby="snapshot-title" style={{ marginTop: "2rem" }}>
       <h2 id="snapshot-title">{row.t} <span className="vt-muted" style={{ fontFamily: "var(--sans)", textTransform: "none", letterSpacing: 0, fontSize: "1rem", fontWeight: 400 }}>{row.n}</span></h2>
       <dl className="vt-readout">
-        <div><dt>Rank today</dt><dd>{row.r}<small>of {latest.count} · {verdict}</small></dd></div>
-        <div><dt>Percentile</dt><dd>{Math.round(percentile * 100)}<small>100 = model&apos;s favourite</small></dd></div>
+        <div><dt>Latest rank</dt><dd>{row.r}<small>of {latest.count} · {verdict}</small></dd></div>
+        <div><dt>Percentile</dt><dd>{Math.round(percentile * 100)}<small>100 = highest rank</small></dd></div>
         <div><dt>Model score</dt><dd className={row.s != null && row.s >= 0 ? "vt-gain" : "vt-loss"}>{signedPct(row.s, 2)}<small>Predicted 20-day return, used to rank</small></dd></div>
         <div><dt>Close</dt><dd>{row.c == null ? "n/a" : `$${row.c.toFixed(2)}`}<small>{date(latest.date)}</small></dd></div>
       </dl>
