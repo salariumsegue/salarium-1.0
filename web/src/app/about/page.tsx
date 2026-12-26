@@ -17,26 +17,26 @@ export default function AboutPage() {
     <main id="main-content" className="site-main research-page">
       <section className="site-container">
         <div className="research-credit">Salarium <span aria-hidden="true">/</span> About</div>
-        <h1>Who runs this and why</h1>
+        <h1>About Salarium</h1>
         <p className="research-lead">
-          I&apos;m Niall Gillen, a finance student at Indiana University&apos;s Kelley School of Business. I built Salarium to find out whether a stock-ranking model holds up once every test, cost and failure is published next to it.
+          I&apos;m Niall Gillen, a finance student at Indiana University&apos;s Kelley School of Business. I built Salarium to find out how much of a portfolio’s performance comes from picking stocks and how much comes from sizing positions. I publish the tests, assumptions and results here.
         </p>
 
         <section className="rs-section" aria-labelledby="what-title">
-          <h2 id="what-title">What it is now</h2>
+          <h2 id="what-title">The project</h2>
           <ul className="hp-links">
-            <li><Link href="/lab">A research lab</Link><span>Each week it proposes new stock-selection ideas and attacks them. Most fail, and the failures stay published.</span></li>
-            <li><Link href="/core">A frozen control</Link><span>The first model, Core, has been locked since August 2026. Every new idea is measured against it.</span></li>
-            <li><Link href="/portfolios">Paper accounts</Link><span>Rules run against real closes with no broker and no real money.</span></li>
+            <li><Link href="/lab">Weekly research</Link><span>The lab records each idea before testing it and publishes the results, including rejected ideas.</span></li>
+            <li><Link href="/core">Core model</Link><span>The first model, Core, has been locked since August 2026. Every new idea is measured against it.</span></li>
+            <li><Link href="/portfolios">Paper accounts</Link><span>Each account uses published closing prices to simulate trades.</span></li>
           </ul>
           <p className="hp-note" style={{ marginTop: "1rem" }}>
-            It is not a fund and gives no investment advice. <Link href="/methodology">How results are tested</Link> · <Link href="/disclosures">Disclosures</Link> · <a href={GITHUB_URL} target="_blank" rel="noreferrer">Source code</a> · <a href={MODEL_CARD_URL} target="_blank" rel="noreferrer">Model card</a> · <a href={RELEASE_NOTES_URL} target="_blank" rel="noreferrer">Release notes</a>
+            <Link href="/methodology">How results are tested</Link> · <Link href="/disclosures">Disclosures</Link> · <a href={GITHUB_URL} target="_blank" rel="noreferrer">Source code</a> · <a href={MODEL_CARD_URL} target="_blank" rel="noreferrer">Model card</a> · <a href={RELEASE_NOTES_URL} target="_blank" rel="noreferrer">Release notes</a>
           </p>
         </section>
 
         <section className="rs-section" aria-labelledby="name-title">
           <h2 id="name-title">The name</h2>
-          <p>From the Latin <em>salarium</em>, the root of &ldquo;salary&rdquo;. Here it stands for careful decisions about money.</p>
+          <p>From the Latin <em>salarium</em>, the root of &ldquo;salary&rdquo;.</p>
         </section>
       </section>
 

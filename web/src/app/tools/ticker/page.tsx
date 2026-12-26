@@ -16,9 +16,10 @@ export default function TickerPage() {
         <div className="research-credit"><Link href="/tools">Try it</Link> <span aria-hidden="true">/</span> Test a ticker</div>
         <h1>Test a ticker</h1>
         <p className="research-lead">
-          Enter any of the 500 stocks the model covers. You get today&apos;s rank from the frozen Core model, the eleven price signals it reads, and every earlier forecast for that stock next to what the stock actually did over the following 20 trading days.
+          Search by symbol or company to see Core’s latest rank, the price signals behind it and past forecasts alongside actual 20-day returns.
         </p>
         <TickerLookup />
+        <p className="hp-note"><Link href="/tools/strategy">Build a strategy with these rankings →</Link></p>
         <details className="vt-panel">
           <summary>Where these forecasts come from</summary>
           <p>

@@ -61,7 +61,7 @@ export default function PortfoliosPage() {
               <p>{group.summary}</p>
               {members.length === 0 ? (
                 <p className="hub-empty">
-                  No lab idea has passed yet. Each week the discovery engine tests new ideas; one that survives every attack and the sealed holdout period gets its own $100,000 paper account here, opened automatically. <Link href="/lab/discovery">See what has been tried</Link>.
+                  No signal has passed all the historical tests and the sealed holdout. Each qualifying signal receives a separate $100,000 paper account.
                 </p>
               ) : (
                 <div className="account-scroll" role="region" aria-label={`${group.label} comparison`} tabIndex={0}>
@@ -89,11 +89,11 @@ export default function PortfoliosPage() {
         })}
 
         <section className="rs-section" aria-labelledby="rules-title">
-          <h2 id="rules-title">How an account gets here</h2>
+          <h2 id="rules-title">Account rules</h2>
           <ol className="hub-steps">
             <li><b>Release accounts</b> come from the frozen Salarium 1.0 model and its tested variants. They opened together on October 6, 2026.</li>
             <li><b>Thematic tests</b> turn a public investment thesis into fixed rules, backtest them, then track them on paper. They never feed Core.</li>
-            <li><b>Lab accounts</b> are opened automatically by the weekly discovery engine, and only for an idea that passes every attack and the sealed holdout. It is the only pipeline that can open an account: the research intelligence models, symbolic search and forecast study are exploratory. A paper account is the start of the test, not a verdict. <Link href="/methodology#standards">Which pipelines can open accounts</Link>.</li>
+            <li><b>Lab accounts</b> are opened automatically by the weekly discovery engine, and only for an idea that passes all validation tests and the sealed holdout. It is the only pipeline that can open an account: the research intelligence models, symbolic search and forecast study are exploratory. A paper account is the start of the test, not a verdict. <Link href="/methodology#standards">Which pipelines can open accounts</Link>.</li>
           </ol>
           <p className="hp-note" style={{ marginTop: "1rem" }}>
             <Link href="/portfolios/core">Holdings, trades and costs for the release accounts</Link> · <a href="/data/paper_account_registry.json">Account registry (JSON)</a> · <Link href="/disclosures">Disclosures</Link>

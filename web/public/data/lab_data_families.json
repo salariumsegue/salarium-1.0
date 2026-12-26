@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-13",
+  "updated": "2026-12-26",
   "note": "Data sources behind Salarium. status is one of in_use, collecting or in_preparation. A family moves to collecting when its weekly fetch has succeeded, and to in_use when the discovery engine can generate ideas from it.",
   "families": [
     {
@@ -9,7 +9,7 @@
       "source": "Yahoo Finance daily bars",
       "status": "in_use",
       "used_by": "Core model, paper accounts and the discovery engine",
-      "detail": "Adjusted closes for every stock and benchmark. A bad bar is dropped rather than allowed to stop the update."
+      "detail": "Adjusted closes for every stock and benchmark. Prices that fail validation are excluded."
     },
     {
       "key": "membership",
@@ -22,7 +22,7 @@
     {
       "key": "fundamentals",
       "name": "Company financials",
-      "source": "SEC companyfacts (XBRL), weekly bulk download",
+      "source": "SEC companyfacts (XBRL), weekly issuer updates",
       "status": "in_use",
       "used_by": "Discovery engine",
       "detail": "Income statement, balance sheet and cash-flow facts. Each number counts from the day after its SEC filing date, and a stress test delays every filing 90 more days."
@@ -49,7 +49,7 @@
       "source": "Yahoo consensus EPS trend",
       "status": "collecting",
       "used_by": "Discovery engine, after enough history builds up",
-      "detail": "Free revision history is not available, so this is a forward-only record. It cannot be tested on any date before collection starts."
+      "detail": "We keep weekly snapshots and can test revisions only after enough outcomes have settled."
     }
   ]
 }

@@ -36,14 +36,14 @@ export default function Intelligence(){
  const scale=Math.max(3.5,...runs.map(g=>Math.max(g.critical_t,g.best_t)));
  return <section className="rs-section intel" aria-labelledby="intel-title">
    <div className="research-credit">Research intelligence / Development sample</div>
-   <h2 id="intel-title">How close did each generation get?</h2>
+   <h2 id="intel-title">Best score by generation</h2>
    <p>Each green bar shows the strongest result in that generation. The white tick marks its statistical threshold. A higher score alone cannot pass the other checks.</p>
    <div className="intel-runs">
     {runs.map(g=><div key={g.generation}><b>Gen {g.generation}</b><span aria-hidden="true"><i style={{width:Math.max(0,g.best_t)/scale*100+"%"}}/><em style={{left:g.critical_t/scale*100+"%"}}/></span><strong>{g.best_t.toFixed(2)} / {g.critical_t.toFixed(2)}</strong><small>{g.survived} of {g.tested} passed</small></div>)}
    </div>
    <p>Earlier screens could use a return ending after the development cutoff. Their original scores remain on record. <a href={GITHUB_URL+"/blob/main/docs/phase3-audit.md"}>Read the independent audit</a>.</p>
    {audit && <>
-     <h2>How are the forecasts holding up?</h2>
+     <h2>Forecast accuracy</h2>
      <p>Verified through {audit.through} · {audit.pending} pending · {audit.history.length} settled · {audit.independent} of {audit.required} non-overlapping tests.</p>
      {audit.history.length>0?<details><summary>Mean squared error over the last {Math.min(63,audit.history.length)} settled forecasts</summary>
        <p>Errors compare standardized ranks after risk controls. Lower is better. Daily observations overlap.</p>
@@ -51,7 +51,7 @@ export default function Intelligence(){
      </details>:<p>The first forecast must reach its scheduled exit before we can measure error.</p>}
      <a href={GITHUB_URL+"/blob/main/web/public/data/attribution.json"}>Forecast hashes and loss attribution</a>
    </>}
-   <h2>Do the rankings survive sector controls?</h2>
+   <h2>Sector-adjusted rankings</h2>
    {report ? <>
     <p>Annual walk-forward tests from {report.first} to {report.last}. Each entry shows mean monthly rank correlation with next-close, 21-session returns and the number of months in parentheses. Higher is better. These exploratory results cannot open accounts.</p>
     <div className="intel-scroll" tabIndex={0} role="region" aria-label="Model and regime results"><table>
@@ -63,19 +63,19 @@ export default function Intelligence(){
     {report.models.filter(m=>m.name!=="ridge").map(m=><p key={m.name}><b>{labels[m.name]}</b> · {m.difference.toFixed(4)} {m.paired_interval ? "["+m.paired_interval.map(x=>x.toFixed(4)).join(", ")+"]":"Insufficient history"}</p>)}
     <a href={GITHUB_URL+"/blob/main/web/public/data/intelligence.json"}>Monthly scores and input hashes</a>
     </details>
-    <details><summary>What the research agents proposed</summary>
+    <details><summary>Research proposals by year</summary>
       {report.folds.slice().reverse().map(f=><div key={f.year}><h3>{f.year} · trained through {f.last_training_exit}</h3>
       {Object.entries(f.ideas).map(([key,h])=><p key={key}><b>{labels[key]}</b> · {h.direction>0?"+":"−"} ({h.driver.replaceAll("_"," ")} × {h.condition.replaceAll("_"," ")})<br/>{h.reason}</p>)}</div>)}
     </details>
     {report.context && <>
-    <h2>What changes when volatility rises?</h2>
+    <h2>Performance by volatility regime</h2>
     <p>High volatility means SPY’s prior 21-session volatility exceeded its trailing 252-session median. The table shows sector-adjusted rank correlations and months observed. These comparisons are exploratory.</p>
     <div className="intel-scroll" tabIndex={0} role="region" aria-label="Volatility comparisons"><table>
     <thead><tr><th>Signal</th><th>Normal</th><th>High</th><th>Difference</th></tr></thead>
     <tbody>{Object.entries(report.context.signals).map(([name,s])=><tr key={name}><th>{name.replaceAll("_"," ")}</th>
     {cell({mean:s.normal.mean_ic,n:s.normal.months})}{cell({mean:s.high.mean_ic,n:s.high.months})}<td>{s.high_minus_normal?.toFixed(4)??"—"}</td></tr>)}</tbody>
     </table></div></>}
-    {report.macro && <details><summary>Does a flattening Treasury curve matter?</summary>
+    {report.macro && <details><summary>Treasury yield curve conditions</summary>
     <p>We compare months when the 10-year minus 2-year spread narrowed over the previous 63 observations with all other months. The archive may include revisions.</p>
     <div className="intel-scroll" tabIndex={0} role="region" aria-label="Yield curve comparisons"><table><thead><tr><th>Signal</th><th>Other</th><th>Flattening</th><th>Difference</th></tr></thead><tbody>
     {Object.entries(report.macro.signals).map(([name,s])=><tr key={name}><th>{name.replaceAll("_"," ")}</th>{cell({mean:s.normal.mean_ic,n:s.normal.months})}{cell({mean:s.high.mean_ic,n:s.high.months})}<td>{s.high_minus_normal?.toFixed(4)??"—"}</td></tr>)}</tbody></table></div></details>}
