@@ -1,6 +1,6 @@
 {
  "source": "Yahoo Finance consensus EPS trend and revisions, logged weekly",
- "snapshots": 2,
+ "snapshots": 3,
  "first": "2026-12-13",
  "earliest_test": "2027-12-13",
  "weeks": [
@@ -13,6 +13,11 @@
    "date": "2026-12-19",
    "tickers": 501,
    "upgrade_share_30d": 0.455
+  },
+  {
+   "date": "2026-12-26",
+   "tickers": 501,
+   "upgrade_share_30d": 0.4576
   }
  ]
 }

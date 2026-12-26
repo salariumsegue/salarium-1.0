@@ -1,1323 +1,1323 @@
 {
- "generated": "2026-12-19T16:49:22+00:00",
+ "generated": "2026-12-26T17:34:09+00:00",
  "source": "fja05680/sp500 (MIT) dated S&P 500 compositions",
  "last_snapshot": "2026-08-18",
  "months": [
   {
    "date": "2010-01-29",
    "members": 499,
-   "priced": 321,
-   "with_filings": 245,
-   "with_outcome": 321
+   "priced": 334,
+   "with_filings": 255,
+   "with_outcome": 334
   },
   {
    "date": "2010-02-26",
    "members": 498,
-   "priced": 324,
-   "with_filings": 246,
-   "with_outcome": 324
+   "priced": 337,
+   "with_filings": 256,
+   "with_outcome": 337
   },
   {
    "date": "2010-03-31",
    "members": 499,
-   "priced": 326,
-   "with_filings": 248,
-   "with_outcome": 326
+   "priced": 339,
+   "with_filings": 258,
+   "with_outcome": 339
   },
   {
    "date": "2010-04-30",
    "members": 499,
-   "priced": 326,
-   "with_filings": 250,
-   "with_outcome": 326
+   "priced": 339,
+   "with_filings": 260,
+   "with_outcome": 339
   },
   {
    "date": "2010-05-28",
    "members": 499,
-   "priced": 326,
-   "with_filings": 253,
-   "with_outcome": 326
+   "priced": 339,
+   "with_filings": 263,
+   "with_outcome": 339
   },
   {
    "date": "2010-06-30",
    "members": 499,
-   "priced": 327,
-   "with_filings": 255,
-   "with_outcome": 327
+   "priced": 340,
+   "with_filings": 265,
+   "with_outcome": 340
   },
   {
    "date": "2010-07-30",
    "members": 498,
-   "priced": 327,
-   "with_filings": 261,
-   "with_outcome": 327
+   "priced": 340,
+   "with_filings": 271,
+   "with_outcome": 340
   },
   {
    "date": "2010-08-31",
    "members": 497,
-   "priced": 326,
-   "with_filings": 292,
-   "with_outcome": 326
+   "priced": 339,
+   "with_filings": 305,
+   "with_outcome": 339
   },
   {
    "date": "2010-09-30",
    "members": 497,
-   "priced": 326,
-   "with_filings": 299,
-   "with_outcome": 326
+   "priced": 339,
+   "with_filings": 312,
+   "with_outcome": 339
   },
   {
    "date": "2010-10-29",
    "members": 497,
-   "priced": 326,
-   "with_filings": 304,
-   "with_outcome": 326
+   "priced": 339,
+   "with_filings": 317,
+   "with_outcome": 339
   },
   {
    "date": "2010-11-30",
    "members": 497,
-   "priced": 326,
-   "with_filings": 307,
-   "with_outcome": 326
+   "priced": 339,
+   "with_filings": 320,
+   "with_outcome": 339
   },
   {
    "date": "2010-12-31",
    "members": 497,
-   "priced": 326,
-   "with_filings": 308,
-   "with_outcome": 326
+   "priced": 339,
+   "with_filings": 321,
+   "with_outcome": 339
   },
   {
    "date": "2011-01-31",
    "members": 497,
-   "priced": 326,
-   "with_filings": 309,
-   "with_outcome": 326
+   "priced": 339,
+   "with_filings": 322,
+   "with_outcome": 339
   },
   {
    "date": "2011-02-28",
    "members": 497,
-   "priced": 326,
-   "with_filings": 309,
-   "with_outcome": 326
+   "priced": 339,
+   "with_filings": 322,
+   "with_outcome": 339
   },
   {
    "date": "2011-03-31",
    "members": 497,
-   "priced": 326,
-   "with_filings": 309,
-   "with_outcome": 326
+   "priced": 339,
+   "with_filings": 322,
+   "with_outcome": 339
   },
   {
    "date": "2011-04-29",
    "members": 497,
-   "priced": 328,
-   "with_filings": 311,
-   "with_outcome": 328
+   "priced": 341,
+   "with_filings": 324,
+   "with_outcome": 341
   },
   {
    "date": "2011-05-31",
    "members": 497,
-   "priced": 328,
-   "with_filings": 311,
-   "with_outcome": 328
+   "priced": 341,
+   "with_filings": 324,
+   "with_outcome": 341
   },
   {
    "date": "2011-06-30",
    "members": 497,
-   "priced": 328,
-   "with_filings": 311,
-   "with_outcome": 328
+   "priced": 341,
+   "with_filings": 324,
+   "with_outcome": 341
   },
   {
    "date": "2011-07-29",
    "members": 497,
-   "priced": 330,
-   "with_filings": 312,
-   "with_outcome": 330
-  },
-  {
-   "date": "2011-08-31",
-   "members": 497,
-   "priced": 330,
-   "with_filings": 315,
-   "with_outcome": 330
-  },
-  {
-   "date": "2011-09-30",
-   "members": 497,
-   "priced": 331,
-   "with_filings": 317,
-   "with_outcome": 331
-  },
-  {
-   "date": "2011-10-31",
-   "members": 497,
-   "priced": 332,
-   "with_filings": 318,
-   "with_outcome": 332
-  },
-  {
-   "date": "2011-11-30",
-   "members": 497,
-   "priced": 332,
-   "with_filings": 318,
-   "with_outcome": 332
-  },
-  {
-   "date": "2011-12-30",
-   "members": 497,
-   "priced": 336,
-   "with_filings": 321,
-   "with_outcome": 336
-  },
-  {
-   "date": "2012-01-31",
-   "members": 497,
-   "priced": 335,
-   "with_filings": 320,
-   "with_outcome": 335
-  },
-  {
-   "date": "2012-02-29",
-   "members": 497,
-   "priced": 335,
-   "with_filings": 320,
-   "with_outcome": 335
-  },
-  {
-   "date": "2012-03-30",
-   "members": 497,
-   "priced": 336,
-   "with_filings": 321,
-   "with_outcome": 336
-  },
-  {
-   "date": "2012-04-30",
-   "members": 497,
-   "priced": 337,
-   "with_filings": 322,
-   "with_outcome": 337
-  },
-  {
-   "date": "2012-05-31",
-   "members": 497,
-   "priced": 338,
-   "with_filings": 323,
-   "with_outcome": 338
-  },
-  {
-   "date": "2012-06-29",
-   "members": 497,
-   "priced": 340,
-   "with_filings": 325,
-   "with_outcome": 340
-  },
-  {
-   "date": "2012-07-31",
-   "members": 497,
-   "priced": 341,
-   "with_filings": 326,
-   "with_outcome": 341
-  },
-  {
-   "date": "2012-08-31",
-   "members": 497,
-   "priced": 341,
-   "with_filings": 326,
-   "with_outcome": 341
-  },
-  {
-   "date": "2012-09-28",
-   "members": 497,
    "priced": 343,
-   "with_filings": 327,
+   "with_filings": 325,
    "with_outcome": 343
   },
   {
-   "date": "2012-10-31",
+   "date": "2011-08-31",
    "members": 497,
    "priced": 343,
    "with_filings": 328,
    "with_outcome": 343
   },
   {
+   "date": "2011-09-30",
+   "members": 497,
+   "priced": 344,
+   "with_filings": 330,
+   "with_outcome": 344
+  },
+  {
+   "date": "2011-10-31",
+   "members": 497,
+   "priced": 345,
+   "with_filings": 331,
+   "with_outcome": 345
+  },
+  {
+   "date": "2011-11-30",
+   "members": 497,
+   "priced": 345,
+   "with_filings": 331,
+   "with_outcome": 345
+  },
+  {
+   "date": "2011-12-30",
+   "members": 497,
+   "priced": 349,
+   "with_filings": 334,
+   "with_outcome": 349
+  },
+  {
+   "date": "2012-01-31",
+   "members": 497,
+   "priced": 348,
+   "with_filings": 333,
+   "with_outcome": 348
+  },
+  {
+   "date": "2012-02-29",
+   "members": 497,
+   "priced": 348,
+   "with_filings": 333,
+   "with_outcome": 348
+  },
+  {
+   "date": "2012-03-30",
+   "members": 497,
+   "priced": 349,
+   "with_filings": 334,
+   "with_outcome": 349
+  },
+  {
+   "date": "2012-04-30",
+   "members": 497,
+   "priced": 350,
+   "with_filings": 335,
+   "with_outcome": 350
+  },
+  {
+   "date": "2012-05-31",
+   "members": 497,
+   "priced": 351,
+   "with_filings": 336,
+   "with_outcome": 351
+  },
+  {
+   "date": "2012-06-29",
+   "members": 497,
+   "priced": 353,
+   "with_filings": 338,
+   "with_outcome": 353
+  },
+  {
+   "date": "2012-07-31",
+   "members": 497,
+   "priced": 354,
+   "with_filings": 339,
+   "with_outcome": 354
+  },
+  {
+   "date": "2012-08-31",
+   "members": 497,
+   "priced": 354,
+   "with_filings": 339,
+   "with_outcome": 354
+  },
+  {
+   "date": "2012-09-28",
+   "members": 497,
+   "priced": 356,
+   "with_filings": 340,
+   "with_outcome": 356
+  },
+  {
+   "date": "2012-10-31",
+   "members": 497,
+   "priced": 356,
+   "with_filings": 341,
+   "with_outcome": 356
+  },
+  {
    "date": "2012-11-30",
    "members": 497,
-   "priced": 343,
-   "with_filings": 329,
-   "with_outcome": 343
+   "priced": 356,
+   "with_filings": 342,
+   "with_outcome": 356
   },
   {
    "date": "2012-12-31",
    "members": 497,
-   "priced": 346,
-   "with_filings": 332,
-   "with_outcome": 346
+   "priced": 359,
+   "with_filings": 345,
+   "with_outcome": 359
   },
   {
    "date": "2013-01-31",
    "members": 497,
-   "priced": 347,
-   "with_filings": 332,
-   "with_outcome": 347
+   "priced": 360,
+   "with_filings": 345,
+   "with_outcome": 360
   },
   {
    "date": "2013-02-28",
    "members": 497,
-   "priced": 348,
-   "with_filings": 333,
-   "with_outcome": 348
+   "priced": 361,
+   "with_filings": 346,
+   "with_outcome": 361
   },
   {
    "date": "2013-03-28",
    "members": 497,
-   "priced": 348,
-   "with_filings": 333,
-   "with_outcome": 348
+   "priced": 361,
+   "with_filings": 346,
+   "with_outcome": 361
   },
   {
    "date": "2013-04-30",
    "members": 497,
-   "priced": 348,
-   "with_filings": 333,
-   "with_outcome": 348
+   "priced": 361,
+   "with_filings": 346,
+   "with_outcome": 361
   },
   {
    "date": "2013-05-31",
    "members": 497,
-   "priced": 349,
-   "with_filings": 335,
-   "with_outcome": 349
+   "priced": 362,
+   "with_filings": 348,
+   "with_outcome": 362
   },
   {
    "date": "2013-06-28",
    "members": 497,
-   "priced": 350,
-   "with_filings": 336,
-   "with_outcome": 350
+   "priced": 363,
+   "with_filings": 349,
+   "with_outcome": 363
   },
   {
    "date": "2013-07-31",
    "members": 497,
-   "priced": 351,
-   "with_filings": 336,
-   "with_outcome": 351
+   "priced": 364,
+   "with_filings": 349,
+   "with_outcome": 364
   },
   {
    "date": "2013-08-30",
    "members": 497,
-   "priced": 351,
-   "with_filings": 337,
-   "with_outcome": 351
-  },
-  {
-   "date": "2013-09-30",
-   "members": 497,
-   "priced": 352,
-   "with_filings": 338,
-   "with_outcome": 352
-  },
-  {
-   "date": "2013-10-31",
-   "members": 497,
-   "priced": 353,
-   "with_filings": 339,
-   "with_outcome": 353
-  },
-  {
-   "date": "2013-11-29",
-   "members": 497,
-   "priced": 353,
-   "with_filings": 341,
-   "with_outcome": 353
-  },
-  {
-   "date": "2013-12-31",
-   "members": 497,
-   "priced": 352,
-   "with_filings": 339,
-   "with_outcome": 352
-  },
-  {
-   "date": "2014-01-31",
-   "members": 497,
-   "priced": 353,
-   "with_filings": 340,
-   "with_outcome": 353
-  },
-  {
-   "date": "2014-02-28",
-   "members": 497,
-   "priced": 353,
-   "with_filings": 340,
-   "with_outcome": 353
-  },
-  {
-   "date": "2014-03-31",
-   "members": 497,
-   "priced": 353,
-   "with_filings": 340,
-   "with_outcome": 353
-  },
-  {
-   "date": "2014-04-30",
-   "members": 498,
-   "priced": 354,
-   "with_filings": 340,
-   "with_outcome": 354
-  },
-  {
-   "date": "2014-05-30",
-   "members": 498,
-   "priced": 356,
-   "with_filings": 341,
-   "with_outcome": 356
-  },
-  {
-   "date": "2014-06-30",
-   "members": 498,
-   "priced": 356,
-   "with_filings": 341,
-   "with_outcome": 356
-  },
-  {
-   "date": "2014-07-31",
-   "members": 498,
-   "priced": 358,
-   "with_filings": 343,
-   "with_outcome": 358
-  },
-  {
-   "date": "2014-08-29",
-   "members": 499,
-   "priced": 358,
-   "with_filings": 343,
-   "with_outcome": 358
-  },
-  {
-   "date": "2014-09-30",
-   "members": 499,
-   "priced": 359,
-   "with_filings": 344,
-   "with_outcome": 359
-  },
-  {
-   "date": "2014-10-31",
-   "members": 499,
-   "priced": 359,
-   "with_filings": 344,
-   "with_outcome": 359
-  },
-  {
-   "date": "2014-11-28",
-   "members": 499,
-   "priced": 358,
-   "with_filings": 343,
-   "with_outcome": 358
-  },
-  {
-   "date": "2014-12-31",
-   "members": 499,
-   "priced": 359,
-   "with_filings": 344,
-   "with_outcome": 359
-  },
-  {
-   "date": "2015-01-30",
-   "members": 499,
-   "priced": 360,
-   "with_filings": 345,
-   "with_outcome": 360
-  },
-  {
-   "date": "2015-02-27",
-   "members": 499,
-   "priced": 360,
-   "with_filings": 345,
-   "with_outcome": 360
-  },
-  {
-   "date": "2015-03-31",
-   "members": 500,
    "priced": 364,
    "with_filings": 350,
    "with_outcome": 364
   },
   {
-   "date": "2015-04-30",
-   "members": 500,
+   "date": "2013-09-30",
+   "members": 497,
    "priced": 365,
    "with_filings": 351,
    "with_outcome": 365
+  },
+  {
+   "date": "2013-10-31",
+   "members": 497,
+   "priced": 366,
+   "with_filings": 352,
+   "with_outcome": 366
+  },
+  {
+   "date": "2013-11-29",
+   "members": 497,
+   "priced": 366,
+   "with_filings": 354,
+   "with_outcome": 366
+  },
+  {
+   "date": "2013-12-31",
+   "members": 497,
+   "priced": 366,
+   "with_filings": 353,
+   "with_outcome": 366
+  },
+  {
+   "date": "2014-01-31",
+   "members": 497,
+   "priced": 367,
+   "with_filings": 354,
+   "with_outcome": 367
+  },
+  {
+   "date": "2014-02-28",
+   "members": 497,
+   "priced": 367,
+   "with_filings": 354,
+   "with_outcome": 367
+  },
+  {
+   "date": "2014-03-31",
+   "members": 497,
+   "priced": 367,
+   "with_filings": 354,
+   "with_outcome": 367
+  },
+  {
+   "date": "2014-04-30",
+   "members": 498,
+   "priced": 368,
+   "with_filings": 354,
+   "with_outcome": 368
+  },
+  {
+   "date": "2014-05-30",
+   "members": 498,
+   "priced": 370,
+   "with_filings": 355,
+   "with_outcome": 370
+  },
+  {
+   "date": "2014-06-30",
+   "members": 498,
+   "priced": 370,
+   "with_filings": 355,
+   "with_outcome": 370
+  },
+  {
+   "date": "2014-07-31",
+   "members": 498,
+   "priced": 372,
+   "with_filings": 357,
+   "with_outcome": 372
+  },
+  {
+   "date": "2014-08-29",
+   "members": 499,
+   "priced": 372,
+   "with_filings": 357,
+   "with_outcome": 372
+  },
+  {
+   "date": "2014-09-30",
+   "members": 499,
+   "priced": 373,
+   "with_filings": 358,
+   "with_outcome": 373
+  },
+  {
+   "date": "2014-10-31",
+   "members": 499,
+   "priced": 373,
+   "with_filings": 358,
+   "with_outcome": 373
+  },
+  {
+   "date": "2014-11-28",
+   "members": 499,
+   "priced": 372,
+   "with_filings": 357,
+   "with_outcome": 372
+  },
+  {
+   "date": "2014-12-31",
+   "members": 499,
+   "priced": 373,
+   "with_filings": 358,
+   "with_outcome": 373
+  },
+  {
+   "date": "2015-01-30",
+   "members": 499,
+   "priced": 374,
+   "with_filings": 359,
+   "with_outcome": 374
+  },
+  {
+   "date": "2015-02-27",
+   "members": 499,
+   "priced": 374,
+   "with_filings": 359,
+   "with_outcome": 374
+  },
+  {
+   "date": "2015-03-31",
+   "members": 500,
+   "priced": 378,
+   "with_filings": 364,
+   "with_outcome": 378
+  },
+  {
+   "date": "2015-04-30",
+   "members": 500,
+   "priced": 379,
+   "with_filings": 365,
+   "with_outcome": 379
   },
   {
    "date": "2015-05-29",
    "members": 500,
-   "priced": 365,
-   "with_filings": 351,
-   "with_outcome": 365
+   "priced": 379,
+   "with_filings": 365,
+   "with_outcome": 379
   },
   {
    "date": "2015-06-30",
    "members": 499,
-   "priced": 365,
-   "with_filings": 351,
-   "with_outcome": 365
+   "priced": 379,
+   "with_filings": 365,
+   "with_outcome": 379
   },
   {
    "date": "2015-07-31",
    "members": 500,
-   "priced": 369,
-   "with_filings": 354,
-   "with_outcome": 369
+   "priced": 383,
+   "with_filings": 368,
+   "with_outcome": 383
   },
   {
    "date": "2015-08-31",
    "members": 500,
-   "priced": 369,
-   "with_filings": 355,
-   "with_outcome": 369
+   "priced": 383,
+   "with_filings": 369,
+   "with_outcome": 383
   },
   {
    "date": "2015-09-30",
    "members": 503,
-   "priced": 371,
-   "with_filings": 357,
-   "with_outcome": 371
+   "priced": 385,
+   "with_filings": 371,
+   "with_outcome": 385
   },
   {
    "date": "2015-10-30",
    "members": 503,
-   "priced": 372,
-   "with_filings": 360,
-   "with_outcome": 372
+   "priced": 386,
+   "with_filings": 374,
+   "with_outcome": 386
   },
   {
    "date": "2015-11-30",
    "members": 504,
-   "priced": 374,
-   "with_filings": 361,
-   "with_outcome": 374
+   "priced": 388,
+   "with_filings": 375,
+   "with_outcome": 388
   },
   {
    "date": "2015-12-31",
    "members": 502,
-   "priced": 374,
-   "with_filings": 363,
-   "with_outcome": 374
+   "priced": 388,
+   "with_filings": 377,
+   "with_outcome": 388
   },
   {
    "date": "2016-01-29",
    "members": 505,
-   "priced": 376,
-   "with_filings": 364,
-   "with_outcome": 376
+   "priced": 391,
+   "with_filings": 379,
+   "with_outcome": 391
   },
   {
    "date": "2016-02-29",
    "members": 505,
-   "priced": 378,
-   "with_filings": 366,
-   "with_outcome": 378
+   "priced": 393,
+   "with_filings": 381,
+   "with_outcome": 393
   },
   {
    "date": "2016-03-31",
    "members": 505,
-   "priced": 380,
-   "with_filings": 368,
-   "with_outcome": 380
+   "priced": 395,
+   "with_filings": 383,
+   "with_outcome": 395
   },
   {
    "date": "2016-04-29",
    "members": 506,
-   "priced": 381,
-   "with_filings": 369,
-   "with_outcome": 381
+   "priced": 396,
+   "with_filings": 384,
+   "with_outcome": 396
   },
   {
    "date": "2016-05-31",
    "members": 505,
-   "priced": 385,
-   "with_filings": 374,
-   "with_outcome": 385
+   "priced": 400,
+   "with_filings": 389,
+   "with_outcome": 400
   },
   {
    "date": "2016-06-30",
    "members": 505,
-   "priced": 386,
-   "with_filings": 375,
-   "with_outcome": 386
+   "priced": 401,
+   "with_filings": 390,
+   "with_outcome": 401
   },
   {
    "date": "2016-07-29",
    "members": 505,
-   "priced": 389,
-   "with_filings": 377,
-   "with_outcome": 389
+   "priced": 404,
+   "with_filings": 392,
+   "with_outcome": 404
   },
   {
    "date": "2016-08-31",
    "members": 505,
-   "priced": 389,
-   "with_filings": 378,
-   "with_outcome": 389
+   "priced": 404,
+   "with_filings": 393,
+   "with_outcome": 404
   },
   {
    "date": "2016-09-30",
    "members": 506,
-   "priced": 392,
-   "with_filings": 381,
-   "with_outcome": 392
+   "priced": 407,
+   "with_filings": 396,
+   "with_outcome": 407
   },
   {
    "date": "2016-10-31",
    "members": 506,
-   "priced": 393,
-   "with_filings": 382,
-   "with_outcome": 393
+   "priced": 408,
+   "with_filings": 397,
+   "with_outcome": 408
   },
   {
    "date": "2016-11-30",
    "members": 506,
-   "priced": 393,
-   "with_filings": 382,
-   "with_outcome": 393
+   "priced": 409,
+   "with_filings": 398,
+   "with_outcome": 409
   },
   {
    "date": "2016-12-30",
    "members": 506,
-   "priced": 393,
-   "with_filings": 382,
-   "with_outcome": 393
+   "priced": 409,
+   "with_filings": 398,
+   "with_outcome": 409
   },
   {
    "date": "2017-01-31",
    "members": 506,
-   "priced": 394,
-   "with_filings": 384,
-   "with_outcome": 394
+   "priced": 410,
+   "with_filings": 400,
+   "with_outcome": 410
   },
   {
    "date": "2017-02-28",
    "members": 506,
-   "priced": 395,
-   "with_filings": 385,
-   "with_outcome": 395
+   "priced": 411,
+   "with_filings": 401,
+   "with_outcome": 411
   },
   {
    "date": "2017-03-31",
    "members": 506,
-   "priced": 398,
-   "with_filings": 388,
-   "with_outcome": 398
+   "priced": 414,
+   "with_filings": 404,
+   "with_outcome": 414
   },
   {
    "date": "2017-04-28",
    "members": 506,
-   "priced": 400,
-   "with_filings": 390,
-   "with_outcome": 400
+   "priced": 416,
+   "with_filings": 406,
+   "with_outcome": 416
   },
   {
    "date": "2017-05-31",
    "members": 506,
-   "priced": 401,
-   "with_filings": 390,
-   "with_outcome": 401
+   "priced": 417,
+   "with_filings": 406,
+   "with_outcome": 417
   },
   {
    "date": "2017-06-30",
    "members": 506,
-   "priced": 401,
-   "with_filings": 390,
-   "with_outcome": 401
+   "priced": 418,
+   "with_filings": 407,
+   "with_outcome": 418
   },
   {
    "date": "2017-07-31",
    "members": 506,
-   "priced": 403,
-   "with_filings": 392,
-   "with_outcome": 403
+   "priced": 421,
+   "with_filings": 409,
+   "with_outcome": 421
   },
   {
    "date": "2017-08-31",
    "members": 506,
-   "priced": 404,
-   "with_filings": 394,
-   "with_outcome": 404
+   "priced": 422,
+   "with_filings": 411,
+   "with_outcome": 422
   },
   {
    "date": "2017-09-29",
    "members": 506,
-   "priced": 405,
-   "with_filings": 396,
-   "with_outcome": 405
+   "priced": 423,
+   "with_filings": 413,
+   "with_outcome": 423
   },
   {
    "date": "2017-10-31",
    "members": 506,
-   "priced": 406,
-   "with_filings": 397,
-   "with_outcome": 406
+   "priced": 424,
+   "with_filings": 414,
+   "with_outcome": 424
   },
   {
    "date": "2017-11-30",
    "members": 506,
-   "priced": 406,
-   "with_filings": 397,
-   "with_outcome": 406
+   "priced": 424,
+   "with_filings": 415,
+   "with_outcome": 424
   },
   {
    "date": "2017-12-29",
    "members": 505,
-   "priced": 406,
-   "with_filings": 397,
-   "with_outcome": 406
+   "priced": 424,
+   "with_filings": 415,
+   "with_outcome": 424
   },
   {
    "date": "2018-01-31",
    "members": 506,
-   "priced": 407,
-   "with_filings": 398,
-   "with_outcome": 407
+   "priced": 425,
+   "with_filings": 416,
+   "with_outcome": 425
   },
   {
    "date": "2018-02-28",
    "members": 506,
-   "priced": 407,
-   "with_filings": 398,
-   "with_outcome": 407
+   "priced": 425,
+   "with_filings": 416,
+   "with_outcome": 425
   },
   {
    "date": "2018-03-29",
    "members": 506,
-   "priced": 409,
-   "with_filings": 400,
-   "with_outcome": 409
+   "priced": 427,
+   "with_filings": 418,
+   "with_outcome": 427
   },
   {
    "date": "2018-04-30",
    "members": 506,
-   "priced": 410,
-   "with_filings": 401,
-   "with_outcome": 410
+   "priced": 428,
+   "with_filings": 419,
+   "with_outcome": 428
   },
   {
    "date": "2018-05-31",
    "members": 506,
-   "priced": 410,
-   "with_filings": 401,
-   "with_outcome": 410
+   "priced": 428,
+   "with_filings": 419,
+   "with_outcome": 428
   },
   {
    "date": "2018-06-29",
    "members": 506,
-   "priced": 409,
-   "with_filings": 401,
-   "with_outcome": 409
+   "priced": 428,
+   "with_filings": 420,
+   "with_outcome": 428
   },
   {
    "date": "2018-07-31",
    "members": 506,
-   "priced": 409,
-   "with_filings": 401,
-   "with_outcome": 409
+   "priced": 428,
+   "with_filings": 420,
+   "with_outcome": 428
   },
   {
    "date": "2018-08-31",
    "members": 506,
-   "priced": 410,
-   "with_filings": 403,
-   "with_outcome": 410
+   "priced": 429,
+   "with_filings": 422,
+   "with_outcome": 429
   },
   {
    "date": "2018-09-28",
    "members": 505,
-   "priced": 410,
-   "with_filings": 403,
-   "with_outcome": 410
+   "priced": 429,
+   "with_filings": 422,
+   "with_outcome": 429
   },
   {
    "date": "2018-10-31",
    "members": 504,
-   "priced": 412,
-   "with_filings": 405,
-   "with_outcome": 412
+   "priced": 431,
+   "with_filings": 424,
+   "with_outcome": 431
   },
   {
    "date": "2018-11-30",
    "members": 503,
-   "priced": 414,
-   "with_filings": 407,
-   "with_outcome": 414
+   "priced": 433,
+   "with_filings": 426,
+   "with_outcome": 433
   },
   {
    "date": "2018-12-31",
    "members": 505,
-   "priced": 417,
-   "with_filings": 410,
-   "with_outcome": 417
+   "priced": 436,
+   "with_filings": 429,
+   "with_outcome": 436
   },
   {
    "date": "2019-01-31",
    "members": 505,
-   "priced": 417,
-   "with_filings": 410,
-   "with_outcome": 417
+   "priced": 436,
+   "with_filings": 429,
+   "with_outcome": 436
   },
   {
    "date": "2019-02-28",
    "members": 505,
-   "priced": 418,
-   "with_filings": 411,
-   "with_outcome": 418
+   "priced": 437,
+   "with_filings": 430,
+   "with_outcome": 437
   },
   {
    "date": "2019-03-29",
    "members": 505,
-   "priced": 420,
-   "with_filings": 414,
-   "with_outcome": 420
+   "priced": 439,
+   "with_filings": 433,
+   "with_outcome": 439
   },
   {
    "date": "2019-04-30",
    "members": 505,
-   "priced": 420,
-   "with_filings": 413,
-   "with_outcome": 420
+   "priced": 439,
+   "with_filings": 432,
+   "with_outcome": 439
   },
   {
    "date": "2019-05-31",
    "members": 505,
-   "priced": 420,
-   "with_filings": 415,
-   "with_outcome": 420
+   "priced": 439,
+   "with_filings": 434,
+   "with_outcome": 439
   },
   {
    "date": "2019-06-28",
    "members": 505,
-   "priced": 422,
-   "with_filings": 417,
-   "with_outcome": 422
+   "priced": 440,
+   "with_filings": 435,
+   "with_outcome": 440
   },
   {
    "date": "2019-07-31",
    "members": 505,
-   "priced": 424,
-   "with_filings": 419,
-   "with_outcome": 424
+   "priced": 441,
+   "with_filings": 436,
+   "with_outcome": 441
   },
   {
    "date": "2019-08-30",
-   "members": 505,
-   "priced": 427,
-   "with_filings": 422,
-   "with_outcome": 427
-  },
-  {
-   "date": "2019-09-30",
-   "members": 505,
-   "priced": 428,
-   "with_filings": 423,
-   "with_outcome": 428
-  },
-  {
-   "date": "2019-10-31",
-   "members": 505,
-   "priced": 429,
-   "with_filings": 424,
-   "with_outcome": 429
-  },
-  {
-   "date": "2019-11-29",
-   "members": 505,
-   "priced": 430,
-   "with_filings": 426,
-   "with_outcome": 430
-  },
-  {
-   "date": "2019-12-31",
-   "members": 505,
-   "priced": 433,
-   "with_filings": 429,
-   "with_outcome": 433
-  },
-  {
-   "date": "2020-01-31",
-   "members": 505,
-   "priced": 434,
-   "with_filings": 430,
-   "with_outcome": 434
-  },
-  {
-   "date": "2020-02-28",
-   "members": 505,
-   "priced": 434,
-   "with_filings": 430,
-   "with_outcome": 434
-  },
-  {
-   "date": "2020-03-31",
-   "members": 505,
-   "priced": 435,
-   "with_filings": 431,
-   "with_outcome": 435
-  },
-  {
-   "date": "2020-04-30",
-   "members": 505,
-   "priced": 438,
-   "with_filings": 432,
-   "with_outcome": 438
-  },
-  {
-   "date": "2020-05-29",
-   "members": 505,
-   "priced": 439,
-   "with_filings": 435,
-   "with_outcome": 439
-  },
-  {
-   "date": "2020-06-30",
-   "members": 505,
-   "priced": 441,
-   "with_filings": 437,
-   "with_outcome": 441
-  },
-  {
-   "date": "2020-07-31",
-   "members": 505,
-   "priced": 441,
-   "with_filings": 437,
-   "with_outcome": 441
-  },
-  {
-   "date": "2020-08-31",
-   "members": 505,
-   "priced": 441,
-   "with_filings": 437,
-   "with_outcome": 441
-  },
-  {
-   "date": "2020-09-30",
-   "members": 505,
-   "priced": 441,
-   "with_filings": 437,
-   "with_outcome": 441
-  },
-  {
-   "date": "2020-10-30",
    "members": 505,
    "priced": 443,
    "with_filings": 438,
    "with_outcome": 443
   },
   {
-   "date": "2020-11-30",
+   "date": "2019-09-30",
    "members": 505,
    "priced": 444,
-   "with_filings": 440,
+   "with_filings": 439,
    "with_outcome": 444
+  },
+  {
+   "date": "2019-10-31",
+   "members": 505,
+   "priced": 444,
+   "with_filings": 439,
+   "with_outcome": 444
+  },
+  {
+   "date": "2019-11-29",
+   "members": 505,
+   "priced": 445,
+   "with_filings": 441,
+   "with_outcome": 429
+  },
+  {
+   "date": "2019-12-31",
+   "members": 505,
+   "priced": 447,
+   "with_filings": 443,
+   "with_outcome": 432
+  },
+  {
+   "date": "2020-01-31",
+   "members": 505,
+   "priced": 433,
+   "with_filings": 429,
+   "with_outcome": 433
+  },
+  {
+   "date": "2020-02-28",
+   "members": 505,
+   "priced": 433,
+   "with_filings": 429,
+   "with_outcome": 433
+  },
+  {
+   "date": "2020-03-31",
+   "members": 505,
+   "priced": 434,
+   "with_filings": 430,
+   "with_outcome": 434
+  },
+  {
+   "date": "2020-04-30",
+   "members": 505,
+   "priced": 437,
+   "with_filings": 431,
+   "with_outcome": 437
+  },
+  {
+   "date": "2020-05-29",
+   "members": 505,
+   "priced": 438,
+   "with_filings": 434,
+   "with_outcome": 438
+  },
+  {
+   "date": "2020-06-30",
+   "members": 505,
+   "priced": 440,
+   "with_filings": 436,
+   "with_outcome": 440
+  },
+  {
+   "date": "2020-07-31",
+   "members": 505,
+   "priced": 440,
+   "with_filings": 436,
+   "with_outcome": 440
+  },
+  {
+   "date": "2020-08-31",
+   "members": 505,
+   "priced": 440,
+   "with_filings": 436,
+   "with_outcome": 440
+  },
+  {
+   "date": "2020-09-30",
+   "members": 505,
+   "priced": 440,
+   "with_filings": 436,
+   "with_outcome": 440
+  },
+  {
+   "date": "2020-10-30",
+   "members": 505,
+   "priced": 442,
+   "with_filings": 437,
+   "with_outcome": 442
+  },
+  {
+   "date": "2020-11-30",
+   "members": 505,
+   "priced": 443,
+   "with_filings": 439,
+   "with_outcome": 443
   },
   {
    "date": "2020-12-31",
    "members": 505,
-   "priced": 444,
-   "with_filings": 440,
-   "with_outcome": 444
+   "priced": 443,
+   "with_filings": 439,
+   "with_outcome": 443
   },
   {
    "date": "2021-01-29",
    "members": 505,
-   "priced": 446,
-   "with_filings": 442,
-   "with_outcome": 446
+   "priced": 445,
+   "with_filings": 441,
+   "with_outcome": 445
   },
   {
    "date": "2021-02-26",
    "members": 505,
-   "priced": 446,
-   "with_filings": 442,
-   "with_outcome": 446
+   "priced": 445,
+   "with_filings": 441,
+   "with_outcome": 445
   },
   {
    "date": "2021-03-31",
    "members": 505,
+   "priced": 445,
+   "with_filings": 441,
+   "with_outcome": 445
+  },
+  {
+   "date": "2021-04-30",
+   "members": 505,
    "priced": 446,
    "with_filings": 442,
    "with_outcome": 446
   },
   {
-   "date": "2021-04-30",
-   "members": 505,
-   "priced": 447,
-   "with_filings": 443,
-   "with_outcome": 447
-  },
-  {
    "date": "2021-05-28",
    "members": 505,
-   "priced": 448,
-   "with_filings": 445,
-   "with_outcome": 448
+   "priced": 447,
+   "with_filings": 444,
+   "with_outcome": 447
   },
   {
    "date": "2021-06-30",
    "members": 505,
+   "priced": 447,
+   "with_filings": 444,
+   "with_outcome": 447
+  },
+  {
+   "date": "2021-07-30",
+   "members": 505,
    "priced": 448,
    "with_filings": 445,
    "with_outcome": 448
   },
   {
-   "date": "2021-07-30",
+   "date": "2021-08-31",
    "members": 505,
    "priced": 449,
    "with_filings": 446,
    "with_outcome": 449
   },
   {
-   "date": "2021-08-31",
+   "date": "2021-09-30",
+   "members": 505,
+   "priced": 448,
+   "with_filings": 445,
+   "with_outcome": 448
+  },
+  {
+   "date": "2021-10-29",
+   "members": 505,
+   "priced": 448,
+   "with_filings": 445,
+   "with_outcome": 448
+  },
+  {
+   "date": "2021-11-30",
+   "members": 505,
+   "priced": 448,
+   "with_filings": 445,
+   "with_outcome": 448
+  },
+  {
+   "date": "2021-12-31",
    "members": 505,
    "priced": 450,
    "with_filings": 447,
    "with_outcome": 450
   },
   {
-   "date": "2021-09-30",
-   "members": 505,
-   "priced": 449,
-   "with_filings": 446,
-   "with_outcome": 449
-  },
-  {
-   "date": "2021-10-29",
-   "members": 505,
-   "priced": 449,
-   "with_filings": 446,
-   "with_outcome": 449
-  },
-  {
-   "date": "2021-11-30",
-   "members": 505,
-   "priced": 449,
-   "with_filings": 446,
-   "with_outcome": 449
-  },
-  {
-   "date": "2021-12-31",
+   "date": "2022-01-31",
    "members": 505,
    "priced": 451,
    "with_filings": 448,
    "with_outcome": 451
   },
   {
-   "date": "2022-01-31",
+   "date": "2022-02-28",
    "members": 505,
-   "priced": 452,
-   "with_filings": 449,
-   "with_outcome": 452
+   "priced": 454,
+   "with_filings": 451,
+   "with_outcome": 454
   },
   {
-   "date": "2022-02-28",
+   "date": "2022-03-31",
    "members": 505,
    "priced": 455,
    "with_filings": 452,
    "with_outcome": 455
   },
   {
-   "date": "2022-03-31",
-   "members": 505,
+   "date": "2022-04-29",
+   "members": 504,
    "priced": 456,
    "with_filings": 453,
    "with_outcome": 456
   },
   {
-   "date": "2022-04-29",
+   "date": "2022-05-31",
    "members": 504,
    "priced": 457,
    "with_filings": 454,
    "with_outcome": 457
   },
   {
-   "date": "2022-05-31",
-   "members": 504,
-   "priced": 458,
-   "with_filings": 455,
-   "with_outcome": 458
-  },
-  {
    "date": "2022-06-30",
    "members": 503,
-   "priced": 460,
-   "with_filings": 457,
-   "with_outcome": 460
+   "priced": 459,
+   "with_filings": 456,
+   "with_outcome": 459
   },
   {
    "date": "2022-07-29",
    "members": 503,
-   "priced": 460,
-   "with_filings": 457,
-   "with_outcome": 460
+   "priced": 459,
+   "with_filings": 456,
+   "with_outcome": 459
   },
   {
    "date": "2022-08-31",
    "members": 503,
-   "priced": 460,
-   "with_filings": 457,
-   "with_outcome": 460
+   "priced": 459,
+   "with_filings": 456,
+   "with_outcome": 459
   },
   {
    "date": "2022-09-30",
    "members": 503,
-   "priced": 460,
-   "with_filings": 457,
-   "with_outcome": 460
+   "priced": 459,
+   "with_filings": 456,
+   "with_outcome": 459
   },
   {
    "date": "2022-10-31",
    "members": 503,
-   "priced": 463,
-   "with_filings": 460,
-   "with_outcome": 463
+   "priced": 462,
+   "with_filings": 459,
+   "with_outcome": 462
   },
   {
    "date": "2022-11-30",
    "members": 503,
-   "priced": 465,
-   "with_filings": 462,
-   "with_outcome": 465
+   "priced": 464,
+   "with_filings": 461,
+   "with_outcome": 464
   },
   {
    "date": "2022-12-30",
    "members": 503,
-   "priced": 467,
-   "with_filings": 464,
-   "with_outcome": 467
+   "priced": 466,
+   "with_filings": 463,
+   "with_outcome": 466
   },
   {
    "date": "2023-01-31",
    "members": 503,
-   "priced": 467,
-   "with_filings": 463,
-   "with_outcome": 467
+   "priced": 466,
+   "with_filings": 462,
+   "with_outcome": 466
   },
   {
    "date": "2023-02-28",
    "members": 503,
-   "priced": 467,
-   "with_filings": 464,
-   "with_outcome": 467
+   "priced": 466,
+   "with_filings": 463,
+   "with_outcome": 466
   },
   {
    "date": "2023-03-31",
    "members": 503,
-   "priced": 469,
-   "with_filings": 465,
-   "with_outcome": 469
+   "priced": 468,
+   "with_filings": 464,
+   "with_outcome": 468
   },
   {
    "date": "2023-04-28",
    "members": 503,
-   "priced": 469,
-   "with_filings": 465,
-   "with_outcome": 469
+   "priced": 468,
+   "with_filings": 464,
+   "with_outcome": 468
   },
   {
    "date": "2023-05-31",
    "members": 503,
-   "priced": 471,
-   "with_filings": 467,
-   "with_outcome": 471
+   "priced": 470,
+   "with_filings": 466,
+   "with_outcome": 470
   },
   {
    "date": "2023-06-30",
    "members": 503,
+   "priced": 470,
+   "with_filings": 466,
+   "with_outcome": 470
+  },
+  {
+   "date": "2023-07-31",
+   "members": 503,
    "priced": 471,
    "with_filings": 467,
    "with_outcome": 471
   },
   {
-   "date": "2023-07-31",
-   "members": 503,
-   "priced": 472,
-   "with_filings": 468,
-   "with_outcome": 472
-  },
-  {
    "date": "2023-08-31",
    "members": 503,
-   "priced": 472,
-   "with_filings": 468,
-   "with_outcome": 472
+   "priced": 471,
+   "with_filings": 467,
+   "with_outcome": 471
   },
   {
    "date": "2023-09-29",
    "members": 503,
-   "priced": 472,
-   "with_filings": 468,
-   "with_outcome": 472
+   "priced": 471,
+   "with_filings": 467,
+   "with_outcome": 471
   },
   {
    "date": "2023-10-31",
    "members": 503,
-   "priced": 474,
-   "with_filings": 470,
-   "with_outcome": 474
+   "priced": 473,
+   "with_filings": 469,
+   "with_outcome": 473
   },
   {
    "date": "2023-11-30",
    "members": 503,
+   "priced": 473,
+   "with_filings": 469,
+   "with_outcome": 473
+  },
+  {
+   "date": "2023-12-29",
+   "members": 503,
    "priced": 474,
    "with_filings": 470,
    "with_outcome": 474
   },
   {
-   "date": "2023-12-29",
-   "members": 503,
-   "priced": 475,
-   "with_filings": 471,
-   "with_outcome": 475
-  },
-  {
    "date": "2024-01-31",
    "members": 503,
-   "priced": 475,
-   "with_filings": 471,
-   "with_outcome": 475
+   "priced": 474,
+   "with_filings": 470,
+   "with_outcome": 474
   },
   {
    "date": "2024-02-29",
    "members": 503,
-   "priced": 475,
-   "with_filings": 472,
-   "with_outcome": 475
+   "priced": 474,
+   "with_filings": 471,
+   "with_outcome": 474
   },
   {
    "date": "2024-03-28",
+   "members": 503,
+   "priced": 476,
+   "with_filings": 473,
+   "with_outcome": 476
+  },
+  {
+   "date": "2024-04-30",
+   "members": 503,
+   "priced": 476,
+   "with_filings": 471,
+   "with_outcome": 476
+  },
+  {
+   "date": "2024-05-31",
    "members": 503,
    "priced": 477,
    "with_filings": 474,
    "with_outcome": 477
   },
   {
-   "date": "2024-04-30",
-   "members": 503,
-   "priced": 477,
-   "with_filings": 472,
-   "with_outcome": 477
-  },
-  {
-   "date": "2024-05-31",
+   "date": "2024-06-28",
    "members": 503,
    "priced": 478,
    "with_filings": 475,
    "with_outcome": 478
   },
   {
-   "date": "2024-06-28",
+   "date": "2024-07-31",
    "members": 503,
    "priced": 479,
    "with_filings": 476,
    "with_outcome": 479
   },
   {
-   "date": "2024-07-31",
-   "members": 503,
-   "priced": 480,
-   "with_filings": 477,
-   "with_outcome": 480
-  },
-  {
    "date": "2024-08-30",
    "members": 503,
-   "priced": 480,
-   "with_filings": 477,
-   "with_outcome": 480
+   "priced": 479,
+   "with_filings": 476,
+   "with_outcome": 479
   },
   {
    "date": "2024-09-30",
    "members": 504,
-   "priced": 481,
-   "with_filings": 477,
-   "with_outcome": 481
-  },
-  {
-   "date": "2024-10-31",
-   "members": 503,
    "priced": 480,
    "with_filings": 476,
    "with_outcome": 480
   },
   {
+   "date": "2024-10-31",
+   "members": 503,
+   "priced": 479,
+   "with_filings": 475,
+   "with_outcome": 479
+  },
+  {
    "date": "2024-11-29",
    "members": 503,
-   "priced": 481,
-   "with_filings": 478,
-   "with_outcome": 481
+   "priced": 480,
+   "with_filings": 477,
+   "with_outcome": 480
   },
   {
    "date": "2024-12-31",
    "members": 503,
-   "priced": 483,
-   "with_filings": 481,
-   "with_outcome": 483
+   "priced": 482,
+   "with_filings": 480,
+   "with_outcome": 482
   },
   {
    "date": "2025-01-31",
    "members": 503,
-   "priced": 483,
-   "with_filings": 481,
-   "with_outcome": 483
+   "priced": 482,
+   "with_filings": 480,
+   "with_outcome": 482
   },
   {
    "date": "2025-02-28",
    "members": 503,
-   "priced": 483,
-   "with_filings": 481,
-   "with_outcome": 483
+   "priced": 482,
+   "with_filings": 480,
+   "with_outcome": 482
   },
   {
    "date": "2025-03-31",
    "members": 503,
-   "priced": 483,
-   "with_filings": 481,
-   "with_outcome": 483
+   "priced": 482,
+   "with_filings": 480,
+   "with_outcome": 482
   },
   {
    "date": "2025-04-30",
    "members": 503,
+   "priced": 482,
+   "with_filings": 480,
+   "with_outcome": 482
+  },
+  {
+   "date": "2025-05-30",
+   "members": 503,
    "priced": 483,
    "with_filings": 481,
    "with_outcome": 483
   },
   {
-   "date": "2025-05-30",
-   "members": 503,
-   "priced": 484,
-   "with_filings": 482,
-   "with_outcome": 484
-  },
-  {
    "date": "2025-06-30",
    "members": 503,
-   "priced": 484,
-   "with_filings": 482,
-   "with_outcome": 484
+   "priced": 483,
+   "with_filings": 481,
+   "with_outcome": 483
   },
   {
    "date": "2025-07-31",
    "members": 503,
-   "priced": 487,
-   "with_filings": 485,
-   "with_outcome": 487
+   "priced": 486,
+   "with_filings": 484,
+   "with_outcome": 486
   },
   {
    "date": "2025-08-29",
    "members": 503,
-   "priced": 487,
-   "with_filings": 485,
-   "with_outcome": 487
+   "priced": 486,
+   "with_filings": 484,
+   "with_outcome": 486
   },
   {
    "date": "2025-09-30",
@@ -1425,7 +1425,7 @@
    "with_outcome": 0
   },
   {
-   "date": "2026-12-18",
+   "date": "2026-12-24",
    "members": 503,
    "priced": 498,
    "with_filings": 497,
@@ -1433,10 +1433,9 @@
   }
  ],
  "tickers_since_2010": 848,
- "unpriced_tickers": 204,
+ "unpriced_tickers": 184,
  "unpriced_examples": [
   "AABA",
-  "ABC",
   "ABMD",
   "ACS",
   "ADS",
@@ -1447,21 +1446,16 @@
   "ALXN",
   "ANDV",
   "ANRZQ",
-  "ANTM",
   "APOL",
   "ARG",
-  "ARNC",
   "ATGE",
   "ATVI",
   "AVP",
   "AYE",
   "BCR",
   "BDK",
-  "BHGE",
   "BIG",
   "BJS",
-  "BK",
-  "BLL",
   "BMC",
   "BMS",
   "BNI",
@@ -1474,14 +1468,20 @@
   "CCE",
   "CDAY",
   "CELG",
-  "CEPH"
+  "CEPH",
+  "CERN",
+  "CFN",
+  "CHK",
+  "CMA",
+  "CMCSK",
+  "COG"
  ],
  "removed_mapped_by_current_ticker": 121,
  "survivorship": {
   "months": 202,
-  "pit_monthly": 0.01193,
+  "pit_monthly": 0.01195,
   "survivor_monthly": 0.01508,
-  "gap_annualized": 0.0385,
+  "gap_annualized": 0.0383,
   "note": "Equal-weight 21-session returns of today's members backfilled into the past, minus the members actually in the index at each date. Unpriced former members are missing from both, so the true gap is larger."
  }
 }
