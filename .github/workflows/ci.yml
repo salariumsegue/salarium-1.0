@@ -2,7 +2,12 @@ name: Salarium CI
 
 on:
   push:
+    branches: [main]
   pull_request:
+
+concurrency:
+  group: salarium-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -50,7 +55,11 @@ jobs:
 
       - name: Install web dependencies
         working-directory: web
-        run: npm ci
+        run: npm ci --no-audit
+
+      - name: Check dependency advisories
+        working-directory: web
+        run: npm audit --audit-level=high
 
       - name: Validate, build, and smoke-test public site
         working-directory: web
