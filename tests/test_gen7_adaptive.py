@@ -105,3 +105,24 @@ def test_registered_learner_runs_all_attacks_without_using_sealed_returns(monkey
     assert res["controlled_by_state"]["high_volatility"]["months"] > 12
     assert res["controlled_by_state"]["low_volatility"]["months"] > 12
     assert "multiple_testing" in res["failed"]
+
+
+def test_counterexample_is_triggered_by_real_failures_only():
+    from lab.discovery.adaptive import unexplained
+    from lab.discovery.agents import counterexample
+    from lab.discovery.signals import with_controls
+    panel = with_controls(sample())
+    for key in ("mom12_1","rev1m","vol60","beta"):
+        panel[key] = np.random.default_rng(len(key)).normal(size=len(panel))
+    row = dict(metrics=["volume_pressure"], t=1.68, coverage=.78, factor_t_loss=1.63,
+               failed=["factor_controls"])
+    memory = {"trials":{"a":row}}
+    assert counterexample(memory, {"volume_pressure"}) == (1.63, "a", "volume_pressure")
+    row["failed"].append("ticker_mapping")
+    assert not counterexample(memory, {"volume_pressure"})
+    subset = panel.iloc[:65]
+    ranks = subset.rev1m.rank(pct=True)
+    a = ranks + .005 * (ranks - ranks.mean()).abs()
+    residual = unexplained(a, subset)
+    assert len(residual.dropna()) == 65
+    assert abs(residual.corr(subset.rev1m.rank())) < .25

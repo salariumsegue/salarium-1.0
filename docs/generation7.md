@@ -8,6 +8,8 @@ The signed registry and completed discovery results are the durable memory. Rebu
 
 The agents are deterministic programs. Each specifies an economic mechanism, eligible families, prior signs and admissible interactions. They generate combinations from available measurements at runtime. Credit, valuation, capital discipline and innovation require both legs to be strong. Operations and market structure use a second rank to scale conviction. The cycle agent shifts weight between funding or resilience and productivity or quality. Identical specifications and pairs from the same family are excluded.
 
+The counterexample agent activates only for a previous single-input signal with sufficient breadth, raw t of at least 1, failed factor controls, at least 0.5 loss in t, and no failure on timing, survivorship or ticker mapping. Select the largest collapse. At each signal close, regress its signed rank on the most correlated of the five standard exposures by absolute cross-sectional rank correlation. Pair the residual rank with financial capacity. This new trial must still survive the complete five-factor test. The preceding failure is its recorded parent.
+
 The allocation rule rewards prior factor and cost passes, penalizes repeated factor, fee, placebo and stability failures, and favors breadth. The first round favors different agents. Additional slots penalize feature reuse, with two trials per desk at most, one per learner, and at most three uses of any input. Reject very similar non-model scores within the batch at absolute correlation 0.92. No alternate orientations, hidden return screens or sign reversals. Poor coverage causes deferral, never imputation. An agent may get no slot.
 
 ## Financial statements

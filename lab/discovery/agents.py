@@ -67,6 +67,20 @@ def name_of(key):
     return prefix + key.replace("_", " ").replace("industry rd", "industry R&D")
 
 
+def counterexample(memory, available):
+    """Use the biggest previous factor collapse, never the sealed outcomes."""
+    candidates = []
+    for hid, row in memory["trials"].items():
+        if (len(row["metrics"]) != 1 or row["metrics"][0] not in available
+                or not (row["coverage"] and row["coverage"] >= .5)
+                or (row["t"] or 0) < 1 or "factor_controls" not in row["failed"]
+                or (row["factor_t_loss"] or 0) < .5
+                or {"survivorship", "filing_delay", "ticker_mapping"}.intersection(row["failed"])):
+            continue
+        candidates.append((row["factor_t_loss"], hid, row["metrics"][0]))
+    return max(candidates, default=None)
+
+
 def generate(registry, results, generation, budget, panel):
     if generation < 7 or budget < 1:
         raise ValueError("Expected generation >= 7 and a positive budget")
@@ -126,6 +140,14 @@ def generate(registry, results, generation, budget, panel):
     for role, drivers, modifiers, op, why in ROLES:
         for keys in product(drivers, modifiers):
             offer(role, keys, op, why)
+    # An extra desk exists only when the actual ledger supplies a failure to diagnose.
+    example = counterexample(memory, rank)
+    if example and {"size","mom12_1","vol60","beta","rev1m"} <= set(p):
+        _, _, driver = example
+        for modifier in FUNDS + QUALITY:
+            offer("Counterexample", (driver, modifier), "residual",
+                  f"Can the unexplained part of {name_of(driver)} identify mispricing when "
+                  f"{name_of(modifier)} supports the firm's capacity to absorb a shock?")
     for model, role, groups, why in ML:
         for keys in product(*groups):
             offer(role, keys, None, why, model)
@@ -139,7 +161,7 @@ def generate(registry, results, generation, budget, panel):
         hid = min(proposals, key=order)
         utility, role, keys, spec, why = proposals.pop(hid)
         model = spec.get("model")
-        if seats[role] >= (1 if model else 2) or any(used[k] >= 3 for k in keys):
+        if seats[role] >= (1 if model or role == 'Counterexample' else 2) or any(used[k] >= 3 for k in keys):
             blocked["diversity_limit"] += 1
             continue
         signal = support(p, spec)
@@ -154,9 +176,10 @@ def generate(registry, results, generation, budget, panel):
                 continue
             representatives.append(signal)
         title = {"reinforce": "Confirmation", "joint": "Joint strength", "rotation": "Volatility rotation",
-                 "boost": "Gradient boosting", "forest": "Random forest"}[model or spec.get("operator")]
+                 "residual": "Unexplained variation", "boost": "Gradient boosting", "forest": "Random forest"}[model or spec.get("operator")]
         names = [name_of(k) for k in keys]
         description = {
+            "residual": "Strip the strongest current style exposure and scale the remaining rank by financial strength.",
             "joint": "Use the weaker of the two signed percentile ranks.",
             "reinforce": "Scale the first signed rank by one plus the second centered rank.",
             "rotation": "Weight the first rank 75% in high volatility and 25% in low volatility.",
@@ -164,7 +187,8 @@ def generate(registry, results, generation, budget, panel):
         relevant = [h for h in registry if set(memory["trials"][h["id"]]["metrics"]) & set(keys)]
         chosen.append(dict(id=hid, name=title + " · " + " / ".join(names), spec=spec,
                            generation=generation, role=role, rationale=why + " " + description,
-                           trigger="evidence_and_breadth", parent=None, memory_sha256=snapshot,
+                           trigger="factor_controls" if role == "Counterexample" else "evidence_and_breadth",
+                           parent=example[1] if role == "Counterexample" else None, memory_sha256=snapshot,
                            related_trials=[h["id"] for h in relevant],
                            support=round(signal_coverage(signal,p), 6), priority=round(utility, 6)))
         seats[role] += 1

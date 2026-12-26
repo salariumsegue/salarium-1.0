@@ -4,7 +4,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from lab.discovery.signals import cs_rank, metric_score, nw_t
+from lab.discovery.signals import CONTROLS, cs_rank, metric_score, nw_t
 
 TRAIN_START = pd.Timestamp("2012-01-01")
 LOCK = pd.Timestamp("2020-01-01")
@@ -26,6 +26,29 @@ def features(panel, spec):
                          for key, sign in spec["parts"]}, index=panel.index)
 
 
+def unexplained(driver, panel):
+    """Remove the largest contemporaneous rank exposure, selected anew each month."""
+    ranked = pd.DataFrame({k: cs_rank(panel[k], panel.date) for k in CONTROLS})
+    residual = pd.Series(np.nan, index=panel.index)
+    for _, idx in panel.groupby("date").groups.items():
+        values = driver.loc[idx]
+        fits = []
+        for key in CONTROLS:
+            x = ranked.loc[idx, key]
+            valid = x.notna() & values.notna()
+            if valid.sum() < 50:
+                continue
+            z = x[valid] - x[valid].mean()
+            y = values[valid] - values[valid].mean()
+            if (z @ z) > 0 and (y @ y) > 0:
+                corr = (z @ y) / np.sqrt((z @ z) * (y @ y))
+                fits.append((abs(corr), y - z * ((z @ y) / (z @ z))))
+        if fits:
+            _, best = max(fits, key=lambda fit: fit[0])
+            residual.loc[best.index] = best
+    return cs_rank(residual, panel.date)
+
+
 def mechanism(panel, spec):
     x = features(panel, spec)
     a, b = (x.iloc[:, j] for j in range(2))
@@ -36,6 +59,8 @@ def mechanism(panel, spec):
     elif op == "reinforce":
         # Amplify the primary signal only if confirmation is strong.
         raw = a * (1 + b)
+    elif op == "residual":
+        raw = unexplained(a, panel) * (1 + b)
     elif op == "rotation":
         # Keep both legs in both states. The first gets more weight in stress.
         weight = panel.stress * .5 + .25
