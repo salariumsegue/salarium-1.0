@@ -127,7 +127,15 @@ from lab.discovery.frontier import IDEAS, readiness
 for key,(family,description) in IDEAS.items():
     METRICS[key]=Metric(key,family,1,description,lambda p,k=key:p[k])
 
-CONTROLS = ["size", "mom12_1", "rev1m", "vol60", "beta"]
+# These stricter inputs deliberately do not inherit legacy zero-filled payout rules.
+for key, family, description in (
+    ("repurchase_intensity", "capital", "Reported common-stock repurchases per dollar of assets."),
+    ("reported_payout_yield", "capital", "Matched and reported dividends and repurchases per market dollar."),
+    ("research_intensity_strict", "investment", "Reported trailing research spending per dollar of assets."),
+):
+    METRICS[key] = Metric(key, family, 1, description, lambda p, k=key: p[k])
+
+CONTROLS = [ "size", "mom12_1", "rev1m", "vol60", "beta"]
 
 
 def with_controls(p: pd.DataFrame) -> pd.DataFrame:
@@ -195,6 +203,12 @@ def score(panel: pd.DataFrame, spec: dict, ic_history: dict[str, pd.Series] | No
         parts = pd.concat([metric_score(panel, m, sg) for m, sg in spec["parts"]], axis=1)
         s = parts.mean(axis=1, skipna=False)
         s = cs_rank(s, panel.date)
+    elif kind == "mechanism":
+        from lab.discovery.adaptive import mechanism
+        s = mechanism(panel, spec)
+    elif kind == "ml":
+        from lab.discovery.adaptive import predict
+        s = predict(panel, spec)
     elif kind == "timing":
         s = timed_composite(panel, spec, ic_history or {})
     else:

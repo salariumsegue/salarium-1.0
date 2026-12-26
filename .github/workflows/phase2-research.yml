@@ -49,7 +49,7 @@ jobs:
           set -eu
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for p in discovery_ledger discovery_accounts web/public/data/discovery.json web/public/data/universe_pit.json web/public/data/estimates_log.json web/public/data/discovery_accounts.json web/public/data/paper_account_registry.json web/public/data/lab_data_families.json; do if [ -e "$p" ]; then git add "$p"; fi; done
+          for p in discovery_ledger discovery_accounts web/public/data/discovery_learning.json web/public/data/discovery.json web/public/data/universe_pit.json web/public/data/estimates_log.json web/public/data/discovery_accounts.json web/public/data/paper_account_registry.json web/public/data/lab_data_families.json; do if [ -e "$p" ]; then git add "$p"; fi; done
           git diff --cached --quiet && exit 0
           git commit -qm "Publish discovery generation $(date -u +%F) [skip ci]"
           git pull -q --rebase origin main

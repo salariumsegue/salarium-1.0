@@ -17,7 +17,10 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from lab.discovery import adversary, generator
+from lab.discovery import adversary, generator, disclosures
+from lab.discovery.adaptive import support, with_state
+from lab.discovery.agents import generate
+from lab.discovery.memory import build_memory
 from lab.discovery.panel import build_panel, load_discovery_inputs, members_on
 from lab.discovery.signals import METRICS, available_metrics, canonical, ic_series, metric_score, score, with_controls
 
@@ -143,7 +146,8 @@ def summarize(ledger: Ledger, protocol: dict) -> dict:
                           family=sorted({METRICS[m].family for m, _ in generator._metrics_of(h["spec"])}),
                           spec=h["spec"], ic=r["ic_mean"], t=r["t"], months=r["months"],
                           coverage=r["coverage"], ic_by_year=r["ic_by_year"], attacks=r["attacks"],
-                          failed=failed, status=status, holdout=o))
+                          failed=failed, status=status, holdout=o, by_state=r.get("by_state", {}),
+                          controlled_by_state=r.get("controlled_by_state", {})))
     gens = []
     for g in sorted({i["generation"] for i in items}):
         gi = [i for i in items if i["generation"] == g]
@@ -172,7 +176,10 @@ def data_ready(ideas, window, history):
     window = window.drop(columns=["fwd"], errors="ignore")
     ready, deferred = [], {}
     for idea in ideas:
-        coverage = signal_coverage(score(window, idea["spec"], history), window)
+        spec = idea["spec"]
+        is_learner = isinstance(spec, dict) and spec.get("kind") == "ml"
+        s = support(window, spec) if is_learner else score(window, spec, history)
+        coverage = signal_coverage(s, window)
         if coverage >= 0.5:
             ready.append(idea)
         else:
@@ -189,13 +196,16 @@ def main(argv=None):
     a = ap.parse_args(argv)
     protocol = json.loads(PROTOCOL.read_text())
     inp = load_discovery_inputs(a.inputs, MEMBERSHIP, a.alt)
+    recovered = disclosures.augment(inp)
     start = protocol["panel_start"]
     panels = {"pit": with_controls(build_panel(inp, start)),
               "lag": with_controls(build_panel(inp, start, lag_days=protocol["lag_days"])),
               "survivor": with_controls(build_panel(inp, start, universe="survivor"))}
     from lab.discovery.frontier import enrichment
     for key in panels:
-        panels[key]=enrichment(panels[key],inp,protocol["lag_days"] if key=="lag" else 0)
+        lag = protocol["lag_days"] if key == "lag" else 0
+        enriched = disclosures.enrich_disclosures(enrichment(panels[key], inp, lag), inp, lag)
+        panels[key] = with_state(enriched, inp.prices["SPY"])
     reused = sorted(inp.cik.ticker[(inp.cik.removed) & (inp.cik.cik != "")])
     protocol_run = dict(protocol, reused_tickers=reused)
     ledger = Ledger(a.ledger)
@@ -207,9 +217,15 @@ def main(argv=None):
     pending = [h for h in ledger.registry if h["id"] not in ledger.results]
     if pending:   # registered by an interrupted run: evaluate before proposing anything new
         evaluate(pending, ledger, panels, protocol, protocol_run, history, a.inputs)
+    rounds = []
     for g in range(start_gen, start_gen + a.generations):
-        new = generator.propose(ledger.registry, ledger.results, g, protocol["budget_per_generation"],
-                                available_metrics(selection))
+        if g >= 7:
+            new, diagnostics = generate(ledger.registry, ledger.results, g,
+                                        protocol["budget_per_generation"], selection)
+            rounds.append(diagnostics)
+        else:
+            new = generator.propose(ledger.registry, ledger.results, g, protocol["budget_per_generation"],
+                                    available_metrics(selection))
         if not new:
             print(f"generation {g}: nothing new to test")
             break
@@ -219,6 +235,8 @@ def main(argv=None):
             break
         ledger.register(new)
         evaluate(new, ledger, panels, protocol, protocol_run, history, a.inputs)
+    learning = dict(memory=build_memory(ledger.registry, ledger.results), rounds=rounds,
+                    disclosures=recovered, support=disclosures.support(selection))
     summary = summarize(ledger, protocol)
     summary["inputs"] = inputs_status(a.inputs, inp)
     # Approved rule: a full pass (every attack plus the holdout) becomes a new paper account.
@@ -240,6 +258,8 @@ def main(argv=None):
     accounts.publish()
     summary["new_accounts"] = [c["hypothesis"] for c in added]
     PUBLIC.parent.mkdir(parents=True, exist_ok=True)
+    PUBLIC.with_name("discovery_learning.json").write_text(
+        json.dumps(learning, sort_keys=True, allow_nan=False, separators=(",", ":")) + "\n")
     PUBLIC.write_text(json.dumps(summary, indent=1, default=float) + "\n")
     UNIVERSE.write_text(json.dumps(universe_audit(inp, panels["pit"], panels["survivor"]), indent=1) + "\n")
     est = estimates_log(a.alt)
@@ -314,7 +334,8 @@ def evaluate(items, ledger, panels, protocol, protocol_run, history, inputs):
         spec = h["spec"]
         res = adversary.attack(spec, panels, protocol_run, len(ledger.registry),
                                ic_history=history if spec["kind"] == "timing" else None)
-        ledger.save_result(h["id"], dict(res, screen_revision="settled-exits-reviewed-aliases-v2", evaluated=now(), inputs=_inputs_digest(inputs)))
+        revision = "adaptive-v1" if h["generation"] >= 7 else "settled-exits-reviewed-aliases-v2"
+        ledger.save_result(h["id"], dict(res, screen_revision=revision, evaluated=now(), inputs=_inputs_digest(inputs)))
         if res["survived"] and h["id"] not in {o["id"] for o in ledger.openings}:
             ledger.log_opening(h["id"], adversary.holdout(spec, panels, protocol, history))
         print(f"g{h['generation']} {h['id']} {h['name'][:48]:48s} t={res['t']} failed={','.join(res['failed']) or '-'}")
