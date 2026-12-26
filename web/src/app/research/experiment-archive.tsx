@@ -54,7 +54,7 @@ export default function ExperimentArchive() {
 
           <div className="crisis-decision-grid">
             <div className="crisis-gates">
-              <div className="crisis-subheading"><span>Frozen acceptance gates</span><strong>{gateLabels.filter(([key]) => leadingGate[key as keyof typeof leadingGate] === true).length} / {gateLabels.length} passed</strong></div>
+              <div className="crisis-subheading"><span>Preregistered criteria</span><strong>{gateLabels.filter(([key]) => leadingGate[key as keyof typeof leadingGate] === true).length} / {gateLabels.length} passed</strong></div>
               {gateLabels.map(([key, label]) => {
                 const passed = leadingGate[key as keyof typeof leadingGate] === true;
                 return <div key={key}><span>{label}</span><b className={passed ? "gate-pass" : "gate-fail"}>{passed ? "PASS" : "FAIL"}</b></div>;

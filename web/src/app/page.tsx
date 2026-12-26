@@ -55,7 +55,7 @@ export default function HomePage() {
         <span className="hp-kicker">Signal testing</span>
         <h2 id="status-title">Discovery results</h2>
         <dl className="hp-telemetry" aria-label="Research status">
-          <div><dt >Hypotheses tested</dt><dd>{discovery.trials}<small>{discovery.generations.length} generations, last {formatDate(discovery.generated.slice(0, 10)).replace(/, \d{4}$/, "")}</small></dd></div>
+          <div><dt>Hypotheses tested</dt><dd>{discovery.trials}<small>{discovery.generations.length} generations, last {formatDate(discovery.generated.slice(0, 10)).replace(/, \d{4}$/, "")}</small></dd></div>
           <div><dt>Surviving signals</dt><dd>{survivors}<small>{discovery.promoted} passed the sealed holdout</small></dd></div>
           <div><dt>Threshold</dt><dd>t {discovery.critical_t.toFixed(2)}<small>best so far t {(best.t ?? 0).toFixed(2)}</small></dd></div>
           <div><dt>Forward validation</dt><dd>{attribution.independent}/{attribution.required}<small>independent tests settled, {attribution.pending} pending</small></dd></div>
@@ -72,7 +72,7 @@ export default function HomePage() {
           <ComparisonTable v={v} />
           <div>
             <h3>Live paper tracking</h3>
-            <p>{accounts} paper accounts follow published rules against real closes, with no broker and no real money.</p>
+            <p>We track {accounts} simulated accounts using market closing prices and published portfolio rules.</p>
             <p className={paused ? "hp-status" : "hp-note"} role="status">
               <b>{paused ? "Update overdue" : "Latest recorded close"}</b> · {formatDate(lastClose)}, {v.forward.closes} {v.forward.closes === 1 ? "close" : "closes"} since {formatDate(paper.launch_date ?? lastClose)}.
             </p>
@@ -90,11 +90,11 @@ export default function HomePage() {
             <span>The highest t-score across all generations was {(best.t ?? 0).toFixed(2)} for {pretty(best.name)}. The current threshold is {discovery.critical_t.toFixed(2)}.</span>
           </li>
           <li>
-            <a href={GITHUB_URL + "/blob/main/docs/attribution-dec2026.md"}>Core&apos;s edge came from sizing, not ranking</a>
+            <a href={GITHUB_URL + "/blob/main/docs/attribution-dec2026.md"}>Position sizing and stock selection</a>
             <span>Holding the same stocks, the score blend earned {pct(v.salarium.annualReturn, 2)} a year and risk weights alone {pct(v.signalOff.annualReturn, 2)}. After adjusting for momentum and volatility, little evidence of predictive power remained.</span>
           </li>
           <li>
-            <Link href="/research/ai-buildout">The AI infrastructure thesis was not promoted</Link>
+            <Link href="/research/ai-buildout">AI infrastructure portfolio</Link>
             <span>A rules-based version, tested on point-in-time data against SMH, passed {aiPassed} of {ai.gates.length} preregistered tests. A separate paper account tracks its performance.</span>
           </li>
         </ul>

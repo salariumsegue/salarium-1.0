@@ -156,7 +156,8 @@ try {
     const header = body.match(/<header\b[^>]*>([\s\S]*?)<\/header>/)?.[1] ?? "";
     if (!header.includes('href="/tools"')) throw new Error(`${route} lacks the direct tools link`);
     if (route === "/" || route === "/tools") {
-      const main = body.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? "";
+      // The loading boundary may stream a separate main before the actual page.
+      const main = [...body.matchAll(/<main\b[^>]*>([\s\S]*?)<\/main>/g)].map(m => m[1]).join("");
       for (const mark of ['href="/tools/ticker"', 'href="/tools/strategy"', 'role="combobox"']) {
         if (!main.includes(mark)) throw new Error(`${route} lacks ${mark}`);
       }

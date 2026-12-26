@@ -67,7 +67,7 @@ jobs:
           NEXT_TELEMETRY_DISABLED: "1"
         run: npm run check
       - name: Check mobile and desktop layouts and use both tools
-        if: github.event_name == 'pull_request'
+        if: "!cancelled() && github.event_name == 'pull_request'"
         working-directory: web
         run: |
           set -eu
