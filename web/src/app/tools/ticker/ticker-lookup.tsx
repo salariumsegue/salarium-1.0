@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
+import SymbolSearch from "@/components/symbol-search";
 
 import { pct, signedPct, type HistoryRow, type LatestData, type TickerData, type TickerIndex } from "@/lib/visitor-tools";
 
@@ -23,7 +24,6 @@ function readTickerFromUrl(): string | null {
 export default function TickerLookup() {
   const [index, setIndex] = useState<TickerIndex | null>(null);
   const [latest, setLatest] = useState<LatestData | null>(null);
-  const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<string | null>(null);
   const [detail, setDetail] = useState<TickerData | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -35,6 +35,7 @@ export default function TickerLookup() {
         setLatest(l);
         const initial = readTickerFromUrl();
         if (initial && (i as TickerIndex).tickers.some(([t]) => t === initial)) setSelected(initial);
+        else if (initial) setError("This symbol is outside the current universe. Search for another stock.");
       })
       .catch(() => setError("The ranking data did not load. Refresh to try again."));
   }, []);
@@ -56,17 +57,8 @@ export default function TickerLookup() {
     };
   }, [selected, index]);
 
-  const matches = useMemo(() => {
-    if (!index || !query.trim()) return [];
-    const q = query.trim().toUpperCase();
-    const exact = index.tickers.filter(([t]) => t.startsWith(q));
-    const byName = index.tickers.filter(([t, n]) => !t.startsWith(q) && n.toUpperCase().includes(q));
-    return [...exact, ...byName].slice(0, 8);
-  }, [index, query]);
-
   const choose = (ticker: string) => {
     setSelected(ticker);
-    setQuery("");
     setError(null);
   };
 
@@ -74,36 +66,10 @@ export default function TickerLookup() {
 
   return (
     <div className="vt-panel">
-      <label className="vt-label" htmlFor="ticker-search">Stock symbol or company name</label>
-      <input
-        id="ticker-search"
-        className="vt-input"
-        value={query}
-        placeholder={index ? "e.g. NVDA" : "Loading the Liquid-500"}
-        autoComplete="off"
-        spellCheck={false}
-        disabled={!index}
-        onChange={(event) => setQuery(event.target.value)}
-        onKeyDown={(event) => {
-          if (event.key === "Enter" && matches[0]) choose(matches[0][0]);
-        }}
-        aria-controls="ticker-suggestions"
-      />
-      {matches.length > 0 && (
-        <ul id="ticker-suggestions" className="vt-suggest">
-          {matches.map(([t, n]) => (
-            <li key={t}>
-              <button type="button" onClick={() => choose(t)}><b>{t}</b><span>{n}</span></button>
-            </li>
-          ))}
-        </ul>
-      )}
-      {query.trim() && index && matches.length === 0 && (
-        <p className="vt-status vt-muted">No match in the Liquid-500. The model only covers these 500 stocks.</p>
-      )}
+      <SymbolSearch index={index} onChoose={choose} />
       {!selected && latest && (
-        <div className="vt-chips" aria-label="Today's top ranked stocks">
-          <span className="vt-label" style={{ width: "100%" }}>Top 5 today</span>
+        <div className="vt-chips" aria-label="Highest ranked stocks at the latest close">
+          <span className="vt-label" style={{ width: "100%" }}>Top 5 at the {date(latest.date)} close</span>
           {latest.rows.slice(0, 5).map((r) => (
             <button key={r.t} type="button" className="vt-chip" onClick={() => choose(r.t)}>{r.t}</button>
           ))}
@@ -126,14 +92,14 @@ function Snapshot({ latest, row }: { latest: LatestData; row: LatestData["rows"]
     return values.filter((v) => v < value).length / Math.max(1, values.length - 1);
   });
   const maxImportance = Math.max(...latest.features.map((f) => f.importance ?? 0), 0.0001);
-  const verdict = row.r <= 10 ? "Inside the model's top 10" : row.r <= 50 ? "Top 10% of the universe" : row.r > latest.count - 50 ? "Bottom 10% of the universe" : percentile >= 0.5 ? "Upper half" : "Lower half";
+  const verdict = row.r <= 10 ? "Top 10" : row.r <= latest.count * .1 ? "Top 10%" : row.r > latest.count * .9 ? "Bottom 10%" : percentile >= 0.5 ? "Upper half" : "Lower half";
 
   return (
     <section aria-labelledby="snapshot-title" style={{ marginTop: "2rem" }}>
       <h2 id="snapshot-title">{row.t} <span className="vt-muted" style={{ fontFamily: "var(--sans)", textTransform: "none", letterSpacing: 0, fontSize: "1rem", fontWeight: 400 }}>{row.n}</span></h2>
       <dl className="vt-readout">
-        <div><dt>Rank today</dt><dd>{row.r}<small>of {latest.count} · {verdict}</small></dd></div>
-        <div><dt>Percentile</dt><dd>{Math.round(percentile * 100)}<small>100 = model&apos;s favourite</small></dd></div>
+        <div><dt>Latest rank</dt><dd>{row.r}<small>of {latest.count} · {verdict}</small></dd></div>
+        <div><dt>Percentile</dt><dd>{Math.round(percentile * 100)}<small>100 = highest rank</small></dd></div>
         <div><dt>Model score</dt><dd className={row.s != null && row.s >= 0 ? "vt-gain" : "vt-loss"}>{signedPct(row.s, 2)}<small>Predicted 20-day return, used to rank</small></dd></div>
         <div><dt>Close</dt><dd>{row.c == null ? "n/a" : `$${row.c.toFixed(2)}`}<small>{date(latest.date)}</small></dd></div>
       </dl>

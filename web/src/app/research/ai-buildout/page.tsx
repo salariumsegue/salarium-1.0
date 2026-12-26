@@ -8,7 +8,7 @@ import { percent } from "@/lib/format";
 export const metadata: Metadata = {
   title: "The AI build-out test",
   description:
-    "A rules-based test of the AI-infrastructure thesis: a point-in-time universe of chip, memory, networking and power stocks, tested against SMH with frozen gates.",
+    "A rules-based test of the AI-infrastructure thesis: a point-in-time universe of chip, memory, networking and power stocks, tested against SMH using predefined criteria.",
   alternates: { canonical: "/research/ai-buildout" },
 };
 
@@ -137,26 +137,22 @@ export default function AiBuildoutPage() {
   return (
     <main id="main-content" className="site-main research-page">
       <section className="site-container">
-        <h1>
-          AI infrastructure
-          <br />
-          {research.verdict === "passed_all_gates" ? "It cleared every gate." : `It passed ${passed} of ${research.gates.length} gates.`}
-        </h1>
+        <h1>AI infrastructure portfolio</h1>
         <p className="research-lead">
-          A rules-based version of the thesis that compute, memory and power are the bottlenecks of AI. It holds the 10 best-ranked stocks from a universe of chip, equipment, memory, networking, server, power and hosting companies, chosen by the industry code each company filed with the SEC at the time. From {research.period.start} to {research.period.end} it returned {percent(strategy.annualized_return)} a year with a {percent(strategy.max_drawdown)} worst drawdown, against {percent(smh.annualized_return)} and {percent(smh.max_drawdown)} for SMH.
+          The portfolio holds the ten highest-ranked stocks in chip manufacturing, computing equipment, memory, networking, power and hosting. We used the industry codes each company had filed with the SEC by the selection date. From {research.period.start} to {research.period.end} it returned {percent(strategy.annualized_return)} a year with a {percent(strategy.max_drawdown)} worst drawdown, against {percent(smh.annualized_return)} and {percent(smh.max_drawdown)} for SMH.
         </p>
         <div className="verdict-banner">
-          <strong>{research.verdict === "passed_all_gates" ? "Gates cleared; paper tracking before any promotion" : "Not promoted; tracked as an experimental paper account"}</strong>
-          <span>{passed} / {research.gates.length} gates passed · rules frozen {research.frozen_at_utc.slice(0, 10)}</span>
+          <strong>{research.verdict === "passed_all_gates" ? "Criteria met, pending paper evaluation" : "Experimental paper account only"}</strong>
+          <span>{passed} / {research.gates.length} tests passed · rules set {research.frozen_at_utc.slice(0, 10)}</span>
         </div>
 
         <section className="rs-section" aria-labelledby="aib-thesis">
-          <h2 id="aib-thesis">Where the idea comes from</h2>
+          <h2 id="aib-thesis">Investment hypothesis</h2>
           <p>
-            Leopold Aschenbrenner&apos;s Situational Awareness essays and his fund&apos;s November 2026 letter argue that AI progress is speeding up and that markets still price it too slowly, with the bottlenecks in memory, compute and power. That is a forecast. A backtest cannot confirm it, and his fund&apos;s own results came from concentrated, leveraged and discretionary bets, including a 65% loss in one quarter.
+            The thesis, drawn from Leopold Aschenbrenner&apos;s Situational Awareness essays and his fund&apos;s November 2026 letter, is that investors underestimate demand for computing capacity, memory and electricity.
           </p>
           <p>
-            What this page tests is narrower: would a rule written today, applied only to information available at each date, have beaten the semiconductor index after costs? 2021 to 2026 was one AI boom, so even a pass shows the rule rode that boom, not that it will ride the next one.
+            We compared the portfolio’s return after costs with SMH. The 2021–2026 sample covers a single period of rapid investment in AI infrastructure, which limits what it can tell us about another cycle.
           </p>
         </section>
 
@@ -164,7 +160,7 @@ export default function AiBuildoutPage() {
           <h2 id="aib-growth">Growth of $100,000</h2>
           <GrowthChart research={research} />
           <p className="research-muted">Log scale, month-end values, after 10 bps trading costs. The strategy averaged {percent(research.portfolio.average_equity_exposure, 0)} in stocks. SMH, QQQ and SPY stayed fully invested.</p>
-          <h3>Why exposure fell so far</h3>
+          <h3>Equity exposure</h3>
           <p>At a portfolio high, the rule puts three times the 22% cushion into stocks. That caps the target at 66% even though the stated limit is 75%. After a 15% loss, the target falls to 24.7%. After a 20% loss, it falls to 7.5%. The rest earns the Treasury bill return, so a market rebound can take a long time to reach the portfolio.</p>
           <p>The controller held less than 10% in stocks for 588 of 1,367 sessions. Raising exposure improved returns but reduced Sharpe and more than doubled the worst loss.</p>
           <table className="cmp-table">
@@ -224,7 +220,7 @@ export default function AiBuildoutPage() {
           </table>
         </section>
 
-        <h2 className="research-section-title">The acceptance gates, frozen before the test</h2>
+        <h2 className="research-section-title">Preregistered acceptance criteria</h2>
         <div className="gate-grid">
           {research.gates.map((g) => (
             <div className={`gate ${g.passed ? "" : "gate-failed"}`} key={g.gate}>

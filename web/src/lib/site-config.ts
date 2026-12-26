@@ -35,7 +35,7 @@ export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || nu
 // Captured once when the module loads, i.e. at build time for static pages.
 export const BUILD_TIME_MS = Date.now();
 
-// The five header sections. The header dropdowns, the mobile menu and the
+// The header sections. The header dropdowns, the mobile menu and the
 // footer all render from this list, so no page depends on a hover menu to be
 // found. The Performance section also gains one link per group in
 // data/paper_account_registry.json (see lib/navigation.ts), so accounts the
@@ -52,7 +52,7 @@ export const NAV_SECTIONS: NavSection[] = [
     items: [
       { href: "/", label: "Salarium", note: "The open quantitative research lab" },
       { href: "/#status", label: "Research status", note: "Hypotheses tested, survivors and thresholds" },
-      { href: "/#findings", label: "Latest findings", note: "What held up and what was rejected" },
+      { href: "/#findings", label: "Latest findings", note: "Selected research results" },
       { href: "/#integrity", label: "Research integrity", note: "Independent validation and known limits" },
     ],
   },
@@ -63,7 +63,7 @@ export const NAV_SECTIONS: NavSection[] = [
     summary: "Autonomous discovery, machine learning and symbolic search, with every rejected hypothesis kept on the record.",
     items: [
       { href: "/lab", label: "Research intelligence", note: "Generations, models, symbolic search and the weekly schedule" },
-      { href: "/lab/discovery", label: "Tested and rejected ideas", note: "Every hypothesis and the attack that killed it" },
+      { href: "/lab/discovery", label: "Tested and rejected ideas", note: "Each hypothesis and its validation results" },
       { href: "/lab/data", label: "Data sources", note: "Prices, filings, insider trades and estimates" },
     ],
   },
@@ -76,7 +76,7 @@ export const NAV_SECTIONS: NavSection[] = [
       { href: "/core/results", label: "Core backtest", note: "Return, risk and drawdown against SPY" },
       { href: "/portfolios", label: "Paper portfolios", note: "Every account, its value and its status" },
       { href: "/lab/forecasts", label: "Forward validation", note: "Dated forecasts scored after the fact" },
-      { href: "/core", label: "Core model", note: "The frozen control every idea is measured against" },
+      { href: "/core", label: "Core model", note: "Portfolio rules and model inputs" },
       { href: "/core/rebalances", label: "Past rebalances", note: "What Core ranked and held on each date" },
     ],
   },
@@ -84,11 +84,9 @@ export const NAV_SECTIONS: NavSection[] = [
     key: "research",
     label: "Research",
     href: "/research",
-    summary: "Completed studies and the archive of every design experiment, including the ones that failed.",
+    summary: "Read the results of completed studies and inspect the original evidence.",
     items: [
-      { href: "/research", label: "Completed studies", note: "Finished questions and the experiment archive" },
-      { href: "/research/courtroom", label: "Oil hedge (archived)", note: "Improved drawdown, failed the recovery gate" },
-      { href: "/research/ai-buildout", label: "AI infrastructure (archived)", note: "A public thesis, tested with rules" },
+      { href: "/research", label: "Research archive", note: "Oil, AI infrastructure and completed design experiments" },
     ],
   },
   {
@@ -106,10 +104,10 @@ export const NAV_SECTIONS: NavSection[] = [
     key: "tools",
     label: "Try it",
     href: "/tools",
-    summary: "Put the frozen Core model to work yourself. Sandboxes for intuition, not evidence.",
+    summary: "Explore Core’s stock rankings or compare a portfolio with the benchmark.",
     items: [
       { href: "/tools", label: "All tools", note: "What each tool does and its limits" },
-      { href: "/tools/ticker", label: "Test a ticker", note: "Any stock's rank, signals and past forecasts" },
+      { href: "/tools/ticker", label: "Test a ticker", note: "Stock ranks, price signals and past forecasts" },
       { href: "/tools/strategy", label: "Build a strategy", note: "Your settings against the Core control" },
     ],
   },
@@ -121,6 +119,8 @@ export const ABOUT_LINK: NavItem = { href: "/about", label: "About" };
 // Secondary pages, reached from the footer and the mobile menu.
 export const FOOTER_LINKS: NavItem[] = [
   { href: "/about", label: "About, history and contact" },
+  { href: "/research/courtroom", label: "Oil hedge study" },
+  { href: "/research/ai-buildout", label: "AI infrastructure study" },
   { href: "/disclosures", label: "Disclosures" },
 ];
 

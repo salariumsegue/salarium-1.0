@@ -7,7 +7,7 @@ import { formatDate } from "@/lib/format";
 
 export const metadata = {
   title: "Tested and rejected ideas",
-  description: "The discovery engine's ledger: every machine-generated hypothesis, the attacks each one faced, and why most were rejected.",
+  description: "Every stock selection hypothesis, its validation results and the reasons for rejection.",
 };
 
 type Attack = { name: string; passed: boolean; value: number | null; threshold: string; detail: string };
@@ -24,9 +24,6 @@ type Discovery = {
   generated: string; trials: number; critical_t: number; holdout_openings: number; promoted: number;
   protocol: { discovery: [string, string]; holdout: [string, string]; lag_days: number; budget_per_generation: number; holdout_rule: string; promotion: string };
   protocol_hash: string; generations: Generation[]; rejection_reasons: Record<string, number>; hypotheses: Hypothesis[];
-  inputs?: { fetched: string; sec_status: string; sec_http: number; sec_bytes: number; sec_archive_modified: string;
-    companies: number; fact_rows: number; tickers: number; cik_mapped: number; priced: number; prices_last: string;
-    latest_filing: string; cash_flow_companies: number };
 };
 type Estimates = { snapshots: number; first: string | null; earliest_test: string | null;
   weeks: { date: string; tickers: number; upgrade_share_30d?: number | null }[] };
@@ -63,7 +60,7 @@ const signed = (v: number | null | undefined, d = 3) => (v == null ? "n/a" : (v 
 type LearningRow = {
   generation: number; tested: number;
   median_t: number | null; median_factor_t: number | null; median_coverage: number | null;
-  coverage_pass: number; factor_pass: number; cost_pass: number; cost_assessed: number;
+  coverage_pass: number; stable_pass: number; factor_pass: number; cost_pass: number; cost_assessed: number;
   assessed: Record<string, number>;
 };
 type Learning = { memory: { generations: LearningRow[] } };
@@ -82,15 +79,16 @@ function GenerationLearning({ ledger }: { ledger: Discovery }) {
   const assessed = latest.assessed.coverage;
   return (
     <section aria-labelledby="learning-title" className="disc-learning">
-      <h2 id="learning-title">What changed across generations?</h2>
+      <h2 id="learning-title">Generation comparison</h2>
       <p>
         {assessed ? <>In generation {latest.generation}, <strong>{latest.coverage_pass} of {assessed}</strong> ideas met the 50% stock coverage requirement. </> : null}
         A higher median score can reflect a different mix of ideas or better data coverage.
       </p>
+      <div className="account-scroll" role="region" aria-label="Generation comparison" tabIndex={0}>
       <table className="disc-history" aria-labelledby="learning-title">
         <caption>
           Coverage and t-scores are medians. Adjusted t controls for size, momentum, reversal, volatility and beta.
-          Factors and costs show passes out of ideas assessed. Costs require passing at both 25 and 50 basis points.
+          Stability measures how many ideas held up when individual years were excluded. Counts show passes out of ideas assessed. Costs require passing at both 25 and 50 basis points.
         </caption>
         <thead><tr>
           <th scope="col">Gen.</th>
@@ -98,6 +96,7 @@ function GenerationLearning({ ledger }: { ledger: Discovery }) {
           <th scope="col">Raw t</th>
           <th scope="col"><abbr title="Factor-adjusted t-score">Adj. t</abbr></th>
           <th scope="col">Factors</th>
+          <th scope="col">Stable</th>
           <th scope="col">Costs</th>
         </tr></thead>
         <tbody>{rows.map(r => (
@@ -110,10 +109,12 @@ function GenerationLearning({ ledger }: { ledger: Discovery }) {
             <td>{num(r.median_t)}</td>
             <td>{num(r.median_factor_t)}</td>
             <td>{ratio(r.factor_pass, r.assessed.factor_controls)}</td>
+            <td>{ratio(r.stable_pass, r.assessed.leave_one_year_out)}</td>
             <td>{ratio(r.cost_pass, r.cost_assessed)}</td>
           </tr>
         ))}</tbody>
       </table>
+      </div>
     </section>
   );
 }
@@ -158,28 +159,28 @@ export default function DiscoveryPage() {
     <main id="main-content" className="site-main lab-report">
       <section className="page-section">
         <div className="research-credit">Salarium / <Link href="/lab">Laboratory</Link> / Tested and rejected ideas</div>
-        <h1>Can the lab find a signal that survives its own critic?</h1>
+        <h1>Discovery results</h1>
         <p className="research-lead">
           The lab uses prices, trading volume and SEC disclosures to propose new signals. It records each hypothesis before testing it.
           Every trial counts toward the statistical threshold, including failures.
         </p>
 
         <dl className="lab-summary">
-          {[["Ideas tested", d.trials], ["Generations", d.generations.length], ["Bar after all trials", `t ≥ ${d.critical_t.toFixed(2)}`],
-            ["Survived every attack", survivors.length], ["Holdout openings", d.holdout_openings], ["Promoted", d.promoted]].map(([label, value]) => (
+          {[["Ideas tested", d.trials], ["Generations", d.generations.length], ["Required t-score", `t ≥ ${d.critical_t.toFixed(2)}`],
+            ["Passed initial tests", survivors.length], ["Holdout openings", d.holdout_openings], ["Promoted", d.promoted]].map(([label, value]) => (
             <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
           ))}
         </dl>
 
-        <h2>Where things stand</h2>
+        <h2>Validation summary</h2>
         <p>
           {survivors.length === 0
-            ? <>No idea has survived. The strongest so far, <strong>{pretty(best?.name ?? "")}</strong>, reached t = {num(best?.t)} against a bar of {d.critical_t.toFixed(2)}{best?.failed.length ? <>, and it failed on: {best.failed.map((f) => ATTACKS[f] ?? f).join("; ").toLowerCase()}.</> : "."}</>
-            : <>{survivors.length} idea{survivors.length > 1 ? "s" : ""} survived every discovery-window attack and went to the sealed holdout. Results are listed below. A holdout pass opens a new paper account.</>}
-          {" "}The search uses {formatDate(d.protocol.discovery[0])} to {formatDate(d.protocol.discovery[1])}. Results from {formatDate(d.protocol.holdout[0])} onward stay sealed until an idea passes every attack.
+            ? <>No signal has passed all tests. The highest t-score was {num(best?.t)} for <strong>{pretty(best?.name ?? "")}</strong>. The current threshold is {d.critical_t.toFixed(2)}.</>
+            : <>{survivors.length} idea{survivors.length > 1 ? "s" : ""} passed every discovery test and went to the sealed holdout. Results are listed below. A holdout pass opens a new paper account.</>}
+          {" "}The search uses {formatDate(d.protocol.discovery[0])} to {formatDate(d.protocol.discovery[1])}. Results from {formatDate(d.protocol.holdout[0])} onward stay sealed until an idea passes the discovery tests.
         </p>
 
-        <p className="hp-note"><Link href="/lab#generations">How close each generation came to the bar</Link> · <Link href="/methodology#standards">The statistical standards</Link></p>
+        <p className="hp-note"><Link href="/lab#generations">Best score by generation</Link> · <Link href="/methodology#standards">The statistical standards</Link></p>
 
         <GenerationLearning ledger={d} />
 
@@ -188,8 +189,8 @@ export default function DiscoveryPage() {
           <li key={k}><span>{ATTACKS[k] ?? k}</span><b>{n}</b><i style={{ width: `${(100 * n) / most}%` }} /></li>
         ))}</ul>
 
-        <h2>Every idea tested</h2>
-        <p>Ranked by strength in the search window. Open an idea to see each attack, its threshold and the year-by-year correlation.</p>
+        <h2>Hypothesis ledger</h2>
+        <p>Sorted by historical t-score. Select a signal to review the test results, thresholds and annual correlations.</p>
         <div className="disc-list">
           {ranked.map((h) => (
             <details key={h.id} className="disc-item">
@@ -199,12 +200,12 @@ export default function DiscoveryPage() {
                 <span className="disc-stat">t {num(h.t)}</span>
                 <span className={`disc-status disc-${h.status.replace(/\s+/g, "-")}`}>{h.status}</span>
               </summary>
-              <p>{h.rationale}{h.trigger && h.parent ? <> Proposed after the adversary flagged <em>{(ATTACKS[h.trigger] ?? h.trigger).toLowerCase()}</em> on {h.parent}.</> : null}</p>
+              <p>{h.rationale}{h.trigger && h.parent ? <> Follow-up to {h.parent} after a failed validation test.</> : null}</p>
               <table className="cmp-table disc-attacks">
-                <thead><tr><th>Attack</th><th>Result</th><th>Value</th><th>Needed</th></tr></thead>
+                <thead><tr><th>Test</th><th>Result</th><th>Value</th><th>Needed</th></tr></thead>
                 <tbody>{h.attacks.map((a) => (
                   <tr key={a.name}><th scope="row">{ATTACKS[a.name] ?? a.name}<small>{a.detail}</small></th>
-                    <td className={a.passed ? "disc-pass" : "disc-fail"}>{a.passed ? "Survived" : "Failed"}</td>
+                    <td className={a.passed ? "disc-pass" : "disc-fail"}>{a.passed ? "Passed" : "Failed"}</td>
                     <td>{num(a.value, 3)}</td><td>{a.threshold}</td></tr>
                 ))}</tbody>
               </table>
@@ -237,19 +238,11 @@ export default function DiscoveryPage() {
           </p>
         </>}
 
-        {d.inputs && <>
-          <h2>Financial statement feed</h2>
-          <p>
-            The engine reads the SEC&apos;s nightly Company Facts archive in one request. The last download returned HTTP {d.inputs.sec_http} with{" "}
-            {(d.inputs.sec_bytes / 1e9).toFixed(2)} GB. It covered {d.inputs.companies} companies, {d.inputs.cash_flow_companies} of which report
-            operating cash flow, with {d.inputs.fact_rows.toLocaleString("en-US")} facts. The latest filing in the sample is from {formatDate(d.inputs.latest_filing)}.
-            {" "}{d.inputs.tickers - d.inputs.cik_mapped} former members could not be matched to SEC filings by ticker.
-          </p>
-        </>}
+        <p><Link href="/lab/data">See filing coverage and which data sources contributed to each test →</Link></p>
 
         <h2>Experimental paper accounts</h2>
         <p>
-          An idea that survives every attack and then passes the sealed holdout gets its own $100,000 paper account automatically.
+          A signal that passes every test, including the sealed holdout, receives a separate $100,000 paper account.
           It holds the top 20 S&amp;P 500 members by its signal, rebalances monthly at the next close and pays 10 bps per dollar traded.
           These accounts are separate from Core and the four governed accounts, and they never trade real money.
         </p>
@@ -276,17 +269,17 @@ export default function DiscoveryPage() {
         </p>
 
         <details className="study-notes">
-          <summary>Rules the engine cannot change</summary>
+          <summary>Test protocol and limitations</summary>
           <p>Each idea is written to an append-only ledger before it is scored. Edited entries stop the run. A filing counts from the day after the SEC filing date. Each fiscal period keeps its first reported value, so later restatements cannot leak back.</p>
-          <p>The generator sees only search-window results and the adversary&apos;s reasons. It never sees holdout results. From generation 7, research agents use earlier failures and data availability to propose new interactions. Decision trees train on outcomes that settled before each annual fit. High volatility means 21-session SPY volatility exceeded its preceding 252-session median. {d.protocol.holdout_rule}</p>
-          <p>The multiple-testing bar is a Bonferroni correction across every idea ever tried, with a floor of t = 3.0. A holdout pass opens a new $100,000 paper account automatically; a release still needs 12 months of paper record and human approval. The frozen Core model and the registered oil study are untouched.</p>
-          <p>Known limits: free price data misses most delisted companies. Insider trades come from SEC quarterly data sets, which lag by a few months. Former members are matched to filings by today&apos;s ticker. There are no sector controls. Signals cover large US companies only.</p>
+          <p>The generator uses discovery results and reasons for rejection. Holdout results stay separate. From generation 7, research agents use earlier failures and data availability to propose new interactions. Decision trees train on outcomes that settled before each annual fit. High volatility means 21-session SPY volatility exceeded its preceding 252-session median. {d.protocol.holdout_rule}</p>
+          <p>The Bonferroni correction accounts for all registered trials. The minimum t-score is 3.0. A release requires 12 months of paper results and human approval.</p>
+          <p>Free price data excludes many delisted companies. Insider trades come from SEC quarterly data sets, which lag by a few months. Former members are matched to filings by today&apos;s ticker. There are no sector controls. Signals cover large US companies only.</p>
           <p>Protocol {d.protocol_hash.slice(0, 12)} · Published {d.generated.slice(0, 16).replace("T", " ")} UTC</p>
         </details>
         <p className="study-links">
           <a href={GITHUB_URL + "/blob/main/lab/discovery/protocol.json"}>Protocol</a>
           <a href={GITHUB_URL + "/tree/main/discovery_ledger"}>Ledger</a>
-          <a href={GITHUB_URL + "/blob/main/lab/discovery/adversary.py"}>Adversary code</a>
+          <a href={GITHUB_URL + "/blob/main/lab/discovery/adversary.py"}>Validation code</a>
           <a href={GITHUB_URL + "/blob/main/docs/generation7.md"}>Generation 7 methods</a>
           <a href="/data/discovery.json">Data</a>
         </p>

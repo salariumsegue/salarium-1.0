@@ -26,9 +26,9 @@ export default function MethodologyPage() {
     ["How does the test avoid future data?", "Each year's scores come from a model fit on earlier years. The repository also contains date and data checks, but those checks cannot remove survivorship or every data risk."],
     ["Is there a final untouched test period?", "The model card reports annual out-of-sample results for 2021–2026. It does not show a separate final period that was never used during model selection."],
   ];
-  return <main id="main-content" className="site-main"><section className="page-section"><PageIntro eyebrow="Methodology" title="How Salarium tests ideas" muted="Explained once, here." description="The statistical standards every idea faces, the limits of the data, and how the frozen Core model is built." />
+  return <main id="main-content" className="site-main"><section className="page-section"><PageIntro eyebrow="Methodology" title="How Salarium tests ideas" muted="Core and weekly discovery" description="The statistical standards every idea faces, the limits of the data, and how the frozen Core model is built." />
     <ResearchStandards />
-    <h2 id="architecture" className="rs-section">Model architecture: Core</h2>
+    <h2 id="architecture" className="rs-section">Core model architecture</h2>
     <div className="mt-10 methodology-grid"><div><p className="eyebrow">Current settings</p><dl className="config-ledger">{configuration.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></div><div><p className="eyebrow">Why these settings?</p><div className="mt-5 space-y-2">{explanations.map(([question, answer]) => <details key={question} className="methodology-disclosure"><summary>{question}<span aria-hidden="true">＋</span></summary><p>{answer}</p></details>)}</div></div></div>
     <div className="mt-10"><ProvenanceDisclosure record={{ source: "Salarium 1.0 model card and governed release snapshot", artifact: release.provenance.source_report, outOfSamplePeriod: release.research.period, portfolio: "Core balanced", model: `${a.model_horizon_days}D expanding-window rank model`, commit: release.provenance.git_commit, generatedAt: release.generated_at_utc }} /></div>
   </section></main>;

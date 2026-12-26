@@ -14,9 +14,9 @@ const yr = (date: string) => date.slice(0, 4);
 export const PIPELINES = [
   {
     name: "Discovery engine",
-    where: "lab/discovery, weekly",
+    where: "Weekly signal tests",
     opens: true,
-    rule: "Opens a new $100,000 paper account automatically, only for an idea that survives every attack and then passes the sealed holdout. It never changes Core or the existing accounts, and a release still needs 12 months of paper record and a human decision.",
+    rule: "Opens a new $100,000 paper account automatically, only for an idea that passes all historical tests and the sealed holdout. It never changes Core or the existing accounts, and a release still needs 12 months of paper record and a human decision.",
   },
   {
     name: "Research intelligence",
@@ -37,10 +37,10 @@ export const PIPELINES = [
     rule: "Scores dated forecasts and a fixed set of comparison accounts registered with the study. No result opens a new account or promotes a model.",
   },
   {
-    name: "Strategy sandbox",
+    name: "Strategy builder",
     where: "Visitor tool",
     opens: false,
-    rule: "For intuition only. Every setting tried is another look at the same history.",
+    rule: "Exploratory simulations use the same market history for every combination of settings.",
   },
 ];
 
@@ -52,10 +52,10 @@ export default function ResearchStandards() {
       <section id="standards" className="rs-section" aria-labelledby="standards-title">
         <h2 id="standards-title">Statistical standards</h2>
         <ul className="hp-links">
-          <li><b>Logged before tested</b><span>Every idea is written to an append-only ledger with its reason before any result is seen. Failures are never removed.</span></li>
-          <li><b>A bar that rises with every idea</b><span>A Bonferroni correction across all {discovery.trials} ideas tried so far, with a floor of t = 3.0. The bar now stands at t = {discovery.critical_t.toFixed(2)}.</span></li>
-          <li><b>Attacks built to kill an idea</b><span>Placebo months, leave-one-year-out, factor controls, filing delays, 25 and 50 bp trading costs, survivorship and ticker mapping. Failing any one rejects the idea.</span></li>
-          <li><b>A sealed holdout</b><span>Ideas are developed on {yr(discovery.protocol.discovery[0])}–{yr(discovery.protocol.discovery[1])} data. The {yr(discovery.protocol.holdout[0])}–{yr(discovery.protocol.holdout[1])} period is opened once per idea, only after every attack passes; a pass needs the same sign and a Newey-West t of at least 2.0. It has been opened {discovery.holdout_openings} times.</span></li>
+          <li><b>Preregistration</b><span>Every idea is written to an append-only ledger with its reason before any result is seen. Failures are never removed.</span></li>
+          <li><b>Multiple testing</b><span>We apply a Bonferroni correction across {discovery.trials} trials with a minimum t-score of 3.0. The current threshold is {discovery.critical_t.toFixed(2)}.</span></li>
+          <li><b>Robustness checks</b><span>Placebo months, leave-one-year-out, factor controls, filing delays, 25 and 50 bp trading costs, survivorship and ticker mapping. Failing any one rejects the idea.</span></li>
+          <li><b>A sealed holdout</b><span>Ideas are developed on {yr(discovery.protocol.discovery[0])}–{yr(discovery.protocol.discovery[1])} data. The {yr(discovery.protocol.holdout[0])}–{yr(discovery.protocol.holdout[1])} period is opened once per idea, only after all discovery tests pass. A qualifying signal must retain its sign and a Newey-West t of at least 2.0. It has been opened {discovery.holdout_openings} times.</span></li>
           <li><b>Independent forecast validation</b><span>A separate scheduled audit pins each dated forecast and its protocol by SHA-256, then scores it after the outcome settles. {attribution.independent} of {attribution.required} non-overlapping tests are complete. <Link href="/lab/forecasts">The forecast study</Link>.</span></li>
         </ul>
 
@@ -80,9 +80,9 @@ export default function ResearchStandards() {
         <h2 id="data-quality-title">Data quality and limitations</h2>
         <ul className="hp-links">
           <li><b>Survivorship</b><span>Core&apos;s Liquid-500 universe is drawn from stocks that exist today, which flatters its backtest. The lab uses dated S&amp;P 500 membership instead, but {unpriced} of {discovery.inputs.tickers} members since 2010 still have no price history, and delisting proceeds are unverified.</span></li>
-          <li><b>Point in time</b><span>Company filings enter the lab&apos;s panel with a {discovery.protocol.lag_days}-day lag, and a filing-delay attack checks that a result survives reading them even later.</span></li>
-          <li><b>Backtests are not a track record</b><span>Core&apos;s results are simulated from January 2021 to June 2026. The paper accounts are the only forward record, and no account trades real money.</span></li>
-          <li><b>Repeated looks</b><span>The development years are reused by every search. Only the sealed holdout and the forward record count as independent evidence.</span></li>
+          <li><b>Point in time</b><span>Filings become eligible the day after publication. We then repeat the test with a further {discovery.protocol.lag_days}-day delay.</span></li>
+          <li><b>Historical simulation</b><span>Core&apos;s results are simulated from January 2021 to June 2026. The paper accounts are the only forward record, and no account trades real money.</span></li>
+          <li><b>Reuse of historical data</b><span>The development years are reused by every search. Only the sealed holdout and the forward record count as independent evidence.</span></li>
         </ul>
         <p className="hp-note" style={{ marginTop: "1rem" }}><Link href="/disclosures">Full disclosures</Link> · <a href={`${GITHUB_URL}/blob/main/docs/phase4.md`} target="_blank" rel="noreferrer">Research evidence and limits</a></p>
       </section>

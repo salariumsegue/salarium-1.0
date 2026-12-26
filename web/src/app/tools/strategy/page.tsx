@@ -18,13 +18,14 @@ export default function StrategyPage() {
         <div className="research-credit"><Link href="/tools">Try it</Link> <span aria-hidden="true">/</span> Build a strategy</div>
         <h1>Build a strategy</h1>
         <p className="research-lead">
-          Take the model&apos;s weekly rankings since 2021 and decide what to do with them: how many stocks to hold, how often to trade and how much of the account to invest. The result is compared with Core&apos;s own rules on exactly the same data.
+          Set your holdings, trading frequency and exposure. Compare results since 2021 with Core’s selection rules and SPY on the same dates.
         </p>
         <div className="vt-warning" role="note">
-          <strong>Exploratory, not validated</strong>
-          This is a sandbox for building intuition. Every setting you try is another look at the same history, and after enough looks some combination will appear to beat the control by luck alone. That is overfitting. Nothing found here has passed the lab&apos;s tests, and none of it would be traded or promoted. The lab&apos;s own ideas must clear a sealed holdout before they earn even a paper account.
+          <strong>Historical simulation</strong>
+          Trying many settings on the same history increases the chance of a good result by luck. These simulations have no effect on paper accounts.
         </div>
         <StrategyBuilder publishedCagr={published.annualized_net_return} publishedDrawdown={published.maximum_drawdown} />
+        <p className="hp-note"><Link href="/tools/ticker">Inspect a stock’s individual ranking →</Link></p>
         <details className="vt-panel">
           <summary>How the backtest works, and what it leaves out</summary>
           <p>

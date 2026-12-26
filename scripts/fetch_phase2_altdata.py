@@ -46,7 +46,7 @@ ENTITY = re.compile(r"&#?\w+;")
 class Sec:
     """Polite SEC client: declared agent, at most ~5 requests a second, backoff on 429/5xx."""
 
-    def __init__(self, pause=0.4):
+    def __init__(self, pause=0.7):
         self.s = requests.Session()
         self.s.headers.update({"User-Agent": user_agent(), "Accept-Encoding": "gzip, deflate"})
         self.pause, self.last = pause, 0.0
@@ -71,7 +71,7 @@ class Sec:
             if r.status_code == 403:
                 raise PermissionError(f"SEC 403 for {url}")
             time.sleep(5 * (attempt + 1))
-        return None
+        raise RuntimeError(f"SEC unavailable after retries: {url}")
 
 
 def quarters(start: str, today: date):
@@ -90,14 +90,51 @@ def _parse_date(v):
     return ""
 
 
-def insider(out: Path, ciks: set[int], start: str, sec: Sec) -> dict:
-    rows, seen_q, missing = [], [], []
+def cached_quarters(previous):
+    """Recover exact source boundaries, including from the original cumulative logs.
+    Filing dates alone cannot unambiguously identify the SEC distribution quarter.
+    """
+    meta = json.loads((previous / "manifest_insider.json").read_text())
+    frame = pd.read_csv(previous / "insider.csv.gz", dtype=str, keep_default_na=False)
+    counts = meta.get("quarter_rows")
+    if counts is None:
+        counts, pos = {}, 0
+        log = (previous / "log_insider.txt").read_text()
+        for q, n in re.findall(r"^insider (\d{4}q[1-4]): (\d+) rows so far", log, re.M):
+            counts[q] = int(n) - pos
+            pos = int(n)
+    if (len(counts) != meta["quarters"] or sum(counts.values()) != len(frame)
+            or meta["rows"] != len(frame) or list(counts) != sorted(counts)
+            or any(n < 0 for n in counts.values())):
+        raise ValueError("Cannot reconcile insider quarter boundaries")
+    cached, pos = {}, 0
+    for q, n in counts.items():
+        cached[q] = frame.iloc[pos:pos + n]
+        pos += n
+    return cached, meta.get("next_review", 0)
+
+
+def insider(out: Path, ciks: set[int], start: str, sec: Sec, previous=None) -> dict:
+    cached, cursor = cached_quarters(previous) if previous else ({}, 0)
+    # Retry all unpublished periods. Recheck the newest release and two archived
+    # periods per run for data corrections and changes in issuer coverage.
+    saved = sorted(cached)
+    review = ({saved[-1], saved[cursor % len(saved)], saved[(cursor + 1) % len(saved)]}
+              if saved else set())
+    rows, counts, missing, reused = [], {}, [], 0
     for q in quarters(start, date.today()):
+        if q in cached and q not in review:
+            counts[q] = len(cached[q])
+            rows.append(cached[q])
+            reused += 1
+            continue
         r = sec.get(INSIDER_URL.format(q=q))
         if r is None:
+            if q in cached:
+                raise ValueError(f"Previously published SEC quarter disappeared: {q}")
             missing.append(q)
             continue
-        seen_q.append(q)
+        counts[q] = 0
         with ZipFile(io.BytesIO(r.content)) as z:
             def table(name):
                 member = next(n for n in z.namelist() if n.upper().endswith(name))
@@ -106,6 +143,8 @@ def insider(out: Path, ciks: set[int], start: str, sec: Sec) -> dict:
             sub = table("SUBMISSION.TSV")
             sub = sub[pd.to_numeric(sub.ISSUERCIK, errors="coerce").isin(ciks)]
             if sub.empty:
+                if q in cached and len(cached[q]):
+                    raise ValueError(f"Missing issuers for {q}")
                 continue
             trans = table("NONDERIV_TRANS.TSV")
             owners = table("REPORTINGOWNER.TSV")
@@ -122,11 +161,17 @@ def insider(out: Path, ciks: set[int], start: str, sec: Sec) -> dict:
             price=pd.to_numeric(m.TRANS_PRICEPERSHARE, errors="coerce"),
             owner=m.owner, relationship=m.relationship, form=m.DOCUMENT_TYPE))
         rows.append(part.dropna(subset=["shares"]))
+        counts[q] = len(rows[-1])
+        if q in cached and not counts[q] and len(cached[q]):
+            raise ValueError(f"Missing transaction rows for {q}")
         print(f"insider {q}: {sum(len(x) for x in rows)} rows so far", flush=True)
     frame = pd.concat(rows, ignore_index=True) if rows else pd.DataFrame()
+    if frame.empty:
+        raise ValueError("Empty insider update")
     frame.to_csv(out / "insider.csv.gz", index=False, compression={"method": "gzip", "mtime": 0})
-    return dict(quarters=len(seen_q), first=seen_q[0] if seen_q else None, last=seen_q[-1] if seen_q else None,
-                missing=missing, rows=len(frame))
+    return dict(quarters=len(counts), first=min(counts), last=max(counts),
+                missing=missing, rows=len(frame), quarter_rows=counts,
+                reused=reused, next_review=(cursor + 2) % len(counts))
 
 
 def ten_ks(sec: Sec, cik: int, since: str):
@@ -160,31 +205,62 @@ def cosine(a: Counter, b: Counter) -> float:
     return dot / (na * nb) if na and nb else math.nan
 
 
-def text(out: Path, ciks: list[int], since: str, shard: int, shards: int, sec: Sec) -> dict:
+def text(out: Path, ciks: list[int], since: str, shard: int, shards: int, sec: Sec, previous=None) -> dict:
     mine = [c for c in sorted(ciks) if c % shards == shard]
-    rows, docs = [], 0
-    for i, cik in enumerate(mine):
-        prev = None
-        for f in ten_ks(sec, cik, since):
-            r = sec.get(DOC_URL.format(cik=cik, acc=f["accession"].replace("-", ""), doc=f["doc"]))
-            if r is None:
-                continue
+    path = f"filing_text_{shard}.csv"
+    cache = {}
+    if previous and (previous / path).exists():
+        saved = pd.read_csv(previous / path, dtype=str, keep_default_na=False)
+        manifest = json.loads((previous / f"manifest_text_{shard}.json").read_text())
+        if len(saved) != manifest["rows"]:
+            raise ValueError("Incomplete filing-language snapshot")
+        cache = {(int(r["cik"]), r["accession"]): r for r in saved.to_dict("records")}
+    rows, docs, reused = [], 0, 0
+    for cik in mine:
+        def fetch(filing):
+            nonlocal docs
+            response = sec.get(DOC_URL.format(cik=cik, acc=filing["accession"].replace("-", ""),
+                                              doc=filing["doc"]))
+            if response is None:
+                raise ValueError(f"Unavailable filing {filing['accession']}")
             docs += 1
-            wc = words(r.text)
+            return words(response.text)
+
+        previous_row = previous_doc = previous_words = None
+        filings = ten_ks(sec, cik, since)
+        listed = {f["accession"] for f in filings}
+        if any(k == cik and acc not in listed for k, acc in cache):
+            raise ValueError(f"Lost filings for {cik}")
+        for f in filings:
+            saved = cache.get((cik, f["accession"]))
+            predecessor = previous_row["accession"] if previous_row else ""
+            if (saved and saved["prev_accession"] == predecessor
+                    and saved["filed"] == f["filed"] and saved["period"] == f["period"]):
+                rows.append(saved)
+                previous_row, previous_doc, previous_words = saved, f, None
+                reused += 1
+                continue
+            wc = fetch(f)
             n = sum(wc.values())
-            if n < 2000:   # exhibits-only or wrapper documents
+            if n < 2000:
+                if saved:
+                    raise ValueError(f"Truncated filing {f['accession']}")
                 continue
             row = dict(cik=cik, accession=f["accession"], filed=f["filed"], period=f["period"], words=n,
-                       similarity=math.nan, prev_words=math.nan, prev_accession="")
-            if prev is not None:
-                row.update(similarity=round(cosine(wc, prev[1]), 6), prev_words=prev[0]["words"],
-                           prev_accession=prev[0]["accession"])
+                       similarity=math.nan, prev_words=math.nan, prev_accession=predecessor)
+            if previous_row is not None:
+                # Only a changed edge needs the preceding document. Never retain raw filings.
+                if previous_words is None:
+                    previous_words = fetch(previous_doc)
+                    if sum(previous_words.values()) != int(previous_row["words"]):
+                        raise ValueError("Cached predecessor does not match SEC filing")
+                row.update(similarity=round(cosine(wc, previous_words), 6), prev_words=previous_row["words"])
             rows.append(row)
-            prev = (row, wc)
-        if i % 10 == 0:
-            print(f"text shard {shard}: {i + 1}/{len(mine)} issuers, {docs} documents", flush=True)
-    pd.DataFrame(rows).to_csv(out / f"filing_text_{shard}.csv", index=False)
-    return dict(issuers=len(mine), documents=docs, rows=len(rows))
+            previous_row, previous_doc, previous_words = row, f, wc
+    if not rows:
+        raise ValueError("Empty filing-language update")
+    pd.DataFrame(rows).to_csv(out / path, index=False)
+    return dict(issuers=len(mine), documents=docs, reused=reused, rows=len(rows))
 
 
 def estimates(out: Path, tickers: list[str]) -> dict:
@@ -222,6 +298,8 @@ def estimates(out: Path, tickers: list[str]) -> dict:
         rows = [r for chunk in pool.map(one, tickers) for r in chunk]
     folder = out / "estimates"
     folder.mkdir(parents=True, exist_ok=True)
+    if not rows:
+        raise ValueError("Empty consensus update")
     pd.DataFrame(rows).to_csv(folder / f"{today}.csv", index=False)
     return dict(date=today, tickers=len({r["ticker"] for r in rows}), requested=len(tickers), errors=len(errors))
 
@@ -231,6 +309,7 @@ def main() -> int:
     p.add_argument("part", choices=["insider", "text", "estimates"])
     p.add_argument("--inputs", type=Path, default=Path("data/phase2/inputs"))
     p.add_argument("--output", type=Path, default=Path("data/phase2/alt"))
+    p.add_argument("--previous", type=Path)
     p.add_argument("--since", default="2009-01-01")
     p.add_argument("--shard", type=int, default=0)
     p.add_argument("--shards", type=int, default=1)
@@ -242,9 +321,9 @@ def main() -> int:
     sec = Sec()
     started = time.monotonic()
     if a.part == "insider":
-        result = insider(a.output, set(ciks), a.since[:4], sec)
+        result = insider(a.output, set(ciks), a.since[:4], sec, a.previous)
     elif a.part == "text":
-        result = text(a.output, ciks, a.since, a.shard, a.shards, sec)
+        result = text(a.output, ciks, a.since, a.shard, a.shards, sec, a.previous)
     else:
         members = pd.read_csv("data/phase2/sp500_membership.csv", keep_default_na=False)
         current = sorted(members.ticker[members.end == ""])

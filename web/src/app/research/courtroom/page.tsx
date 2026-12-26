@@ -16,11 +16,7 @@ export default function CourtroomPage() {
   return (
     <main id="main-content" className="site-main research-page">
       <section className="site-container">
-        <h1>
-          Oil cut the drawdown.
-          <br />
-          It failed the recovery test.
-        </h1>
+        <h1>Oil hedge study</h1>
         <p className="research-lead">
           In this historical test, a 20% oil sleeve reduced the largest loss but
           missed the required improvement in recovery time. It remains experimental.
@@ -28,17 +24,17 @@ export default function CourtroomPage() {
         <div className="verdict-banner">
           <strong>
             {verdict.eligible
-              ? "Gates cleared; release approval still required"
+              ? "Criteria met, pending release approval"
               : "Not promoted"}
           </strong>
           <span>
-            {verdict.passed} / {verdict.gates.length} recorded gates passed
+            {verdict.passed} / {verdict.gates.length} tests passed
           </span>
         </div>
         <div className="court-columns">
           <article className="research-panel">
-            <p className="eyebrow">The case for</p>
-            <h2>The portfolio fell less.</h2>
+            <p className="eyebrow">Risk</p>
+            <h2>Maximum drawdown</h2>
             <p>
               Maximum drawdown improved by{" "}
               {(row.drawdown_absolute_improvement * 100).toFixed(1)} percentage
@@ -48,12 +44,12 @@ export default function CourtroomPage() {
             <p>
               Drawdown improved in {row.years_with_drawdown_improvement}{" "}
               evaluated years. The candidate also cleared the published holdout
-              and cost-stress gates.
+              and trading cost tests.
             </p>
           </article>
           <article className="research-panel objection">
-            <p className="eyebrow">The case against</p>
-            <h2>It did not recover much faster.</h2>
+            <p className="eyebrow">Recovery</p>
+            <h2>Time to recover</h2>
             <p>
               The longest recovery shortened by{" "}
               {percent(row.maximum_recovery_days_relative_reduction)}, below the
@@ -85,12 +81,12 @@ export default function CourtroomPage() {
           The result uses all 9 published tests, and a missing test counts as a fail. Passing all 9 would still need a separate release decision. The two summaries above are my reading of the saved research.
         </p>
         <section className="rs-section" aria-labelledby="still-tracked">
-          <h2 id="still-tracked">Why it is still a paper account</h2>
+          <h2 id="still-tracked">Forward comparison</h2>
           <p>
-            A backtest verdict is itself a guess about the future. The oil sleeve came close: it passed {verdict.passed} of {verdict.gates.length} tests and missed the recovery-time target. Rather than delete it, I kept it running as a fourth paper account, with the same start date and costs as Core, so there is a forward record of whether the rejection was right.
+            The oil allocation missed the recovery target. I kept a separate paper account with Core’s start date and costs to track the difference on new data.
           </p>
           <p>
-            It does not feed any other portfolio, it is labelled experimental everywhere it appears, and it can only be added to the model by passing all {verdict.gates.length} tests again on new data and a separate release decision.
+            Any change to Core would require all {verdict.gates.length} tests to pass again on new data and a separate release decision.
           </p>
         </section>
         <details className="research-panel">

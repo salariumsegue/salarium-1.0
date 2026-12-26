@@ -32,14 +32,14 @@ export default function ExperimentArchive() {
 
   return (
     <section id="archive" className="page-section" aria-labelledby="archive-title">
-        <h2 id="archive-title">Experiment archive</h2>
-        <p className="research-lead">Every design test on Core, its result and the decision it led to. A single strong metric does not justify a change to the released model. <Link href="/research/courtroom">Why the oil sleeve failed</Link> · <Link href="/portfolios/core">The paper oil account</Link></p>
+        <h2 id="archive-title">Portfolio design studies</h2>
+        <p className="research-lead">The original comparisons behind Core’s portfolio rules, including the <Link href="/research/courtroom">oil allocation study</Link> and its <Link href="/portfolios/core">paper account</Link>.</p>
 
         <section className="crisis-research mt-12" aria-labelledby="crisis-title">
           <header className="crisis-research-header">
             <div>
-              <p className="roman-inscription">Open question: crisis diversifiers</p>
-              <h2 id="crisis-title">Crisis-diversifier sleeve.</h2>
+              <p className="roman-inscription">Portfolio risk</p>
+              <h2 id="crisis-title">Diversification in downturns</h2>
               <p>Gold, oil, Treasuries, commodities, inflation protection, cash, and cross-asset trend were each tested as an add-on sleeve to the stock portfolio.</p>
             </div>
             <StatusBadge tone="negative">Not promoted</StatusBadge>
@@ -54,7 +54,7 @@ export default function ExperimentArchive() {
 
           <div className="crisis-decision-grid">
             <div className="crisis-gates">
-              <div className="crisis-subheading"><span>Frozen acceptance gates</span><strong>{gateLabels.filter(([key]) => leadingGate[key as keyof typeof leadingGate] === true).length} / {gateLabels.length} passed</strong></div>
+              <div className="crisis-subheading"><span>Preregistered criteria</span><strong>{gateLabels.filter(([key]) => leadingGate[key as keyof typeof leadingGate] === true).length} / {gateLabels.length} passed</strong></div>
               {gateLabels.map(([key, label]) => {
                 const passed = leadingGate[key as keyof typeof leadingGate] === true;
                 return <div key={key}><span>{label}</span><b className={passed ? "gate-pass" : "gate-fail"}>{passed ? "PASS" : "FAIL"}</b></div>;
@@ -62,7 +62,7 @@ export default function ExperimentArchive() {
             </div>
             <div className="crisis-verdict">
               <p className="roman-inscription">Decision: not promoted</p>
-              <h3>Improved drawdown.<br />Failed recovery test.</h3>
+              <h3>Lower drawdown, limited improvement in recovery</h3>
               <p>The leading 20% oil comparator improved maximum drawdown by {percent(leadingGate.drawdown_absolute_improvement)} and Sharpe by {leadingGate.sharpe_delta.toFixed(3)}, but reduced the longest recovery by only {percent(leadingGate.maximum_recovery_days_relative_reduction)} against a frozen 20% requirement.</p>
               <p>Most of its benefit came from the inflationary part of the sample. That is not reliable enough to change the released model.</p>
             </div>
@@ -74,7 +74,7 @@ export default function ExperimentArchive() {
             {stressWindows.map(([window, label]) => <div className="crisis-stress-row" key={window}><span>{label}</span>{stressAssets.map((asset) => { const value = crisis.stress_windows.find((row) => row.window === window && row.asset === asset)?.total_return; return <b className={(value ?? 0) < 0 ? "negative-value" : "positive-number"} key={asset}>{value === undefined ? "—" : percent(value)}</b>; })}</div>)}
           </div>
 
-          <p className="crisis-disclosure">ETF proxies, not contract-level futures. Integrated Salarium evidence covers {crisis.period.rebalances} simulated out-of-sample rebalances from 2021–2026; 2026 is partial. The fair comparator adds Treasury-bill yield to unused capital. No live performance.</p>
+          <p className="crisis-disclosure">ETF proxies, not contract-level futures. Integrated Salarium evidence covers {crisis.period.rebalances} simulated out-of-sample rebalances from 2021 through June 2026. The fair comparator adds Treasury-bill yield to unused capital. No live performance.</p>
         </section>
 
         <section className="mt-16">
