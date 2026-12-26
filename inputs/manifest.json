@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19T16:31:04+00:00",
+  "generated": "2026-12-26T17:18:55+00:00",
   "membership_since": "2010-01-01",
   "tickers": 848,
   "cik_mapped": 615,
@@ -236,22 +236,22 @@
   ],
   "sec_download": {
     "http": 200,
-    "bytes": 1432481847,
-    "seconds": 95.6,
-    "sha256": "0426204eb0a7bd30df5ce8972755398e71dfcc99d90d79cc3aee4cb0beaa8b51",
-    "last_modified": "Sat, 19 Dec 2026 05:55:36 GMT"
+    "bytes": 1432752181,
+    "seconds": 17.5,
+    "sha256": "2f8295dabdc63e1f60d64e0886c16ef11b44d6afd17f36ed40b5241b94953609",
+    "last_modified": "Sat, 26 Dec 2026 05:12:37 GMT"
   },
   "sec_extract": {
     "companies_found": 615,
-    "fact_rows": 1664447
+    "fact_rows": 1664603
   },
   "sec_status": "updated",
-  "splits": 1771,
+  "splits": 1770,
   "prices": {
-    "rows": 2578375,
+    "rows": 2576394,
     "tickers": 645,
     "first": "2009-01-02",
-    "last": "2026-12-18",
+    "last": "2026-12-24",
     "missing": [
       "AABA",
       "ABC",

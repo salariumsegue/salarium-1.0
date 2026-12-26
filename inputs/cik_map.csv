@@ -1,5 +1,5 @@
 ticker,cik,title,method,entity
-A,1090872,"AGILENT TECHNOLOGIES, INC.",sec-current-ticker,"AGILENT TECHNOLOGIES, INC."
+A,1090872,"AGILENT TECHNOLOGIES, INC.",sec-current-ticker,"Agilent Technologies, Inc."
 AABA,,,unmapped,
 AAL,6201,American Airlines Group Inc.,sec-current-ticker,American Airlines Group Inc.
 AAP,1158449,ADVANCE AUTO PARTS INC,sec-current-ticker,"ADVANCE AUTO PARTS, INC."
@@ -71,7 +71,7 @@ ARG,,,unmapped,
 ARNC,,,unmapped,
 ATGE,,,unmapped,
 ATI,1018963,ATI INC,sec-current-ticker,ATI Inc.
-ATO,731802,ATMOS ENERGY CORP,sec-current-ticker,ATMOS ENERGY CORP
+ATO,731802,ATMOS ENERGY CORP,sec-current-ticker,Atmos Energy Corp
 ATVI,,,unmapped,
 AVB,,,unmapped,
 AVGO,1730168,Broadcom Inc.,sec-current-ticker,Broadcom Inc.
@@ -95,7 +95,7 @@ BCR,,,unmapped,
 BDK,,,unmapped,
 BDX,10795,BECTON DICKINSON & CO,sec-current-ticker,"Becton, Dickinson and Company"
 BEAM,1745999,Beam Therapeutics Inc.,sec-current-ticker,Beam Therapeutics Inc.
-BEN,38777,FRANKLIN TEMPLETON INC,sec-current-ticker,"FRANKLIN TEMPLETON, INC."
+BEN,38777,FRANKLIN TEMPLETON INC,sec-current-ticker,"Franklin Templeton, Inc."
 BF.B,14693,BROWN FORMAN CORP,sec-current-ticker,Brown-Forman Corporation
 BG,1996862,Bunge Global SA,sec-current-ticker,BUNGE GLOBAL SA
 BHF,1685040,"Brighthouse Financial, Inc.",sec-current-ticker,"Brighthouse Financial, Inc."
@@ -659,7 +659,7 @@ RIG,1451505,Transocean Ltd.,sec-current-ticker,Transocean Ltd.
 RJF,720005,RAYMOND JAMES FINANCIAL INC,sec-current-ticker,"RAYMOND JAMES FINANCIAL, INC."
 RL,1037038,RALPH LAUREN CORP,sec-current-ticker,Ralph Lauren Corporation
 RMD,943819,RESMED INC,sec-current-ticker,ResMed Inc.
-ROK,1024478,"ROCKWELL AUTOMATION, INC",sec-current-ticker,"ROCKWELL AUTOMATION, INC"
+ROK,1024478,"ROCKWELL AUTOMATION, INC",sec-current-ticker,"Rockwell Automation, Inc."
 ROL,84839,ROLLINS INC,sec-current-ticker,"ROLLINS, INC."
 ROP,882835,ROPER TECHNOLOGIES INC,sec-current-ticker,"ROPER TECHNOLOGIES, INC."
 ROST,745732,"ROSS STORES, INC.",sec-current-ticker,"Ross Stores, Inc."
@@ -717,7 +717,7 @@ SUNEQ,,,unmapped,
 SVU,,,unmapped,
 SW,2005951,Smurfit Westrock plc,sec-current-ticker,Smurfit Westrock plc
 SWK,93556,"STANLEY BLACK & DECKER, INC.",sec-current-ticker,"STANLEY BLACK & DECKER, INC."
-SWKS,4127,"SKYWORKS SOLUTIONS, INC.",sec-current-ticker,"Skyworks Solutions, Inc."
+SWKS,4127,"SKYWORKS SOLUTIONS, INC.",sec-current-ticker,"SKYWORKS SOLUTIONS, INC."
 SWN,,,unmapped,
 SWY,,,unmapped,
 SYF,1601712,Synchrony Financial,sec-current-ticker,SYNCHRONY FINANCIAL
@@ -770,7 +770,7 @@ TYL,860731,TYLER TECHNOLOGIES INC,sec-current-ticker,"TYLER TECHNOLOGIES, INC."
 UA,1336917,"Under Armour, Inc.",sec-current-ticker,"UNDER ARMOUR, INC."
 UAA,1336917,"Under Armour, Inc.",sec-current-ticker,"UNDER ARMOUR, INC."
 UAL,100517,"United Airlines Holdings, Inc.",sec-current-ticker,"United Airlines Holdings, Inc."
-UBER,1543151,"Uber Technologies, Inc",sec-current-ticker,"UBER TECHNOLOGIES, INC."
+UBER,1543151,"Uber Technologies, Inc",sec-current-ticker,"Uber Technologies, Inc"
 UDR,74208,"UDR, Inc.",sec-current-ticker,"UDR, Inc."
 UHS,352915,UNIVERSAL HEALTH SERVICES INC,sec-current-ticker,"UNIVERSAL HEALTH SERVICES, INC."
 ULTA,1403568,"Ulta Beauty, Inc.",sec-current-ticker,"ULTA BEAUTY, INC."
