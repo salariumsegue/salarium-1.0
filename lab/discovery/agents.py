@@ -24,7 +24,7 @@ FUNDS = ("cash_to_assets", "liquid_buffer", "liquidity", "leverage", "debt_servi
 PRODUCTIVITY = ("turnover_change", "asset_light_growth", "roa_change", "asset_turnover", "earnings_growth")
 FLOW = ("volume_pressure", "liquidity_recovery", "lottery_avoidance", "stress_resilience")
 INNOVATION = ("research_intensity_strict", "industry_rd_productivity", "industry_rd_value")
-PAYOUT = ("reported_payout_yield", "reinvestment_surplus")
+PAYOUT = ("reported_payout_yield", "repurchase_intensity")
 ROLES = (
     ("Innovation", INNOVATION, PAYOUT + FUNDS, "joint",
      "Research investment is more credible when the business can finance it internally."),
@@ -42,8 +42,9 @@ ROLES = (
      PRODUCTIVITY, "joint", "A cheap business may avoid a value trap when capital is used productively."),
 )
 ML = (
-    ("forest", "Cash-flow interactions", (QUALITY, PRODUCTIVITY, FUNDS),
-     "Operating cash generation, productive efficiency and financial reserves may be complementary."),
+    ("forest", "Cash-flow interactions", (QUALITY, PRODUCTIVITY + ("asset_growth", "liquidity_recovery"),
+                                         FUNDS + ("stress_resilience",)),
+     "Profitability may be more durable under disciplined expansion or easing liquidity pressure when the firm can withstand shocks."),
     ("boost", "Liquidity interactions", (FLOW[:2], FLOW[2:], FUNDS + QUALITY),
      "Liquidity conditions may change the sensitivity of downside resilience or speculative demand to financing."),
 )
@@ -77,6 +78,7 @@ def generate(registry, results, generation, budget, panel):
     snapshot = hashlib.sha256(json.dumps(memory, sort_keys=True, allow_nan=False).encode()).hexdigest()
     rank, support_by_key = {}, {}
     keys = {m for _, left, right, _, _ in ROLES for m in left + right}
+    keys.update(m for _, _, groups, _ in ML for group in groups for m in group)
     for m in sorted(keys):
         try:
             s = metric_score(p, m, METRICS[m].prior)

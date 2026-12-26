@@ -129,6 +129,7 @@ for key,(family,description) in IDEAS.items():
 
 # These stricter inputs deliberately do not inherit legacy zero-filled payout rules.
 for key, family, description in (
+    ("repurchase_intensity", "capital", "Reported common-stock repurchases per dollar of assets."),
     ("reported_payout_yield", "capital", "Matched and reported dividends and repurchases per market dollar."),
     ("research_intensity_strict", "investment", "Reported trailing research spending per dollar of assets."),
 ):

@@ -177,7 +177,8 @@ def data_ready(ideas, window, history):
     ready, deferred = [], {}
     for idea in ideas:
         spec = idea["spec"]
-        s = support(window, spec) if spec["kind"] == "ml" else score(window, spec, history)
+        is_learner = isinstance(spec, dict) and spec.get("kind") == "ml"
+        s = support(window, spec) if is_learner else score(window, spec, history)
         coverage = signal_coverage(s, window)
         if coverage >= 0.5:
             ready.append(idea)

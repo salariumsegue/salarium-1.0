@@ -83,6 +83,7 @@ def enrich_disclosures(panel, inp, lag_days=0):
     result = panel.copy()
     for field in TARGETS:
         result["ttm_" + field] = wide[field]
+    result["repurchase_intensity"] = wide.buybacks / panel.assets.where(panel.assets > 0)
     result["reported_payout_yield"] = wide.payout / panel.market_cap.where(panel.market_cap > 0)
     result["research_intensity_strict"] = wide.rnd / panel.assets.where(panel.assets > 0)
     return result
@@ -91,7 +92,7 @@ def enrich_disclosures(panel, inp, lag_days=0):
 def support(panel):
     """Count newly usable stock-months versus the direct annual panel."""
     out = {}
-    for metric in [*("ttm_" + k for k in TARGETS), "reported_payout_yield", "research_intensity_strict"]:
+    for metric in [*("ttm_" + k for k in TARGETS), "repurchase_intensity", "reported_payout_yield", "research_intensity_strict"]:
         valid = panel[metric].notna()
         row = {"coverage": float((valid.groupby(panel.date).sum() /
                                   panel.member_count.groupby(panel.date).first()).mean())}

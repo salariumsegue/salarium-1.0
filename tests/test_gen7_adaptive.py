@@ -87,3 +87,21 @@ def test_regime_is_as_of_and_changes_rank_not_just_scale():
     assert sum(row["months"] for row in stats.values()) == p.date.nunique()
     spec = dict(kind="mechanism",operator="rotation",parts=[["cash_to_assets",1],["volume_pressure",1]])
     assert not score(p.assign(stress=1.),spec).equals(score(p.assign(stress=0.),spec))
+
+
+def test_registered_learner_runs_all_attacks_without_using_sealed_returns(monkeypatch):
+    from lab.discovery import adversary
+    monkeypatch.setattr(adversary, "PLACEBO_DRAWS", 2)
+    p = sample()
+    rng = np.random.default_rng(17)
+    for key in ("mom12_1","rev1m","vol60","beta"):
+        p[key] = rng.normal(size=len(p))
+    spec = dict(kind="ml", model="boost",
+                parts=[["volume_pressure",1],["cash_profitability",1],["cash_to_assets",1]])
+    config = dict(discovery=["2012-01-01","2019-12-31"],lag_days=90,reused_tickers=["1"])
+    res = adversary.attack(spec, dict(pit=p, lag=p, survivor=p), config, 63)
+    assert res["months"] > 50
+    assert len(res["attacks"]) == 11
+    assert res["controlled_by_state"]["high_volatility"]["months"] > 12
+    assert res["controlled_by_state"]["low_volatility"]["months"] > 12
+    assert "multiple_testing" in res["failed"]

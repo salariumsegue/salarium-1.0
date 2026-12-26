@@ -11,7 +11,9 @@ export const metadata = {
 };
 
 type Attack = { name: string; passed: boolean; value: number | null; threshold: string; detail: string };
+type StateResult = { months: number; mean_ic: number | null; t: number | null };
 type Hypothesis = {
+  controlled_by_state?: Record<string, StateResult>;
   id: string; name: string; generation: number; parent: string | null; role: string; rationale: string;
   trigger: string | null; family: string[]; ic: number | null; t: number | null; months: number; coverage: number;
   ic_by_year: Record<string, number>; attacks: Attack[]; failed: string[]; status: string;
@@ -207,6 +209,15 @@ export default function DiscoveryPage() {
                 ))}</tbody>
               </table>
               <p className="hp-note">Rank IC by year: {Object.entries(h.ic_by_year).map(([y, v]) => `${y} ${signed(v)}`).join(" · ")}. Coverage {Math.round(h.coverage * 100)}% of members over {h.months} months. ID {h.id}.</p>
+              {h.controlled_by_state?.high_volatility && h.controlled_by_state?.low_volatility && (
+                <p className="hp-note">
+                  After factor controls, mean rank IC was {signed(h.controlled_by_state.high_volatility.mean_ic)} in
+                  {" "}{h.controlled_by_state.high_volatility.months} high-volatility months and
+                  {" "}{signed(h.controlled_by_state.low_volatility.mean_ic)} in
+                  {" "}{h.controlled_by_state.low_volatility.months} quieter months.
+                  These comparisons do not change the verdict.
+                </p>
+              )}
               {h.holdout && <p><strong>Sealed holdout:</strong> IC {signed(h.holdout.ic_mean)}, t {num(h.holdout.t)} over {h.holdout.months} months. {h.holdout.passed ? "Passed. A new paper account was opened." : "Failed."}</p>}
             </details>
           ))}
@@ -267,7 +278,7 @@ export default function DiscoveryPage() {
         <details className="study-notes">
           <summary>Rules the engine cannot change</summary>
           <p>Each idea is written to an append-only ledger before it is scored. Edited entries stop the run. A filing counts from the day after the SEC filing date. Each fiscal period keeps its first reported value, so later restatements cannot leak back.</p>
-          <p>The generator sees only search-window results and the adversary&apos;s reasons. It never sees holdout results. Ideas the adversary flags for timing, survivorship or ticker problems are not refined further. {d.protocol.holdout_rule}</p>
+          <p>The generator sees only search-window results and the adversary&apos;s reasons. It never sees holdout results. From generation 7, research agents use earlier failures and data availability to propose new interactions. Decision trees train on outcomes that settled before each annual fit. High volatility means 21-session SPY volatility exceeded its preceding 252-session median. {d.protocol.holdout_rule}</p>
           <p>The multiple-testing bar is a Bonferroni correction across every idea ever tried, with a floor of t = 3.0. A holdout pass opens a new $100,000 paper account automatically; a release still needs 12 months of paper record and human approval. The frozen Core model and the registered oil study are untouched.</p>
           <p>Known limits: free price data misses most delisted companies. Insider trades come from SEC quarterly data sets, which lag by a few months. Former members are matched to filings by today&apos;s ticker. There are no sector controls. Signals cover large US companies only.</p>
           <p>Protocol {d.protocol_hash.slice(0, 12)} · Published {d.generated.slice(0, 16).replace("T", " ")} UTC</p>
@@ -276,6 +287,7 @@ export default function DiscoveryPage() {
           <a href={GITHUB_URL + "/blob/main/lab/discovery/protocol.json"}>Protocol</a>
           <a href={GITHUB_URL + "/tree/main/discovery_ledger"}>Ledger</a>
           <a href={GITHUB_URL + "/blob/main/lab/discovery/adversary.py"}>Adversary code</a>
+          <a href={GITHUB_URL + "/blob/main/docs/generation7.md"}>Generation 7 methods</a>
           <a href="/data/discovery.json">Data</a>
         </p>
       </section>

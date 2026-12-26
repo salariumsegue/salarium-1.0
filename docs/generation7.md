@@ -12,7 +12,7 @@ The allocation rule rewards prior factor and cost passes, penalizes repeated fac
 
 ## Financial statements
 
-Join annual reports and contiguous fiscal periods, using the first eligible disclosure and the latest publication date of any component plus the filing delay. Derived fourth quarters require a common fiscal start. Match both payout legs to the same period. Keep missing inputs missing, including when another related SEC concept is reported. New agents cannot use the legacy zero-filled payout or free-cash-flow definitions. Reconstructed period counts may overlap in time. New stock-months and the full membership denominator measure incremental support.
+Join annual reports and contiguous fiscal periods, using the first eligible disclosure and the latest publication date of any component plus the filing delay. Derived fourth quarters require a common fiscal start. Match both payout legs to the same period. Also measure reported repurchases alone relative to assets. This separate hypothesis makes no assumption about undeclared dividends. Keep missing inputs missing, including when another related SEC concept is reported. New agents cannot use the legacy zero-filled payout or free-cash-flow definitions. Reconstructed period counts may overlap in time. New stock-months and the full membership denominator measure incremental support.
 
 ## Model and regime tests
 
