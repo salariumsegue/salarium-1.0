@@ -1,0 +1,89 @@
+from unittest.mock import patch
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from lab.discovery.adaptive import predict, with_state, state_report, support
+from lab.discovery.agents import generate, priority
+from lab.discovery.run import data_ready
+from lab.discovery.signals import score, spec_id
+
+
+def sample(n=65):
+    dates = pd.date_range("2012-01-31", "2019-10-31", freq="ME")
+    rng = np.random.default_rng(19)
+    df = pd.DataFrame({"date": np.repeat(dates, n),
+                       "ticker": np.tile([str(i) for i in range(n)], len(dates)),
+                       "member_count": n})
+    df["exit_date"] = df.date + pd.Timedelta(days=31)
+    df["stress"] = (df.date.dt.month > 6).astype(float)
+    for col in ("cfo assets prev_assets net_income prev_net_income revenue prev_revenue cash "
+                "liabilities current_assets current_liabilities operating_income market_cap equity "
+                "volume_pressure liquidity_recovery lottery_avoidance stress_resilience "
+                "asset_light_growth liquid_buffer industry_cash_yield debt_service_buffer").split():
+        df[col] = rng.lognormal(size=len(df))
+    df["fwd"] = rng.normal(size=len(df))
+    return df
+
+
+def test_budget_diversity_and_proposal_blindness():
+    p = sample()
+    with patch("lab.discovery.adaptive.learner", side_effect=AssertionError("proposal cannot fit")):
+        ideas, stats = generate([], {}, 7, 10, p)
+        other, _ = generate([], {}, 7, 10, p.assign(fwd=-p.fwd))
+        assert ideas == other
+        assert 5 <= len(ideas) <= 10 and len(stats["allocated"]) >= 5
+        assert {h["spec"].get("model") for h in ideas} >= {"forest","boost"}
+        assert all(h["id"] == spec_id(h["spec"]) for h in ideas)
+        assert data_ready(ideas, p, {}) == (ideas, {})
+        prior = {h["id"]:dict(failed=["factor_controls","costs_25bps"], t=3.) for h in ideas}
+        later, summary = generate(ideas, prior, 8, 6, p)
+        assert later and len(later) <= 6 and summary["completed"] == len(ideas)
+        assert set(prior).isdisjoint(h["id"] for h in later)
+        insufficient, _ = generate([], {}, 7, 10, p.assign(member_count=200))
+        assert not insufficient
+        with pytest.raises(ValueError):
+            generate(ideas, {}, 8, 10, p)
+
+
+def test_prior_failure_changes_competition():
+    stats = {"tested": 1, "factor_pass": 0, "cost_pass": 0, "failures": {"costs_50bps":1}}
+    m = {"metrics": {"a":stats}}
+    assert priority(m,"a") < priority(m,"untested")
+    stats.update(cost_pass=1, factor_pass=1, failures={})
+    assert priority(m,"a") > priority(m,"untested")
+
+
+@pytest.mark.parametrize("model", ["boost", "forest"])
+def test_fit_is_purged_and_predictions_are_frozen(model):
+    p = sample()
+    spec = dict(kind="ml", model=model, parts=[["volume_pressure",1],["cash_profitability",1]])
+    early = p[p.date.dt.year <= 2014].copy()
+    a = predict(early, spec)
+    assert a[early.date.dt.year < 2014].isna().all()
+    assert a.notna().sum() == 12 * 65
+    early.loc[early.exit_date >= "2014-01-01", "fwd"] *= -1
+    pd.testing.assert_series_equal(a, predict(early, spec))
+    pd.testing.assert_series_equal(support(early.drop(columns="fwd"),spec).notna(), a.notna())
+    late = p[p.date.dt.year == 2019].copy()
+    late["date"] += pd.DateOffset(years=2)
+    late["exit_date"] += pd.DateOffset(years=2)
+    frozen = predict(late.drop(columns="fwd"), spec, development=p)
+    assert frozen.notna().all()
+    mixed = pd.concat([p, late.assign(fwd=999)], ignore_index=True)
+    pd.testing.assert_series_equal(frozen, predict(late, spec, development=mixed))
+
+
+def test_regime_is_as_of_and_changes_rank_not_just_scale():
+    spy = pd.Series(np.random.default_rng(1).lognormal(size=400), index=pd.bdate_range("2011-01-01", periods=400))
+    days = pd.DataFrame({"date": spy.index[:350]})
+    before = with_state(days,spy)
+    spy.iloc[350:] = 0.
+    pd.testing.assert_frame_equal(before,with_state(days,spy))
+    assert before.stress.iloc[:273].isna().all()
+    p = sample()
+    stats = state_report(pd.Series(.1, index=p.date.unique()), p)
+    assert sum(row["months"] for row in stats.values()) == p.date.nunique()
+    spec = dict(kind="mechanism",operator="rotation",parts=[["cash_to_assets",1],["volume_pressure",1]])
+    assert not score(p.assign(stress=1.),spec).equals(score(p.assign(stress=0.),spec))

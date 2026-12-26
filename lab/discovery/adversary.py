@@ -132,6 +132,10 @@ def attack(spec: dict, panels: dict[str, pd.DataFrame], protocol: dict, trials: 
         attacks.append(_attack("leave_one_year_out", worst >= 1.5 and share <= 0.5, worst,
                                ">= 1.5 and no year > 50% of IC",
                                f"Weakest t with one year removed; largest single-year share {share:.0%}"))
+    elif spec["kind"] in {"mechanism", "ml"}:
+        # Insufficient history cannot bypass the two attacks above.
+        for gate in ("placebo", "leave_one_year_out"):
+            attacks.append(_attack(gate, False, None, ">= 24 months", "Not enough eligible months"))
     neutral = neutralize(s, with_size(window), CONTROLS)
     nic = ic_series(neutral, window)
     kept = float(nic.mean() / mean) if mean else float("nan")
@@ -162,10 +166,12 @@ def attack(spec: dict, panels: dict[str, pd.DataFrame], protocol: dict, trials: 
         ric = ic_series(s[keep], window[keep])
         attacks.append(_attack("ticker_mapping", np.sign(ric.mean()) == np.sign(mean), float(ric.mean()),
                                "same sign", "IC without removed members whose filings were matched by current ticker"))
+    from lab.discovery.adaptive import state_report
     failed = [a["name"] for a in attacks if not a["passed"]]
     return dict(ic_mean=round(mean, 5) if np.isfinite(mean) else None,
                 t=round(t, 3) if np.isfinite(t) else None, months=len(ic), coverage=round(coverage, 3),
                 attacks=attacks, failed=failed, survived=not failed,
+                by_state=state_report(ic, window), controlled_by_state=state_report(nic, window),
                 ic_by_year={str(y): round(float(v), 5) for y, v in ic.groupby(ic.index.year).mean().items()})
 
 
@@ -176,7 +182,12 @@ def holdout(spec: dict, panels: dict[str, pd.DataFrame], protocol: dict, ic_hist
     w = pit[(pit.date >= pd.Timestamp(h0)) & (pit.date <= pd.Timestamp(h1))]
     if "exit_date" in w:
         w = w[w.exit_date <= pd.Timestamp(h1)]
-    ic = ic_series(score(w, spec, ic_history), w)
+    if spec["kind"] == "ml":
+        from lab.discovery.adaptive import predict
+        signal = predict(w.drop(columns="fwd"), spec, development=pit)
+    else:
+        signal = score(w, spec, ic_history)
+    ic = ic_series(signal, w)
     t = nw_t(ic)
     return dict(ic_mean=round(float(ic.mean()), 5), t=round(t, 3), months=len(ic),
                 passed=bool(np.isfinite(t) and t >= 2.0))

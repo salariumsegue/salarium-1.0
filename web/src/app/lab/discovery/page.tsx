@@ -53,10 +53,68 @@ const ATTACKS: Record<string, string> = {
 function read<T>(file: string): T | null {
   return fs.existsSync(file) ? (JSON.parse(fs.readFileSync(file, "utf8")) as T) : null;
 }
-const WORDS: [RegExp, string][] = [[/\brnd\b/g, "R&D"], [/\bfcf\b/g, "free cash flow"], [/\broa\b/g, "return on assets"]];
+const WORDS: [RegExp, string][] = [[/\b(?:rnd|rd)\b/g, "R&D"], [/\bfcf\b/g, "free cash flow"], [/\broa\b/g, "return on assets"]];
 const pretty = (name: string) => WORDS.reduce((s, [re, w]) => s.replace(re, w), name);
 const num = (v: number | null | undefined, d = 2) => (v == null ? "n/a" : v.toFixed(d));
 const signed = (v: number | null | undefined, d = 3) => (v == null ? "n/a" : (v > 0 ? "+" : "") + v.toFixed(d));
+
+type LearningRow = {
+  generation: number; tested: number;
+  median_t: number | null; median_factor_t: number | null; median_coverage: number | null;
+  coverage_pass: number; factor_pass: number; cost_pass: number; cost_assessed: number;
+  assessed: Record<string, number>;
+};
+type Learning = { memory: { generations: LearningRow[] } };
+
+function GenerationLearning({ ledger }: { ledger: Discovery }) {
+  const history = read<Learning>("public/data/discovery_learning.json")?.memory?.generations;
+  if (!history?.length) return null;
+  const rows = [...history].sort((a, b) => b.generation - a.generation);
+  const latest = rows[0];
+  // A partial or stale export must not describe a different batch of trials.
+  if (rows.length !== ledger.generations.length || rows.some((r, i) => {
+    const g = ledger.generations[ledger.generations.length - 1 - i];
+    return r.generation !== g.generation || r.tested !== g.tested;
+  })) return null;
+  const ratio = (count: number, total: number) => total ? `${count}/${total}` : "—";
+  const assessed = latest.assessed.coverage;
+  return (
+    <section aria-labelledby="learning-title" className="disc-learning">
+      <h2 id="learning-title">What changed across generations?</h2>
+      <p>
+        {assessed ? <>In generation {latest.generation}, <strong>{latest.coverage_pass} of {assessed}</strong> ideas met the 50% stock coverage requirement. </> : null}
+        A higher median score can reflect a different mix of ideas or better data coverage.
+      </p>
+      <table className="disc-history" aria-labelledby="learning-title">
+        <caption>
+          Coverage and t-scores are medians. Adjusted t controls for size, momentum, reversal, volatility and beta.
+          Factors and costs show passes out of ideas assessed. Costs require passing at both 25 and 50 basis points.
+        </caption>
+        <thead><tr>
+          <th scope="col">Gen.</th>
+          <th scope="col">Coverage</th>
+          <th scope="col">Raw t</th>
+          <th scope="col"><abbr title="Factor-adjusted t-score">Adj. t</abbr></th>
+          <th scope="col">Factors</th>
+          <th scope="col">Costs</th>
+        </tr></thead>
+        <tbody>{rows.map(r => (
+          <tr key={r.generation}>
+            <th scope="row">{r.generation}</th>
+            <td>{r.median_coverage == null ? "—" : <>
+              <span className="disc-coverage" aria-hidden="true"><i style={{width: `${r.median_coverage * 100}%`}} /></span>
+              {(r.median_coverage * 100).toFixed(1)}%
+            </>}</td>
+            <td>{num(r.median_t)}</td>
+            <td>{num(r.median_factor_t)}</td>
+            <td>{ratio(r.factor_pass, r.assessed.factor_controls)}</td>
+            <td>{ratio(r.cost_pass, r.cost_assessed)}</td>
+          </tr>
+        ))}</tbody>
+      </table>
+    </section>
+  );
+}
 
 function Membership({ u }: { u: Universe }) {
   const yearly = Object.values(
@@ -98,10 +156,10 @@ export default function DiscoveryPage() {
     <main id="main-content" className="site-main lab-report">
       <section className="page-section">
         <div className="research-credit">Salarium / <Link href="/lab">Laboratory</Link> / Tested and rejected ideas</div>
-        <h1>Can the lab find a fundamental signal that survives its own critic?</h1>
+        <h1>Can the lab find a signal that survives its own critic?</h1>
         <p className="research-lead">
-          Each week the engine proposes ideas from SEC financial statements, insider trades and the wording of annual reports, writes them to a ledger before testing,
-          and then an adversarial validator tries to break each one. Every idea counts against the bar, including the failures.
+          The lab uses prices, trading volume and SEC disclosures to propose new signals. It records each hypothesis before testing it.
+          Every trial counts toward the statistical threshold, including failures.
         </p>
 
         <dl className="lab-summary">
@@ -120,6 +178,8 @@ export default function DiscoveryPage() {
         </p>
 
         <p className="hp-note"><Link href="/lab#generations">How close each generation came to the bar</Link> · <Link href="/methodology#standards">The statistical standards</Link></p>
+
+        <GenerationLearning ledger={d} />
 
         <h2>Why ideas were rejected</h2>
         <ul className="disc-reasons">{reasons.map(([k, n]) => (

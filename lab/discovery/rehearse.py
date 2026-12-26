@@ -7,6 +7,9 @@ from lab.discovery.panel import load_discovery_inputs, build_panel
 from lab.discovery.frontier import enrichment, readiness
 from lab.discovery.signals import available_metrics, with_controls, spec_id
 from lab.discovery.generator import propose
+from lab.discovery.agents import generate
+from lab.discovery.adaptive import with_state
+from lab.discovery import disclosures
 
 
 def main():
@@ -23,15 +26,23 @@ def main():
         table=getattr(inp,attr)
         if table is not None:
             setattr(inp,attr,table[table.filed<=pd.Timestamp(end)].copy())
+    print("RECOVERED", disclosures.augment(inp))
     p=build_panel(inp,start,end,labels=False)
     assert p.fwd.isna().all()
     p=with_controls(p[p.exit_date.notna()].drop(columns="fwd").reset_index(drop=True))
-    p=enrichment(p,inp,0)
+    p=with_state(disclosures.enrich_disclosures(enrichment(p,inp,0),inp),inp.prices["SPY"])
+    print("SUPPORT",json.dumps(disclosures.support(p)))
+    print("STATE_MONTHS",p.groupby("date").stress.first().value_counts().to_dict())
     ready=readiness(p)
     print("BREADTH",ready,"SEC",p.filter(regex="^sec_").notna().sum().sum())
     print("AGENT_SUPPORT",{k:float((p["research_"+k].notna().groupby(p.date).sum()/
           p.member_count.groupby(p.date).first()).mean()) for k in ("growth","margin_change","cash_change")})
-    ideas=propose(reg,results,generation,config["budget_per_generation"],available_metrics(p))
+    if generation >= 7:
+        ideas, diagnostics = generate(reg, results, generation, config["budget_per_generation"], p)
+        print("DESKS",json.dumps(diagnostics["allocated"]))
+        print("CANDIDATES", json.dumps(diagnostics["candidates"]))
+    else:
+        ideas=propose(reg,results,generation,config["budget_per_generation"],available_metrics(p))
     ids={spec_id(h["spec"]) for h in ideas}
     assert len(ids)==len(ideas)<=config["budget_per_generation"]
     assert ids.isdisjoint(h["id"] for h in reg)
