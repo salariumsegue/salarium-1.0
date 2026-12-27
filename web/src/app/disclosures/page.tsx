@@ -19,7 +19,7 @@ export default function DisclosuresPage() {
 
   const sections = [
     {
-      title: "Research, not personal advice",
+      title: "Scope of research",
       body: "Salarium is a student research project. Nothing here recommends a stock or portfolio for you, asks you to buy anything, or promises a return.",
     },
     {
@@ -88,7 +88,7 @@ export default function DisclosuresPage() {
       <section className="page-section border-y border-rule bg-ink/[0.03]">
         <div className="max-w-3xl">
           <p className="eyebrow">Artifact freshness</p>
-          <h2 className="mt-4 text-4xl font-medium tracking-tight">When the published data was made</h2>
+          <h2 className="mt-4 text-4xl font-medium tracking-tight">Publication dates</h2>
           <p className="mt-5 text-sm leading-7 text-ink-2">
             Dates below show when each data file was made. Paper rankings update after eligible market closes. They are delayed research data, not live quotes or a brokerage statement.
           </p>
@@ -104,7 +104,7 @@ export default function DisclosuresPage() {
         <div className="grid gap-6 lg:grid-cols-[1fr_0.72fr]">
           <div className="border border-loss/25 bg-loss/[0.03] p-6 sm:p-9">
             <p className="eyebrow text-loss">Before using these results</p>
-            <h2 className="mt-4 text-3xl font-medium">The model can still be wrong</h2>
+            <h2 className="mt-4 text-3xl font-medium">Model risk</h2>
             <p className="mt-4 max-w-3xl text-sm leading-7 text-ink-2">
               Check the assumptions and consider your own circumstances before making a financial decision. The published results cannot tell you whether this strategy suits you.
             </p>

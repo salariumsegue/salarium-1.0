@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Salarium | Systematic Equity Research",
+    name: "Salarium | Open Quantitative Research",
     short_name: "Salarium",
     description:
       "Inspect stock rankings, test portfolio rules and review historical and forward results.",

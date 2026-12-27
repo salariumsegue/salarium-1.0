@@ -45,7 +45,7 @@ export default function PortfoliosPage() {
       <section className="site-container">
         <h1>Paper portfolios</h1>
         <p className="research-lead">
-          Each account starts with $100,000 on paper and follows its own published rules against the same market closes. Nothing is sent to a broker. An account stays listed after its idea fails, so the record shows the misses as well as the hits.
+          Each simulated account starts with $100,000. We use the same closing prices across portfolios and keep tracking strategies that failed their initial tests.
         </p>
         <p className="hub-status" role="status">
           <span><b>{ACCOUNT_REGISTRY.accounts.length}</b> accounts</span>

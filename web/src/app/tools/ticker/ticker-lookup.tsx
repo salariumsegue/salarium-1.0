@@ -104,11 +104,11 @@ function Snapshot({ latest, row }: { latest: LatestData; row: LatestData["rows"]
         <div><dt>Close</dt><dd>{row.c == null ? "n/a" : `$${row.c.toFixed(2)}`}<small>{date(latest.date)}</small></dd></div>
       </dl>
       <p className="hp-note" style={{ marginTop: "0.75rem" }}>
-        The score is the model&apos;s estimate of the next 20 trading days&apos; return. Only the order matters: Core buys from the top of the list. The scores are small and noisy, and a high rank is not a prediction that the stock will rise.
+        Core ranks stocks by estimated returns over the next 20 trading days. Even a highly ranked stock can lose value.
       </p>
 
       <h3 style={{ marginTop: "2rem" }}>The signals behind the rank</h3>
-      <p className="vt-muted" style={{ marginTop: "0.4rem" }}>All eleven inputs are built from prices and volume only. Weight is how much the frozen model leans on each input overall.</p>
+      <p className="vt-muted" style={{ marginTop: "0.4rem" }}>The eleven signals use price and volume data. Each weight reflects the signal’s importance across the model.</p>
       <div className="vt-table-wrap">
         <table className="vt-table">
           <thead>
@@ -157,9 +157,9 @@ function History({ detail }: { detail: TickerData }) {
 
   return (
     <section aria-labelledby="history-title" style={{ marginTop: "2.5rem" }}>
-      <h3 id="history-title">Past forecasts for {detail.ticker} and what happened</h3>
+      <h3 id="history-title">{detail.ticker} forecast history</h3>
       <p className="vt-muted" style={{ marginTop: "0.4rem" }}>
-        One dot per week. Height is the model&apos;s rank (top of the chart is rank 1). Green means the stock beat the universe median over the next 20 trading days; red means it lagged; grey is still pending.
+        Each point shows a weekly rank. Rank 1 sits at the top. Green and red indicate returns above and below the median over the next 20 trading days. Gray points are pending.
       </p>
       <RankChart history={detail.history} />
       <div className="vt-legend">
@@ -189,7 +189,7 @@ function History({ detail }: { detail: TickerData }) {
         </table>
       </div>
       <p className="hp-note" style={{ marginTop: "0.75rem" }}>
-        If the model works, the top rows should beat the median more often than the bottom rows. Weekly forecasts overlap (each looks 4 weeks ahead), so {settled.length} settled forecasts hold far fewer independent observations.
+        The {settled.length} completed forecasts overlap because the model issues a new forecast each week for the next 20 trading days. Treat these results as descriptive.
       </p>
 
       {lastFrozen.length > 0 && (

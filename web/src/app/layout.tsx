@@ -21,7 +21,7 @@ import { loadReleaseSnapshot } from "@/lib/site-data";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Salarium | Systematic Equity Research",
+    default: "Salarium | Open Quantitative Research",
     template: "%s | Salarium",
   },
   description:
@@ -51,14 +51,14 @@ export const metadata: Metadata = {
     type: "website",
     url: SITE_URL,
     siteName: "Salarium",
-    title: "Salarium | Systematic Equity Research",
+    title: "Salarium | Open Quantitative Research",
     description:
       "Review research candidates, paper portfolios, model rules, and historical results.",
     images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Salarium | Systematic Equity Research",
+    title: "Salarium | Open Quantitative Research",
     description:
       "Review research candidates, paper portfolios, model rules, and historical results.",
     images: ["/opengraph-image"],

@@ -45,6 +45,9 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -67,10 +70,12 @@ jobs:
           NEXT_TELEMETRY_DISABLED: "1"
         run: npm run check
       - name: Check mobile and desktop layouts and use both tools
-        if: "!cancelled() && github.event_name == 'pull_request'"
+        if: github.event_name == 'pull_request'
         working-directory: web
         run: |
           set -eu
+          # Keep browser checks limited to PRs changing the site.
+          if git diff --quiet HEAD^1 HEAD -- .; then exit 0; fi
           npm install --ignore-scripts --no-audit --no-fund --prefix "$RUNNER_TEMP/qa" playwright-core@1.56.1
           npm start -- --hostname 127.0.0.1 --port 3439 > "$RUNNER_TEMP/qa/server.log" 2>&1 &
           server=$!
@@ -97,10 +102,6 @@ jobs:
               }
               for(const w of [1360,390,320,768,1024]) {
                 await check("/",w);
-                if(w===1360||w===390) {
-                  const data=(await p.screenshot({type:"jpeg",quality:78})).toString("base64");
-                  for(let i=0;i<data.length;i+=3000)console.log("VIEW",w,data.slice(i,i+3000));
-                }
               }
               for(const url of ["/tools","/lab/data","/lab/discovery","/research","/lab","/tools/strategy","/tools/ticker","/"])await check(url,390);
               const query=p.getByRole("combobox").first();

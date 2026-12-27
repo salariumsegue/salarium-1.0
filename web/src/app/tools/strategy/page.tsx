@@ -20,10 +20,7 @@ export default function StrategyPage() {
         <p className="research-lead">
           Set your holdings, trading frequency and exposure. Compare results since 2021 with Core’s selection rules and SPY on the same dates.
         </p>
-        <div className="vt-warning" role="note">
-          <strong>Historical simulation</strong>
-          Trying many settings on the same history increases the chance of a good result by luck. These simulations have no effect on paper accounts.
-        </div>
+        <p className="hp-note">Historical simulation only. Your settings do not change any paper account.</p>
         <StrategyBuilder publishedCagr={published.annualized_net_return} publishedDrawdown={published.maximum_drawdown} />
         <p className="hp-note"><Link href="/tools/ticker">Inspect a stock’s individual ranking →</Link></p>
         <details className="vt-panel">

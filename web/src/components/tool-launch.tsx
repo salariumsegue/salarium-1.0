@@ -12,7 +12,7 @@ export function ToolLaunch({ full = false }: { full?: boolean }) {
       </div>
       <div className="tool-options">
         <div>
-          <h2><Link href="/tools/ticker">Test a ticker</Link></h2>
+          <h2><Link className="tool-title" href="/tools/ticker">Test a ticker</Link></h2>
           <p>See a stock’s rank, the signals behind it and how earlier forecasts performed.</p>
           <SymbolSearch />
         </div>
