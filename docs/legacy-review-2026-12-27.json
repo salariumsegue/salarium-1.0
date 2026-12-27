@@ -1,0 +1,55 @@
+{
+  "admitted": false,
+  "secondary": "d59b040daae1316efda6210d5115e0588507e630765dd85154ebdc2f25feed2f",
+  "evidence": {
+    "GPS": {
+      "rows": 2516,
+      "first": "2010-01-04",
+      "last": "2019-12-31",
+      "provider": "GAP",
+      "issuer": 39911,
+      "filing": "https://www.sec.gov/Archives/edgar/data/39911/000003991125000029/gap-20250201.htm",
+      "sha256": "104ef04a94410df48b5c5e312bcfadc879e9bff02dc36c174e8788cfe0591dcf",
+      "overlap_changes": 1258,
+      "agreement": 0.9904610492845787,
+      "matched": true
+    },
+    "FII": {
+      "rows": 754,
+      "first": "2010-01-04",
+      "last": "2012-12-31",
+      "provider": "FHI",
+      "issuer": 1056288,
+      "filing": "https://www.sec.gov/Archives/edgar/data/1056288/000105628822000010/fhi-20211231.htm",
+      "sha256": "65a6cea6b5d5ff3d3ff4794f8625f84aceef787403360207b4d2da058b8e6730",
+      "overlap_changes": 0,
+      "agreement": null,
+      "matched": false
+    },
+    "FBHS": {
+      "rows": 886,
+      "first": "2016-06-24",
+      "last": "2019-12-31",
+      "provider": "FBIN",
+      "issuer": 1519751,
+      "filing": "https://www.sec.gov/Archives/edgar/data/1519751/000119312522306146/d420098d8k.htm",
+      "sha256": "ddc8b5cf092d87ddc043a6fab4cab3e47fada0495591462a008b1c03e828e44d",
+      "overlap_changes": 408,
+      "agreement": 1,
+      "matched": true
+    },
+    "LB": {
+      "rows": 2516,
+      "first": "2010-01-04",
+      "last": "2019-12-31",
+      "provider": "BBWI",
+      "issuer": 701985,
+      "filing": "https://www.sec.gov/Archives/edgar/data/701985/000114036121023926/nt10022999x10_ex99-1.htm",
+      "sha256": "40ab1a7bfe6f7d5d20c065cf1e2ce82b646363698da0c78bf96ca270a77a999b",
+      "overlap_changes": 1258,
+      "agreement": 0.9952305246422893,
+      "matched": true
+    }
+  },
+  "run": 52149236792
+}
