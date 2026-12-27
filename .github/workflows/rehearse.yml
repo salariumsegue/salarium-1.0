@@ -14,6 +14,8 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: actions/setup-python@v5
         with:
           python-version: "3.14"
@@ -31,6 +33,23 @@ jobs:
             git archive FETCH_HEAD alt | tar -x -C /tmp
             cp -R /tmp/alt/. data/phase2/alt/
           fi
+      - name: Review dated support, without returns
+        run: |
+          python -m scripts.audit_price_gaps --out "$RUNNER_TEMP/price-gaps.json"
+          python -m scripts.audit_placebo --through 7
+          python -m scripts.audit_rd_support
+      - name: Sample filing metadata only on explicit runs or agent changes
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || ! git diff --quiet HEAD^1 HEAD -- lab/discovery/event_agent.py; then
+            python -m lab.discovery.event_agent --issuers data/phase2/inputs/cik_map.csv --limit 24 --out "$RUNNER_TEMP/events.json"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: research-review
+          path: |
+            ${{ runner.temp }}/price-gaps.json
+            ${{ runner.temp }}/events.json
+          retention-days: 14
       - run: |
           python -m lab.discovery.rehearse
           test -z "$(git status --porcelain -- discovery_ledger discovery_accounts web/public/data)"

@@ -55,6 +55,9 @@ jobs:
       - name: Reject incomplete chart or failed dry run
         if: steps.close.outcome == 'failure' && (steps.close.outputs.chart_ready != 'true' || github.ref != 'refs/heads/main' || github.event_name == 'pull_request')
         run: exit 1
+      - name: Reconcile forward evidence on a dry run
+        if: github.event_name == 'pull_request'
+        run: python -m scripts.check_forward_record
       - name: Stage only derived research records
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: |
@@ -122,6 +125,8 @@ jobs:
           git commit -m "Publish dated research observations"
           git pull --rebase origin main
           git push origin HEAD:main
+      - name: Check forecast chain and mature outcomes after publication
+        run: python3 -m scripts.check_forward_record
       - name: Report research failure after publishing verified outputs
         if: needs.calculate.outputs.outcome == 'failure'
         run: exit 1
