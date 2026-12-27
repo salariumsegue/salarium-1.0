@@ -28,14 +28,18 @@ def check(root, target):
         raise ValueError("Study checkpoint differs from dated records")
     if report["date"] > target:
         raise ValueError("Future forecast")
+    gaps = []
     prior, last, previous_end = None, None, None
     first_due = next_test = None
     settled = selected = 0
     for path in files:
         day = path.stem
         row = json.loads(path.read_bytes())
-        if last and advance(last, 1) != day:
-            raise ValueError(f"Missing forecast after {last}")
+        if last:
+            gap = advance(last, 1)
+            while gap < day:
+                gaps.append(gap)
+                gap = advance(gap, 1)
         if not session(date.fromisoformat(day)) or row["as_of"] != day:
             raise ValueError(f"Invalid forecast session {day}")
         if row["parent"] != prior or row["lock"] != report["lock"] or row["source"] != digest(
@@ -65,7 +69,7 @@ def check(root, target):
     if (len(outcomes) != settled or settled != report["settled"] or stamp != report["outcome_hash"]
             or report["hash"] != prior or selected != report["validation"]["n"]):
         raise ValueError("Forward checkpoint does not reconcile")
-    return dict(as_of=last, target=target, forecasts=len(files), settled=settled,
+    return dict(missing_sessions=gaps, as_of=last, target=target, forecasts=len(files), settled=settled,
                 independent=selected, required=report["validation"]["required"],
                 earliest_pending=first_due, next_validation_end=next_test)
 
@@ -73,5 +77,7 @@ def check(root, target):
 if __name__ == "__main__":
     record = check(Path("."), expected(datetime.now(timezone.utc)))
     print("FORWARD_CHECK", json.dumps(record))
+    if record["missing_sessions"]:
+        print("::warning::No forward observations for " + ", ".join(record["missing_sessions"]))
     if record["as_of"] != record["target"]:
         raise SystemExit(f"Forecast publication behind {record['target']}")

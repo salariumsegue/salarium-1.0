@@ -43,6 +43,14 @@ def test_independent_clock_and_forecast_chain(tmp_path):
           dict(date=stamp, forecasts=1, settled=0, hash=digest(pred), lock="v2",
                outcome_hash=sha256(b"").hexdigest(), validation=dict(n=0, required=36)))
     assert check(tmp_path, stamp)["next_validation_end"] == "2027-01-27"
+    second = "2026-12-29"
+    s2 = write(f"research_ledger/signals/{second}.json", {})
+    p2 = write(f"study_ledger/v2/forecasts/{second}.json",
+               dict(as_of=second, parent=digest(pred), lock="v2", source=digest(s2), test=False))
+    write("web/public/data/study.json",
+          dict(date=second, forecasts=2, settled=0, hash=digest(p2), lock="v2",
+               outcome_hash=sha256(b"").hexdigest(), validation=dict(n=0, required=36)))
+    assert check(tmp_path, second)["missing_sessions"] == ["2026-12-28"]
     source.write_text("changed")
     with pytest.raises(ValueError, match="chain broken"):
-        check(tmp_path, stamp)
+        check(tmp_path, second)
