@@ -187,13 +187,25 @@ def data_ready(ideas, window, history):
     return ready, deferred
 
 
+def check_request(request, ledger, generation, ids):
+    if (request["generation"] != generation or request["prior_trials"] != len(ledger.registry)
+            or ledger.openings or any(h["id"] not in ledger.results for h in ledger.registry)):
+        raise ValueError("Discovery request does not match the completed registry")
+    if not ids or sorted(ids) != sorted(request["ids"]) or len(ids) != len(set(ids)):
+        raise ValueError("Supported proposals differ from the requested rehearsal")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--inputs", type=Path, default=Path("data/phase2/inputs"))
     ap.add_argument("--alt", type=Path, default=Path("data/phase2/alt"))
     ap.add_argument("--generations", type=int, default=1)
     ap.add_argument("--ledger", type=Path, default=LEDGER)
+    ap.add_argument("--discovery-request", type=Path, help="One pinned round, no holdout or account actions")
     a = ap.parse_args(argv)
+    request = json.loads(a.discovery_request.read_text()) if a.discovery_request else None
+    if request is not None and a.generations != 1:
+        ap.error("A request must run exactly one generation")
     protocol = json.loads(PROTOCOL.read_text())
     inp = load_discovery_inputs(a.inputs, MEMBERSHIP, a.alt)
     recovered = disclosures.augment(inp)
@@ -213,6 +225,8 @@ def main(argv=None):
     start_gen = 1 + max((h["generation"] for h in ledger.registry), default=-1)
     selection = panels["pit"].loc[(panels["pit"].date >= pd.Timestamp(protocol["discovery"][0])) & (panels["pit"].exit_date <= pd.Timestamp(protocol["discovery"][1]))]
     pending = [h for h in ledger.registry if h["id"] not in ledger.results]
+    if request is not None and pending:
+        raise ValueError("Finish pending registrations before a requested round")
     if pending:   # registered by an interrupted run: evaluate before proposing anything new
         evaluate(pending, ledger, panels, protocol, protocol_run, history, a.inputs)
     rounds = []
@@ -224,41 +238,51 @@ def main(argv=None):
         else:
             new = generator.propose(ledger.registry, ledger.results, g, protocol["budget_per_generation"],
                                     available_metrics(selection))
+        if request is not None and not new:
+            raise ValueError("No proposals for the requested round")
         if not new:
             print(f"generation {g}: nothing new to test")
             break
         new, deferred = data_ready(new, selection, history)
         print(f"generation {g}: support-only deferrals (not registered): {deferred}")
+        if request is not None:
+            check_request(request, ledger, g, [h["id"] for h in new])
         if not new:
             break
         ledger.register(new)
-        evaluate(new, ledger, panels, protocol, protocol_run, history, a.inputs)
+        evaluate(new, ledger, panels, protocol, protocol_run, history, a.inputs, sealed=request is not None)
     learning = dict(memory=build_memory(ledger.registry, ledger.results), rounds=rounds,
                     disclosures=recovered, support=disclosures.support(selection))
     summary = summarize(ledger, protocol)
     summary["inputs"] = inputs_status(a.inputs, inp)
-    # Approved rule: a full pass (every attack plus the holdout) becomes a new paper account.
-    from lab.discovery import accounts
-    added = accounts.promote(summary["hypotheses"])
-    accounts.list_on_site(added)
-    for cfg in added:
-        print(f"::notice::New experimental paper account for {cfg['name']} ({cfg['hypothesis']})")
-    registry = json.loads((accounts.ROOT / "registry.json").read_text()) if (accounts.ROOT / "registry.json").exists() else {}
-    if registry:
-        pit = panels["pit"]
-        latest = pit.date.max()
-        scores = {}
-        for hid, cfg in registry.items():
-            s = score(pit, cfg["spec"], history if cfg["spec"]["kind"] == "timing" else None)
-            rows = pit.date == latest
-            scores[hid] = pd.Series(s[rows].to_numpy(), index=pit.ticker[rows].to_numpy())
-        print("queued rebalances:", accounts.plan(accounts.ROOT, scores, latest))
-    accounts.publish()
-    summary["new_accounts"] = [c["hypothesis"] for c in added]
+    if request is not None:
+        summary["new_accounts"] = []
+    else:
+        # Approved rule: a full pass (every attack plus the holdout) becomes a new paper account.
+        from lab.discovery import accounts
+        added = accounts.promote(summary["hypotheses"])
+        accounts.list_on_site(added)
+        for cfg in added:
+            print(f"::notice::New experimental paper account for {cfg['name']} ({cfg['hypothesis']})")
+        registry = json.loads((accounts.ROOT / "registry.json").read_text()) if (accounts.ROOT / "registry.json").exists() else {}
+        if registry:
+            pit = panels["pit"]
+            latest = pit.date.max()
+            scores = {}
+            for hid, cfg in registry.items():
+                s = score(pit, cfg["spec"], history if cfg["spec"]["kind"] == "timing" else None)
+                rows = pit.date == latest
+                scores[hid] = pd.Series(s[rows].to_numpy(), index=pit.ticker[rows].to_numpy())
+            print("queued rebalances:", accounts.plan(accounts.ROOT, scores, latest))
+        accounts.publish()
+        summary["new_accounts"] = [c["hypothesis"] for c in added]
     PUBLIC.parent.mkdir(parents=True, exist_ok=True)
     PUBLIC.with_name("discovery_learning.json").write_text(
         json.dumps(learning, sort_keys=True, allow_nan=False, separators=(",", ":")) + "\n")
     PUBLIC.write_text(json.dumps(summary, indent=1, default=float) + "\n")
+    if request is not None:
+        print(f"Discovery only: {summary['trials']} trials, {summary['holdout_openings']} openings")
+        return
     UNIVERSE.write_text(json.dumps(universe_audit(inp, panels["pit"], panels["survivor"]), indent=1) + "\n")
     est = estimates_log(a.alt)
     ESTIMATES.write_text(json.dumps(est, indent=1) + "\n")
@@ -330,14 +354,14 @@ def inputs_status(folder: Path, inp) -> dict:
                 cash_flow_tickers=len(cash_flow))
 
 
-def evaluate(items, ledger, panels, protocol, protocol_run, history, inputs):
+def evaluate(items, ledger, panels, protocol, protocol_run, history, inputs, *, sealed=False):
     for h in items:
         spec = h["spec"]
         res = adversary.attack(spec, panels, protocol_run, len(ledger.registry),
                                ic_history=history if spec["kind"] == "timing" else None)
         revision = "adaptive-v1" if h["generation"] >= 7 else "settled-exits-reviewed-aliases-v2"
         ledger.save_result(h["id"], dict(res, screen_revision=revision, evaluated=now(), inputs=_inputs_digest(inputs)))
-        if res["survived"] and h["id"] not in {o["id"] for o in ledger.openings}:
+        if not sealed and res["survived"] and h["id"] not in {o["id"] for o in ledger.openings}:
             ledger.log_opening(h["id"], adversary.holdout(spec, panels, protocol, history))
         print(f"g{h['generation']} {h['id']} {h['name'][:48]:48s} t={res['t']} failed={','.join(res['failed']) or '-'}")
 

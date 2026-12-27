@@ -3,6 +3,9 @@ name: Weekly discovery generation
 # Runs one research generation on the newest Phase 2 inputs and publishes the
 # ledger and dashboard data. No step can trade, change Core or promote a strategy.
 on:
+  push:
+    branches: [main]
+    paths: ['research_requests/discovery.json']
   workflow_dispatch:
   # Starts when the weekly alternative-data fetch finishes on main, so the
   # chain is: inputs (Saturday 12:00 UTC) -> new data families -> this run.
@@ -20,11 +23,17 @@ concurrency:
 
 jobs:
   generate:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success')
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Require the rehearsed ledger before a requested round
+        if: github.event_name == 'push'
+        run: |
+          test "$(git hash-object discovery_ledger/registry.jsonl)" = "$(python -c 'import json; print(json.load(open("research_requests/discovery.json"))["registry_blob"])')"
       - uses: actions/setup-python@v5
         with:
           python-version: "3.14"
@@ -43,7 +52,14 @@ jobs:
             cp -R /tmp/alt/. data/phase2/alt/
           fi
       - name: Run one generation
-        run: python -m lab.discovery.run --generations 1
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            python -m lab.discovery.run --discovery-request research_requests/discovery.json
+            git diff --exit-code -- discovery_accounts study_ledger research_ledger
+            test ! -s discovery_ledger/holdout_openings.jsonl
+          else
+            python -m lab.discovery.run --generations 1
+          fi
       - name: Publish ledger and dashboard data
         run: |
           set -eu
