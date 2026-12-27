@@ -410,14 +410,17 @@ def write_latest(out: Path, *, ledger, panel, latest_date, names, bundle, manife
     count = int(len(today))
     for item in today.sort_values("rank").itertuples(index=False):
         values = cross.loc[item.ticker] if item.ticker in cross.index else None
+        close = finite(values["close"], 4) if values is not None else None
+        if close is None or close <= 0:
+            raise RuntimeError(f"Missing close for ranked ticker {item.ticker} on {latest_date.date()}")
         rows.append(
             {
                 "t": item.ticker,
                 "n": names.get(item.ticker, item.ticker),
                 "r": int(item.rank),
                 "s": finite(item.score, 6),
-                "c": finite(values["close"], 4) if values is not None else None,
-                "f": [finite(values[f], 5) if values is not None else None for f in features],
+                "c": close,
+                "f": [finite(values[f], 5) for f in features],
             }
         )
     importances = getattr(bundle["model"], "feature_importances_", None)

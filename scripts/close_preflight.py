@@ -1,4 +1,4 @@
-"""Cheap checks for scheduled retries. Pushes and manual corrections always run."""
+"""Check dated outputs before automatic refreshes. Manual corrections always run."""
 import hashlib
 import json
 import os
@@ -38,6 +38,8 @@ def visitor_current(root, target):
         return False
     if not latest["count"] or len(latest["rows"]) != latest["count"]:
         return False
+    if any((row.get("c") or 0) <= 0 for row in latest["rows"]):
+        return False
     model = read(public / "forward_paper_snapshot.json")["provenance"]["model_sha256"]
     if latest["model"]["sha256"] != model:
         return False
@@ -53,7 +55,7 @@ def visitor_current(root, target):
 
 def due(kind, target, event, root=Path(".")):
     check = {"visitor": visitor_current, "research": research_current}[kind]
-    if event != "schedule":
+    if event != "schedule" and not (kind == "visitor" and event == "push"):
         return True
     try:
         return not check(root, target)
