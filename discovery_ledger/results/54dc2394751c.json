@@ -1,0 +1,132 @@
+{
+ "attacks": [
+  {
+   "detail": "Share of point-in-time members with a usable value",
+   "name": "coverage",
+   "passed": true,
+   "threshold": ">= 0.50",
+   "value": 0.6984
+  },
+  {
+   "detail": "Newey-West t of mean monthly rank IC (+0.0035) over 94 months",
+   "name": "signal",
+   "passed": false,
+   "threshold": ">= 2.0",
+   "value": 0.4215
+  },
+  {
+   "detail": "Bonferroni across all 62 hypotheses tried so far, floor 3.0",
+   "name": "multiple_testing",
+   "passed": false,
+   "threshold": ">= 3.35",
+   "value": 0.4215
+  },
+  {
+   "detail": "Share of 200 month-shuffled placebos at least as strong",
+   "name": "placebo",
+   "passed": false,
+   "threshold": "<= 0.05",
+   "value": 0.6418
+  },
+  {
+   "detail": "Weakest t with one year removed; largest single-year share 111%",
+   "name": "leave_one_year_out",
+   "passed": false,
+   "threshold": ">= 1.5 and no year > 50% of IC",
+   "value": -0.053
+  },
+  {
+   "detail": "After removing size, 12-1 momentum, 1-month reversal, volatility and beta; kept -10%",
+   "name": "factor_controls",
+   "passed": false,
+   "threshold": "t >= 2.0 and >= 50% of IC kept",
+   "value": -0.0514
+  },
+  {
+   "detail": "IC with filings delayed 90 more days, as a share of the original",
+   "name": "filing_delay",
+   "passed": true,
+   "threshold": ">= 0.33",
+   "value": 1.0425
+  },
+  {
+   "detail": "Top-minus-bottom quintile, 25 bps per unit turnover; mean -0.0081 a month",
+   "name": "costs_25bps",
+   "passed": false,
+   "threshold": "t >= 1.0",
+   "value": -6.0923
+  },
+  {
+   "detail": "Top-minus-bottom quintile, 50 bps per unit turnover; mean -0.0155 a month",
+   "name": "costs_50bps",
+   "passed": false,
+   "threshold": "t >= 1.0",
+   "value": -11.6863
+  },
+  {
+   "detail": "IC on today's members minus IC on point-in-time members (-0.0036 vs +0.0035)",
+   "name": "survivorship",
+   "passed": true,
+   "threshold": "<= 0.01",
+   "value": -0.0071
+  },
+  {
+   "detail": "IC without removed members whose filings were matched by current ticker",
+   "name": "ticker_mapping",
+   "passed": true,
+   "threshold": "same sign",
+   "value": 0.0064
+  }
+ ],
+ "by_state": {
+  "high_volatility": {
+   "mean_ic": 0.029568,
+   "months": 42,
+   "t": 2.566
+  },
+  "low_volatility": {
+   "mean_ic": -0.017571,
+   "months": 52,
+   "t": -1.54
+  }
+ },
+ "controlled_by_state": {
+  "high_volatility": {
+   "mean_ic": 0.018374,
+   "months": 42,
+   "t": 1.859
+  },
+  "low_volatility": {
+   "mean_ic": -0.015489,
+   "months": 52,
+   "t": -1.719
+  }
+ },
+ "coverage": 0.698,
+ "evaluated": "2026-12-27T18:00:10+00:00",
+ "failed": [
+  "signal",
+  "multiple_testing",
+  "placebo",
+  "leave_one_year_out",
+  "factor_controls",
+  "costs_25bps",
+  "costs_50bps"
+ ],
+ "ic_by_year": {
+  "2012": -0.03466,
+  "2013": -0.01923,
+  "2014": 0.03041,
+  "2015": -0.00732,
+  "2016": 0.01476,
+  "2017": 0.01548,
+  "2018": 0.02366,
+  "2019": 0.00508
+ },
+ "ic_mean": 0.00349,
+ "inputs": "aef9b30ae4522478",
+ "months": 94,
+ "screen_revision": "adaptive-v1",
+ "survived": false,
+ "t": 0.421
+}

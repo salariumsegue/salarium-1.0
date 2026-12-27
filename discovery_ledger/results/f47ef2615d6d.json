@@ -1,0 +1,132 @@
+{
+ "attacks": [
+  {
+   "detail": "Share of point-in-time members with a usable value",
+   "name": "coverage",
+   "passed": true,
+   "threshold": ">= 0.50",
+   "value": 0.6269
+  },
+  {
+   "detail": "Newey-West t of mean monthly rank IC (+0.0091) over 94 months",
+   "name": "signal",
+   "passed": false,
+   "threshold": ">= 2.0",
+   "value": 0.9032
+  },
+  {
+   "detail": "Bonferroni across all 62 hypotheses tried so far, floor 3.0",
+   "name": "multiple_testing",
+   "passed": false,
+   "threshold": ">= 3.35",
+   "value": 0.9032
+  },
+  {
+   "detail": "Share of 200 month-shuffled placebos at least as strong",
+   "name": "placebo",
+   "passed": false,
+   "threshold": "<= 0.05",
+   "value": 0.8507
+  },
+  {
+   "detail": "Weakest t with one year removed; largest single-year share 86%",
+   "name": "leave_one_year_out",
+   "passed": false,
+   "threshold": ">= 1.5 and no year > 50% of IC",
+   "value": 0.1342
+  },
+  {
+   "detail": "After removing size, 12-1 momentum, 1-month reversal, volatility and beta; kept 89%",
+   "name": "factor_controls",
+   "passed": false,
+   "threshold": "t >= 2.0 and >= 50% of IC kept",
+   "value": 0.8719
+  },
+  {
+   "detail": "IC with filings delayed 90 more days, as a share of the original",
+   "name": "filing_delay",
+   "passed": true,
+   "threshold": ">= 0.33",
+   "value": 0.4271
+  },
+  {
+   "detail": "Top-minus-bottom quintile, 25 bps per unit turnover; mean -0.0005 a month",
+   "name": "costs_25bps",
+   "passed": false,
+   "threshold": "t >= 1.0",
+   "value": -0.2569
+  },
+  {
+   "detail": "Top-minus-bottom quintile, 50 bps per unit turnover; mean -0.0011 a month",
+   "name": "costs_50bps",
+   "passed": false,
+   "threshold": "t >= 1.0",
+   "value": -0.6078
+  },
+  {
+   "detail": "IC on today's members minus IC on point-in-time members (+0.0103 vs +0.0091)",
+   "name": "survivorship",
+   "passed": true,
+   "threshold": "<= 0.01",
+   "value": 0.0012
+  },
+  {
+   "detail": "IC without removed members whose filings were matched by current ticker",
+   "name": "ticker_mapping",
+   "passed": true,
+   "threshold": "same sign",
+   "value": 0.0066
+  }
+ ],
+ "by_state": {
+  "high_volatility": {
+   "mean_ic": 0.019783,
+   "months": 42,
+   "t": 1.415
+  },
+  "low_volatility": {
+   "mean_ic": 0.000437,
+   "months": 52,
+   "t": 0.029
+  }
+ },
+ "controlled_by_state": {
+  "high_volatility": {
+   "mean_ic": 0.015206,
+   "months": 42,
+   "t": 1.191
+  },
+  "low_volatility": {
+   "mean_ic": 0.002349,
+   "months": 52,
+   "t": 0.155
+  }
+ },
+ "coverage": 0.627,
+ "evaluated": "2026-12-27T18:00:50+00:00",
+ "failed": [
+  "signal",
+  "multiple_testing",
+  "placebo",
+  "leave_one_year_out",
+  "factor_controls",
+  "costs_25bps",
+  "costs_50bps"
+ ],
+ "ic_by_year": {
+  "2012": -0.014,
+  "2013": 0.00458,
+  "2014": 0.0139,
+  "2015": -0.01928,
+  "2016": -0.00153,
+  "2017": 0.06143,
+  "2018": 0.00329,
+  "2019": 0.02729
+ },
+ "ic_mean": 0.00908,
+ "inputs": "aef9b30ae4522478",
+ "months": 94,
+ "screen_revision": "adaptive-v1",
+ "survived": false,
+ "t": 0.903
+}
