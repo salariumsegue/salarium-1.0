@@ -153,6 +153,15 @@ try {
       throw new Error(`${route} rendered without the Salarium product shell`);
     if (!body.includes('id="main-content"'))
       throw new Error(`${route} rendered without the main-content landmark`);
+    const header = body.match(/<header\b[^>]*>([\s\S]*?)<\/header>/)?.[1] ?? "";
+    if (!header.includes('href="/tools"')) throw new Error(`${route} lacks the direct tools link`);
+    if (route === "/" || route === "/tools") {
+      // The loading boundary may stream a separate main before the actual page.
+      const main = [...body.matchAll(/<main\b[^>]*>([\s\S]*?)<\/main>/g)].map(m => m[1]).join("");
+      for (const mark of ['href="/tools/ticker"', 'href="/tools/strategy"', 'role="combobox"']) {
+        if (!main.includes(mark)) throw new Error(`${route} lacks ${mark}`);
+      }
+    }
     for (const link of internalLinks(body)) discovered.add(link);
   }
 

@@ -11,7 +11,7 @@ export default function SiteFooter({ sections, commit, generatedAt }: { sections
           <div key={section.key}>
             <h2><Link href={section.href}>{section.label}</Link></h2>
             <ul>
-              {section.items.filter((item) => item.href !== section.href).map((item) => <li key={item.href + item.label}><Link href={item.href}>{item.label}</Link></li>)}
+              {(section.key === "research" ? FOOTER_LINKS.filter(item => item.href.startsWith("/research/")) : section.items.filter((item) => item.href !== section.href)).map((item) => <li key={item.href + item.label}><Link href={item.href}>{item.label}</Link></li>)}
             </ul>
           </div>
         ))}
@@ -35,7 +35,7 @@ export default function SiteFooter({ sections, commit, generatedAt }: { sections
         <div>
           <h2>More</h2>
           <ul>
-            {FOOTER_LINKS.filter((item) => item.href !== "/disclosures").map((item) => <li key={item.href}><Link href={item.href}>{item.label}</Link></li>)}
+            {FOOTER_LINKS.filter((item) => item.href !== "/disclosures" && !item.href.startsWith("/research/")).map((item) => <li key={item.href}><Link href={item.href}>{item.label}</Link></li>)}
             <li><Link href="/disclosures">Disclosures and limitations</Link></li>
           </ul>
         </div>

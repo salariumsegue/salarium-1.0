@@ -64,13 +64,13 @@ export default function StrategyBuilder({ publishedCagr, publishedDrawdown }: { 
               <button key={option.sessions} type="button" aria-pressed={every === option.sessions} onClick={() => setEvery(option.sessions)}>{option.label}</button>
             ))}
           </div>
-          <p>Trading more often costs more and chases noise.</p>
+          <p>More frequent trades can increase turnover and costs.</p>
         </div>
         <div className="vt-control">
           <label className="vt-label" htmlFor="exposure">Exposure</label>
           <output htmlFor="exposure">{Math.round(exposure * 100)}% invested</output>
           <input id="exposure" type="range" min={0.25} max={1.5} step={0.05} value={exposure} onChange={(e) => setExposure(Number(e.target.value))} />
-          <p>Above 100% is leverage; below is cash.</p>
+          <p>Exposure above 100% uses leverage. Uninvested capital stays in cash.</p>
         </div>
       </div>
       <div className="vt-chips">
@@ -94,8 +94,8 @@ export default function StrategyBuilder({ publishedCagr, publishedDrawdown }: { 
                   <th scope="col" className="n">Per year</th>
                   <th scope="col" className="n">Volatility</th>
                   <th scope="col" className="n">Sharpe</th>
-                  <th scope="col" className="n">Worst fall</th>
-                  <th scope="col" className="n">Since model froze</th>
+                  <th scope="col" className="n">Max drawdown</th>
+                  <th scope="col" className="n">Since training ended</th>
                 </tr>
               </thead>
               <tbody>
@@ -114,8 +114,8 @@ export default function StrategyBuilder({ publishedCagr, publishedDrawdown }: { 
             </table>
           </div>
           <p className="hp-note" style={{ marginTop: "0.75rem" }}>
-            Average turnover per rebalance: {pct(result.turnover, 0)} of the account. &ldquo;Since model froze&rdquo; is total return from {formatDate(panel.frozen_training_end)}, the only stretch the model never saw in training.
-            {result.holdingsNow.length > 0 && <> Starting fresh today it would buy: {result.holdingsNow.slice(0, 12).join(", ")}{result.holdingsNow.length > 12 ? ` and ${result.holdingsNow.length - 12} more` : ""}.</>}
+            Average portfolio turnover was {pct(result.turnover, 0)} per rebalance. The final column shows cumulative returns since the end of training on {formatDate(panel.frozen_training_end)}.
+            {result.holdingsNow.length > 0 && <> The latest selection includes {result.holdingsNow.slice(0, 12).join(", ")}{result.holdingsNow.length > 12 ? ` and ${result.holdingsNow.length - 12} more` : ""}.</>}
           </p>
           <div className="vt-warning" role="status" aria-live="polite">
             <strong>{triedCount} setting{triedCount === 1 ? "" : "s"} tried</strong>
@@ -137,14 +137,7 @@ function verdict(mine: Stats, control: Stats, tries: number) {
       : ahead > 0
         ? `Your settings beat the control's Sharpe ratio by ${ahead.toFixed(2)} on this history.`
         : `Your settings trail the control's Sharpe ratio by ${Math.abs(ahead).toFixed(2)} on this history.`;
-  // Rough guide: the best of N tries on noise is inflated by about sqrt(2 ln N) standard errors.
-  const years = Math.max(1, mine.years);
-  const inflation = tries > 1 ? Math.sqrt(2 * Math.log(tries)) / Math.sqrt(years) : 0;
-  const tail =
-    tries > 1
-      ? ` After ${tries} tries, luck alone would lift the best Sharpe you have seen by roughly ${inflation.toFixed(2)}. A lead smaller than that is not evidence of anything.`
-      : " Each new setting you try makes the best result you see less trustworthy.";
-  return base + tail;
+  return tries > 1 ? base + " Reusing the same history to select settings can overstate expected performance." : base;
 }
 
 function StatsRow({ label, stats, frozen, highlight = false }: { label: string; stats: Stats; frozen: Stats | null; highlight?: boolean }) {

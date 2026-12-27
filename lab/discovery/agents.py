@@ -15,7 +15,7 @@ import pandas as pd
 from lab.discovery.adaptive import support, FIRST_TEST
 from lab.discovery.adversary import signal_coverage
 from lab.discovery.memory import build_memory
-from lab.discovery.signals import METRICS, metric_score, spec_id
+from lab.discovery.signals import METRICS, MIN_NAMES, metric_score, score, spec_id
 
 
 # Two sets per desk. Never mine alternate signs, training windows or cutoffs.
@@ -25,7 +25,13 @@ PRODUCTIVITY = ("turnover_change", "asset_light_growth", "roa_change", "asset_tu
 FLOW = ("volume_pressure", "liquidity_recovery", "lottery_avoidance", "stress_resilience")
 INNOVATION = ("research_intensity_strict", "industry_rd_productivity", "industry_rd_value")
 PAYOUT = ("reported_payout_yield", "repurchase_intensity")
+INSIDERS = ("insider_net", "insider_breadth", "insider_buying")
+LANGUAGE = ("filing_similarity", "filing_length_change")
 ROLES = (
+    ("Insider conviction", INSIDERS, QUALITY, "joint",
+     "Insider demand may be more informative when operating results support management's conviction."),
+    ("Annual reporting", LANGUAGE, PRODUCTIVITY, "joint",
+     "Productivity gains may persist when annual disclosures show less disruption."),
     ("Innovation", INNOVATION, PAYOUT + FUNDS, "joint",
      "Research investment is more credible when the business can finance it internally."),
     ("Capital discipline", PAYOUT, QUALITY, "joint",
@@ -81,6 +87,48 @@ def counterexample(memory, available):
     return max(candidates, default=None)
 
 
+def history_ranks(panel, registry):
+    """Reconstruct comparable static ranks on today's discovery inputs, without labels."""
+    ranks, skipped = {}, []
+    for h in registry:
+        spec = h["spec"]
+        if spec["kind"] in {"ml", "timing"}:
+            # Replaying fitted or timed predictions would require outcome history.
+            continue
+        try:
+            signal = score(panel, spec)
+        except (KeyError, AttributeError):
+            # Inputs for some legacy signals are optional. Never invent their scores.
+            skipped.append(h["id"])
+            continue
+        if signal.notna().any():
+            ranks[h["id"]] = signal.groupby(panel.date).rank(pct=True)
+        else:
+            skipped.append(h["id"])
+    return ranks, skipped
+
+
+def historical_match(signal, past_ranks, dates):
+    """Compare co-observed monthly percentile ranks, with adequate breadth and history."""
+    ranked = signal.groupby(dates).rank(pct=True)
+    matches = []
+    for hid, other in past_ranks.items():
+        common = ranked.notna() & other.notna()
+        if common.sum() < 24 * MIN_NAMES:
+            continue
+        valid = common & common.groupby(dates).transform("sum").ge(MIN_NAMES)
+        months = int(dates[valid].nunique())
+        if months < 24:
+            continue
+        corr = ranked[valid].corr(other[valid])
+        if np.isfinite(corr) and abs(corr) >= .92:
+            matches.append((abs(corr), hid, round(float(corr), 5), months))
+    if matches:
+        _, hid, correlation, months = max(matches)
+        return dict(previous=hid, correlation=correlation, months=months)
+    return None
+
+
 def generate(registry, results, generation, budget, panel):
     if generation < 7 or budget < 1:
         raise ValueError("Expected generation >= 7 and a positive budget")
@@ -103,6 +151,11 @@ def generate(registry, results, generation, budget, panel):
             rank[m] = s
     past = {h["id"] for h in registry}
     blocked = Counter()
+    matches = []
+    # The same input set with another learner or feature ordering does not earn
+    # another trial. No training labels or fitted model outputs are used.
+    prior_learning = {tuple(sorted(m for m, _ in h["spec"]["parts"])): h["id"]
+                      for h in registry if h["spec"]["kind"] == "ml"}
     proposals = {}
     historical_pairs = Counter(tuple(sorted(m for m, _ in h["spec"].get("parts", ())))
                                for h in registry)
@@ -133,6 +186,10 @@ def generate(registry, results, generation, budget, panel):
             blocked["joint_coverage"] += 1
             return
         pair = tuple(sorted(keys))
+        if model and pair in prior_learning:
+            blocked["prior_learner_inputs"] += 1
+            matches.append(dict(candidate=hid, previous=prior_learning[pair], method="same_model_inputs"))
+            return
         strength = sum(priority(memory, m) for m in keys) / len(keys)
         utility = strength + .5 * breadth - .5 * historical_pairs[pair]
         proposals[hid] = (utility, role, keys, spec, why)
@@ -154,6 +211,8 @@ def generate(registry, results, generation, budget, panel):
     # First round gives different desks an opportunity. Later slots penalize
     # reused features. No more than one learner per model or two per desk.
     chosen, used, seats, representatives = [], Counter(), Counter(), []
+    prior_ranks, unavailable = history_ranks(p, registry) if proposals else ({}, [])
+    selected_models = set()
     while proposals and len(chosen) < budget:
         def order(hid):
             value, role, keys, _, _ = proposals[hid]
@@ -163,6 +222,14 @@ def generate(registry, results, generation, budget, panel):
         model = spec.get("model")
         if seats[role] >= (1 if model or role == 'Counterexample' else 2) or any(used[k] >= 3 for k in keys):
             blocked["diversity_limit"] += 1
+            continue
+        # The budget is a ceiling. Require positive marginal evidence for a
+        # second idea from the same desk and never reuse a learner's input set.
+        if seats[role] and utility - .25 * sum(used[k] for k in keys) <= 0:
+            blocked["marginal_quality"] += 1
+            continue
+        if model and keys in selected_models:
+            blocked["duplicate_learner_inputs"] += 1
             continue
         signal = support(p, spec)
         if signal_coverage(signal, p) < .5:
@@ -174,7 +241,14 @@ def generate(registry, results, generation, budget, panel):
             ):
                 blocked["redundancy"] += 1
                 continue
+            match = historical_match(signal, prior_ranks, p.date)
+            if match:
+                blocked["historical_redundancy"] += 1
+                matches.append(dict(candidate=hid, method="rank_correlation", **match))
+                continue
             representatives.append(signal)
+        else:
+            selected_models.add(keys)
         title = {"reinforce": "Confirmation", "joint": "Joint strength", "rotation": "Volatility rotation",
                  "residual": "Unexplained variation", "boost": "Gradient boosting", "forest": "Random forest"}[model or spec.get("operator")]
         names = [name_of(k) for k in keys]
@@ -195,6 +269,7 @@ def generate(registry, results, generation, budget, panel):
         used.update(keys)
     return chosen, dict(generation=generation, memory_sha256=snapshot, completed=memory["completed"],
                         support={k:round(v, 5) for k,v in support_by_key.items()},
+                        budget=budget, selected=len(chosen), matches=matches, unavailable=unavailable,
                         rejected=dict(blocked), allocated=dict(seats),
                         # One item per *selected* thesis, including a support-only estimate for ML.
                         candidates=[{k:h[k] for k in ("id","name","role","support")} for h in chosen])

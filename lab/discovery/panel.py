@@ -52,6 +52,7 @@ class Inputs:
     cik: pd.DataFrame          # ticker, cik, method, removed flag
     insider: pd.DataFrame | None = None   # Form 4 open-market trades
     text: pd.DataFrame | None = None      # 10-K language change
+    insider_quarters: frozenset | None = None  # proof of archive completeness for discovery
 
 
 def _tag_priority():
@@ -287,7 +288,7 @@ def build_panel(inp: Inputs, start: str, end: str | None = None, lag_days: int =
     panel = pd.concat(parts, axis=1)
     if inp.insider is not None:
         from lab.discovery.altdata import insider_features
-        panel = pd.concat([panel, insider_features(inp.insider, keys, lag_days)], axis=1)
+        panel = pd.concat([panel, insider_features(inp.insider, keys, lag_days, inp.insider_quarters)], axis=1)
     if inp.text is not None:
         from lab.discovery.altdata import text_features
         panel = pd.concat([panel, text_features(inp.text, keys, lag_days)], axis=1)
@@ -385,5 +386,8 @@ def restore_discovery_history(inp: Inputs) -> dict:
 def load_discovery_inputs(folder: Path, membership: Path, alt: Path | None = None) -> Inputs:
     inp = load_inputs(folder, membership, alt)
     audit = restore_discovery_history(inp)
+    if inp.insider is not None:
+        from lab.discovery.altdata import filing_quarters
+        inp.insider_quarters = filing_quarters(alt)
     print("Development issuer aliases", audit.get("details", {}))
     return inp

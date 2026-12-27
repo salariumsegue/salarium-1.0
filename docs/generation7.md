@@ -12,6 +12,14 @@ The counterexample agent activates only for a previous single-input signal with 
 
 The allocation rule rewards prior factor and cost passes, penalizes repeated factor, fee, placebo and stability failures, and favors breadth. The first round favors different agents. Additional slots penalize feature reuse, with two trials per desk at most, one per learner, and at most three uses of any input. Reject very similar non-model scores within the batch at absolute correlation 0.92. No alternate orientations, hidden return screens or sign reversals. Poor coverage causes deferral, never imputation. An agent may get no slot.
 
+## Trial efficiency
+
+Ten trials is a ceiling. A desk may earn a second seat only if its priority after the feature-reuse penalty remains positive. A desk can leave its slots vacant. Insider conviction pairs open-market demand with operating quality. Annual reporting pairs disclosure continuity with operating productivity. All historical gates, thresholds and directional priors stay in force.
+
+Before registration, reconstruct prior static scores on the same discovery rows using only dated inputs. Reject a proposed static signal when the absolute correlation of monthly percentile ranks pooled over common observations reaches 0.92. Each eligible month needs at least 50 common stocks and each comparison needs at least 24 such months. Log the closest rejected predecessor and any unavailable historical scores. Previously fitted and timing-based scores require outcome histories and are excluded from the rank comparison. Reusing the same set of learner inputs is blocked even under a different model name. No model fits in this step.
+
+The learning export counts each predictive input source once per completed trial. Counts overlap across sources and exclude prices used only as outcomes or validation controls. A source's historical pass counts describe the whole trials that used it, without assigning the result to any one input. Missing insider archive quarters in the 180-day filing window defer that observation. A trade with an unknown amount or owner does not count as a reported zero for the affected aggregate.
+
 ## Financial statements
 
 Join annual reports and contiguous fiscal periods, using the first eligible disclosure and the latest publication date of any component plus the filing delay. Derived fourth quarters require a common fiscal start. Match both payout legs to the same period. Also measure reported repurchases alone relative to assets. This separate hypothesis makes no assumption about undeclared dividends. Keep missing inputs missing, including when another related SEC concept is reported. New agents cannot use the legacy zero-filled payout or free-cash-flow definitions. Reconstructed period counts may overlap in time. New stock-months and the full membership denominator measure incremental support.

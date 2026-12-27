@@ -12,6 +12,8 @@ const pathOf = (href: string) => href.split("#", 1)[0];
 
 export default function SiteHeader({ version, sections }: { version: string; sections: NavSection[]; status?: string }) {
   const pathname = usePathname();
+  const tools = sections.find((s) => s.key === "tools");
+  const menus = sections.filter((s) => s.key !== "tools");
   const [open, setOpen] = useState(false);
   const [menu, setMenu] = useState<string | null>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -79,7 +81,10 @@ export default function SiteHeader({ version, sections }: { version: string; sec
         </Link>
 
         <nav ref={navRef} className="site-nav" aria-label="Primary navigation">
-          {sections.map((section) => {
+          {menus.map((section) => {
+            if (section.items.length === 1 && section.items[0].href === section.href) {
+              return <Link className="nav-plain" key={section.key} href={section.href} aria-current={isCurrent(section.href)} onClick={close}>{section.label}</Link>;
+            }
             const expanded = menu === section.key;
             return (
               <div
@@ -127,6 +132,11 @@ export default function SiteHeader({ version, sections }: { version: string; sec
 
         <div className="site-header-tools">
           <span className="release-tag">Model {version}</span>
+          {tools && (
+            <Link href={tools.href} className="try-nav" onClick={close} aria-current={isCurrent(tools.href)}>
+              {tools.label}<span aria-hidden="true">↗</span>
+            </Link>
+          )}
           <button
             ref={toggleRef}
             type="button"
@@ -144,7 +154,7 @@ export default function SiteHeader({ version, sections }: { version: string; sec
       {open && (
         <div id="mobile-navigation" ref={panelRef} className="mobile-nav-panel">
           <nav className="site-container" aria-label="All pages">
-            {sections.map((section) => (
+            {(tools ? [tools, ...menus] : menus).map((section) => (
               <div key={section.key}>
                 <h2>{section.label}</h2>
                 <ul>

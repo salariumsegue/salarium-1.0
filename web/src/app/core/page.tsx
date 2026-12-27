@@ -30,7 +30,7 @@ export default function CorePage() {
     <main id="main-content" className="site-main research-page">
       <section className="site-container">
         <div className="research-credit">{release.release.name} <span aria-hidden="true">/</span> release {release.release.version.toUpperCase()}</div>
-        <h1>Core: the first experiment and the control</h1>
+        <h1>Core model</h1>
         <p className="research-lead">
           Core ranks the {a.universe} universe of US stocks on how they are likely to perform against each other over the next {a.model_horizon_days} trading days, then holds the top {a.top_n}. It was the lab&apos;s first experiment. Frozen in August 2026, it now runs as the control: every idea from the <Link href="/lab">research lab</Link> is measured against it, and none can change it.
         </p>
@@ -42,7 +42,7 @@ export default function CorePage() {
 
         <div className="hp-two rs-section">
           <div>
-            <h2>Return with its risk</h2>
+            <h2>Risk and return</h2>
             <table className="cmp-table">
               <caption>Simulated, after modeled costs. The stock universe still favors survivors.</caption>
               <thead><tr><th scope="col">Measure</th><th scope="col">Core</th><th scope="col">SPY</th></tr></thead>
@@ -54,14 +54,14 @@ export default function CorePage() {
             </table>
           </div>
           <div>
-            <h2>What the record shows</h2>
-            <p>Core earned {pct(v.salarium.annualReturn)} a year against {pct(v.spy.annualReturn)} for SPY, but its worst drop was {(v.salarium.maxDrawdown / v.spy.maxDrawdown).toFixed(1)} times as deep, and its Sharpe ratio was {v.salarium.sharpe >= v.spy.sharpe ? "higher" : "lower"}. Separate tests found little evidence that the score itself added return, either in how stocks were sized or in how they were ranked once momentum and volatility were accounted for.</p>
-            <p style={{ marginTop: "1rem" }}>That is why the verdict on the site is &ldquo;not proven&rdquo;, and why the paper accounts and the research lab exist.</p>
+            <h2>Comparison with SPY</h2>
+            <p>In the backtest, Core returned {pct(v.salarium.annualReturn)} a year against {pct(v.spy.annualReturn)} for SPY, and its maximum drawdown was {(v.salarium.maxDrawdown / v.spy.maxDrawdown).toFixed(1)} times as deep, and its Sharpe ratio was {v.salarium.sharpe >= v.spy.sharpe ? "higher" : "lower"}. Separate tests found little evidence that the score itself added return, either in how stocks were sized or in how they were ranked once momentum and volatility were accounted for.</p>
+            <p style={{ marginTop: "1rem" }}>The paper accounts track whether the historical results persist as new prices arrive.</p>
           </div>
         </div>
 
         <section className="rs-section" aria-labelledby="core-pages">
-          <h2 id="core-pages">Check the record</h2>
+          <h2 id="core-pages">Portfolio records</h2>
           <ul className="hp-links">
             <li><Link href="/core/results">Did it work?</Link><span>Return, volatility, Sharpe and drawdown against SPY, year by year, and the reasons the result is not yet proven.</span></li>
             <li><Link href="/core/rebalances">Past rebalances</Link><span>What the model ranked, held and changed on each recorded date, without later information.</span></li>

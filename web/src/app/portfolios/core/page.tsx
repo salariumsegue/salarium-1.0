@@ -29,7 +29,7 @@ export default function DashboardPage() {
           <h2 id="ai-account">AI Compute Build-out</h2>
           <p>
             A separate $100,000 paper account tests a rules-based version of the AI-infrastructure thesis: ten infrastructure stocks ranked by 12–1 momentum, measured against SMH. It runs on its own file so it can never change the four accounts above.{" "}
-            <Link href="/research/ai-buildout">Read the backtest, the gates and the account&apos;s record</Link>.
+            <Link href="/research/ai-buildout">Review the backtest, acceptance criteria and paper results</Link>.
           </p>
         </section>
       </section>

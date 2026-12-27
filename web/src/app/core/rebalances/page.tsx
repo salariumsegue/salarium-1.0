@@ -17,8 +17,8 @@ export default function ReplayPage() {
   return (
     <main id="main-content" className="site-main research-page">
       <section className="site-container">
-        <p className="eyebrow">Past portfolio decisions</p>
-        <h1>What the model knew then.</h1>
+        <p className="eyebrow">Core model</p>
+        <h1>Rebalance history</h1>
         <p className="research-lead">
           {archive.entries.length} recorded rebalances. Review that day&apos;s
           rankings, holdings, and limits without using information that came later.

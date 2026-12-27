@@ -28,77 +28,98 @@ jobs:
   plan:
     runs-on: ubuntu-latest
     outputs:
-      text: ${{ steps.p.outputs.text }}
+      parts: ${{ steps.p.outputs.parts }}
     steps:
+      - name: Refuse to advance discovery on failed inputs
+        if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion != 'success'
+        run: exit 1
       - uses: actions/checkout@v4
       - id: p
+        name: Pin the issuer map and check all four text snapshots
+        env:
+          MANUAL: ${{ github.event_name == 'workflow_dispatch' }}
         run: |
-          # The 10-K pass runs by hand, in the first week of each month, or on a push
-          # when the stored text data is missing or older than 25 days.
-          fresh=false
-          if git fetch -q --depth=1 origin data/phase2-alt 2>/dev/null && git cat-file -e FETCH_HEAD:alt/filing_text_0.csv 2>/dev/null; then
-            age=$(( ($(date +%s) - $(git log -1 --format=%ct FETCH_HEAD)) / 86400 ))
-            [ "$age" -le 25 ] && fresh=true
-          fi
-          case "${{ github.event_name }}" in
-            workflow_dispatch) text=true ;;
-            workflow_run) { [ "$(date -u +%d)" -le 7 ] || [ "$fresh" = false ]; } && text=true || text=false ;;
-            *) [ "$fresh" = true ] && text=false || text=true ;;
-          esac
-          echo "text=$text" >> "$GITHUB_OUTPUT"
-
+          set -euo pipefail
+          git fetch --depth=1 origin data/phase2-inputs
+          git show FETCH_HEAD:inputs/cik_map.csv > /tmp/cik_map.csv
+          git fetch --depth=1 origin data/phase2-alt
+          mkdir -p /tmp/previous
+          git archive FETCH_HEAD alt | tar -x --strip-components=1 -C /tmp/previous
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import datetime, os, json, pathlib
+          now = datetime.datetime.now(datetime.timezone.utc)
+          folder = pathlib.Path("/tmp/previous")
+          parts = ["insider", "estimates"]
+          for i in range(4):
+              manifest = folder / f"manifest_text_{i}.json"
+              if (os.environ["MANUAL"] == "true" or not manifest.exists()
+                      or not (folder / f"filing_text_{i}.csv").exists()
+                      or now.day <= 7
+                      or (now - datetime.datetime.fromisoformat(json.loads(manifest.read_text())["finished"])).days > 25):
+                  parts.append(f"text{i}")
+          print("parts=" + json.dumps(parts))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: issuer-map
+          path: /tmp/cik_map.csv
+          retention-days: 1
   fetch:
     needs: plan
     strategy:
       fail-fast: false
       matrix:
-        part: [insider, estimates, text0, text1, text2, text3]
+        part: ${{ fromJSON(needs.plan.outputs.parts) }}
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
-        if: ${{ !startsWith(matrix.part, 'text') || needs.plan.outputs.text == 'true' }}
       - uses: actions/setup-python@v5
-        if: ${{ !startsWith(matrix.part, 'text') || needs.plan.outputs.text == 'true' }}
         with:
           python-version: "3.14"
           cache: pip
-      - name: Fetch
-        if: ${{ !startsWith(matrix.part, 'text') || needs.plan.outputs.text == 'true' }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: issuer-map
+          path: data/phase2/inputs
+      - name: Fetch changed records
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          PART: ${{ matrix.part }}
         run: |
-          set -o pipefail
+          set -euo pipefail
           python -m pip install -q -r requirements.txt
-          git fetch --depth=1 origin data/phase2-inputs
-          mkdir -p data/phase2/inputs
-          git show FETCH_HEAD:inputs/cik_map.csv > data/phase2/inputs/cik_map.csv
-          mkdir -p data/phase2/alt
-          part="${{ matrix.part }}"
-          case "$part" in
-            text*) python scripts/fetch_phase2_altdata.py text --shard "${part#text}" --shards 4 ;;
-            *) python scripts/fetch_phase2_altdata.py "${{ matrix.part }}" ;;
-          esac 2>&1 | tee "data/phase2/alt/log_${{ matrix.part }}.txt" || true
+          mkdir -p data/phase2/alt /tmp/previous
+          if [ "$PART" != estimates ]; then
+            git fetch --depth=1 origin data/phase2-alt
+            git archive FETCH_HEAD alt | tar -x --strip-components=1 -C /tmp/previous
+          fi
+          case "$PART" in
+            text*) python scripts/fetch_phase2_altdata.py text --previous /tmp/previous --shard "${PART#text}" --shards 4 ;;
+            *) python scripts/fetch_phase2_altdata.py "$PART" --previous /tmp/previous ;;
+          esac 2>&1 | tee "data/phase2/alt/log_${PART}.txt"
       - uses: actions/upload-artifact@v4
-        if: ${{ !startsWith(matrix.part, 'text') || needs.plan.outputs.text == 'true' }}
         with:
           name: alt-${{ matrix.part }}
           path: data/phase2/alt
-          if-no-files-found: warn
+          if-no-files-found: error
+          retention-days: 1
 
   store:
     needs: fetch
-    if: always()
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
+          pattern: alt-*
           path: /tmp/alt
           merge-multiple: true
       - name: Commit to the data branch
         run: |
           set -eu
+          test -s /tmp/alt/insider.csv.gz
+          test -s /tmp/alt/manifest_estimates.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if git ls-remote --exit-code origin refs/heads/data/phase2-alt >/dev/null; then
@@ -110,7 +131,7 @@ jobs:
           fi
           mkdir -p alt/estimates
           # Estimates accumulate; every other file is replaced by the newest fetch.
-          if [ -d /tmp/alt/estimates ]; then cp /tmp/alt/estimates/*.csv alt/estimates/ 2>/dev/null || true; fi
+          cp /tmp/alt/estimates/*.csv alt/estimates/
           for f in /tmp/alt/*; do [ -f "$f" ] && cp "$f" alt/; done
           git add -f alt
           git diff --cached --quiet || git commit -qm "Phase 2 alternative data $(date -u +%F) [skip ci]"

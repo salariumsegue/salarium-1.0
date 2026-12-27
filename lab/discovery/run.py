@@ -210,8 +210,6 @@ def main(argv=None):
     protocol_run = dict(protocol, reused_tickers=reused)
     ledger = Ledger(a.ledger)
     history = pool_history(panels["pit"], ledger.registry)
-    lag_history = pool_history(panels["lag"], ledger.registry)
-    surv_history = pool_history(panels["survivor"], ledger.registry)
     start_gen = 1 + max((h["generation"] for h in ledger.registry), default=-1)
     selection = panels["pit"].loc[(panels["pit"].date >= pd.Timestamp(protocol["discovery"][0])) & (panels["pit"].exit_date <= pd.Timestamp(protocol["discovery"][1]))]
     pending = [h for h in ledger.registry if h["id"] not in ledger.results]
@@ -319,6 +317,8 @@ def estimates_log(alt: Path) -> dict:
 def inputs_status(folder: Path, inp) -> dict:
     m = json.loads((folder / "manifest.json").read_text()) if (folder / "manifest.json").exists() else {}
     dl = m.get("sec_download", {})
+    cash_flow = set(inp.facts.loc[inp.facts.field == "cfo", "ticker"])
+    issuers = pd.to_numeric(inp.cik.loc[inp.cik.ticker.isin(cash_flow), "cik"], errors="coerce")
     return dict(fetched=m.get("generated"), sec_status=m.get("sec_status"), sec_http=dl.get("http"),
                 sec_bytes=dl.get("bytes"), sec_archive_modified=dl.get("last_modified"),
                 companies=m.get("sec_extract", {}).get("companies_found"),
@@ -326,7 +326,8 @@ def inputs_status(folder: Path, inp) -> dict:
                 tickers=m.get("tickers"), cik_mapped=m.get("cik_mapped"),
                 priced=m.get("prices", {}).get("tickers"), prices_last=m.get("prices", {}).get("last"),
                 latest_filing=str(inp.facts.filed.max().date()) if len(inp.facts) else None,
-                cash_flow_companies=int(inp.facts[inp.facts.field == "cfo"].ticker.nunique()))
+                cash_flow_companies=int(issuers[issuers > 0].nunique()),
+                cash_flow_tickers=len(cash_flow))
 
 
 def evaluate(items, ledger, panels, protocol, protocol_run, history, inputs):
@@ -339,12 +340,6 @@ def evaluate(items, ledger, panels, protocol, protocol_run, history, inputs):
         if res["survived"] and h["id"] not in {o["id"] for o in ledger.openings}:
             ledger.log_opening(h["id"], adversary.holdout(spec, panels, protocol, history))
         print(f"g{h['generation']} {h['id']} {h['name'][:48]:48s} t={res['t']} failed={','.join(res['failed']) or '-'}")
-
-
-def _histories(spec, pit_h, lag_h, surv_h):
-    # The adversary rescoring lag/survivor panels uses the same settled-IC weights from the
-    # point-in-time panel, so the attack isolates the panel change rather than the weights.
-    return pit_h if spec["kind"] == "timing" else None
 
 
 def _inputs_digest(folder: Path) -> str:

@@ -21,14 +21,6 @@
 .vt-input:focus { outline: none; border-color: var(--gain); }
 .vt-input.vt-plain { text-transform: none; letter-spacing: 0; font-family: var(--sans); }
 
-.vt-suggest { list-style: none; margin: 0; padding: 0; border: 1px solid var(--rule-strong); border-top: 0; max-height: 18rem; overflow-y: auto; }
-.vt-suggest li + li { border-top: 1px solid var(--rule); }
-.vt-suggest button {
-  display: flex; width: 100%; gap: 1rem; align-items: baseline; background: transparent; border: 0; color: var(--ink-2);
-  padding: 0.6rem 1rem; text-align: left; cursor: pointer; font: inherit;
-}
-.vt-suggest button:hover, .vt-suggest button:focus-visible { background: #0b1013; color: var(--ink); outline: none; }
-.vt-suggest b { font-family: var(--mono); color: var(--ink); min-width: 4.5rem; font-weight: 500; }
 
 .vt-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
 .vt-chip {
@@ -80,13 +72,6 @@
 .vt-submit:disabled { opacity: 0.4; cursor: not-allowed; }
 .vt-status { font-size: 0.95rem; }
 
-.vt-tools { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--rule-strong); }
-.vt-tools li { display: grid; gap: 0.4rem; padding: 1.4rem 0; border-bottom: 1px solid var(--rule); }
-@media (min-width: 760px) { .vt-tools li { grid-template-columns: 4rem 1fr auto; align-items: baseline; gap: 1.5rem; } }
-.vt-tools .vt-index { font-family: var(--mono); color: var(--gain); font-size: 0.8rem; letter-spacing: 0.1em; }
-.vt-tools h2 { margin: 0; font-size: 1.4rem; }
-.vt-tools h2 a { text-decoration: none; }
-.vt-tools p { margin: 0.35rem 0 0; color: var(--ink-2); }
 
 details.vt-panel > summary { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); cursor: pointer; }
 details.vt-panel > summary:hover { color: var(--gain); }

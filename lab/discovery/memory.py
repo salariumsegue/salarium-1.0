@@ -46,8 +46,43 @@ def _summary(rows):
     )
 
 
+# A trial may consume multiple input sources. Count each source once per
+# finished hypothesis, excluding benchmark prices, target returns and gates.
+PRICE_FEATURES = {"stress_resilience", "lottery_avoidance", "volume_pressure", "liquidity_recovery"}
+MARKET_SCALED = {"book_to_market", "sales_to_price", "earnings_yield", "fcf_yield",
+                 "fundamental_momentum_divergence", "shareholder_yield", "common_distribution",
+                 "industry_rd_value", "industry_gross_yield", "industry_cash_yield",
+                 "reported_payout_yield", "insider_net", "insider_buying"}
+
+
+def source_usage(trials, registry):
+    groups = {k: [] for k in ("financials", "prices", "insider", "filing_language", "estimate_revisions")}
+    specs = {h["id"]: h["spec"] for h in registry}
+    for hid, row in trials.items():
+        used = set()
+        spec = specs[hid]
+        if spec.get("kind") == "ml" or spec.get("operator") in ("rotation", "residual") or spec.get("neutralize"):
+            used.add("prices")
+        for metric in row["metrics"]:
+            if metric.startswith("insider_"):
+                used.add("insider")
+            elif metric.startswith("filing_"):
+                used.add("filing_language")
+            elif metric.startswith("estimate_"):
+                used.add("estimate_revisions")
+            elif metric not in PRICE_FEATURES:
+                used.add("financials")
+            if metric in MARKET_SCALED | PRICE_FEATURES:
+                used.add("prices")
+        for key in used:
+            groups[key].append(row)
+    return {key: dict(last_generation=max((r["generation"] for r in rows), default=None),
+                      **_summary(rows)) for key, rows in groups.items()}
+
+
 def build_memory(registry, results):
     """Count each completed ID once. Unknown results and pending trials never train agents."""
+    registry = list(registry)
     generations, metrics, agents = defaultdict(list), defaultdict(list), defaultdict(list)
     trials, seen = {}, set()
     for h in registry:
@@ -85,5 +120,4 @@ def build_memory(registry, results):
                 generations=[dict(generation=k, **_summary(v)) for k,v in sorted(generations.items())],
                 agents={k: _summary(v) for k,v in sorted(agents.items())},
                 metrics={k: _summary(v) for k,v in sorted(metrics.items())},
-                trials=trials)
-
+                sources=source_usage(trials, registry), trials=trials)

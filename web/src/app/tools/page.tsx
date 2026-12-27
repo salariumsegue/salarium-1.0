@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-
+import { ToolLaunch } from "@/components/tool-launch";
 import latest from "../../../public/data/visitor/latest.json";
 import { formatDate } from "@/lib/format";
 
 export const metadata: Metadata = {
   title: "Try it",
-  description: "Secondary sandboxes: look up any Liquid-500 stock's Core rank or build your own strategy against the frozen Core control.",
+  description: "Look up a stock’s Core rank, inspect its forecast record or compare a strategy with Core and SPY.",
   alternates: { canonical: "/tools" },
 };
 
@@ -15,34 +15,14 @@ export default function ToolsPage() {
     <main id="main-content" className="site-main research-page">
       <section className="site-container">
         <div className="research-credit">Salarium <span aria-hidden="true">/</span> Try it</div>
-        <h1>Put the model to work yourself</h1>
-        <p className="research-lead">
-          Two tools built on the data the lab publishes. Use them for intuition: what you find here is not evidence.
-        </p>
-        <p className="hub-status" role="status">
-          <span><b>{latest.count}</b> stocks scored</span>
-          <span>Last close <b>{formatDate(latest.date)}</b></span>
-          <span>Model frozen since <b>{formatDate(latest.model.training_end)}</b></span>
-        </p>
-        <ul className="vt-tools">
-          <li>
-            <span className="vt-index">01</span>
-            <div>
-              <h2><Link href="/tools/ticker">Test a ticker</Link></h2>
-              <p>Enter a symbol. See where the frozen Core model ranks it today, the signals behind that rank, and how its earlier forecasts for that stock turned out.</p>
-            </div>
-          </li>
-          <li>
-            <span className="vt-index">02</span>
-            <div>
-              <h2><Link href="/tools/strategy">Build a strategy</Link></h2>
-              <p>Set the number of holdings, how often to rebalance and how much to invest, then compare your backtest with Core&apos;s rules on the same data. Exploratory only: it invites overfitting.</p>
-            </div>
-          </li>
-        </ul>
-        <p className="hp-note" style={{ marginTop: "1.5rem" }}>
-          Research and education only. Nothing here is investment advice, and no tool places a trade.
-        </p>
+        <h1>Explore the Core model</h1>
+        <p className="research-lead">Start with one stock or test an entire portfolio. Both tools use the same stock rankings and leave the published research unchanged.</p>
+      </section>
+      <ToolLaunch full />
+      <section className="site-container rs-section">
+        <h2>How to read the results</h2>
+        <p>Core’s training data ends on {formatDate(latest.model.training_end)}. Historical simulations use today’s stock universe and can favor survivors. Changing settings repeatedly can make a strategy look stronger by chance.</p>
+        <p className="hp-note"><Link href="/lab/forecasts">Forward validation</Link> · <Link href="/methodology">Model methodology</Link> · <Link href="/disclosures">Limitations</Link></p>
       </section>
     </main>
   );

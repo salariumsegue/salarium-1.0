@@ -3,6 +3,9 @@ on:
   workflow_dispatch:
   pull_request:
     paths: ['lab/discovery/**', '.github/workflows/rehearse.yml']
+concurrency:
+  group: proposal-preview-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 permissions:
   contents: read
 jobs:
