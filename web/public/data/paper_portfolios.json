@@ -48,13 +48,17 @@
     {
       "date": "2026-12-28",
       "nav": 95008.30780917352
+    },
+    {
+      "date": "2026-12-29",
+      "nav": 94711.15793508125
     }
   ],
   "benchmark_units": 128.63644508488827,
   "config_sha256": "abaeaa3750f19d80c5c40b37f42da5065cd1b1869e7fb17c2282101bdac8471a",
-  "generated_at": "2026-12-29T04:49:56.300709+00:00",
+  "generated_at": "2026-12-30T03:40:27.132407+00:00",
   "launch_date": "2026-10-06",
-  "market_data_sha256": "4e26ed7394c22357f6ad0cb8e37d3cf58af43aa01d0178eef6eb0c6eea3c3dbb",
+  "market_data_sha256": "c14511c64e3663f14eea1af52fd31fd86fff15ea9911dff540803d246bdc2fe5",
   "message": "Four independent paper accounts. The earlier drawdown account remains a separate legacy record. USO uses ETF adjusted-close prices, not contract-level futures execution.",
   "paper_only": true,
   "policy_config": {
@@ -109,27 +113,27 @@
   "portfolios": [
     {
       "config_sha256": "abaeaa3750f19d80c5c40b37f42da5065cd1b1869e7fb17c2282101bdac8471a",
-      "days_underwater": 12,
+      "days_underwater": 13,
       "description": "Maximum-diversification equity weights with a 25% signal blend and a neutral 75% equity baseline.",
       "experimental": false,
       "high_water_mark": 100000,
       "key": "core",
       "last_prices": {
-        "AAOI": 31.850000381469727,
-        "APLD": 11.90999984741211,
-        "AXTI": 33.900001525878906,
-        "BIL": 91.33999633789062,
-        "COIN": 98.08000183105469,
-        "FORM": 74.06999969482422,
-        "IREN": 13.970000267028809,
-        "POET": 3.75,
-        "SMR": 3.049999952316284,
-        "TE": 0.5490000247955322,
-        "TER": 228.05999755859375
+        "AAOI": 30.81999969482422,
+        "APLD": 11.6899995803833,
+        "AXTI": 32.81999969482422,
+        "BIL": 91.3499984741211,
+        "COIN": 96.4000015258789,
+        "FORM": 71.80999755859375,
+        "IREN": 14.119999885559082,
+        "POET": 3.680000066757202,
+        "SMR": 3.0,
+        "TE": 0.6079999804496765,
+        "TER": 220.30999755859375
       },
       "last_rebalance_date": "2026-12-28",
       "launch_date": "2026-10-06",
-      "maximum_days_underwater": 12,
+      "maximum_days_underwater": 13,
       "maximum_drawdown": -0.23345217631261928,
       "name": "Core",
       "observations": [
@@ -2320,6 +2324,102 @@
               "ticker": "USAR"
             }
           ]
+        },
+        {
+          "attribution": {
+            "cash": 2.3284785748557213,
+            "cost": 0,
+            "equity": 20.78389417062317,
+            "oil": 0.0
+          },
+          "cost": 0,
+          "date": "2026-12-29",
+          "drawdown": -0.1492176756108402,
+          "holdings": [
+            {
+              "price": 30.81999969482422,
+              "shares": 175.24010384750585,
+              "ticker": "AAOI",
+              "value": 5400.899947101095,
+              "weight": 0.06348157210457804
+            },
+            {
+              "price": 11.6899995803833,
+              "shares": 109.41521086253776,
+              "ticker": "APLD",
+              "value": 1279.063769070617,
+              "weight": 0.015033972056118495
+            },
+            {
+              "price": 32.81999969482422,
+              "shares": 43.48018502430069,
+              "ticker": "AXTI",
+              "value": 1427.0196592284492,
+              "weight": 0.016773028991322936
+            },
+            {
+              "price": 91.3499984741211,
+              "shares": 232.7981264404951,
+              "ticker": "BIL",
+              "value": 21266.108495117478,
+              "weight": 0.24995945361683444
+            },
+            {
+              "price": 96.4000015258789,
+              "shares": 98.77446582883074,
+              "ticker": "COIN",
+              "value": 9521.858656617158,
+              "weight": 0.11191885848655368
+            },
+            {
+              "price": 71.80999755859375,
+              "shares": 130.60394713337905,
+              "ticker": "FORM",
+              "value": 9378.669124790656,
+              "weight": 0.11023582479248502
+            },
+            {
+              "price": 14.119999885559082,
+              "shares": 202.6793891322512,
+              "ticker": "IREN",
+              "value": 2861.832951352572,
+              "weight": 0.03363766346941088
+            },
+            {
+              "price": 3.680000066757202,
+              "shares": 433.9248915675278,
+              "ticker": "POET",
+              "value": 1596.843629936114,
+              "weight": 0.01876912089214603
+            },
+            {
+              "price": 3.0,
+              "shares": 3419.8646682277995,
+              "ticker": "SMR",
+              "value": 10259.594004683398,
+              "weight": 0.12059011700847838
+            },
+            {
+              "price": 0.6079999804496765,
+              "shares": 20915.192514261726,
+              "ticker": "TE",
+              "value": 12716.43663977235,
+              "weight": 0.14946756973239225
+            },
+            {
+              "price": 220.30999755859375,
+              "shares": 42.530550883212,
+              "ticker": "TER",
+              "value": 9369.905561246083,
+              "weight": 0.11013281884967978
+            }
+          ],
+          "nav": 85078.23243891598,
+          "rebalance": false,
+          "recorded_at": "2026-12-30T03:40:27.132407+00:00",
+          "return": -0.1492176756108402,
+          "source_sha256": "1aa6dbde48b16c88df7952ac60f9b469bd6a3336c2abd04036af60ffa139ff08",
+          "trades": []
         }
       ],
       "positions": {
@@ -2341,25 +2441,25 @@
     },
     {
       "config_sha256": "abaeaa3750f19d80c5c40b37f42da5065cd1b1869e7fb17c2282101bdac8471a",
-      "days_underwater": 12,
+      "days_underwater": 13,
       "description": "Minimum-variance equity weights at the same baseline exposure. No signal weighting blend.",
       "experimental": false,
       "high_water_mark": 100000,
       "key": "defensive",
       "last_prices": {
-        "APLD": 11.90999984741211,
-        "BIL": 91.33999633789062,
-        "COIN": 98.08000183105469,
-        "FORM": 74.06999969482422,
-        "IREN": 13.970000267028809,
-        "POET": 3.75,
-        "SMR": 3.049999952316284,
-        "TE": 0.5490000247955322,
-        "TER": 228.05999755859375
+        "APLD": 11.6899995803833,
+        "BIL": 91.3499984741211,
+        "COIN": 96.4000015258789,
+        "FORM": 71.80999755859375,
+        "IREN": 14.119999885559082,
+        "POET": 3.680000066757202,
+        "SMR": 3.0,
+        "TE": 0.6079999804496765,
+        "TER": 220.30999755859375
       },
       "last_rebalance_date": "2026-12-28",
       "launch_date": "2026-10-06",
-      "maximum_days_underwater": 12,
+      "maximum_days_underwater": 13,
       "maximum_drawdown": -0.21921951469339573,
       "name": "Defensive",
       "observations": [
@@ -4392,6 +4492,88 @@
               "ticker": "USAR"
             }
           ]
+        },
+        {
+          "attribution": {
+            "cash": 2.3840486197542705,
+            "cost": 0,
+            "equity": -10.799726494390143,
+            "oil": 0.0
+          },
+          "cost": 0,
+          "date": "2026-12-29",
+          "drawdown": -0.12923422160443598,
+          "holdings": [
+            {
+              "price": 11.6899995803833,
+              "shares": 4.3750085017587925e-14,
+              "ticker": "APLD",
+              "value": 5.114384754973366e-13,
+              "weight": 5.87343334093459e-18
+            },
+            {
+              "price": 91.3499984741211,
+              "shares": 238.35394407965808,
+              "ticker": "BIL",
+              "value": 21773.63242797751,
+              "weight": 0.25005154047391115
+            },
+            {
+              "price": 96.4000015258789,
+              "shares": 119.86616950827566,
+              "ticker": "COIN",
+              "value": 11555.098923499034,
+              "weight": 0.13270042542082863
+            },
+            {
+              "price": 71.80999755859375,
+              "shares": 158.72113100163403,
+              "ticker": "FORM",
+              "value": 11397.764029724578,
+              "weight": 0.13089356877030253
+            },
+            {
+              "price": 14.119999885559082,
+              "shares": 2.7968809747268924e-14,
+              "ticker": "IREN",
+              "value": 3.9491959043066094e-13,
+              "weight": 4.5353136311617915e-18
+            },
+            {
+              "price": 3.680000066757202,
+              "shares": 1741.699870348622,
+              "ticker": "POET",
+              "value": 6409.455639153939,
+              "weight": 0.07360711454420878
+            },
+            {
+              "price": 3.0,
+              "shares": 3854.581740542285,
+              "ticker": "SMR",
+              "value": 11563.745221626854,
+              "weight": 0.13279972075767285
+            },
+            {
+              "price": 0.6079999804496765,
+              "shares": 21414.34170104406,
+              "ticker": "TE",
+              "value": 13019.919335577482,
+              "weight": 0.14952263465805274
+            },
+            {
+              "price": 220.30999755859375,
+              "shares": 51.54991778789564,
+              "ticker": "TER",
+              "value": 11356.962261996996,
+              "weight": 0.13042499537502325
+            }
+          ],
+          "nav": 87076.5778395564,
+          "rebalance": false,
+          "recorded_at": "2026-12-30T03:40:27.132407+00:00",
+          "return": -0.12923422160443598,
+          "source_sha256": "1aa6dbde48b16c88df7952ac60f9b469bd6a3336c2abd04036af60ffa139ff08",
+          "trades": []
         }
       ],
       "positions": {
@@ -4411,27 +4593,27 @@
     },
     {
       "config_sha256": "abaeaa3750f19d80c5c40b37f42da5065cd1b1869e7fb17c2282101bdac8471a",
-      "days_underwater": 12,
+      "days_underwater": 13,
       "description": "Core equity weights with a 78% high-water-mark soft floor and a 3\u00d7 cushion controller.",
       "experimental": false,
       "high_water_mark": 100000,
       "key": "drawdown",
       "last_prices": {
-        "AAOI": 31.850000381469727,
-        "APLD": 11.90999984741211,
-        "AXTI": 33.900001525878906,
-        "BIL": 91.33999633789062,
-        "COIN": 98.08000183105469,
-        "FORM": 74.06999969482422,
-        "IREN": 13.970000267028809,
-        "POET": 3.75,
-        "SMR": 3.049999952316284,
-        "TE": 0.5490000247955322,
-        "TER": 228.05999755859375
+        "AAOI": 30.81999969482422,
+        "APLD": 11.6899995803833,
+        "AXTI": 32.81999969482422,
+        "BIL": 91.3499984741211,
+        "COIN": 96.4000015258789,
+        "FORM": 71.80999755859375,
+        "IREN": 14.119999885559082,
+        "POET": 3.680000066757202,
+        "SMR": 3.0,
+        "TE": 0.6079999804496765,
+        "TER": 220.30999755859375
       },
       "last_rebalance_date": "2026-12-28",
       "launch_date": "2026-10-06",
-      "maximum_days_underwater": 12,
+      "maximum_days_underwater": 13,
       "maximum_drawdown": -0.18126355003047934,
       "name": "Drawdown Control",
       "observations": [
@@ -6622,6 +6804,102 @@
               "ticker": "USAR"
             }
           ]
+        },
+        {
+          "attribution": {
+            "cash": 7.325863929495972,
+            "cost": 0,
+            "equity": 5.496665439645668,
+            "oil": 0.0
+          },
+          "cost": 0,
+          "date": "2026-12-29",
+          "drawdown": -0.1621629142296761,
+          "holdings": [
+            {
+              "price": 30.81999969482422,
+              "shares": 46.34531982076702,
+              "ticker": "AAOI",
+              "value": 1428.3627427325703,
+              "weight": 0.01704821578074818
+            },
+            {
+              "price": 11.6899995803833,
+              "shares": 28.93677205928652,
+              "ticker": "APLD",
+              "value": 338.2708532307066,
+              "weight": 0.004037429936867664
+            },
+            {
+              "price": 32.81999969482422,
+              "shares": 11.49909773262224,
+              "ticker": "AXTI",
+              "value": 377.40038407541573,
+              "weight": 0.004504460240363154
+            },
+            {
+              "price": 91.3499984741211,
+              "shares": 732.429929036534,
+              "ticker": "BIL",
+              "value": 66907.472899888,
+              "weight": 0.7985737804667832
+            },
+            {
+              "price": 96.4000015258789,
+              "shares": 26.122640357176092,
+              "ticker": "COIN",
+              "value": 2518.2225702917613,
+              "weight": 0.030056231850568632
+            },
+            {
+              "price": 71.80999755859375,
+              "shares": 34.54050509475974,
+              "ticker": "FORM",
+              "value": 2480.3535865272916,
+              "weight": 0.02960424679992299
+            },
+            {
+              "price": 14.119999885559082,
+              "shares": 53.60212020066984,
+              "ticker": "IREN",
+              "value": 756.8619310991822,
+              "weight": 0.009033521479934354
+            },
+            {
+              "price": 3.680000066757202,
+              "shares": 114.75905021939961,
+              "ticker": "POET",
+              "value": 422.3133124683837,
+              "weight": 0.005040518253976553
+            },
+            {
+              "price": 3.0,
+              "shares": 904.4432085630408,
+              "ticker": "SMR",
+              "value": 2713.3296256891226,
+              "weight": 0.03238493105368371
+            },
+            {
+              "price": 0.6079999804496765,
+              "shares": 5531.389590078516,
+              "ticker": "TE",
+              "value": 3363.084762627282,
+              "weight": 0.040140079971933876
+            },
+            {
+              "price": 220.30999755859375,
+              "shares": 11.24795032392307,
+              "ticker": "TER",
+              "value": 2478.035908402675,
+              "weight": 0.029576584165217752
+            }
+          ],
+          "nav": 83783.70857703239,
+          "rebalance": false,
+          "recorded_at": "2026-12-30T03:40:27.132407+00:00",
+          "return": -0.1621629142296761,
+          "source_sha256": "1aa6dbde48b16c88df7952ac60f9b469bd6a3336c2abd04036af60ffa139ff08",
+          "trades": []
         }
       ],
       "positions": {
@@ -6643,28 +6921,28 @@
     },
     {
       "config_sha256": "abaeaa3750f19d80c5c40b37f42da5065cd1b1869e7fb17c2282101bdac8471a",
-      "days_underwater": 12,
+      "days_underwater": 13,
       "description": "The tested strategic sleeve: 20% USO, 80% of Core equity exposure, and the residual in BIL. Experimental; not promoted.",
       "experimental": true,
       "high_water_mark": 100000,
       "key": "oil",
       "last_prices": {
-        "AAOI": 31.850000381469727,
-        "APLD": 11.90999984741211,
-        "AXTI": 33.900001525878906,
-        "BIL": 91.33999633789062,
-        "COIN": 98.08000183105469,
-        "FORM": 74.06999969482422,
-        "IREN": 13.970000267028809,
-        "POET": 3.75,
-        "SMR": 3.049999952316284,
-        "TE": 0.5490000247955322,
-        "TER": 228.05999755859375,
-        "USO": 135.5
+        "AAOI": 30.81999969482422,
+        "APLD": 11.6899995803833,
+        "AXTI": 32.81999969482422,
+        "BIL": 91.3499984741211,
+        "COIN": 96.4000015258789,
+        "FORM": 71.80999755859375,
+        "IREN": 14.119999885559082,
+        "POET": 3.680000066757202,
+        "SMR": 3.0,
+        "TE": 0.6079999804496765,
+        "TER": 220.30999755859375,
+        "USO": 133.1300048828125
       },
       "last_rebalance_date": "2026-12-28",
       "launch_date": "2026-10-06",
-      "maximum_days_underwater": 12,
+      "maximum_days_underwater": 13,
       "maximum_drawdown": -0.2116245643290019,
       "name": "Oil Diversifier",
       "observations": [
@@ -8951,6 +9229,109 @@
               "ticker": "USO"
             }
           ]
+        },
+        {
+          "attribution": {
+            "cash": 1.8995016247223009,
+            "cost": 0,
+            "equity": 16.95486536636946,
+            "oil": -303.4003307239657
+          },
+          "cost": 0,
+          "date": "2026-12-29",
+          "drawdown": -0.135528381324443,
+          "holdings": [
+            {
+              "price": 30.81999969482422,
+              "shares": 142.9555184957919,
+              "ticker": "AAOI",
+              "value": 4405.889036413744,
+              "weight": 0.0509662658811626
+            },
+            {
+              "price": 11.6899995803833,
+              "shares": 89.25758349122955,
+              "ticker": "APLD",
+              "value": 1043.421113558501,
+              "weight": 0.012070044765114554
+            },
+            {
+              "price": 32.81999969482422,
+              "shares": 35.46980547244373,
+              "ticker": "AXTI",
+              "value": 1164.1190047810776,
+              "weight": 0.013466248973732713
+            },
+            {
+              "price": 91.3499984741211,
+              "shares": 189.90959340625585,
+              "ticker": "BIL",
+              "value": 17348.24106788243,
+              "weight": 0.2006802848480022
+            },
+            {
+              "price": 96.4000015258789,
+              "shares": 80.57718904910564,
+              "ticker": "COIN",
+              "value": 7767.641147284817,
+              "weight": 0.08985420665614789
+            },
+            {
+              "price": 71.80999755859375,
+              "shares": 106.54270666431663,
+              "ticker": "FORM",
+              "value": 7650.8315054505465,
+              "weight": 0.08850298078232183
+            },
+            {
+              "price": 14.119999885559082,
+              "shares": 165.33964843472518,
+              "ticker": "IREN",
+              "value": 2334.595816976698,
+              "weight": 0.027006043536206486
+            },
+            {
+              "price": 3.680000066757202,
+              "shares": 353.98265865127826,
+              "ticker": "POET",
+              "value": 1302.6562074675958,
+              "weight": 0.015068814051563363
+            },
+            {
+              "price": 3.0,
+              "shares": 2789.821028965926,
+              "ticker": "SMR",
+              "value": 8369.463086897778,
+              "weight": 0.09681593826897981
+            },
+            {
+              "price": 0.6079999804496765,
+              "shares": 17061.974540470725,
+              "ticker": "TE",
+              "value": 10373.68018703908,
+              "weight": 0.12000024018061377
+            },
+            {
+              "price": 220.30999755859375,
+              "shares": 34.695122976599215,
+              "ticker": "TER",
+              "value": 7643.682458269683,
+              "weight": 0.08842028232205523
+            },
+            {
+              "price": 133.1300048828125,
+              "shares": 128.01728093179125,
+              "ticker": "USO",
+              "value": 17042.941235533748,
+              "weight": 0.1971486497340996
+            }
+          ],
+          "nav": 86447.1618675557,
+          "rebalance": false,
+          "recorded_at": "2026-12-30T03:40:27.132407+00:00",
+          "return": -0.135528381324443,
+          "source_sha256": "1aa6dbde48b16c88df7952ac60f9b469bd6a3336c2abd04036af60ffa139ff08",
+          "trades": []
         }
       ],
       "positions": {
@@ -8974,8 +9355,8 @@
   ],
   "provider": "yahoo_research_feed",
   "schema_version": "1.0",
-  "signal_date": "2026-12-28",
-  "source_sha256": "569b899d34651de7cfa80525433b2d42002c326487024fe111e20edd211904b4",
+  "signal_date": "2026-12-29",
+  "source_sha256": "1aa6dbde48b16c88df7952ac60f9b469bd6a3336c2abd04036af60ffa139ff08",
   "starting_capital": 100000,
   "status": "active_paper",
   "transaction_cost_bps": 10
