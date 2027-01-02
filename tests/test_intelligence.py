@@ -65,3 +65,26 @@ def test_interval_guards():
     assert interval(range(10)) is None
     low,high=interval([-.025,.025]*25)
     assert low < 0 < high
+
+
+def test_replay_preserves_archived_bytes_and_rejects_changed_trials(tmp_path):
+    from phase3.models import record_search
+
+    path = tmp_path / "generation.json"
+    fold = dict(mean_ic=.03, formula="x", trials=[["x", .01]], months=7)
+    base = dict(folds=[fold], attempts=1)
+    assert record_search(path, base) == base
+    old = path.read_bytes()
+    changed = dict(fold, mean_ic=.03 + 5e-17)
+    assert record_search(path, dict(base, folds=[changed])) == base
+    for edit in (dict(mean_ic=.03000000001), dict(formula="y"), dict(months=8),
+                 dict(trials=[["x", .01 + 1e-17]]), dict(mean_ic=None)):
+        with pytest.raises(ValueError):
+            record_search(path, dict(base, folds=[dict(changed, **edit)]))
+    with pytest.raises(ValueError):
+        record_search(path, dict(base, attempts=2))
+    assert path.read_bytes() == old
+    path = tmp_path / "sign.json"
+    record_search(path, dict(folds=[dict(mean_ic=1e-18)]))
+    with pytest.raises(ValueError):
+        record_search(path, dict(folds=[dict(mean_ic=-1e-18)]))
