@@ -4,13 +4,68 @@
       "outcome": null,
       "prediction": "9d9f420a8550748d4a9674f760392fa1ecac45442944185b571f390cae879e86",
       "source": "808118e4d4dabfac32eec53f3f403d3cab163e72ca76bda6ca88d3bfb42cf56b"
+    },
+    "2026-12-15": {
+      "outcome": null,
+      "prediction": "73569a9097baf6314bb4b1913723ff75f7443b2b4e1ee7406828e44a51ea306b",
+      "source": "c52abfe7e0fc9dd74dfdd9ff9656f8653030a8c6779b8b0f5ceca432b9ab249e"
+    },
+    "2026-12-16": {
+      "outcome": null,
+      "prediction": "7dc24e6a07618a2f967548621733b8272c448ad7fb8aa8d58f7bf759b33b0d3a",
+      "source": "c7baaf7e432cf5db0a7adf55647ffd2fef4c498256e474b112df219d4fbd7eac"
+    },
+    "2026-12-17": {
+      "outcome": null,
+      "prediction": "f997e514141fbafe7b4b48ad6ef1c11c9e22f91f1648026fd0fe524d822f1696",
+      "source": "0545f765044bda428384154e97c21b740a416d832290bbbb7ce874f4b023e48f"
+    },
+    "2026-12-18": {
+      "outcome": null,
+      "prediction": "1d29498a906d6d4d55c2d1956805bb92e418bf12d8defa3646dfe62657fe771e",
+      "source": "c861b28fb13191c4889bf628eea4aff1741fbf6d0f837a45cdc1d59d1f74fcf5"
+    },
+    "2026-12-21": {
+      "outcome": null,
+      "prediction": "b2342c5b651b39b2dac490efe04f46360adf0d21f8d69716b865ffce006cf0a1",
+      "source": "e7195c3ca5a5793f124e94e1a264a0296b17423b39c3875321185c5fab4b18bf"
+    },
+    "2026-12-23": {
+      "outcome": null,
+      "prediction": "4676c2a5b36f3c783b6ac3a5270e5051a7f0908230c9f2d3685ea67d2e87e255",
+      "source": "67f8726b09cf5e3b972a5fa8f8633cd8c121bea99d14944c01800d13d549726b"
+    },
+    "2026-12-24": {
+      "outcome": null,
+      "prediction": "94f4fdcb74de686f5a4e807e272533449b0ccd6d78b52a5add491e31be67d464",
+      "source": "63eb9d6208f6ac7fe13d4cf37cc83e782e0c9661271b6269eee7f50c582461aa"
+    },
+    "2026-12-28": {
+      "outcome": null,
+      "prediction": "00b414567574a605c23b2c3bcb7dec4e69d48904dfd229dbb412f03cfde43063",
+      "source": "7229da7c8c4afa30a7b86a42041103d4c8a4c0af3b74ead52412d31436fd20bc"
+    },
+    "2026-12-29": {
+      "outcome": null,
+      "prediction": "85f53ace3566f5d5b455d5b4cbed5c319a1369b71824a08c6db3c05933767ce7",
+      "source": "9eb2750e3704062ab5525e1b31265320f50890c0f205412b281b6e5e3de542ed"
+    },
+    "2026-12-30": {
+      "outcome": null,
+      "prediction": "4eb998e169be5602eefb5bca6595aba477ded96c2b2a24dcf981a20393cf7fab",
+      "source": "26a82c80daff3e477e36ed32770aea601e54d929c67f56ef98b64bddf68478a9"
+    },
+    "2026-12-31": {
+      "outcome": null,
+      "prediction": "4e4f9e65f4d773f7b56dfccb962268d0002790f68428431dee6e82266952e898",
+      "source": "661f4bba24e3e833df5e8eb3b81e4d1c88a91e3c7613204fbbf5b49c5877b374"
     }
   },
   "history": [],
   "independent": 0,
-  "pending": 1,
+  "pending": 12,
   "promotion": false,
   "required": 36,
-  "through": "2026-12-11",
+  "through": "2026-12-31",
   "trailing": {}
 }

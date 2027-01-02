@@ -40,7 +40,7 @@ def check(prior, current):
             raise ValueError("Prior evidence was changed or removed")
 
 
-def main():
+def build():
     from lab.study import lock, ROOT, SOURCE, PUBLIC
     if lock()!=LOCK:
         raise ValueError("Frozen protocol drift")
@@ -76,7 +76,43 @@ def main():
     report=dict(chain=chain,history=history,through=study["date"],pending=len(chain)-len(history),
                 trailing=recent.mean().to_dict(),independent=study["validation"]["n"],
                 required=study["validation"]["required"],promotion=False)
-    DEST.write_text(json.dumps(report,sort_keys=True,allow_nan=False,indent=2)+"\n")
+    return report
+
+
+def publish(folder, verified, dest):
+    """Accept the exact rebuilt report or supersede an older verified prefix."""
+    candidate = folder / "attribution.json"
+    if candidate.is_symlink() or not candidate.is_file():
+        raise ValueError("Missing attribution artifact")
+    incoming = json.loads(candidate.read_text())
+    if incoming != verified:
+        if incoming["through"] >= verified["through"]:
+            raise ValueError("Artifact differs from the verified study")
+        # Main advanced between computation and publication. Only accept a
+        # prior prefix and use the independent rebuild from this checkout.
+        prior = incoming["chain"]
+        if not prior or sorted(prior) != sorted(verified["chain"])[:len(prior)] or max(prior) != incoming["through"]:
+            raise ValueError("Stale artifact is not a prefix")
+        check(prior, verified["chain"])
+        print("Study advanced. Using the newly verified checkout.")
+    check(json.loads(dest.read_text())["chain"], verified["chain"])
+    payload = json.dumps(verified, sort_keys=True, allow_nan=False, indent=2) + "\n"
+    if dest.read_text() != payload:
+        temp = dest.with_suffix(".tmp")
+        temp.write_text(payload)
+        temp.replace(dest)
+
+
+def main():
+    from sys import argv
+    from scripts.check_forward_record import check as reconcile
+
+    report = build()
+    reconcile(Path("."), report["through"])
+    if len(argv) > 1:
+        publish(Path(argv[1]), report, DEST)
+    else:
+        DEST.write_text(json.dumps(report, sort_keys=True, allow_nan=False, indent=2) + "\n")
     print("VERIFIED",report["through"],len(chain),len(history))
 
 
