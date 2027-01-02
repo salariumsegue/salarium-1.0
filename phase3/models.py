@@ -162,6 +162,30 @@ def run(sample):
     return dict(folds=folds,models=results,monthly=metrics,first=min(m.date),last=max(m.date))
 
 
+def record_search(journal, search):
+    """Preserve the archived bytes. Only final reported mean ICs can round differently."""
+    entry = json.dumps(search, sort_keys=True, allow_nan=False) + "\n"
+    if not journal.exists():
+        with journal.open("x") as out:
+            out.write(entry)
+        return search
+    original = journal.read_text()
+    if original == entry:
+        return search
+    saved, replay = json.loads(original), json.loads(entry)
+    # Correlations lie in [-1, 1]. Permit at most one binary64 epsilon
+    # in absolute units, without crossing zero. Keep all selection data exact.
+    for old, new in zip(saved["folds"], replay["folds"], strict=True):
+        a, b = old.get("mean_ic"), new.get("mean_ic")
+        if (type(a) is float and type(b) is float and a * b > 0
+                and abs(a - b) <= np.finfo(float).eps):
+            new["mean_ic"] = a
+    if json.dumps(replay, sort_keys=True, allow_nan=False) + "\n" != original:
+        raise ValueError("Generation already exists with different results")
+    print("Replay matched within binary64 precision. Preserving original means.")
+    return saved
+
+
 if __name__=="__main__":
     folder=Path("data/phase2/inputs")
     if not FILE.exists():
@@ -188,10 +212,7 @@ if __name__=="__main__":
     directory.mkdir(exist_ok=True)
     generation+="-"+hashlib.sha256(Path("phase3/recovery.py").read_bytes()).hexdigest()[:10]
     journal=directory/(generation+".json")
-    entry=json.dumps(search,sort_keys=True,allow_nan=False)+"\n"
-    if journal.exists() and journal.read_text()!=entry:
-        raise ValueError("Generation already exists with different results")
-    journal.write_text(entry)
+    search = record_search(journal, search)
     lite={**search,"folds":[{k:v for k,v in row.items() if k!="trials"} for row in search["folds"]]}
     extra,_,wide=prepare(load_inputs(folder,membership),sensitivity=True)
     sensitivity=dict(coverage=wide,models=run(extra)["models"] if wide["proxy_rows"] else [])
