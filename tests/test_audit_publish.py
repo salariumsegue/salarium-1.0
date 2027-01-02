@@ -6,7 +6,7 @@ import pandas as pd
 import pytest
 
 from lab import study
-from phase3.track import build, publish
+from scripts.publish_attribution import build, publish
 from scripts.check_forward_record import advance, check
 
 
@@ -45,7 +45,7 @@ def test_flat_download_and_retry(tmp_path):
         publish(tmp_path, report, dest)
     workflow = Path(".github/workflows/attribution.yml").read_text()
     assert "path: ${{ runner.temp }}/audit" in workflow
-    assert 'python -m phase3.track "$RUNNER_TEMP/audit"' in workflow
+    assert 'python -m scripts.publish_attribution "$RUNNER_TEMP/audit"' in workflow
 
 
 def test_first_settlement_boundary(tmp_path):
