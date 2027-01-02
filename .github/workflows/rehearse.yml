@@ -41,7 +41,8 @@ jobs:
       - name: Sample filing metadata only on explicit runs or agent changes
         run: |
           if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || ! git diff --quiet HEAD^1 HEAD -- lab/discovery/event_agent.py; then
-            python -m lab.discovery.event_agent --issuers data/phase2/inputs/cik_map.csv --limit 24 --out "$RUNNER_TEMP/events.json"
+            python -m lab.discovery.event_agent --issuers data/phase2/inputs/cik_map.csv --limit 64 --out "$RUNNER_TEMP/events.json"
+            python -m audits.event_support "$RUNNER_TEMP/events.json" > "$RUNNER_TEMP/event-support.json"
           fi
       - uses: actions/upload-artifact@v4
         with:
@@ -49,6 +50,7 @@ jobs:
           path: |
             ${{ runner.temp }}/price-gaps.json
             ${{ runner.temp }}/events.json
+            ${{ runner.temp }}/event-support.json
           retention-days: 14
       - run: |
           python -m lab.discovery.rehearse
