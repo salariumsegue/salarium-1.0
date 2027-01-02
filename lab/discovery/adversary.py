@@ -40,26 +40,47 @@ def _attack(name, passed, value, threshold, detail):
                 else round(float(value), 4), threshold=threshold, detail=detail)
 
 
-def placebo_p(score_: pd.Series, panel: pd.DataFrame, observed: float, seed: int) -> float:
+def placebo_p(score_: pd.Series, panel: pd.DataFrame, observed: float, seed: int, *, diagnostics=None) -> float:
     """Pairs each month's signal with another month's returns, ticker by ticker."""
     rng = np.random.default_rng(seed)
     s = pd.DataFrame(dict(date=panel.date, ticker=panel.ticker, s=score_, r=panel.fwd)).dropna()
     by_date = {d: g.set_index("ticker") for d, g in s.groupby("date")}
     dates = list(by_date)
+    if diagnostics is not None:
+        diagnostics.update(months=len(dates), draws=[], review=True)
     if len(dates) < 24:
         return float("nan")
     ranks = {d: (g.s.rank(), g.r.rank()) for d, g in by_date.items()}
+    if diagnostics is not None:
+        persistence = []
+        for left, right in zip(dates, dates[1:]):
+            if pd.Timestamp(right).to_period("M") != pd.Timestamp(left).to_period("M") + 1:
+                continue
+            pair = pd.concat([by_date[left].s, by_date[right].s], axis=1, join="inner")
+            if len(pair) >= 50 and pair.nunique().min() > 1:
+                persistence.append(pair.iloc[:, 0].rank().corr(pair.iloc[:, 1].rank()))
+        diagnostics.update(rank_persistence=float(np.median(persistence)) if persistence else None,
+                           pairs=len(persistence), empty_draws=0, undefined_draws=0, review=False)
     draws = []
     for _ in range(PLACEBO_DRAWS):
         perm = rng.permutation(len(dates))
-        vals = []
+        vals, sizes = [], []
         for i, d in enumerate(dates):
             sr = ranks[d][0]
             rr = by_date[dates[perm[i]]].r
             j = sr.index.intersection(rr.index)
+            sizes.append(len(j))
             if len(j) >= 50:
                 vals.append(sr[j].rank().corr(rr[j].rank()))
         draws.append(np.mean(vals) if vals else 0.0)
+        if diagnostics is not None:
+            finite = int(np.isfinite(vals).sum())
+            diagnostics["draws"].append(dict(median_overlap=float(np.median(sizes)),
+                                              eligible=len(vals), valid=finite))
+            diagnostics["empty_draws"] += int(not vals)
+            diagnostics["undefined_draws"] += int(not np.isfinite(draws[-1]))
+            if not vals or finite != len(vals) or not np.isfinite(draws[-1]):
+                diagnostics["review"] = True
     draws = np.abs(np.array(draws))
     return float((1 + (draws >= abs(observed)).sum()) / (1 + len(draws)))
 
@@ -117,8 +138,10 @@ def attack(spec: dict, panels: dict[str, pd.DataFrame], protocol: dict, trials: 
     crit = bonferroni_critical(trials)
     attacks.append(_attack("multiple_testing", np.isfinite(t) and t >= crit, t, f">= {crit:.2f}",
                            f"Bonferroni across all {trials} hypotheses tried so far, floor 3.0"))
+    placebo_details = None
     if np.isfinite(mean) and len(ic) >= 24:
-        p = placebo_p(s, window, mean, seed=int(spec_hash_int(spec)))
+        placebo_details = {}
+        p = placebo_p(s, window, mean, seed=int(spec_hash_int(spec)), diagnostics=placebo_details)
         attacks.append(_attack("placebo", p <= 0.05, p, "<= 0.05",
                                f"Share of {PLACEBO_DRAWS} month-shuffled placebos at least as strong"))
         years = sorted({d.year for d in ic.index})
@@ -170,7 +193,7 @@ def attack(spec: dict, panels: dict[str, pd.DataFrame], protocol: dict, trials: 
     failed = [a["name"] for a in attacks if not a["passed"]]
     return dict(ic_mean=round(mean, 5) if np.isfinite(mean) else None,
                 t=round(t, 3) if np.isfinite(t) else None, months=len(ic), coverage=round(coverage, 3),
-                attacks=attacks, failed=failed, survived=not failed,
+                attacks=attacks, failed=failed, survived=not failed, placebo_diagnostics=placebo_details,
                 by_state=state_report(ic, window), controlled_by_state=state_report(nic, window),
                 ic_by_year={str(y): round(float(v), 5) for y, v in ic.groupby(ic.index.year).mean().items()})
 

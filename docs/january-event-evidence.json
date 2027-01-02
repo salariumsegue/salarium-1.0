@@ -1,0 +1,524 @@
+{
+  "deferred": 10,
+  "deferred_issuers": {
+    "1013871": "ValueError",
+    "1650107": "no original 8-K observed",
+    "1679788": "ValueError",
+    "1703399": "no original 8-K observed",
+    "1783879": "no original 8-K observed",
+    "1792789": "no original 8-K observed",
+    "1996810": "no original 8-K observed",
+    "2011286": "no original 8-K observed",
+    "2134688": "no original 8-K observed",
+    "936340": "ValueError"
+  },
+  "eligible_for_return_test": false,
+  "events": [
+    {
+      "accession": "0001171843-19-001497",
+      "cik": 1097149,
+      "filed": "2019-03-05",
+      "items": [
+        "2.05",
+        "7.01"
+      ],
+      "mechanism": "restructuring",
+      "possible_peers": 63
+    },
+    {
+      "accession": "0001193125-17-059310",
+      "cik": 277948,
+      "filed": "2017-02-27",
+      "items": [
+        "2.05",
+        "5.02",
+        "9.01"
+      ],
+      "mechanism": "restructuring",
+      "possible_peers": 28
+    },
+    {
+      "accession": "0000827052-13-000114",
+      "cik": 827052,
+      "filed": "2013-06-07",
+      "items": [
+        "2.06"
+      ],
+      "mechanism": "impairment",
+      "possible_peers": 30
+    },
+    {
+      "accession": "0000827052-14-000086",
+      "cik": 827052,
+      "filed": "2014-03-27",
+      "items": [
+        "1.01",
+        "2.06",
+        "7.01",
+        "9.01"
+      ],
+      "mechanism": "impairment",
+      "possible_peers": 29
+    },
+    {
+      "accession": "0000827052-15-000188",
+      "cik": 827052,
+      "filed": "2015-11-09",
+      "items": [
+        "2.06",
+        "7.01",
+        "8.01",
+        "9.01"
+      ],
+      "mechanism": "impairment",
+      "possible_peers": 26
+    },
+    {
+      "accession": "0000827052-18-000033",
+      "cik": 827052,
+      "filed": "2018-01-31",
+      "items": [
+        "1.01",
+        "2.06",
+        "9.01"
+      ],
+      "mechanism": "impairment",
+      "possible_peers": 33
+    },
+    {
+      "accession": "0000827052-19-000117",
+      "cik": 827052,
+      "filed": "2019-05-28",
+      "items": [
+        "2.06",
+        "7.01",
+        "8.01",
+        "9.01"
+      ],
+      "mechanism": "impairment",
+      "possible_peers": 34
+    },
+    {
+      "accession": "0001104659-17-042332",
+      "cik": 1163165,
+      "filed": "2017-06-29",
+      "items": [
+        "2.06",
+        "7.01",
+        "9.01"
+      ],
+      "mechanism": "impairment",
+      "possible_peers": 39
+    },
+    {
+      "accession": "0001193125-15-110512",
+      "cik": 16732,
+      "filed": "2015-03-30",
+      "items": [
+        "2.05"
+      ],
+      "mechanism": "restructuring",
+      "possible_peers": 53
+    },
+    {
+      "accession": "0000016732-15-000023",
+      "cik": 16732,
+      "filed": "2015-06-29",
+      "items": [
+        "2.05"
+      ],
+      "mechanism": "restructuring",
+      "possible_peers": 55
+    },
+    {
+      "accession": "0000016732-18-000016",
+      "cik": 16732,
+      "filed": "2018-01-24",
+      "items": [
+        "2.05"
+      ],
+      "mechanism": "restructuring",
+      "possible_peers": 69
+    },
+    {
+      "accession": "0001370637-17-000079",
+      "cik": 1370637,
+      "filed": "2017-06-21",
+      "items": [
+        "2.05",
+        "9.01"
+      ],
+      "mechanism": "restructuring",
+      "possible_peers": null
+    },
+    {
+      "accession": "0000006201-12-000004",
+      "cik": 6201,
+      "filed": "2012-01-23",
+      "items": [
+        "2.05",
+        "2.06"
+      ],
+      "mechanism": "mixed",
+      "possible_peers": null
+    },
+    {
+      "accession": "0001628280-18-014419",
+      "cik": 1375365,
+      "filed": "2018-11-15",
+      "items": [
+        "2.02",
+        "4.02"
+      ],
+      "mechanism": "reliability",
+      "possible_peers": null
+    },
+    {
+      "accession": "0000047217-12-000018",
+      "cik": 47217,
+      "filed": "2012-05-23",
+      "items": [
+        "2.02",
+        "2.05",
+        "2.06",
+        "9.01"
+      ],
+      "mechanism": "mixed",
+      "possible_peers": 25
+    },
+    {
+      "accession": "0001104659-12-055587",
+      "cik": 47217,
+      "filed": "2012-08-08",
+      "items": [
+        "2.06",
+        "7.01",
+        "8.01",
+        "9.01"
+      ],
+      "mechanism": "impairment",
+      "possible_peers": 28
+    },
+    {
+      "accession": "0001193125-15-320831",
+      "cik": 47217,
+      "filed": "2015-09-16",
+      "items": [
+        "2.05",
+        "7.01",
+        "9.01"
+      ],
+      "mechanism": "restructuring",
+      "possible_peers": 39
+    },
+    {
+      "accession": "0001104659-16-150081",
+      "cik": 47217,
+      "filed": "2016-10-13",
+      "items": [
+        "2.05",
+        "7.01",
+        "8.01",
+        "9.01"
+      ],
+      "mechanism": "restructuring",
+      "possible_peers": 55
+    },
+    {
+      "accession": "0000047217-18-000020",
+      "cik": 47217,
+      "filed": "2018-05-29",
+      "items": [
+        "2.02",
+        "2.05",
+        "9.01"
+      ],
+      "mechanism": "restructuring",
+      "possible_peers": 51
+    },
+    {
+      "accession": "0000047217-19-000052",
+      "cik": 47217,
+      "filed": "2019-10-04",
+      "items": [
+        "2.05",
+        "7.01",
+        "8.01",
+        "9.01"
+      ],
+      "mechanism": "restructuring",
+      "possible_peers": 66
+    },
+    {
+      "accession": "0001410578-19-001557",
+      "cik": 811156,
+      "filed": "2019-10-07",
+      "items": [
+        "2.05"
+      ],
+      "mechanism": "restructuring",
+      "possible_peers": 36
+    },
+    {
+      "accession": "0001381197-12-000048",
+      "cik": 1381197,
+      "filed": "2012-08-15",
+      "items": [
+        "4.02"
+      ],
+      "mechanism": "reliability",
+      "possible_peers": null
+    },
+    {
+      "accession": "0001381197-17-000009",
+      "cik": 1381197,
+      "filed": "2017-04-18",
+      "items": [
+        "2.02",
+        "2.05",
+        "8.01",
+        "9.01"
+      ],
+      "mechanism": "restructuring",
+      "possible_peers": null
+    },
+    {
+      "accession": "0001326380-18-000003",
+      "cik": 1326380,
+      "filed": "2018-01-12",
+      "items": [
+        "2.06",
+        "7.01",
+        "9.01"
+      ],
+      "mechanism": "impairment",
+      "possible_peers": null
+    },
+    {
+      "accession": "0001193125-17-334467",
+      "cik": 1637459,
+      "filed": "2017-11-06",
+      "items": [
+        "4.02",
+        "9.01"
+      ],
+      "mechanism": "reliability",
+      "possible_peers": 33
+    },
+    {
+      "accession": "0001637459-19-000020",
+      "cik": 1637459,
+      "filed": "2019-02-28",
+      "items": [
+        "2.06",
+        "7.01"
+      ],
+      "mechanism": "impairment",
+      "possible_peers": 44
+    },
+    {
+      "accession": "0001637459-19-000033",
+      "cik": 1637459,
+      "filed": "2019-05-06",
+      "items": [
+        "2.02",
+        "4.02"
+      ],
+      "mechanism": "reliability",
+      "possible_peers": 51
+    },
+    {
+      "accession": "0001637459-19-000065",
+      "cik": 1637459,
+      "filed": "2019-08-08",
+      "items": [
+        "2.02",
+        "2.06",
+        "9.01"
+      ],
+      "mechanism": "impairment",
+      "possible_peers": 53
+    },
+    {
+      "accession": "0001193125-12-427251",
+      "cik": 2488,
+      "filed": "2012-10-18",
+      "items": [
+        "2.02",
+        "2.05",
+        "7.01",
+        "9.01"
+      ],
+      "mechanism": "restructuring",
+      "possible_peers": 0
+    },
+    {
+      "accession": "0001193125-13-019330",
+      "cik": 2488,
+      "filed": "2013-01-22",
+      "items": [
+        "2.02",
+        "2.05",
+        "7.01",
+        "9.01"
+      ],
+      "mechanism": "restructuring",
+      "possible_peers": 10
+    },
+    {
+      "accession": "0001193125-14-373863",
+      "cik": 2488,
+      "filed": "2014-10-16",
+      "items": [
+        "2.02",
+        "2.05",
+        "7.01",
+        "9.01"
+      ],
+      "mechanism": "restructuring",
+      "possible_peers": null
+    },
+    {
+      "accession": "0000002488-15-000055",
+      "cik": 2488,
+      "filed": "2015-10-01",
+      "items": [
+        "2.05"
+      ],
+      "mechanism": "restructuring",
+      "possible_peers": null
+    },
+    {
+      "accession": "0001104659-13-031618",
+      "cik": 921738,
+      "filed": "2013-04-23",
+      "items": [
+        "2.02",
+        "2.06",
+        "9.01"
+      ],
+      "mechanism": "impairment",
+      "possible_peers": null
+    },
+    {
+      "accession": "0001104659-15-072035",
+      "cik": 921738,
+      "filed": "2015-10-22",
+      "items": [
+        "2.02",
+        "4.02",
+        "9.01"
+      ],
+      "mechanism": "reliability",
+      "possible_peers": null
+    }
+  ],
+  "groups": {
+    "impairment": {
+      "events": 11,
+      "issuers": 6,
+      "with_possible_peers": 9,
+      "years": {
+        "2012": 1,
+        "2013": 2,
+        "2014": 1,
+        "2015": 1,
+        "2017": 1,
+        "2018": 2,
+        "2019": 3
+      }
+    },
+    "mixed": {
+      "events": 2,
+      "issuers": 2,
+      "with_possible_peers": 1,
+      "years": {
+        "2012": 2
+      }
+    },
+    "reliability": {
+      "events": 5,
+      "issuers": 4,
+      "with_possible_peers": 2,
+      "years": {
+        "2012": 1,
+        "2015": 1,
+        "2017": 1,
+        "2018": 1,
+        "2019": 1
+      }
+    },
+    "restructuring": {
+      "events": 16,
+      "issuers": 8,
+      "with_possible_peers": 11,
+      "years": {
+        "2012": 1,
+        "2013": 1,
+        "2014": 1,
+        "2015": 4,
+        "2016": 1,
+        "2017": 3,
+        "2018": 2,
+        "2019": 3
+      }
+    }
+  },
+  "inspected": 54,
+  "inspected_issuers": {
+    "1057352": 64,
+    "1065696": 171,
+    "1067701": 151,
+    "1075531": 130,
+    "1086222": 83,
+    "1097149": 93,
+    "1108524": 117,
+    "1163165": 72,
+    "1278021": 76,
+    "1316835": 93,
+    "1324404": 145,
+    "1326380": 103,
+    "1352010": 64,
+    "1370637": 38,
+    "1373715": 64,
+    "1375365": 69,
+    "1381197": 81,
+    "1389170": 115,
+    "1393818": 81,
+    "1418135": 126,
+    "1561550": 3,
+    "1585689": 72,
+    "1637459": 70,
+    "16732": 100,
+    "1757898": 6,
+    "18926": 140,
+    "20286": 134,
+    "24741": 93,
+    "2488": 113,
+    "277948": 103,
+    "27904": 196,
+    "320335": 83,
+    "32604": 159,
+    "47217": 107,
+    "5272": 212,
+    "59478": 83,
+    "6201": 291,
+    "62709": 85,
+    "707549": 108,
+    "711404": 81,
+    "732712": 163,
+    "732717": 261,
+    "773840": 120,
+    "811156": 230,
+    "820318": 115,
+    "827052": 141,
+    "860730": 140,
+    "885639": 110,
+    "912242": 87,
+    "921738": 107,
+    "922864": 124,
+    "935703": 155,
+    "936468": 99,
+    "945841": 85
+  }
+}
